@@ -21,8 +21,22 @@ function createPrismaClient() {
   return new PrismaClient({ adapter, log: ["error", "warn"] });
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+function getPrismaClient() {
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createPrismaClient();
+  }
+  return globalForPrisma.prisma;
 }
+
+// Lazy proxy: defers reading process.env.DATABASE_URL and instantiating the
+// client until the first actual query, so bundlers never see a build-time
+// value to inline into compiled output. Methods are bound to the real client
+// (not the proxy) since Prisma's internals rely on private class fields that
+// only exist on genuine instances.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getPrismaClient();
+    const value = Reflect.get(client as object, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
