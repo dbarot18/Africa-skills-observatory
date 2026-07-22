@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # DATABASE_URL is set to a local SQLite path (file:./dev.db), which is not a
+  # secret. It also matches the hardcoded fallback literal in lib/prisma.ts, so
+  # Netlify's secrets scanner flags it. Omit this key from scanning.
+  SECRETS_SCAN_OMIT_KEYS = "DATABASE_URL"
