@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { extractSkillsFromText as escoExtract } from "@/lib/esco-extractor";
+import { parseSalaryToUsd } from "@/lib/salary";
 
 /**
  * Upsert a Skill by its unique name, tolerant of concurrent creation.
@@ -24,30 +25,17 @@ async function upsertSkillByName(name: string) {
 }
 
 /**
- * Parses annual USD salaries from free-form text. Returns {} unless the text
- * is clearly USD-denominated ("$" or "USD"), handles "k" suffixes ($90k), and
- * discards implausible annual figures so hourly rates or stray numbers are
- * never stored as salaries.
+ * Parses annual USD salaries from free-form text. Delegates to the shared
+ * multi-currency parser (lib/salary), which understands local African
+ * currencies and pay periods and converts them to annual USD. Kept as a thin
+ * wrapper so existing callers keep the { min, max } shape they expect.
  */
 export function parseSalaryFromText(salaryText: string | null | undefined): {
   min?: number;
   max?: number;
 } {
-  if (!salaryText) return {};
-  const text = salaryText.toLowerCase();
-  if (!text.includes("$") && !text.includes("usd")) return {};
-
-  const matches = [...text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(k)?/g)];
-  const parsed = matches
-    .map((m) => {
-      const base = Number(m[1].replace(/,/g, ""));
-      return m[2] ? base * 1000 : base;
-    })
-    .filter((value) => Number.isFinite(value) && value >= 5000 && value <= 1_000_000);
-
-  if (parsed.length === 0) return {};
-  if (parsed.length === 1) return { min: parsed[0], max: parsed[0] };
-  return { min: Math.min(...parsed), max: Math.max(...parsed) };
+  const { min, max } = parseSalaryToUsd(salaryText);
+  return { min, max };
 }
 
 export function extractSkillsFromText(

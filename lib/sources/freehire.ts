@@ -6,6 +6,7 @@ import {
   upsertIngestedJob,
   type SyncResult,
 } from "@/lib/ingest/shared";
+import { parseSalaryToUsd } from "@/lib/salary";
 
 /**
  * Freehire public API — no key required.
@@ -72,6 +73,12 @@ export async function syncFreehireJobs(): Promise<SyncResult> {
 
       const skills = extractSkillsFromText(job.title, description, job.skills ?? []);
       const isAnnualUsd = job.salary_currency === "USD" && (job.salary_period ?? "year") === "year";
+      // Freehire rarely populates the structured salary fields, so fall back to
+      // parsing the description, where African postings quote pay in local
+      // currency (e.g. "Salary: KES 280,000 Gross per Month").
+      const salary = isAnnualUsd
+        ? { min: job.salary_min, max: job.salary_max }
+        : parseSalaryToUsd(`${job.title}. ${description}`);
 
       const { isNew } = await upsertIngestedJob({
         externalId: `freehire-${job.public_slug}`,
@@ -82,9 +89,9 @@ export async function syncFreehireJobs(): Promise<SyncResult> {
         source: "Freehire",
         url: job.url,
         technologies: (job.skills ?? []).join(", "),
-        salaryMinUsd: isAnnualUsd ? job.salary_min : undefined,
-        salaryMaxUsd: isAnnualUsd ? job.salary_max : undefined,
-        currency: isAnnualUsd ? "USD" : undefined,
+        salaryMinUsd: salary.min,
+        salaryMaxUsd: salary.max,
+        currency: salary.min !== undefined ? "USD" : undefined,
         postedAt: new Date(job.posted_at ?? job.created_at ?? Date.now()),
         skills,
       });
