@@ -78,7 +78,7 @@ export async function syncFreehireJobs(): Promise<SyncResult> {
       // currency (e.g. "Salary: KES 280,000 Gross per Month").
       const salary = isAnnualUsd
         ? { min: job.salary_min, max: job.salary_max }
-        : parseSalaryToUsd(`${job.title}. ${description}`);
+        : parseSalaryToUsd(description, { requireLabel: true });
 
       const { isNew } = await upsertIngestedJob({
         externalId: `freehire-${job.public_slug}`,

@@ -111,8 +111,10 @@ export async function upsertIngestedJob(job: IngestJobInput) {
       company: job.company,
       country: job.country,
       city: job.city,
-      salaryMinUsd: job.salaryMinUsd,
-      salaryMaxUsd: job.salaryMaxUsd,
+      // Coalesce to null (not undefined) so a re-parse that no longer finds a
+      // salary clears a previously stored one, letting parser fixes propagate.
+      salaryMinUsd: job.salaryMinUsd ?? null,
+      salaryMaxUsd: job.salaryMaxUsd ?? null,
       url: job.url,
       technologies: job.technologies,
       postedAt: job.postedAt,

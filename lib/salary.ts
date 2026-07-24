@@ -80,14 +80,24 @@ const SALARY_LABEL =
  * Extract an annual USD salary from free text. Returns {} unless a currency
  * token sits next to a number. Local (non-USD/EUR/GBP) currencies require an
  * explicit pay period so ambiguous monthly/annual figures are never guessed.
+ *
+ * Pass { requireLabel: true } when scanning a full job description (rather than
+ * a dedicated salary field). Long descriptions often mention money that is not
+ * the salary — a "$900 per month" allowance line, a project budget in XOF, a
+ * revenue figure — so without a nearby "Salary/Remuneration/CTC" label those
+ * stray amounts get mis-read as pay. Requiring the label keeps precision high.
  */
-export function parseSalaryToUsd(text: string | null | undefined): ParsedSalary {
+export function parseSalaryToUsd(
+  text: string | null | undefined,
+  opts: { requireLabel?: boolean } = {},
+): ParsedSalary {
   if (!text) return {};
   const clean = text.replace(/\s+/g, " ");
 
   // Prefer the window around an explicit salary label to avoid grabbing
   // unrelated figures (headcounts, phone numbers, revenue).
   const label = SALARY_LABEL.exec(clean);
+  if (!label && opts.requireLabel) return {};
   const scoped = label ? clean.slice(label.index, label.index + 120) : clean;
 
   const anchor = CURRENCY_ANCHOR.exec(scoped);
