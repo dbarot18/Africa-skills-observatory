@@ -1,5 +1,27 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { extractSkillsFromText as escoExtract } from "@/lib/esco-extractor";
+
+/**
+ * Upsert a Skill by its unique name, tolerant of concurrent creation.
+ *
+ * Job sources run in parallel (Promise.all in syncAllJobSources) and share one
+ * skill namespace, so two sources can race to create the same new skill: both
+ * see it missing, both INSERT, and one fails the unique constraint on
+ * Skill.name (Postgres error P2002). SQLite serialized writes locally so this
+ * never surfaced there; Neon allows real concurrency, so it does. On a P2002,
+ * the row was just created by the other writer — read it back instead.
+ */
+async function upsertSkillByName(name: string) {
+  try {
+    return await prisma.skill.upsert({ where: { name }, create: { name }, update: {} });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return prisma.skill.findUniqueOrThrow({ where: { name } });
+    }
+    throw error;
+  }
+}
 
 /**
  * Parses annual USD salaries from free-form text. Returns {} unless the text
@@ -113,11 +135,7 @@ export async function upsertIngestedJob(job: IngestJobInput) {
   const isNew = createdJob.createdAt.getTime() === createdJob.updatedAt.getTime();
 
   for (const skillName of new Set(job.skills)) {
-    const skill = await prisma.skill.upsert({
-      where: { name: skillName },
-      create: { name: skillName },
-      update: {},
-    });
+    const skill = await upsertSkillByName(skillName);
     await prisma.jobSkill.upsert({
       where: { jobId_skillId: { jobId: createdJob.id, skillId: skill.id } },
       create: { jobId: createdJob.id, skillId: skill.id, weight: 1 },
