@@ -57,8 +57,7 @@ public/data/ESCO dataset - v1.2.1 - classification - en - csv/
 
 .env
 
-# Ad-hoc Neon probe scripts. These hardcode a production connection string
-# instead of reading DATABASE_URL, so a plain `git add .` would publish the
-# database password to a public repo. Ignored so that cannot happen by accident;
-# if you want to keep them, change them to read process.env.DATABASE_URL.
-/neon-*.mjs
+# neon-*.mjs used to hardcode a production connection string, which a plain
+# `git add .` would have published to this public repo. They now read
+# NEON_DATABASE_URL from the environment and are tracked. Keep it that way — a
+# pasted Neon URL contains the database password.
