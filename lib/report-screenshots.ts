@@ -4,8 +4,7 @@ export const REPORT_CAPTURE_IDS = [
   "snapshot",
   "jobs-by-country",
   "top-skills",
-  "skill-gap",
-  "demand-vs-supply",
+  "demand-mix",
 ] as const;
 
 export type ReportCaptureId = (typeof REPORT_CAPTURE_IDS)[number];

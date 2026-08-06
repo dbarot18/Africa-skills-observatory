@@ -54,3 +54,11 @@ next-env.d.ts
 # ESCO source CSVs — large raw data, only needed to run build-esco-taxonomy.ts
 # The generated output lib/esco-taxonomy.json is committed instead.
 public/data/ESCO dataset - v1.2.1 - classification - en - csv/
+
+.env
+
+# Ad-hoc Neon probe scripts. These hardcode a production connection string
+# instead of reading DATABASE_URL, so a plain `git add .` would publish the
+# database password to a public repo. Ignored so that cannot happen by accident;
+# if you want to keep them, change them to read process.env.DATABASE_URL.
+/neon-*.mjs

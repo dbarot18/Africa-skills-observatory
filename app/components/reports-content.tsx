@@ -54,7 +54,19 @@ export function ReportsContent({
             </strong>
           </p>
           <p>
-            Skill gap index: <strong>{data.skillGap.overall}%</strong>
+            Curriculum gap:{" "}
+            <strong>
+              {data.kpis.curriculumGapPct == null
+                ? `Curriculum data not yet available for ${country}`
+                : `${data.kpis.curriculumGapPct}%`}
+            </strong>
+            {data.syllabusGap && (
+              <span className="block text-xs text-slate-500">
+                {data.syllabusGap.source} &middot; supply in {data.syllabusGap.supplyUnit} (
+                {data.syllabusGap.granularity}-level) &middot; relative emphasis mismatch against
+                all-sector postings, not an absolute shortfall
+              </span>
+            )}
           </p>
         </div>
       </article>

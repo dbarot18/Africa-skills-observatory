@@ -1,14 +1,13 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Prisma schema - Postgres in every environment (local Docker and deployed).
+// There is no SQLite variant: a single schema means no hand-sync drift between
+// files, and local behaviour matches production.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model Job {
@@ -32,9 +31,9 @@ model Job {
 
 model Skill {
   id        Int        @id @default(autoincrement())
-  name      String     @unique  // canonical ESCO Tier-2 preferred label
-  tier1     String?             // ESCO Tier-1 group, e.g. "software and applications development"
-  escoUri   String?             // ESCO URI or "custom:..." identifier
+  name      String     @unique // canonical ESCO Tier-2 preferred label
+  tier1     String? // ESCO Tier-1 group, e.g. "software and applications development"
+  escoUri   String? // ESCO URI or "custom:..." identifier
   createdAt DateTime   @default(now())
   jobs      JobSkill[]
 }
@@ -51,11 +50,11 @@ model JobSkill {
 }
 
 model SyncRun {
-  id        Int      @id @default(autoincrement())
-  source    String
-  inserted  Int      @default(0)
-  updated   Int      @default(0)
-  status    String
-  message   String?
-  ranAt     DateTime @default(now())
+  id       Int      @id @default(autoincrement())
+  source   String
+  inserted Int      @default(0)
+  updated  Int      @default(0)
+  status   String
+  message  String?
+  ranAt    DateTime @default(now())
 }

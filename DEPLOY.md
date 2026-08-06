@@ -1,15 +1,57 @@
 # Deployment Guide
 
-## Vercel (recommended for frontend + cron)
+## Scheduled sync — GitHub Actions (active on every host)
+
+`.github/workflows/sync.yml` runs `npm run sync` every 6 hours. It runs the sync
+**directly**, not by calling `/api/cron/sync` over HTTP, because the sync fans
+out to 13 sources and takes minutes — longer than any serverless request is
+allowed to live (Netlify ~10s, Vercel 60s on Pro). Triggering it over HTTP got
+the request killed mid-flight, leaving a partial sync and no visible error.
+
+Set as **repository secrets** (Settings → Secrets and variables → Actions):
+
+| Secret | Required | Notes |
+|---|---|---|
+| `DATABASE_URL` | yes | Production Postgres (Neon) connection string |
+| `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` | no | Source no-ops without it |
+| `APIFY_TOKEN` | no | " |
+| `JOOBLE_COUNTRY_KEYS` | no | " |
+| `RELIEFWEB_APPNAME` | no | " |
+
+This workflow is the only scheduled sync, on every host. A `vercel.json` cron
+used to sit alongside it; it did nothing outside Vercel and never fired on
+Netlify, so it was removed rather than left looking like coverage.
+
+### The in-app "Sync jobs" button
+
+In production `POST /api/sync` fires a `repository_dispatch` at the same
+workflow and returns immediately, rather than trying to do minutes of work
+inside a function that will be killed. It needs `GITHUB_DISPATCH_TOKEN` (a
+fine-grained PAT with Contents: read-write on this repo) and `GITHUB_REPOSITORY`
+(`owner/repo`) set on the host. Without both, it falls back to running inline,
+which only works locally.
+
+The dashboard is public, so the endpoint is reachable by anyone; a 15-minute
+server-side cooldown, read from the most recent `SyncRun` row, is what bounds
+how often 13 external job boards can be hit.
+
+## Vercel
+
+Not the current deployment — the site is on Netlify. Kept as a working
+alternative.
 
 1. Push the repo to GitHub and import in [Vercel](https://vercel.com).
 2. Set root directory to `skills-observatory`.
 3. Add environment variables:
    - `DATABASE_URL` — PostgreSQL connection string (Neon, Supabase, or Railway)
-   - `CRON_SECRET` — random string; Vercel cron sends `Authorization: Bearer <CRON_SECRET>`
+   - `CRON_SECRET` — random string, if you re-add a Vercel cron (see below)
    - Optional: `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `APIFY_TOKEN`
-4. For PostgreSQL, change `provider` in `prisma/schema.prisma` from `sqlite` to `postgresql`, then run migrations against your production DB.
-5. Deploy. Cron runs `/api/cron/sync` every 6 hours (see `vercel.json`).
+4. Run migrations against your production DB: `npx prisma migrate deploy`. The schema is already Postgres — there is no provider to switch.
+5. Deploy. The scheduled sync still comes from GitHub Actions above, so there is
+   nothing further to configure. If you would rather Vercel own the schedule,
+   recreate `vercel.json` with a `crons` entry for `/api/cron/sync` — but note
+   that route runs the sync inside a request, and a full 13-source sync exceeds
+   even Vercel Pro's 60s function limit, which is why it was removed.
 
 ## Railway
 
@@ -27,13 +69,13 @@ docker compose up -d
 Update `.env`:
 
 ```
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/skills_observatory"
+DATABASE_URL="postgresql://aso:devpassword@localhost:5432/africa_skills?schema=public"
 ```
 
-Change `prisma/schema.prisma` provider to `postgresql`, then:
+Credentials and the published port come from `docker-compose.yml`. Then:
 
 ```bash
-npx prisma migrate dev --name postgres_init
+npx prisma migrate dev
 npm run db:seed
 ```
 

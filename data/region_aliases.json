@@ -1,0 +1,74 @@
+{
+  "_README": [
+    "DHS subnational region name -> geoBoundaries ADM1 shapeName.",
+    "Populated from the unmatched report printed by scripts/build-education-attainment.mjs.",
+    "There is NO fuzzy matching anywhere in the pipeline: a DHS region joins only by an",
+    "exact (accent- and case-insensitive) shapeName match, or by an explicit entry here.",
+    "An alias pointing at a shapeName that does not exist is a hard build error.",
+    "A DHS region with no match is reported unmatched and rendered grey, never 0%.",
+    "Omissions below are deliberate and explained in _notes."
+  ],
+  "_notes": {
+    "Ethiopia": "SNNPR was split into Sidama (2020), South West Ethiopia (2021), South Ethiopia and Central Ethiopia (2023). DHS 2024 reports all four; geoBoundaries gbOpen ADM1 for ETH is the 2016 vintage and still has a single SNNPR polygon. Collapsing four surveyed regions onto one shape would require inventing a combined value, so the four are left unmatched and SNNPR renders grey.",
+    "Tanzania": "Songwe Region was created in 2016 by splitting Mbeya. The gbOpen ADM1 file is the 2015 vintage and has no Songwe polygon, so Songwe is left unmatched. 'Mbeya (since 2016)' is the post-split Mbeya and maps to the Mbeya shape, which still covers the pre-split extent — its value is therefore drawn over a slightly larger area than surveyed.",
+    "South Africa": "'Nothern Cape' is a misspelling in the geoBoundaries source file, not a typo here. 'Northern Province' is the pre-2003 name for Limpopo; the DHS 2016 survey still uses it.",
+    "Senegal": "The '(2010)' suffix is DHS's boundary-vintage tag, not a different region: Kaffrine, Sedhiou and Kedougou are reported separately, so these three are the current post-2008-split regions and map 1:1."
+  },
+  "Nigeria": {
+    "FCT Abuja": "Abuja Federal Capital Territory"
+  },
+  "Kenya": {
+    "Tharaka-Nithi": "Tharaka"
+  },
+  "Ghana": {
+    "Western (post 2022)": "Western Region",
+    "Western North": "Western North Region",
+    "Central": "Central Region",
+    "Greater Accra": "Greater Accra Region",
+    "Volta (post 2022)": "Volta Region",
+    "Oti": "Oti Region",
+    "Eastern": "Eastern Region",
+    "Ashanti": "Ashanti Region",
+    "Ahafo": "Ahafo Region",
+    "Bono": "Bono Region",
+    "Bono East": "Bono East Region",
+    "Northern(post 2022)": "Northern Region",
+    "Savannah": "Savannah Region",
+    "Northeast": "North East Region",
+    "Upper West": "Upper West Region",
+    "Upper East": "Upper East Region"
+  },
+  "Rwanda": {
+    "Kigali": "City of Kigali",
+    "South": "Southern Province",
+    "West": "Western Province",
+    "North": "Northern Province",
+    "East": "Eastern Province"
+  },
+  "Tanzania": {
+    "Mbeya (since 2016)": "Mbeya",
+    "Kaskazini Unguja": "Zanzibar North",
+    "Kusini Unguja": "Zanzibar South & Central",
+    "Mjini Magharibi": "Zanzibar Urban/West",
+    "Kaskazini Pemba": "North Pemba",
+    "Kusini Pemba": "South Pemba"
+  },
+  "Ethiopia": {
+    "Benishangul-Gumuz": "Beneshangul Gumu",
+    "Harari": "Hareri"
+  },
+  "Senegal": {
+    "Kaolack (2010)": "Kaolack",
+    "Kolda (2010)": "Kolda",
+    "Tambacounda (2010)": "Tambacounda"
+  },
+  "Ivory Coast": {
+    "Abidjan": "District Autonome D'Abidjan",
+    "Yamoussoukro": "District Autonome De Yamoussoukro",
+    "Vallée du Bandama": "Valle Du Bandama"
+  },
+  "South Africa": {
+    "Northern Cape": "Nothern Cape",
+    "Northern Province": "Limpopo"
+  }
+}

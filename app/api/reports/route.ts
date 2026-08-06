@@ -25,7 +25,13 @@ export async function GET(request: NextRequest) {
       ["Unique Companies", String(data.kpis.uniqueCompanies)],
       ["In-Demand Skills", String(data.kpis.inDemandSkills)],
       ["Avg Salary USD", String(data.kpis.avgSalaryUsd)],
-      ["Top category share %", String(data.kpis.overallGapPct)],
+      ["Top category share %", String(data.demandMix.topCategoryShare)],
+      [
+        "Curriculum gap %",
+        data.kpis.curriculumGapPct == null
+          ? "no curriculum data"
+          : String(data.kpis.curriculumGapPct),
+      ],
       ["Job Growth %", data.kpis.growthPct == null ? "n/a" : String(data.kpis.growthPct)],
       [],
       ["Top Skills", "Demand %", "Mentions"],

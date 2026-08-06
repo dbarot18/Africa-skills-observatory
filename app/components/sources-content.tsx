@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { DATA_SOURCES, METRIC_GLOSSARY } from "@/lib/data-sources";
 import { ExternalVerifyLink } from "@/app/components/data-source-button";
+import { COUNTRY_CURRICULA, totalSupplyWeight } from "@/lib/syllabus-data";
+import {
+  curriculumCountryNames,
+  curriculumSupplyUnits,
+  formatList,
+} from "@/lib/curriculum-countries";
 
 const KIND_LABEL: Record<(typeof DATA_SOURCES)[number]["kind"], string> = {
   jobs: "Job postings",
@@ -9,6 +15,83 @@ const KIND_LABEL: Record<(typeof DATA_SOURCES)[number]["kind"], string> = {
   geography: "Geography",
   derived: "Derived metric",
 };
+
+const FEEDS_LABEL = {
+  demand: "Feeds: demand side",
+  supply: "Feeds: curriculum supply side",
+} as const;
+
+/**
+ * Provenance detail for a curriculum source, read live from COUNTRY_CURRICULA so
+ * the unit, granularity and programme list on this page can never drift from the
+ * numbers the gap is computed with. Renders nothing but an explicit note if the
+ * curriculum has not been ingested yet — a registry entry without data is a
+ * known-absent state, not a blank.
+ */
+function CurriculumProvenance({ country }: { country: string }) {
+  const curriculum = COUNTRY_CURRICULA[country];
+  if (!curriculum) {
+    return (
+      <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        Registered as a source, but no curriculum entries are ingested for {country} yet, so no
+        supply figures are computed and /gaps shows the coverage note for {country}.
+      </p>
+    );
+  }
+  const total = totalSupplyWeight(curriculum);
+  return (
+    <dl className="mt-4 grid gap-x-6 gap-y-2 rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs sm:grid-cols-2">
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Country</dt>
+        <dd className="mt-0.5 text-slate-700">{curriculum.country}</dd>
+      </div>
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Granularity</dt>
+        <dd className="mt-0.5 text-slate-700">{curriculum.granularity}-level evidence</dd>
+      </div>
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Supply unit</dt>
+        <dd className="mt-0.5 text-slate-700">
+          {curriculum.supplyUnit} &middot; {total.toLocaleString()} total
+          {curriculum.unmappedWeight > 0
+            ? `, of which ${curriculum.unmappedWeight.toLocaleString()} unmatched by the taxonomy and kept in the denominator`
+            : ""}
+        </dd>
+      </div>
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">
+          {curriculum.totalPrograms === 1 ? "Programme" : "Programmes"} covered
+        </dt>
+        <dd className="mt-0.5 text-slate-700">
+          {curriculum.totalPrograms} &middot; {formatList([...curriculum.programNames])}
+        </dd>
+      </div>
+      {curriculum.sourceFile && (
+        <div className="sm:col-span-2">
+          <dt className="font-semibold uppercase tracking-wide text-slate-400">
+            Document in this repo
+          </dt>
+          <dd className="mt-0.5 font-mono text-slate-700">{curriculum.sourceFile}</dd>
+        </div>
+      )}
+      <div className="sm:col-span-2">
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Scope</dt>
+        <dd className="mt-0.5 leading-relaxed text-slate-600">{curriculum.coverageNote}</dd>
+      </div>
+      {curriculum.statedButUnweighted && (
+        <div className="sm:col-span-2">
+          <dt className="font-semibold uppercase tracking-wide text-slate-400">
+            Declared but unassessed
+          </dt>
+          <dd className="mt-0.5 leading-relaxed text-slate-600">
+            {formatList([...curriculum.statedButUnweighted.skills])} &mdash;{" "}
+            {curriculum.statedButUnweighted.note}
+          </dd>
+        </div>
+      )}
+    </dl>
+  );
+}
 
 export function SourcesContent() {
   return (
@@ -23,12 +106,22 @@ export function SourcesContent() {
           jump to the matching section below, then follow the external link to check the original
           publisher.
         </p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+          The two sides of a skill gap come from different places and are never interchangeable.{" "}
+          <strong className="font-medium text-slate-800">Demand</strong> is measured from job
+          postings and exists for every country with postings.{" "}
+          <strong className="font-medium text-slate-800">Supply</strong> comes only from an ingested
+          national curriculum, which exists for{" "}
+          <strong className="font-medium text-slate-800">{formatList(curriculumCountryNames())}</strong>.
+          Each curriculum source states weight in its own unit (
+          {formatList(curriculumSupplyUnits())}), so supply shares are comparable with demand{" "}
+          <em>within</em> a country and never comparable <em>between</em> countries. Elsewhere the
+          gap is null &mdash; unknown, not zero &mdash; and the dashboard says so instead of showing
+          a figure.
+        </p>
         <p className="mt-3 text-sm text-slate-500">
           Job data refreshes with <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">Sync Data</code>.
-          Indicator bundles refresh with{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">npm run build:demographics</code>{" "}
-          and{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">npm run build:youth</code>.
+          
         </p>
       </article>
 
@@ -61,6 +154,7 @@ export function SourcesContent() {
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                   {KIND_LABEL[source.kind]}
+                  {source.feeds ? ` · ${FEEDS_LABEL[source.feeds]}` : ""}
                 </p>
                 <h2 className="mt-0.5 text-lg font-semibold text-slate-900">{source.title}</h2>
               </div>
@@ -68,6 +162,10 @@ export function SourcesContent() {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{source.summary}</p>
+
+            {source.curriculumCountry && (
+              <CurriculumProvenance country={source.curriculumCountry} />
+            )}
 
             {source.caveat && (
               <p className="mt-3 rounded-lg border border-amber-100 bg-amber-50/80 px-3 py-2 text-xs leading-relaxed text-amber-900">

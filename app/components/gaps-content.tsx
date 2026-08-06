@@ -15,6 +15,43 @@ import {
 import type { DashboardData } from "@/lib/dashboard-data";
 import type { SkillGapRow } from "@/lib/analytics";
 import { GAP_COLORS } from "@/app/components/charts/shared";
+import {
+  curriculumCoverageList,
+  curriculumSupplyUnits,
+  formatList,
+} from "@/lib/curriculum-countries";
+
+/**
+ * Below this many skill mentions the demand side is thin enough that a few
+ * postings move any share materially, so the gap is shown with a small-sample
+ * warning. The threshold is a display guard, never applied to the numbers.
+ *
+ * Set at 1,000 rather than 500 so Ethiopia (507 mentions from 315 postings) is
+ * flagged too. At 500 it cleared the line by seven mentions while being just as
+ * thin as Rwanda in every way that matters — a threshold that exempts a sample
+ * that small is calibrated to the number, not to the uncertainty it stands for.
+ * Nigeria (4,013) is comfortably above it.
+ */
+const SMALL_SAMPLE_MENTIONS = 1000;
+
+/**
+ * "3 subject groups", "6 occupational-standard clusters", "7 B.Sc. degree
+ * programmes" — each source counts its own kind of thing, so the noun comes from
+ * the data. Hardcoding "programme" here misdescribed every school and
+ * competency-standard source and made single-cluster sources look narrower than
+ * they are.
+ */
+function programCount(sg: {
+  totalPrograms: number;
+  programUnit: string;
+  programUnitPlural?: string;
+}): string {
+  const noun =
+    sg.totalPrograms === 1
+      ? sg.programUnit
+      : (sg.programUnitPlural ?? `${sg.programUnit}s`);
+  return `${sg.totalPrograms} ${noun}`;
+}
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -153,15 +190,17 @@ function SkillsInDemandTable({ skills }: { skills: SkillRow[] }) {
 
 type GapSortKey = "gapScore" | "demandPct" | "supplyPct" | "skill";
 
-function CurriculumGapTable({ rows }: { rows: SkillGapRow[] }) {
+function CurriculumGapTable({ rows, supplyUnit }: { rows: SkillGapRow[]; supplyUnit: string }) {
   const [sort, setSort] = useState<GapSortKey>("gapScore");
   const [asc, setAsc] = useState(false);
 
   const sorted = [...rows].sort((a, b) => {
     let diff = 0;
-    if (sort === "gapScore") diff = a.gapScore - b.gapScore;
+    // ?? 0 only orders the nulls; it never reaches the rendered value, which
+    // stays "—" for sources that publish no weights.
+    if (sort === "gapScore") diff = (a.gapScore ?? 0) - (b.gapScore ?? 0);
     else if (sort === "demandPct") diff = a.demandPct - b.demandPct;
-    else if (sort === "supplyPct") diff = a.supplyPct - b.supplyPct;
+    else if (sort === "supplyPct") diff = (a.supplyPct ?? 0) - (b.supplyPct ?? 0);
     else diff = a.skill.localeCompare(b.skill);
     return asc ? diff : -diff;
   });
@@ -191,18 +230,30 @@ function CurriculumGapTable({ rows }: { rows: SkillGapRow[] }) {
               <td className="py-2 font-medium text-slate-800">{r.skill}</td>
               <td className="py-2 text-xs text-slate-500">{capitalize(r.tier1)}</td>
               <td className="py-2 text-right tabular-nums text-slate-700">{r.demandPct}%</td>
-              <td className={`py-2 text-right tabular-nums ${r.supplyPct > 0 ? "text-emerald-600" : "text-slate-400"}`}>
-                {r.supplyPct}%
+              <td className={`py-2 text-right tabular-nums ${(r.supplyPct ?? 0) > 0 ? "text-emerald-600" : "text-slate-400"}`}>
+                {r.supplyPct === null ? (
+                  <span title="This source publishes no per-skill weights">&mdash;</span>
+                ) : (
+                  `${r.supplyPct}%`
+                )}
               </td>
               <td className="py-2 text-right tabular-nums">
-                <span className={`font-semibold ${gapColor(r.gapScore)}`}>
-                  {r.gapScore > 0 ? "+" : ""}{r.gapScore}
-                </span>
+                {r.gapScore === null ? (
+                  <span className="text-slate-400" title="No supply share to subtract from demand">
+                    &mdash;
+                  </span>
+                ) : (
+                  <span className={`font-semibold ${gapColor(r.gapScore)}`}>
+                    {r.gapScore > 0 ? "+" : ""}{r.gapScore}
+                  </span>
+                )}
               </td>
               <td className="py-2 pl-4">
-                {r.supplyPct === 0 ? (
+                {!r.present ? (
                   <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600">Not covered</span>
-                ) : r.gapScore > 10 ? (
+                ) : r.gapScore === null ? (
+                  <span className="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">Taught, emphasis unknown</span>
+                ) : r.gapScore > 0 ? (
                   <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">Partially covered</span>
                 ) : (
                   <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Well covered</span>
@@ -212,6 +263,15 @@ function CurriculumGapTable({ rows }: { rows: SkillGapRow[] }) {
           ))}
         </tbody>
       </table>
+      <p className="mt-3 text-xs text-slate-500">
+        Demand % is a skill&rsquo;s share of all skill mentions in job postings; Supply % is its
+        share of this country&rsquo;s total curriculum weight, measured in {supplyUnit}. Both sum to
+        100%, so Gap Score = Demand &minus; Supply compares like with like &mdash; it measures
+        relative emphasis mismatch, not absolute shortage. Positive means under-taught relative to
+        demand; negative means taught more heavily than demand. Every curriculum source uses its
+        own unit ({formatList(curriculumSupplyUnits())}), so supply shares and raw weights are not
+        comparable across countries and must not be ranked against each other.
+      </p>
     </div>
   );
 }
@@ -219,14 +279,15 @@ function CurriculumGapTable({ rows }: { rows: SkillGapRow[] }) {
 // ── main component ────────────────────────────────────────────────────────────
 
 export function GapsContent({ data }: { data: DashboardData }) {
-  const gapChartData = [
-    { name: "Technical", value: data.skillGap.technical },
-    { name: "Digital", value: data.skillGap.digital },
-    { name: "Soft Skills", value: data.skillGap.soft },
-    { name: "Business", value: data.skillGap.business },
+  const demandMixData = [
+    { name: "Technical", value: data.demandMix.technical },
+    { name: "Digital", value: data.demandMix.digital },
+    { name: "Soft Skills", value: data.demandMix.soft },
+    { name: "Business", value: data.demandMix.business },
   ];
 
   const sg = data.syllabusGap;
+  const country = data.meta.country;
 
   return (
     <div className="space-y-6">
@@ -242,7 +303,9 @@ export function GapsContent({ data }: { data: DashboardData }) {
         <SkillsInDemandTable skills={data.topSkills} />
       </section> */}
 
-      {/* ── View B: Curriculum Gap (Nigeria only) ── */}
+      {/* ── View B: Curriculum Gap — rendered only where a curriculum source
+             exists (COUNTRY_CURRICULA). Never name the countries in copy here;
+             the absence branch below derives the list. ── */}
       {sg && (
         <section>
           <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
@@ -251,7 +314,15 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 Curriculum Gap Analysis — {sg.country}
               </h2>
               <p className="text-xs text-slate-500">
-                Source: {sg.source} &middot; {sg.totalPrograms} computing programmes
+                Source: {sg.source} &middot; {programCount(sg)} &middot; supply measured in{" "}
+                {sg.supplyUnit} ({sg.granularity}-level)
+              </p>
+              <p className="text-xs text-slate-500">
+                Demand side: {sg.totalMentions.toLocaleString()} skill{" "}
+                {sg.totalMentions === 1 ? "mention" : "mentions"} across{" "}
+                {data.meta.totalJobs.toLocaleString()} {sg.country} job postings &mdash; every
+                posting in the database, no date window. Last ingested{" "}
+                {new Date(data.meta.lastUpdatedAt).toLocaleDateString()}.
               </p>
             </div>
             <div className="flex flex-wrap gap-1">
@@ -263,6 +334,56 @@ export function GapsContent({ data }: { data: DashboardData }) {
             </div>
           </div>
 
+          {/* What the source does and does not cover — travels with its numbers. */}
+          <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs leading-relaxed text-amber-900">
+            <p>
+              <span className="font-semibold">Coverage:</span> {sg.coverageNote}
+            </p>
+            {sg.weighting === "presence-only" && (
+              <p className="mt-2">
+                <span className="font-semibold">No published weights:</span> this source names the
+                skills it teaches but gives no hours, credits or exam items, so there is no
+                emphasis to compare against demand. The coverage rate below is real; supply share,
+                per-skill gap score and the gap index are not computable and show as &ldquo;&mdash;&rdquo;.
+                They are not zero, and nothing has been split evenly to fill them in.
+              </p>
+            )}
+            <p className="mt-2">
+              <span className="font-semibold">Comparison scope:</span> supply comes from{" "}
+              {programCount(sg)}, but demand is every skill mention across all {sg.country} job
+              postings in the database, in every sector. Where a source covers one field and the
+              postings span many, the coverage rate reads low because of that scope difference as
+              much as any curriculum shortfall. Read the per-skill rows, not the headline rate
+              alone.
+            </p>
+            {sg.totalMentions < SMALL_SAMPLE_MENTIONS && (
+              <p className="mt-2">
+                <span className="font-semibold">Small demand sample:</span> the gap below rests on{" "}
+                {sg.totalMentions.toLocaleString()} skill mentions from{" "}
+                {data.meta.totalJobs.toLocaleString()} {sg.country} postings. At this size a single
+                posting can move a skill&rsquo;s demand share by a percentage point or more, so
+                treat individual rows as indicative and prefer the direction of the gap to its exact
+                magnitude. The figures are shown as measured; nothing is smoothed or imputed.
+              </p>
+            )}
+            {sg.unmappedWeight > 0 && sg.unmappedNote && (
+              <p className="mt-2">
+                <span className="font-semibold">
+                  Unmatched curriculum weight ({sg.unmappedSupplyPct}%):
+                </span>{" "}
+                {sg.unmappedNote}
+              </p>
+            )}
+            {sg.statedButUnweighted && (
+              <p className="mt-2">
+                <span className="font-semibold">
+                  Declared but unassessed ({sg.statedButUnweighted.skills.join(", ")}):
+                </span>{" "}
+                {sg.statedButUnweighted.note}
+              </p>
+            )}
+          </div>
+
           {/* KPI row */}
           <div className="grid gap-4 sm:grid-cols-3 mb-4">
             <article className="dashboard-card p-5 flex flex-col gap-2">
@@ -272,6 +393,13 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 <div className="h-full rounded-full" style={{ width: `${sg.coverageRate}%`, background: "#10b981" }} />
               </div>
               <p className="text-xs text-slate-500">of demanded skill mentions are covered by the curriculum</p>
+              {/* Invariant 11: the headline rate is scope-sensitive, so the
+                  caveat travels with the number, not just with the section. */}
+              <p className="text-[11px] leading-snug text-amber-700">
+                Scope-sensitive: measured against {programCount(sg)} of {sg.source}, compared with
+                postings from every sector. A low rate reflects that scope difference as much as
+                any curriculum shortfall.
+              </p>
             </article>
 
             <article className="dashboard-card p-5 flex flex-col gap-2">
@@ -281,6 +409,11 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 <div className="h-full rounded-full" style={{ width: `${sg.gapRate}%`, background: "#f43f5e" }} />
               </div>
               <p className="text-xs text-slate-500">of demanded skill mentions have no curriculum coverage</p>
+              <p className="text-[11px] leading-snug text-slate-400">
+                100% &minus; coverage, on the same scope-sensitive basis. Supply is measured in{" "}
+                {sg.supplyUnit} ({sg.granularity}-level) and is not comparable with another
+                country&rsquo;s supply figures.
+              </p>
             </article>
 
             <article className="dashboard-card p-5 flex flex-col gap-2">
@@ -305,8 +438,16 @@ export function GapsContent({ data }: { data: DashboardData }) {
             <article className="dashboard-card p-5">
               <h3 className="mb-3 text-sm font-semibold text-slate-900 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-rose-400 inline-block" />
-                Top Skills NOT in Curriculum
+                Most Under-Taught Skills
               </h3>
+              {/* These are gapScore > 0 rows, which includes partially covered
+                  skills — the old "NOT in Curriculum" heading overstated it. */}
+              <p className="mb-3 text-xs text-slate-500">
+                Skills whose share of {sg.country} posting demand exceeds their share of the
+                curriculum&rsquo;s {sg.supplyUnit}, ordered by that difference. Bars show demand
+                share. Some are absent from the source, others are present but weighted below
+                demand &mdash; the table below distinguishes the two.
+              </p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -331,6 +472,11 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
                 Demand vs Supply — Covered Skills
               </h3>
+              <p className="mb-3 text-xs text-slate-500">
+                Blue = share of {sg.country} posting demand. Green = share of this
+                source&rsquo;s total {sg.supplyUnit} ({sg.granularity}-level). Each side is a share
+                of its own total, so the pair is comparable within {sg.country} only.
+              </p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -359,30 +505,77 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 Skill Gap Detail — Demand vs Curriculum Supply
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Gap Score = Demand% − Supply%. Positive = skill demanded more than curriculum covers.
-                Supply% = programmes covering skill / {sg.totalPrograms} total programmes.
+                Gap Score = Demand% − Supply%. Positive = skill demanded more than the curriculum
+                weights. Supply% = the skill&rsquo;s {sg.supplyUnit} / all {sg.supplyUnit} in the
+                source.
               </p>
             </div>
-            <CurriculumGapTable rows={sg.allSkills} />
+            <CurriculumGapTable rows={sg.allSkills} supplyUnit={sg.supplyUnit} />
           </article>
         </section>
       )}
 
-      {/* ── Standard category distribution ── */}
+      {/* No curriculum for this country — state the absence, show no numbers. */}
+      {!sg && (
+        <section className="dashboard-card p-5">
+          <h2 className="text-base font-semibold text-slate-900">Curriculum Gap Analysis</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Curriculum data not yet available for{" "}
+            <span className="font-medium text-slate-700">
+              {country === "All Countries" ? "this selection" : country}
+            </span>
+            .
+          </p>
+          <p className="mt-3 max-w-2xl text-xs text-slate-500">
+            A gap requires curriculum supply data to subtract from posting demand. Curriculum
+            sources are currently ingested for{" "}
+            <span className="font-medium text-slate-700">{curriculumCoverageList()}</span>. No
+            supply figure is estimated, substituted, or carried over from another country, so
+            nothing is shown here &mdash; this is unknown supply, not zero supply. The demand mix
+            below is measured from job postings and stands on its own.
+          </p>
+        </section>
+      )}
+
+      {/* ── Demand mix (job postings only — no supply term) ── */}
       <section className="grid gap-4 lg:grid-cols-2">
-        <article className="dashboard-card p-5">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">Skill Category Distribution</h2>
-          <div className="relative h-64">
+        <article className="dashboard-card p-5 lg:col-span-2">
+          <h2 className="text-sm font-semibold text-slate-900">
+            Skill Demand Mix by Category &mdash;{" "}
+            {country === "All Countries" ? "Africa-wide aggregate" : country}
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Share of categorized skill mentions across{" "}
+            {data.meta.totalJobs.toLocaleString()}{" "}
+            {country === "All Countries" ? "" : `${country} `}job postings &mdash; every posting in
+            the database, no date window. This is demand composition, not a gap: no curriculum
+            supply enters this chart, and the four shares sum to 100%. Available for every country
+            with postings, unlike the gap above.
+          </p>
+          {country === "All Countries" && (
+            <details className="mb-4 mt-1 text-xs text-slate-500">
+              <summary className="cursor-pointer select-none hover:text-slate-700">
+                Aggregate of {data.jobsByCountry.length}{" "}
+                {data.jobsByCountry.length === 1 ? "country" : "countries"} with postings &mdash;
+                show names
+              </summary>
+              <p className="mt-1 leading-relaxed">
+                {formatList(data.jobsByCountry.map((c) => `${c.country} (${c.jobs})`))}. Countries
+                with no postings contribute nothing and are not counted.
+              </p>
+            </details>
+          )}
+          <div className="relative mx-auto mt-4 h-64 max-w-sm">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
-                  data={gapChartData}
+                  data={demandMixData}
                   cx="50%" cy="50%"
                   innerRadius={60} outerRadius={90}
                   paddingAngle={3}
                   dataKey="value"
                 >
-                  {gapChartData.map((_, index) => (
+                  {demandMixData.map((_, index) => (
                     <Cell key={index} fill={GAP_COLORS[index % GAP_COLORS.length]} />
                   ))}
                 </Pie>
@@ -393,29 +586,16 @@ export function GapsContent({ data }: { data: DashboardData }) {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-3xl font-bold text-slate-900">{data.skillGap.overall}%</span>
-              <span className="text-xs text-slate-500">Gap Index</span>
+              <span className="text-3xl font-bold text-slate-900">{data.demandMix.topCategoryShare}%</span>
+              <span className="text-xs text-slate-500">Top category</span>
             </div>
-          </div>
-        </article>
-
-        <article className="dashboard-card p-5">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">Demand vs Supply Gap</h2>
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.demandVsSupply}>
-                <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                <Bar dataKey="demand" name="Demand" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="supply" name="Supply" fill="#10b981" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
           </div>
         </article>
 
         <article className="dashboard-card p-5 lg:col-span-2">
           <h2 className="mb-4 text-sm font-semibold text-slate-900">Category Breakdown</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {gapChartData.map((cat, i) => (
+            {demandMixData.map((cat, i) => (
               <div key={cat.name} className="rounded-xl border border-slate-100 p-4">
                 <div className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full" style={{ background: GAP_COLORS[i] }} />

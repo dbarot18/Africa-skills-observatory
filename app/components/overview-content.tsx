@@ -30,10 +30,15 @@ import {
   KpiCard,
 } from "@/app/components/charts/shared";
 import { AfricaChoroplethMap } from "@/app/components/africa-choropleth-map";
-import { NigeriaEducationMap } from "@/app/components/nigeria-education-map";
+import {
+  NationalAttainmentMap,
+  SubnationalAttainmentMap,
+} from "@/app/components/attainment-map";
 import { YouthEmploymentSnapshotCard } from "@/app/components/youth-employment-snapshot";
 import { DemographicsGapCard } from "@/app/components/demographics-gap-card";
 import { WorkforceContextStrip } from "@/app/components/workforce-context-strip";
+import { useCountrySelection } from "@/lib/use-country-selection";
+import { curriculumCountryNames, formatList } from "@/lib/curriculum-countries";
 
 function trendFrom(change: number | null): "up" | "down" {
   return (change ?? 0) >= 0 ? "up" : "down";
@@ -42,16 +47,18 @@ function trendFrom(change: number | null): "up" | "down" {
 export function OverviewContent({ data, country }: { data: DashboardData; country: string }) {
   const [mapView, setMapView] = useState<"map" | "table">("map");
   const [showAllSkills, setShowAllSkills] = useState(false);
+  // Same hook the job map uses — one selection, two panels.
+  const { select: selectCountry } = useCountrySelection();
   const tableRows =
     country === "All Countries"
       ? data.jobsByCountry
       : data.jobsByCountry.filter((item) => item.country === country);
 
-  const gapChartData = [
-    { name: "Technical", value: data.skillGap.technical },
-    { name: "Digital", value: data.skillGap.digital },
-    { name: "Soft Skills", value: data.skillGap.soft },
-    { name: "Business", value: data.skillGap.business },
+  const demandMixData = [
+    { name: "Technical", value: data.demandMix.technical },
+    { name: "Digital", value: data.demandMix.digital },
+    { name: "Soft Skills", value: data.demandMix.soft },
+    { name: "Business", value: data.demandMix.business },
   ];
 
   return (
@@ -110,14 +117,23 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
           sparkData={data.trends.salary}
           sparkFormat={formatCurrency}
         />
+        {/* Curriculum gap needs curriculum supply, which exists only for the
+            countries in COUNTRY_CURRICULA. Do not name them here — derive the
+            list so adding a country cannot leave this copy stale. Anywhere else
+            the card shows an explicit blank plus a coverage note, never a 0. */}
         <KpiCard
-          title={data.syllabusGap ? `Skill Gap — ${data.syllabusGap.country}` : "Skill Gap (Overall)"}
-          value={`${data.kpis.overallGapPct}%`}
-          caption={data.syllabusGap ? data.syllabusGap.source : undefined}
+          title={`Curriculum Gap${data.syllabusGap ? ` — ${data.syllabusGap.country}` : ""}`}
+          value={data.kpis.curriculumGapPct == null ? "—" : `${data.kpis.curriculumGapPct}%`}
+          caption={
+            data.syllabusGap
+              ? `${data.syllabusGap.source} · supply in ${data.syllabusGap.supplyUnit} (${data.syllabusGap.granularity}-level)`
+              : `Curriculum data not yet available for ${
+                  country === "All Countries" ? "this selection" : country
+                } — ingested for ${formatList(curriculumCountryNames())}`
+          }
           icon={AlertTriangle}
-          iconBg="bg-red-500"
+          iconBg={data.syllabusGap ? "bg-red-500" : "bg-slate-300"}
           sparkColor="#ef4444"
-          sparkData={data.trends.gap}
         />
       </section>
 
@@ -213,19 +229,45 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
         </article>
 
         <div className="flex flex-col gap-4 lg:col-span-4">
+          {/* Mirrors the job map on the left. Both read the same ?country=
+              selection — no per-panel selection state. */}
           <article className="dashboard-card flex-1 p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Workforce Readiness by State (Nigeria)</h2>
-            {data.nigeriaEducation ? (
+            <h2 className="text-sm font-semibold text-slate-900">
+              {country === "All Countries"
+                ? "Workforce Readiness by Country"
+                : `Workforce Readiness by Region — ${country}`}
+            </h2>
+            {country === "All Countries" ? (
               <>
                 <p className="mb-3 text-xs text-slate-500">
-                  % of population 6+ with secondary or higher education · {data.nigeriaEducation.source}{" "}
-                  {data.nigeriaEducation.year}
+                  % of population 6+ with secondary or higher education · DHS Program, most recent
+                  survey per country
+                  {data.attainment.nationalYearSpan && (
+                    <>
+                      {" "}
+                      ({data.attainment.nationalYearSpan.min}–
+                      {data.attainment.nationalYearSpan.max})
+                    </>
+                  )}
+                  . Countries are not observed in the same year — hover for each survey year, and
+                  read this as coverage, not a like-for-like ranking.
                 </p>
-                <NigeriaEducationMap states={data.nigeriaEducation.states} />
+                <NationalAttainmentMap
+                  national={data.attainment.national}
+                  onSelectCountry={selectCountry}
+                />
+              </>
+            ) : data.attainment.country ? (
+              <>
+                <p className="mb-3 text-xs text-slate-500">
+                  % of population 6+ with secondary or higher education ·{" "}
+                  {data.attainment.country.source} {data.attainment.country.surveyYear}
+                </p>
+                <SubnationalAttainmentMap data={data.attainment.country} />
               </>
             ) : (
               <p className="mt-4 text-sm text-slate-500">
-                Live DHS Program data unavailable right now — try again shortly.
+                Not available — the DHS Program has no subnational education survey for {country}.
               </p>
             )}
           </article>
@@ -251,7 +293,7 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
       </section>
 
       <section className="grid gap-4 lg:grid-cols-12">
-        <article className="dashboard-card p-5 lg:col-span-3">
+        <article className="dashboard-card p-5 lg:col-span-6">
           <h2 className="mb-4 text-sm font-semibold text-slate-900">Remote Jobs by City (Top 10)</h2>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
@@ -265,47 +307,36 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
           </div>
         </article>
 
-        <article data-report-capture="skill-gap" className="dashboard-card p-5 lg:col-span-3">
-          <h2 className="mb-2 text-sm font-semibold text-slate-900">Skill Gap by Category</h2>
+        {/* Demand mix only — no supply series exists for these countries, so
+            none is drawn. The curriculum comparison lives on /gaps. */}
+        <article data-report-capture="demand-mix" className="dashboard-card p-5 lg:col-span-6">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">Skill Demand by Category</h2>
+          <p className="mb-2 text-xs text-slate-500">
+            Share of categorized skill mentions in job postings. Demand only — not a gap.
+          </p>
           <div className="relative h-44">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={gapChartData} cx="50%" cy="50%" innerRadius={50} outerRadius={72} paddingAngle={3} dataKey="value" isAnimationActive={false}>
-                  {gapChartData.map((_, index) => (
+                <Pie data={demandMixData} cx="50%" cy="50%" innerRadius={50} outerRadius={72} paddingAngle={3} dataKey="value" isAnimationActive={false}>
+                  {demandMixData.map((_, index) => (
                     <Cell key={index} fill={GAP_COLORS[index % GAP_COLORS.length]} />
                   ))}
                 </Pie>
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold text-slate-900">{data.kpis.overallGapPct}%</span>
-              <span className="text-[10px] text-slate-500">{data.syllabusGap ? "Skill Gap" : "Overall Gap"}</span>
+              <span className="text-2xl font-bold text-slate-900">{data.demandMix.topCategoryShare}%</span>
+              <span className="text-[10px] text-slate-500">Top category</span>
             </div>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
-            {gapChartData.map((item, i) => (
+            {demandMixData.map((item, i) => (
               <div key={item.name} className="flex items-center gap-1.5 text-xs text-slate-600">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: GAP_COLORS[i % GAP_COLORS.length] }} />
                 <span className="truncate">{item.name}</span>
                 <span className="ml-auto font-semibold text-slate-800">{item.value}%</span>
               </div>
             ))}
-          </div>
-        </article>
-
-        <article data-report-capture="demand-vs-supply" className="dashboard-card p-5 lg:col-span-6">
-          <h2 className="mb-4 text-sm font-semibold text-slate-900">Skills Demand vs Supply</h2>
-          <p className="mb-2 text-xs text-slate-500">Demand = last 30 days · Supply = prior postings in database</p>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.demandVsSupply} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
-                <XAxis dataKey="skill" tick={{ fontSize: 10, fill: "#64748b" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                <Bar dataKey="demand" name="Demand" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={20} />
-                <Bar dataKey="supply" name="Supply" fill="#10b981" radius={[4, 4, 0, 0]} barSize={20} />
-              </BarChart>
-            </ResponsiveContainer>
           </div>
         </article>
       </section>

@@ -1,23 +1,20 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import path from "node:path";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createPrismaClient() {
-  const databaseUrl = process.env.DATABASE_URL ?? "file:./dev.db";
-
-  if (databaseUrl.startsWith("postgres://") || databaseUrl.startsWith("postgresql://")) {
-    const pool = new Pool({ connectionString: databaseUrl });
-    const adapter = new PrismaPg(pool);
-    return new PrismaClient({ adapter, log: ["error", "warn"] });
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error(
+      "DATABASE_URL is not set. Postgres is required in every environment - " +
+        "start the local database with `docker compose up -d` and set DATABASE_URL in .env.",
+    );
   }
 
-  const relativePath = databaseUrl.replace("file:", "");
-  const sqlitePath = path.resolve(/* turbopackIgnore: true */ process.cwd(), relativePath);
-  const adapter = new PrismaBetterSqlite3({ url: sqlitePath });
+  const pool = new Pool({ connectionString });
+  const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter, log: ["error", "warn"] });
 }
 

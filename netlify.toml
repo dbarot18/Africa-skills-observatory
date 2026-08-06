@@ -2,8 +2,9 @@
   command = "npm run build"
   publish = ".next"
 
-[build.environment]
-  # DATABASE_URL is set to a local SQLite path (file:./dev.db), which is not a
-  # secret. It also matches the hardcoded fallback literal in lib/prisma.ts, so
-  # Netlify's secrets scanner flags it. Omit this key from scanning.
-  SECRETS_SCAN_OMIT_KEYS = "DATABASE_URL"
+# DATABASE_URL is now a real Postgres credential, so it is deliberately NOT
+# omitted from Netlify's secrets scanning. The previous omission existed only
+# because the value was a local SQLite path (file:./dev.db) matching a literal
+# in lib/prisma.ts; that fallback literal no longer exists. If a build fails
+# secrets scanning, treat it as a genuine leak of the connection string into
+# build output rather than re-adding the omission.

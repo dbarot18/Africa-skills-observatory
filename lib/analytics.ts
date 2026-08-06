@@ -1,6 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { categorizeSkill, TECH_KEYWORDS } from "@/lib/skill-categories";
-import { COUNTRY_CURRICULA, getCurriculumCoverage } from "@/lib/syllabus-data";
+import {
+  COUNTRY_CURRICULA,
+  getCurriculumCoverage,
+  programCoverageOf,
+  totalSupplyWeight,
+} from "@/lib/syllabus-data";
 
 const MS_DAY = 24 * 60 * 60 * 1000;
 
@@ -71,16 +76,19 @@ export async function getEmergingTechnologies(where: Record<string, unknown>) {
   })).slice(0, 5);
 }
 
-export async function getSkillGaps(
+/**
+ * Share of categorized skill mentions per category. This is a DEMAND MIX — it
+ * describes what employers ask for. It is NOT a gap: no curriculum supply enters
+ * this calculation. A real gap requires a curriculum, which only exists for the
+ * countries in COUNTRY_CURRICULA — see getSyllabusGap.
+ */
+export async function getDemandMix(
   where: Record<string, unknown>,
   totalJobs: number,
-  postedBefore?: Date,
 ) {
   const topSkills = await prisma.jobSkill.groupBy({
     by: ["skillId"],
-    where: {
-      job: { ...where, ...(postedBefore ? { postedAt: { lt: postedBefore } } : {}) },
-    },
+    where: { job: where },
     _count: { skillId: true },
     orderBy: { _count: { skillId: "desc" } },
     take: 50,
@@ -107,36 +115,58 @@ export async function getSkillGaps(
   }
 
   const totalDemand = Object.values(categoryDemand).reduce((a, b) => a + b, 0) || 1;
-  const gaps = {
+  const shares = {
     technical: Math.round((categoryDemand.technical / totalDemand) * 100),
     digital: Math.round((categoryDemand.digital / totalDemand) * 100),
     soft: Math.round((categoryDemand.soft / totalDemand) * 100),
     business: Math.round((categoryDemand.business / totalDemand) * 100),
   };
 
-  // Overall = share of demand in the largest category (concentration), not a labour-supply gap.
-  const overall = Math.max(gaps.technical, gaps.digital, gaps.soft, gaps.business);
+  // Demand concentration: how much of demand sits in the largest category.
+  const topCategoryShare = Math.max(shares.technical, shares.digital, shares.soft, shares.business);
 
-  return { ...gaps, overall, totalJobs };
+  return { ...shares, topCategoryShare, totalJobs };
 }
 
 export type SkillGapRow = {
   skill: string;
   tier1: string;
   mentions: number;
-  demandPct: number;   // skill's share of total job-skill mentions (0-100)
-  supplyPct: number;   // curriculum programme coverage (0-100)
-  gapScore: number;    // demandPct - supplyPct (higher = bigger gap)
-  programs: string[];  // programmes that cover this skill
+  demandPct: number;  // skill's share of total job-skill mentions (0-100)
+  /** Share of the country's total curriculum weight. NULL when the source publishes no weights. */
+  supplyPct: number | null;
+  /** Raw weight in the country's own unit — not cross-country comparable. Null if unweighted. */
+  supplyWeight: number | null;
+  /** % of the country's programmes teaching it; null for course-granularity sources. */
+  programCoverage: number | null;
+  /** demandPct - supplyPct. NULL when there is no supply share to subtract. */
+  gapScore: number | null;
+  /** Whether the curriculum names this skill at all. Independent of whether it is weighted. */
+  present: boolean;
+  evidence: string[]; // what in the source document backs the supply figure
 };
 
 export type SyllabusGapResult = {
   country: string;
   source: string;
+  sourceFile?: string;
+  supplyUnit: string;
+  weighting: "weighted" | "presence-only";
+  granularity: "programme" | "course";
+  coverageNote: string;
+  unmappedWeight: number;
+  unmappedNote?: string;
+  unmappedSupplyPct: number; // share of curriculum weight the taxonomy cannot match
+  statedButUnweighted?: { skills: string[]; note: string };
   programNames: string[];
   totalPrograms: number;
+  /** What one of `totalPrograms` is — "programme" is wrong for most sources. */
+  programUnit: string;
+  programUnitPlural?: string;
   coverageRate: number;   // mention-weighted curriculum coverage
   gapRate: number;        // 100 - coverageRate
+  /** 0.5 * sum|gapScore| — total variation distance (0-100). NULL for presence-only sources. */
+  gapIndex: number | null;
   allSkills: SkillGapRow[];      // all skills, sorted by mentions desc
   gapSkills: SkillGapRow[];      // skills with gapScore > 0, sorted by gapScore desc
   coveredSkills: SkillGapRow[];  // skills with supplyPct > 0, sorted by supplyPct desc
@@ -170,45 +200,131 @@ export async function getSyllabusGap(
 
   const totalMentions = skillRows.reduce((s, r) => s + r._count.skillId, 0) || 1;
 
+  // Demand is a skill's share of all mentions; supply is its share of the whole
+  // curriculum's weight. Both sum to 100 across their own universe, so
+  // subtracting them compares like with like. Using programme breadth instead
+  // (programs.length / totalPrograms) mixes units and swamps the result.
+  const totalWeight = totalSupplyWeight(curriculum) || 1;
+
   const allSkills: SkillGapRow[] = [];
   let coveredMentions = 0;
+  const matchedCurriculumSkills = new Set<string>();
+  // The taxonomy contains case-variant duplicates ("Machine Learning" and
+  // "Machine learning" are separate Skill rows). Both match the same curriculum
+  // entry case-insensitively, so without this the entry's weight is counted once
+  // per variant and the supply side sums past 100%. skillRows is ordered by
+  // mentions desc, so the weight lands on the variant employers actually use.
+  const claimedEntries = new Set<string>();
 
   for (const row of skillRows) {
     const rec = skillMap.get(row.skillId);
     if (!rec) continue;
     const mentions = row._count.skillId;
     const demandPct = Number(((mentions / totalMentions) * 100).toFixed(1));
-    const { supplyPct, programs } = getCurriculumCoverage(rec.name, curriculum);
-    const gapScore = Number((demandPct - supplyPct).toFixed(1));
-    if (supplyPct > 0) coveredMentions += mentions;
+    const { programCoverage, weight, present, evidence } = getCurriculumCoverage(
+      rec.name,
+      curriculum,
+    );
+    const key = rec.name.toLowerCase();
+    // A duplicate variant is still taught — it just must not re-bank the weight.
+    const alreadyClaimed = present && claimedEntries.has(key);
+    if (present) {
+      coveredMentions += mentions;
+      matchedCurriculumSkills.add(key);
+      claimedEntries.add(key);
+    }
+    // Presence-only sources publish no emphasis, so there is no supply share and
+    // no gap score to compute — null, never 0. Coverage above is still real.
+    const effectiveWeight = alreadyClaimed || weight === null ? null : weight;
+    const supplyPct =
+      effectiveWeight === null ? null : Number(((effectiveWeight / totalWeight) * 100).toFixed(1));
+    const gapScore = supplyPct === null ? null : Number((demandPct - supplyPct).toFixed(1));
     allSkills.push({
       skill: rec.name,
       tier1: rec.tier1 ?? "other",
       mentions,
       demandPct,
       supplyPct,
+      supplyWeight: effectiveWeight,
+      programCoverage,
       gapScore,
-      programs,
+      present,
+      evidence,
+    });
+  }
+
+  // A curriculum skill with no demand is over-taught, not absent. Omitting these
+  // rows would drop the negative half of the distribution and stop the per-skill
+  // gaps summing to zero.
+  for (const entry of curriculum.curriculum) {
+    if (matchedCurriculumSkills.has(entry.skill.toLowerCase())) continue;
+    const supplyPct =
+      entry.weight === null ? null : Number(((entry.weight / totalWeight) * 100).toFixed(1));
+    allSkills.push({
+      skill: entry.skill,
+      tier1: "other",
+      mentions: 0,
+      demandPct: 0,
+      supplyPct,
+      supplyWeight: entry.weight,
+      programCoverage: programCoverageOf(entry, curriculum),
+      gapScore: supplyPct === null ? null : Number((0 - supplyPct).toFixed(1)),
+      present: true,
+      evidence: entry.evidence,
     });
   }
 
   const coverageRate = Math.round((coveredMentions / totalMentions) * 100);
 
-  const gapSkills = allSkills
-    .filter((r) => r.gapScore > 0)
-    .sort((a, b) => b.gapScore - a.gapScore);
+  // Total variation distance: the share of curriculum emphasis that would have
+  // to be reallocated to match demand. Relative mismatch, not absolute shortfall.
+  //
+  // Curriculum weight the taxonomy cannot map has no row of its own, but it is
+  // still supply carrying zero demand. Including it keeps the supply side
+  // summing to 100 — without it the two distributions have different totals and
+  // the distance is understated.
+  const unmappedSupplyPct = (curriculum.unmappedWeight / totalWeight) * 100;
+  // A presence-only source has no emphasis distribution, so there is no distance
+  // between two distributions to measure. Null, not zero — zero would read as
+  // "curriculum emphasis already matches demand perfectly".
+  const gapIndex =
+    curriculum.weighting === "presence-only"
+      ? null
+      : Number(
+          (
+            0.5 *
+            (allSkills.reduce((sum, r) => sum + Math.abs(r.gapScore ?? 0), 0) + unmappedSupplyPct)
+          ).toFixed(1),
+        );
 
+  const gapSkills = allSkills
+    .filter((r) => (r.gapScore ?? 0) > 0)
+    .sort((a, b) => (b.gapScore ?? 0) - (a.gapScore ?? 0));
+
+  // For presence-only sources "covered" is presence, not a positive share.
   const coveredSkills = allSkills
-    .filter((r) => r.supplyPct > 0)
-    .sort((a, b) => b.supplyPct - a.supplyPct);
+    .filter((r) => (curriculum.weighting === "presence-only" ? r.present : (r.supplyPct ?? 0) > 0))
+    .sort((a, b) => (b.supplyPct ?? 0) - (a.supplyPct ?? 0) || b.demandPct - a.demandPct);
 
   return {
     country,
     source: curriculum.source,
+    sourceFile: curriculum.sourceFile,
+    supplyUnit: curriculum.supplyUnit,
+    weighting: curriculum.weighting,
+    granularity: curriculum.granularity,
+    coverageNote: curriculum.coverageNote,
+    unmappedWeight: curriculum.unmappedWeight,
+    unmappedNote: curriculum.unmappedNote,
+    unmappedSupplyPct: Number(unmappedSupplyPct.toFixed(1)),
+    statedButUnweighted: curriculum.statedButUnweighted,
     programNames: curriculum.programNames,
     totalPrograms: curriculum.totalPrograms,
+    programUnit: curriculum.programUnit,
+    programUnitPlural: curriculum.programUnitPlural,
     coverageRate,
     gapRate: 100 - coverageRate,
+    gapIndex,
     allSkills,
     gapSkills,
     coveredSkills,
@@ -216,81 +332,13 @@ export async function getSyllabusGap(
   };
 }
 
-export async function getWeeklyGapTrend(where: Record<string, unknown>, weeks = 8): Promise<WeeklyPoint[]> {
-  const points: WeeklyPoint[] = [];
-  const now = Date.now();
-  for (let i = weeks - 1; i >= 0; i--) {
-    const end = new Date(now - i * 7 * MS_DAY);
-    const start = new Date(end.getTime() - 7 * MS_DAY);
-    const mentions = await prisma.jobSkill.groupBy({
-      by: ["skillId"],
-      where: { job: { ...where, postedAt: { gte: start, lt: end } } },
-      _count: { skillId: true },
-    });
-    if (mentions.length === 0) {
-      points.push({ weekStart: start.toISOString(), weekEnd: end.toISOString(), value: 0 });
-      continue;
-    }
-    const skills = await prisma.skill.findMany({
-      where: { id: { in: mentions.map((m) => m.skillId) } },
-      select: { id: true, name: true },
-    });
-    const nameMap = new Map(skills.map((s) => [s.id, s.name]));
-    const demand: Record<string, number> = { technical: 0, digital: 0, soft: 0, business: 0 };
-    for (const row of mentions) {
-      const name = nameMap.get(row.skillId);
-      if (!name) continue;
-      const cat = categorizeSkill(name);
-      if (cat !== "other") demand[cat] += row._count.skillId;
-    }
-    const total = Object.values(demand).reduce((a, b) => a + b, 0);
-    const value = total === 0 ? 0 : Math.round((Math.max(...Object.values(demand)) / total) * 100);
-    points.push({ weekStart: start.toISOString(), weekEnd: end.toISOString(), value });
-  }
-  return points;
-}
-
-export async function getDemandVsSupply(
-  where: Record<string, unknown>,
-  skillNames: { name: string; mentions: number }[],
-) {
-  const now = Date.now();
-  const recentFrom = new Date(now - 30 * MS_DAY);
-
-  const results = [];
-  for (const skill of skillNames.slice(0, 8)) {
-    const skillRow = await prisma.skill.findUnique({ where: { name: skill.name } });
-    if (!skillRow) continue;
-
-    const supplyCount = await prisma.jobSkill.count({
-      where: {
-        skillId: skillRow.id,
-        job: {
-          ...where,
-          postedAt: { lt: recentFrom },
-        },
-      },
-    });
-
-    const demandCount = await prisma.jobSkill.count({
-      where: {
-        skillId: skillRow.id,
-        job: {
-          ...where,
-          postedAt: { gte: recentFrom },
-        },
-      },
-    });
-
-    results.push({
-      skill: skill.name,
-      demand: demandCount,
-      supply: supplyCount,
-    });
-  }
-
-  return results;
-}
+// NOTE: there is deliberately no getDemandVsSupply() and no getWeeklyGapTrend()
+// here. Both previously used *older job postings* as a stand-in for labour or
+// curriculum supply, which is not supply of anything — it is the same demand
+// signal shifted in time. Supply comes only from a country's curriculum
+// (COUNTRY_CURRICULA); where that is absent the site shows nothing rather than a
+// proxy. A weekly gap trend would likewise need a dated curriculum series, and
+// no country has one — CCMAS 2022 is a single snapshot.
 
 export async function generateInsights(
   where: Record<string, unknown>,
@@ -364,15 +412,15 @@ export async function generateInsights(
 
 export async function generateAlerts(
   where: Record<string, unknown>,
-  skillGaps: { overall: number; technical: number },
+  demandMix: { topCategoryShare: number; technical: number },
   emerging: { name: string; growthPct: number }[],
 ) {
   const alerts: { type: "warning" | "info" | "trend"; text: string; time: string; href: string }[] = [];
 
-  if (skillGaps.overall >= 50) {
+  if (demandMix.topCategoryShare >= 50) {
     alerts.push({
       type: "warning",
-      text: `Demand is concentrated: the top skill category accounts for ${skillGaps.overall}% of categorized skill mentions.`,
+      text: `Demand is concentrated: the top skill category accounts for ${demandMix.topCategoryShare}% of categorized skill mentions.`,
       time: "Based on current postings",
       href: "/gaps",
     });
@@ -405,10 +453,10 @@ export async function generateAlerts(
     });
   }
 
-  if (skillGaps.technical >= 40) {
+  if (demandMix.technical >= 40) {
     alerts.push({
       type: "info",
-      text: `Technical skills are ${skillGaps.technical}% of categorized demand — employers are hiring heavily for tech capabilities.`,
+      text: `Technical skills are ${demandMix.technical}% of categorized demand — employers are hiring heavily for tech capabilities.`,
       time: "Based on current postings",
       href: "/gaps",
     });

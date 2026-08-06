@@ -126,7 +126,9 @@ export function KpiCard({
   icon: React.ElementType;
   iconBg: string;
   sparkColor: string;
-  sparkData: WeeklyPoint[];
+  // Omitted when no real time series exists for the metric — the card then
+  // renders without a sparkline rather than with a flat/fabricated one.
+  sparkData?: WeeklyPoint[];
   sparkFormat?: (value: number) => string;
   href?: string;
 }) {
@@ -162,9 +164,11 @@ export function KpiCard({
       <p className="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
       <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
       <p className="mt-0.5 text-xs text-slate-400">{caption ?? changeLabel}</p>
-      <div className="mt-3">
-        <Sparkline data={sparkData} color={sparkColor} formatValue={sparkFormat} />
-      </div>
+      {sparkData && (
+        <div className="mt-3">
+          <Sparkline data={sparkData} color={sparkColor} formatValue={sparkFormat} />
+        </div>
+      )}
     </article>
   );
 

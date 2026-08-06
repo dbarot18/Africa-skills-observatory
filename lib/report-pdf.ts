@@ -1,8 +1,14 @@
 import PDFDocument from "pdfkit";
 import type { DashboardData } from "@/lib/dashboard-data";
 import type { ReportImages } from "@/lib/report-screenshots";
+import { curriculumCoverageList, formatList } from "@/lib/curriculum-countries";
 
 const PAGE_MARGIN = 50;
+
+/** Sentence-cases a source-supplied noun for use as a KPI label. */
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 const INK = "#0f172a";
 const MUTED = "#64748b";
 const FAINT = "#94a3b8";
@@ -228,7 +234,13 @@ export async function generatePdfReport(
         label: "Average salary (USD)",
         value: data.kpis.avgSalaryUsd > 0 ? `$${data.kpis.avgSalaryUsd.toLocaleString()}` : "N/A",
       },
-      { label: "Overall skill gap index", value: `${data.kpis.overallGapPct}%` },
+      {
+        label: "Curriculum gap",
+        value:
+          data.kpis.curriculumGapPct == null
+            ? "No curriculum data"
+            : `${data.kpis.curriculumGapPct}%`,
+      },
       {
         label: "30-day job growth",
         value: data.kpis.growthPct == null ? "n/a" : `${data.kpis.growthPct}%`,
@@ -251,30 +263,89 @@ export async function generatePdfReport(
         .map((skill, i) => [String(i + 1), skill.name, `${skill.demandPct}%`, skill.mentions.toLocaleString()]),
     );
 
-    // --- Skill gap ---
-    sectionTitle(doc, "Skill Gap by Category", images["skill-gap"] ? IMAGE_RESERVE : 0);
-    addImage(doc, images["skill-gap"], { caption: "Distribution of categorized skill demand." });
+    // --- Demand mix ---
+    sectionTitle(doc, "Skill Demand by Category", images["demand-mix"] ? IMAGE_RESERVE : 0);
+    addImage(doc, images["demand-mix"], {
+      caption: "Share of categorized skill demand in job postings. Demand only — not a gap.",
+    });
     kpiGrid(doc, [
-      { label: "Technical", value: `${data.skillGap.technical}%` },
-      { label: "Digital", value: `${data.skillGap.digital}%` },
-      { label: "Soft skills", value: `${data.skillGap.soft}%` },
-      { label: "Business", value: `${data.skillGap.business}%` },
+      { label: "Technical", value: `${data.demandMix.technical}%` },
+      { label: "Digital", value: `${data.demandMix.digital}%` },
+      { label: "Soft skills", value: `${data.demandMix.soft}%` },
+      { label: "Business", value: `${data.demandMix.business}%` },
     ]);
 
-    // --- Demand vs supply ---
-    sectionTitle(doc, "Skills Demand vs Supply", images["demand-vs-supply"] ? IMAGE_RESERVE : 0);
-    addImage(doc, images["demand-vs-supply"], {
-      caption: "Demand = postings in the last 30 days · Supply = prior postings in the database.",
-    });
-    drawTable(
-      doc,
-      [
-        { label: "Skill", width: contentWidth(doc) - 150 - 150 },
-        { label: "Demand (30d)", width: 150, align: "right" },
-        { label: "Supply (prior)", width: 150, align: "right" },
-      ],
-      data.demandVsSupply.map((row) => [row.skill, row.demand.toLocaleString(), row.supply.toLocaleString()]),
-    );
+    // --- Curriculum gap (only where a curriculum exists) ---
+    sectionTitle(doc, "Curriculum Gap");
+    if (data.syllabusGap) {
+      const sg = data.syllabusGap;
+      kpiGrid(doc, [
+        { label: "Curriculum coverage", value: `${sg.coverageRate}%` },
+        { label: "Curriculum gap", value: `${sg.gapRate}%` },
+        // Label comes from the source: "programmes" is wrong for school subject
+        // groups and competency-standard clusters.
+        {
+          label: capitalize(
+            sg.totalPrograms === 1
+              ? sg.programUnit
+              : (sg.programUnitPlural ?? `${sg.programUnit}s`),
+          ),
+          value: String(sg.totalPrograms),
+        },
+        { label: "Supply unit", value: `${sg.supplyUnit} (${sg.granularity}-level)` },
+      ]);
+      // Every gap number above and below is scope-sensitive and unit-specific.
+      // The caveat ships with the figures, not in a separate appendix.
+      ensureSpace(doc, 70);
+      doc
+        .fontSize(9)
+        .fillColor(MUTED)
+        .font("Helvetica")
+        .text(
+          `Source: ${sg.source}${sg.sourceFile ? ` (${sg.sourceFile})` : ""} — ` +
+            `${formatList([...sg.programNames])}. Supply is a skill's share of this source's total ` +
+            `${sg.supplyUnit}; demand is its share of ${sg.totalMentions.toLocaleString()} skill ` +
+            `mentions across ${data.meta.totalJobs.toLocaleString()} ${sg.country} postings in every ` +
+            `sector. Coverage is therefore scope-sensitive: a source covering ` +
+            `${sg.totalPrograms} ${sg.totalPrograms === 1 ? sg.programUnit : (sg.programUnitPlural ?? `${sg.programUnit}s`)} against ` +
+            `all-sector postings reads low for scope reasons as much as any curriculum shortfall. ` +
+            `Gap = Demand% − Supply%, a relative emphasis mismatch, not an absolute shortfall. ` +
+            `Supply units differ by country and are never comparable across countries. ` +
+            `${sg.coverageNote}`,
+          PAGE_MARGIN,
+          doc.y,
+          { width: contentWidth(doc) },
+        );
+      doc.moveDown(0.6);
+      drawTable(
+        doc,
+        [
+          { label: "Skill", width: contentWidth(doc) - 100 - 100 - 100 },
+          { label: "Demand %", width: 100, align: "right" },
+          { label: `Supply % (${sg.supplyUnit})`, width: 100, align: "right" },
+          { label: "Gap", width: 100, align: "right" },
+        ],
+        sg.allSkills
+          .slice(0, 25)
+          .map((row) => [row.skill, `${row.demandPct}%`, `${row.supplyPct}%`, `${row.gapScore}`]),
+      );
+    } else {
+      ensureSpace(doc, 60);
+      doc
+        .fontSize(10)
+        .fillColor(MUTED)
+        .font("Helvetica")
+        .text(
+          `Curriculum data is not yet available for ${data.meta.country}, so no demand-vs-supply gap ` +
+            `can be computed. Curriculum supply is currently ingested for ` +
+            `${curriculumCoverageList()}. Supply here is unknown, not zero: no substitute, ` +
+            `estimated or borrowed figure is reported.`,
+          PAGE_MARGIN,
+          doc.y,
+          { width: contentWidth(doc) },
+        );
+      doc.moveDown(0.5);
+    }
 
     // --- Jobs by country ---
     sectionTitle(doc, "Jobs by Country", images["jobs-by-country"] ? IMAGE_RESERVE : 0);

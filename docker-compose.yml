@@ -1,15 +1,21 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:17
+    container_name: aso-postgres
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: aso
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: africa_skills
     ports:
       - "5432:5432"
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: skills_observatory
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - aso_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aso -d africa_skills"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  pgdata:
+  aso_pgdata:

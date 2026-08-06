@@ -3,19 +3,21 @@ import { COUNTRIES, COUNTRY_FLAGS } from "@/lib/constants";
 import {
   generateAlerts,
   generateInsights,
-  getDemandVsSupply,
+  getDemandMix,
   getEmergingTechnologies,
-  getSkillGaps,
   getSyllabusGap,
   getWeeklyCompanyTrend,
-  getWeeklyGapTrend,
   getWeeklyJobTrend,
   getWeeklySalaryTrend,
   getWeeklySkillTrend,
   growthPct,
 } from "@/lib/analytics";
 import { hasSyllabus } from "@/lib/syllabus-data";
-import { getNigeriaEducationAttainment } from "@/lib/dhs-nigeria";
+import {
+  getCountryAttainment,
+  getNationalAttainment,
+  nationalSurveyYearSpan,
+} from "@/lib/education-attainment";
 import { getRegionalJobBreakdown } from "@/lib/regional-jobs";
 import { getYouthEmploymentSnapshot } from "@/lib/youth-employment";
 import { getDemographicsSnapshot } from "@/lib/demographics";
@@ -162,23 +164,31 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
     country === "All Countries" ? Promise.resolve(null) : getRegionalJobBreakdown(country),
   ]);
 
-  const [emergingTechnologies, skillGap, priorSkillGap, demandVsSupply, syllabusGap, nigeriaEducation] = await Promise.all([
+  const [emergingTechnologies, demandMix, syllabusGap] = await Promise.all([
     getEmergingTechnologies(where),
-    getSkillGaps(where, totalJobs),
-    getSkillGaps(where, totalJobs, thirtyDaysAgo),
-    getDemandVsSupply(where, topSkillsWithName),
+    getDemandMix(where, totalJobs),
+    // Curriculum supply exists only for the countries in COUNTRY_CURRICULA (see
+    // lib/syllabus-data.ts). Do not name them here — this comment has already
+    // gone stale twice. Every other country, and "All Countries", resolves to
+    // null and the UI renders a coverage note, never a substitute number.
     hasSyllabus(country) ? getSyllabusGap(country, where) : Promise.resolve(null),
-    getNigeriaEducationAttainment(),
   ]);
 
-  const gapChange = growthPct(skillGap.overall, priorSkillGap.overall);
+  // Education attainment comes from the build-time cache
+  // (lib/data/education-attainment.json), so these are synchronous reads — no
+  // DHS or geoBoundaries request happens at render. Refresh with
+  // `npm run build:attainment`.
+  const attainment = {
+    national: getNationalAttainment(),
+    nationalYearSpan: nationalSurveyYearSpan(),
+    country: country === "All Countries" ? null : getCountryAttainment(country),
+  };
 
-  const [jobsTrend, companiesTrend, skillsTrend, salaryTrend, gapTrend] = await Promise.all([
+  const [jobsTrend, companiesTrend, skillsTrend, salaryTrend] = await Promise.all([
     getWeeklyJobTrend(where),
     getWeeklyCompanyTrend(where),
     getWeeklySkillTrend(where),
     getWeeklySalaryTrend(where),
-    getWeeklyGapTrend(where),
   ]);
 
   const avgSalaryUsd = Math.round(averageSalaryData._avg.salaryMinUsd ?? 0);
@@ -190,7 +200,7 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
       topSkillsWithName[0]?.name,
       avgSalaryUsd,
     ),
-    generateAlerts(where, skillGap, emergingTechnologies),
+    generateAlerts(where, demandMix, emergingTechnologies),
   ]);
 
   const demographics = getDemographicsSnapshot(country);
@@ -212,15 +222,15 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
       companyGrowthPct: companyGrowth,
       skillsGrowthPct: skillsGrowth,
       salaryGrowthPct: salaryGrowth,
-      gapChangePct: syllabusGap ? 0 : gapChange,
-      overallGapPct: syllabusGap?.gapRate ?? skillGap.overall,
+      // null = no curriculum for this country, so no gap can be computed.
+      // Never fall back to a demand-side proxy here.
+      curriculumGapPct: syllabusGap?.gapRate ?? null,
     },
     trends: {
       jobs: jobsTrend,
       companies: companiesTrend,
       skills: skillsTrend,
       salary: salaryTrend,
-      gap: gapTrend,
     },
     jobsByCountry: jobsByCountry.map((item) => ({
       country: item.country,
@@ -238,12 +248,11 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
       flag: COUNTRY_FLAGS[item.country] ?? "🌍",
     })),
     topSkills: topSkillsWithName,
-    skillGap,
+    demandMix,
     syllabusGap,
     workforceContext: workforceIndicators,
-    nigeriaEducation,
+    attainment,
     emergingTechnologies,
-    demandVsSupply,
     youthEmployment: getYouthEmploymentSnapshot(country, topSkillsWithName),
     demographics,
     insights,

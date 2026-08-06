@@ -17,6 +17,18 @@ export type DataSourceEntry = {
   refresh: string;
   /** Honest caveat when the metric is computed, not raw */
   caveat?: string;
+  /**
+   * Which side of the gap this source feeds. Demand comes from job postings;
+   * supply comes only from a national curriculum. Keeping this explicit is what
+   * stops a demand series being read as supply.
+   */
+  feeds?: "demand" | "supply";
+  /**
+   * Key into COUNTRY_CURRICULA for education sources, so /sources can print the
+   * live supplyUnit, granularity and programme list rather than a copy of them
+   * that drifts. Never a country without an ingested curriculum.
+   */
+  curriculumCountry?: string;
 };
 
 export const DATA_SOURCES: DataSourceEntry[] = [
@@ -24,13 +36,16 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     id: "job-boards",
     title: "African & global job boards",
     kind: "jobs",
+    feeds: "demand",
     summary:
-      "Live job postings ingested into our SQLite database from Freehire, MyJobMag, Jobberman, BrighterMonday, Adzuna, Jooble, RemoteOK, ReliefWeb, UN Careers, UNDP, UN Women, and related feeds. Skills and salaries are extracted from posting text — not invented.",
+      "Live job postings ingested into our Postgres database from Freehire, MyJobMag, Jobberman, BrighterMonday, Adzuna, Jooble, RemoteOK, ReliefWeb, UN Careers, UNDP, UN Women, and related feeds. Skills and salaries are extracted from posting text — not invented.",
     powers: [
       "Total jobs, companies, skills KPIs",
       "Map / regional job counts",
       "Top in-demand skills",
-      "Skill Gaps & Demand vs Supply",
+      // Postings are the DEMAND side only. Supply comes from the curriculum
+      // sources below; there is no demand-vs-supply chart driven by postings.
+      "Skill demand mix, and the demand half of the curriculum gap",
       "Salary Insights",
       "Alerts & insights",
     ],
@@ -79,17 +94,152 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     refresh: "npm run build:regions",
   },
   {
+    id: "dhs-education-attainment",
+    title: "DHS Program — education attainment (population 6+)",
+    kind: "education",
+    summary:
+      "Demographic and Health Survey household data on the share of the de facto population age 6 and over with secondary education or higher, both sexes (indicators ED_EDAT_B_CSC + ED_EDAT_B_HGH, which are mutually exclusive attainment tiers and are summed). Powers the Workforce Readiness panel at national level for Africa and at admin-1 level for the nine countries with an ingested subnational breakdown.",
+    powers: ["Workforce Readiness by Country", "Workforce Readiness by Region"],
+    verifyUrl: "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=ED_EDAT_B_CSC&f=json",
+    verifyLabel: "DHS Program API (open, no key)",
+    refresh: "npm run build:attainment",
+    caveat:
+      "Survey years differ by country and are shown per panel — the most recent DHS round ranges from 2016 (South Africa) to 2024 (Nigeria, Ethiopia), so countries are not observed in the same year and should not be read as a same-year ranking. This is population education supply, not labour demand. Countries DHS has never surveyed render 'Not available', never 0%.",
+  },
+  {
+    id: "geoboundaries-adm1",
+    title: "geoBoundaries ADM1 (CC BY 4.0)",
+    kind: "geography",
+    summary:
+      "Open administrative boundaries, gbOpen ADM1 release, simplified geometry. Provides the admin-1 polygons the Workforce Readiness regional map draws. Boundary vintages differ from survey vintages, which is why some surveyed regions have no polygon.",
+    powers: ["Workforce Readiness by Region (admin-1 polygons)"],
+    verifyUrl: "https://www.geoboundaries.org/",
+    verifyLabel: "geoBoundaries, William & Mary geoLab — CC BY 4.0",
+    refresh: "npm run build:attainment",
+    caveat:
+      "Attribution required under CC BY 4.0. DHS region names do not match geoBoundaries shapeNames; the join runs only through data/region_aliases.json with no fuzzy matching, and any unmatched region is rendered grey rather than 0%. Two known vintage gaps: Tanzania's Songwe Region (created 2016, absent from the 2015 boundary file) and Ethiopia's four SNNPR successor regions (Sidama, Central/South/South West Ethiopia, split 2020-2023, absent from the 2016 boundary file).",
+  },
+  {
     id: "nuc-syllabus",
     title: "Nigeria NUC CCMAS 2022 (parsed syllabus)",
     kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Nigeria",
     summary:
       "National Universities Commission Core Curriculum and Minimum Academic Standards for seven B.Sc. computing programmes (CS, Cybersecurity, Data Science, ICT, IS, IT, Software Engineering). Skills are mapped to job-market terms and compared against top skills from Nigeria job postings.",
-    powers: ["Curriculum Gap Analysis on Skill Mix (Nigeria only)"],
+    powers: ["Curriculum Gap Analysis on Skill Mix (Nigeria)"],
     verifyUrl: "https://www.nuc.edu.ng/",
     verifyLabel: "National Universities Commission",
     refresh: "Static mapping in lib/syllabus-data.ts — extend for more countries as syllabi are parsed",
     caveat:
       "Matching uses keyword overlap between syllabus skill terms and extracted job-posting skills. It is a structured comparison, not a full document parse of every course module.",
+  },
+  {
+    id: "etv-exit-exam-blueprint",
+    title: "Ethiopia MoE Exit Exam Test Blueprint 2015 E.C. (parsed)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Ethiopia",
+    summary:
+      "Federal Ministry of Education, Higher Education Sub-sector test blueprint for the BSc Computer Science national exit examination (2015 E.C. / 2023). Table 6-1 fixes a 100-item exam across 15 core courses (49 credit hours) in 6 themes; each course's item count is used directly as its supply weight.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Ethiopia)"],
+    verifyUrl: "https://moe.gov.et/",
+    verifyLabel: "Federal Ministry of Education, Ethiopia",
+    refresh: "Static mapping in lib/syllabus-data.ts, parsed from public/data/blueprint.pdf",
+    caveat:
+      "An examination blueprint, not a full curriculum: it covers only the courses selected for national assessment, in one programme. Supply is measured in exit-exam items, its own unit — every curriculum source here uses a different unit, so supply shares and raw weights are never comparable across countries. 12 of the 100 items (Automata & Complexity Theory, Compiler Design) have no counterpart in the skill taxonomy and stay in the denominator as unmatched.",
+  },
+  {
+    id: "mfpa-bts-c2i",
+    title: "Senegal MFPA / METFP competency framework — BTS & C2i (secondary summary)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Senegal",
+    summary:
+      "Ministère de la Formation Professionnelle competency-based (APC) framework covering the Brevet de Technicien Supérieur and the Certificat Informatique et Internet, with UNCHK FORCE-N digital training. Skills are matched against skills extracted from Senegal job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Senegal)"],
+    verifyUrl: "https://www.dfp.gouv.sn/",
+    verifyLabel: "MFPA / Direction de la Formation professionnelle",
+    refresh: "Static mapping in lib/syllabus-data.ts",
+    caveat:
+      "SECONDARY SUMMARY, not the primary MFPA référentiel de compétences — it names the authority and qualifications but reproduces no module list, hours or coefficients, so the recorded evidence is the summary's wording rather than ministry text. Should be replaced with the primary référentiel. Also PRESENCE-ONLY: supply share and gap scores are not computable and show as '—'. BTS/C2i is a technician and digital-literacy level, not a degree. Senegal has only 36 postings in the dataset, so its percentages move several points per posting.",
+  },
+  {
+    id: "metfpa-tice",
+    title: "Côte d'Ivoire METFPA / DPFC framework & Programme TICE (secondary summary)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Ivory Coast",
+    summary:
+      "Ministère de l'Enseignement Technique competency-based (APC) framework and the Programme TICE, covering the CQP, BT and BTS Informatique, including an AI-integration strand. Skills are matched against skills extracted from Ivory Coast job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Ivory Coast)"],
+    verifyUrl: "https://www.enseignement.gouv.ci/",
+    verifyLabel: "METFPA, Côte d'Ivoire",
+    refresh: "Static mapping in lib/syllabus-data.ts",
+    caveat:
+      "SECONDARY SUMMARY, not the primary METFPA programme — same caveat as Senegal. PRESENCE-ONLY, so supply share and gap scores show as '—'. CQP/BT/BTS are vocational and technician qualifications, not degrees. Only 44 postings, and the source names no programming language at all, which is most of why coverage lands at 2%.",
+  },
+  {
+    id: "dbe-caps-ncs",
+    title: "South Africa DBE CAPS / National Curriculum Statement (secondary summary)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "South Africa",
+    summary:
+      "Department of Basic Education National Curriculum Statement Grades R–12 (CAPS), quality-assured by Umalusi, covering civil, mechanical and electrical technology, engineering graphics and design, Information Technology, Computer Applications Technology, EMS and accounting. Skills are matched against skills extracted from South Africa job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (South Africa)"],
+    verifyUrl: "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS).aspx",
+    verifyLabel: "DBE, South Africa",
+    refresh: "Static mapping in lib/syllabus-data.ts",
+    caveat:
+      "SECONDARY education (Grades R–12) — the level below every tertiary curriculum here, so its coverage rate is not comparable with Nigeria's or Ethiopia's and a low rate is expected. South Africa also has the largest posting sample (4,538), which sharpens the contrast without making it a finding about South African universities or TVET colleges. Also a SECONDARY SUMMARY rather than the primary CAPS subject statements, and PRESENCE-ONLY, so supply share and gap scores show as '—'.",
+  },
+  {
+    id: "cdacc-ict-level6",
+    title: "Kenya TVET CDACC ICT / Computer Science Level 6 (parsed)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Kenya",
+    summary:
+      "TVET Curriculum Development, Assessment and Certification Council occupational standards and curricula at KNQF Level 6, covering computer science and technical systems, digital literacy, employability, entrepreneurship, supply chain and office administration. Skills are matched against skills extracted from Kenya job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Kenya)"],
+    verifyUrl: "https://tvetcdacc.go.ke/downloads/",
+    verifyLabel: "TVET CDACC downloads",
+    refresh: "Static mapping in lib/syllabus-data.ts",
+    caveat:
+      "PRESENCE-ONLY: the document names competencies but publishes no credit hours, contact hours or assessment weights, so only a coverage rate is computable — supply share, per-skill gap score and the gap index are shown as '—' rather than filled in with an assumed even split. A KNQF Level 6 vocational qualification, not a degree. Three whole clusters (supply chain and procurement, office administration, parts of entrepreneurship) have no counterpart in the skill taxonomy and cannot be scored at all.",
+  },
+  {
+    id: "nacca-shs-curriculum",
+    title: "Ghana NaCCA Senior High School curriculum (parsed)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Ghana",
+    summary:
+      "National Council for Curriculum and Assessment Senior High School curriculum, spanning applied technology, aviation, computing and ICT, design and communication technology, engineering and manufacturing, robotics, literature and mathematics. Skills are matched against skills extracted from Ghana job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Ghana)"],
+    verifyUrl: "https://nacca.gov.gh/secondary-education-curriculum/",
+    verifyLabel: "NaCCA, Ghana",
+    refresh: "Static mapping in lib/syllabus-data.ts",
+    caveat:
+      "SECONDARY education — a level below every other curriculum here (Nigeria B.Sc., Ethiopia BSc exit exam, Rwanda TVET Level 5, Kenya KNQF Level 6). Its coverage rate answers 'how far does school-leaver preparation reach into employer demand?', which is a different question, and a low rate is the expected result rather than a finding about Ghanaian tertiary education. Also PRESENCE-ONLY: no teaching hours are published, so supply share and gap scores are not computable. Most of the curriculum (automotive, building, electrical, metal and wood technology, aviation, literature, school mathematics) has no counterpart in the skill taxonomy and cannot be scored.",
+  },
+  {
+    id: "rtb-rqf-level5",
+    title: "Rwanda TVET Board RQF Level 5 curricula (parsed)",
+    kind: "education",
+    feeds: "supply",
+    curriculumCountry: "Rwanda",
+    summary:
+      "Rwanda TVET Board (RTB) competence-based curricula at RQF Level 5 in the ICT & Multimedia sector, covering two qualifications: Software Development (FHO) and Networking & Internet Technologies (BDC). Each module's curriculum learning hours are used directly as its supply weight and compared against skills extracted from Rwanda job postings.",
+    powers: ["Curriculum Gap Analysis on Skill Mix (Rwanda)"],
+    // No verified public RTB URL for these documents, so we link the checked-in
+    // document itself rather than construct a plausible rtb.gov.rw path.
+    verifyUrl: "/data/Rwanda.pdf",
+    verifyLabel: "Open the RTB curriculum document (in this repo)",
+    refresh: "Static mapping in lib/syllabus-data.ts, parsed from public/data/Rwanda.pdf",
+    caveat:
+      "A TVET Certificate at RQF Level 5 — a vocational qualification, not a university degree, so it is not the Rwandan equivalent of Nigeria's B.Sc. standards or Ethiopia's BSc exit exam. Supply is measured in curriculum learning hours, a third distinct unit: hours, programme slots and exam items are not interchangeable, so supply shares must never be ranked or compared across countries. Learning hours with no counterpart in the skill taxonomy stay in the denominator as unmatched. Rwanda's posting sample is small, so its demand side moves on few observations — the live mention count is shown next to the gap on /gaps.",
   },
 ];
 

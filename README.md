@@ -9,12 +9,12 @@ Production-style dashboard tracking labor market demand across all 54 African co
 - **Real data only** — every job record comes from a live API or job board
 - **14 data ingestion sources**: Freehire, Remotive, Arbeitnow, RemoteOK, Fuzu, BrighterMonday, Jobberman, UNDP, UN Careers, UN Women, plus optional Adzuna, Jooble, ReliefWeb, and Apify (Careers24 + others)
 - **ESCO-aligned skill taxonomy** — extracted skills are categorized against a two-tier ESCO-based taxonomy, used across the Gaps and Skills pages
-- **Nigeria curriculum-gap analysis** — benchmarks employer skill demand against the NUC CCMAS 2022 computing curriculum
-- **Auto-sync every 6 hours** via Vercel cron (`/api/cron/sync`)
+- **Curriculum-gap analysis** — benchmarks employer skill demand against ingested national curricula. Three publish per-skill weights (Nigeria's NUC CCMAS 2022, Ethiopia's MoE BSc exit-exam blueprint, Rwanda's TVET Board RQF Level 5) and each states supply in its own unit (programme slots / exit-exam items / curriculum learning hours), never compared across countries. Five name skills but publish no weights (Kenya, Ghana, Senegal, Ivory Coast, South Africa) and yield a coverage rate only — supply share and gap scores render as "—", never an assumed split. Qualification levels differ too, from B.Sc. down to secondary school, so coverage rates are not ranked against each other. Countries without an ingested curriculum show a coverage note, never a substitute figure. The authoritative list is `COUNTRY_CURRICULA` in `lib/syllabus-data.ts`
+- **Auto-sync every 6 hours** via GitHub Actions (`.github/workflows/sync.yml`), which runs `npm run sync` directly — a 13-source sync outlives any serverless request
 - **PDF + CSV annual reports**
 - **Africa choropleth map** with country-level job intensity
 - **Sync history** tracking in database
-- **PostgreSQL-ready** for production (SQLite for local dev)
+- **PostgreSQL everywhere** — local dev runs the same Postgres 17 via Docker Compose as production
 
 ## Quick Start
 
@@ -69,7 +69,8 @@ Copy `.env.example` to `.env` and add keys to unlock the optional sources — al
 | `/skills` | Skill demand analysis |
 | `/salary` | Salary insights |
 | `/tech` | Emerging technology growth trends |
-| `/gaps` | Skill gap analysis (incl. Nigeria curriculum-gap benchmark) |
+| `/gaps` | Demand mix + curriculum-gap benchmark (Nigeria, Ethiopia, Rwanda) |
+| `/sources` | Provenance for every data source, incl. curriculum unit + granularity |
 | `/reports` | CSV/PDF export + sync history |
 | `/alerts` | Data-driven alerts |
 

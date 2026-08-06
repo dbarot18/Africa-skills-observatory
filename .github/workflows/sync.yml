@@ -1,0 +1,65 @@
+# Scheduled job-posting sync.
+#
+# This runs `npm run sync` directly against the production database rather than
+# calling /api/cron/sync over HTTP, because the sync fans out to 13 sources in
+# parallel and takes far longer than any serverless request is allowed to live
+# (Netlify functions cap at ~10s, Vercel at 60s on Pro). Triggering it over HTTP
+# meant the request was killed mid-flight, leaving a partial sync and no error
+# anyone would see. A workflow gets 6 hours and a log.
+#
+# This is the ONLY scheduled sync. A vercel.json cron used to sit alongside it,
+# but that file does nothing outside Vercel and the site is on Netlify, so it
+# never fired once — it was removed rather than left to look like coverage.
+#
+# Required repository secret:
+#   DATABASE_URL  — the production Postgres connection string (Neon).
+# Optional, per source; each source degrades to a no-op when its key is absent:
+#   ADZUNA_APP_ID, ADZUNA_APP_KEY, APIFY_TOKEN, JOOBLE_COUNTRY_KEYS,
+#   RELIEFWEB_APPNAME
+name: Sync job postings
+
+on:
+  schedule:
+    # Every 6 hours. GitHub queues scheduled runs under load, so treat the time
+    # as approximate — this is a data refresh, not a deadline.
+    - cron: "0 */6 * * *"
+  # Lets you run it by hand from the Actions tab.
+  workflow_dispatch:
+  # Fired by POST /api/sync so the dashboard's "Sync jobs" button runs the same
+  # code path as the schedule instead of trying to do the work in a request.
+  repository_dispatch:
+    types: [sync-jobs]
+
+# A second sync while one is running would have both processes upserting the
+# same postings. Queue instead, and never cancel a run mid-write.
+concurrency:
+  group: sync-jobs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # postinstall already runs `prisma generate`, but npm ci can skip scripts
+      # in some runner configurations and the client is needed below.
+      - run: npx prisma generate
+
+      - name: Sync all job sources
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          JOOBLE_COUNTRY_KEYS: ${{ secrets.JOOBLE_COUNTRY_KEYS }}
+          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
+        run: npm run sync

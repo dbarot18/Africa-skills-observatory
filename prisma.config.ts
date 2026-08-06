@@ -3,15 +3,8 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-// Pick the schema by database dialect so `prisma generate` produces a client
-// that matches the target DB: Postgres (Neon) in deployed contexts, SQLite
-// locally. Mirrors the runtime adapter selection in lib/prisma.ts.
-const databaseUrl = process.env["DATABASE_URL"] ?? "";
-const isPostgres =
-  databaseUrl.startsWith("postgres://") || databaseUrl.startsWith("postgresql://");
-
 export default defineConfig({
-  schema: isPostgres ? "prisma/schema.postgres.prisma" : "prisma/schema.prisma",
+  schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
     seed: "tsx prisma/seed.ts",

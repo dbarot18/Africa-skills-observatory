@@ -16,14 +16,13 @@
     "build:regions": "node scripts/build-regional-geojson.mjs",
     "build:youth": "node scripts/build-youth-employment.mjs",
     "build:demographics": "node scripts/build-demographics.mjs",
+    "build:attainment": "node scripts/build-education-attainment.mjs",
     "db:generate": "prisma generate"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.8.0",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@sparticuz/chromium": "^143.0.4",
-    "better-sqlite3": "^12.11.1",
     "cheerio": "^1.2.0",
     "d3-geo": "^3.1.1",
     "dotenv": "^17.4.2",

@@ -1,66 +1,894 @@
 {
   "entries": [
-    { "uri": "custom:python", "tier2": "Python", "tier1": "software and applications development", "terms": ["python", "python3", "python 3", "django", "flask", "fastapi", "pandas", "numpy", "scipy"] },
-    { "uri": "custom:javascript", "tier2": "JavaScript", "tier1": "software and applications development", "terms": ["javascript", "js", "es6", "es2015", "vanilla js", "node", "node.js", "nodejs"] },
-    { "uri": "custom:typescript", "tier2": "TypeScript", "tier1": "software and applications development", "terms": ["typescript", "ts"] },
-    { "uri": "custom:react", "tier2": "React", "tier1": "software and applications development", "terms": ["react", "react.js", "reactjs", "react js", "react native", "next.js", "nextjs", "next js"] },
-    { "uri": "custom:angular", "tier2": "Angular", "tier1": "software and applications development", "terms": ["angular", "angularjs", "angular.js"] },
-    { "uri": "custom:vue", "tier2": "Vue.js", "tier1": "software and applications development", "terms": ["vue", "vue.js", "vuejs", "nuxt", "nuxt.js"] },
-    { "uri": "custom:java", "tier2": "Java", "tier1": "software and applications development", "terms": ["java", "spring", "spring boot", "springboot", "maven", "gradle", "hibernate"] },
-    { "uri": "custom:php", "tier2": "PHP", "tier1": "software and applications development", "terms": ["php", "laravel", "symfony", "codeigniter", "wordpress", "drupal"] },
-    { "uri": "custom:ruby", "tier2": "Ruby", "tier1": "software and applications development", "terms": ["ruby", "ruby on rails", "rails", "ror", "ruby/rails"] },
-    { "uri": "custom:go", "tier2": "Go", "tier1": "software and applications development", "terms": ["golang", "go lang"] },
-    { "uri": "custom:rust", "tier2": "Rust", "tier1": "software and applications development", "terms": ["rust", "rust lang", "rustlang"] },
-    { "uri": "custom:swift", "tier2": "Swift", "tier1": "software and applications development", "terms": ["swift", "swiftui", "xcode", "ios development"] },
-    { "uri": "custom:kotlin", "tier2": "Kotlin", "tier1": "software and applications development", "terms": ["kotlin", "android development", "android studio"] },
-    { "uri": "custom:csharp", "tier2": "C#", "tier1": "software and applications development", "terms": ["c#", "csharp", ".net", "dotnet", "asp.net", "aspnet", "blazor"] },
-    { "uri": "custom:cpp", "tier2": "C++", "tier1": "software and applications development", "terms": ["c++", "cpp", "c plus plus"] },
-    { "uri": "custom:graphql", "tier2": "GraphQL", "tier1": "software and applications development", "terms": ["graphql", "graph ql"] },
-    { "uri": "custom:rest-api", "tier2": "REST APIs", "tier1": "software and applications development", "terms": ["rest", "rest api", "restful", "rest apis", "api development", "api design", "web api", "http api"] },
-    { "uri": "custom:git", "tier2": "Git", "tier1": "software and applications development", "terms": ["git", "github", "gitlab", "bitbucket", "version control", "source control"] },
-    { "uri": "custom:docker", "tier2": "Docker", "tier1": "cloud and infrastructure", "terms": ["docker", "dockerfile", "docker-compose", "containerisation", "containerization", "containers"] },
-    { "uri": "custom:kubernetes", "tier2": "Kubernetes", "tier1": "cloud and infrastructure", "terms": ["kubernetes", "k8s", "helm", "kubectl"] },
-    { "uri": "custom:aws", "tier2": "Amazon Web Services", "tier1": "cloud and infrastructure", "terms": ["aws", "amazon web services", "amazon aws", "ec2", "s3", "lambda", "dynamodb", "cloudformation", "eks", "ecs"] },
-    { "uri": "custom:azure", "tier2": "Microsoft Azure", "tier1": "cloud and infrastructure", "terms": ["azure", "microsoft azure", "azure cloud", "azure devops", "azure ad", "azure sql"] },
-    { "uri": "custom:gcp", "tier2": "Google Cloud Platform", "tier1": "cloud and infrastructure", "terms": ["gcp", "google cloud", "google cloud platform", "bigquery", "firebase", "cloud run", "app engine"] },
-    { "uri": "custom:devops", "tier2": "DevOps", "tier1": "cloud and infrastructure", "terms": ["devops", "dev ops", "ci/cd", "cicd", "continuous integration", "continuous delivery", "continuous deployment", "jenkins", "github actions", "gitlab ci", "circleci", "travis ci", "ansible", "terraform", "infrastructure as code"] },
-    { "uri": "custom:linux", "tier2": "Linux", "tier1": "cloud and infrastructure", "terms": ["linux", "ubuntu", "debian", "centos", "redhat", "rhel", "unix", "bash", "shell scripting", "shell script", "bash scripting"] },
-    { "uri": "custom:mongodb", "tier2": "MongoDB", "tier1": "database management", "terms": ["mongodb", "mongo", "mongoose", "nosql", "no-sql", "document database"] },
-    { "uri": "custom:redis", "tier2": "Redis", "tier1": "database management", "terms": ["redis", "memcached", "caching", "in-memory database"] },
-    { "uri": "custom:elasticsearch", "tier2": "Elasticsearch", "tier1": "database management", "terms": ["elasticsearch", "elastic search", "opensearch", "kibana", "logstash", "elk stack", "elk"] },
-    { "uri": "custom:microsoft-excel", "tier2": "Microsoft Excel", "tier1": "data analysis and business intelligence", "terms": ["excel", "ms excel", "microsoft excel", "spreadsheet", "spreadsheets", "excel spreadsheet", "vlookup", "pivot table", "pivot tables", "google sheets", "g suite", "gsuite"] },
-    { "uri": "custom:power-bi", "tier2": "Power BI", "tier1": "data analysis and business intelligence", "terms": ["power bi", "powerbi", "microsoft power bi", "power bi desktop", "power bi report"] },
-    { "uri": "custom:tableau", "tier2": "Tableau", "tier1": "data analysis and business intelligence", "terms": ["tableau", "tableau desktop", "tableau server"] },
-    { "uri": "custom:data-analysis", "tier2": "Data Analysis", "tier1": "data analysis and business intelligence", "terms": ["data analysis", "data analytics", "analytics", "business analytics", "data insights", "data interpretation", "data entry"] },
-    { "uri": "custom:ml", "tier2": "Machine Learning", "tier1": "artificial intelligence", "terms": ["machine learning", "ml", "ai/ml", "deep learning", "neural network", "neural networks", "nlp", "natural language processing", "computer vision", "reinforcement learning", "tensorflow", "pytorch", "keras", "scikit-learn", "sklearn", "xgboost", "hugging face"] },
-    { "uri": "custom:ai", "tier2": "Artificial Intelligence", "tier1": "artificial intelligence", "terms": ["artificial intelligence", "ai tools", "generative ai", "gen ai", "large language model", "llm", "chatgpt", "openai", "langchain", "rag", "prompt engineering"] },
-    { "uri": "custom:digital-marketing", "tier2": "Digital Marketing", "tier1": "marketing", "terms": ["digital marketing", "online marketing", "seo", "search engine optimisation", "search engine optimization", "sem", "google ads", "facebook ads", "instagram ads", "social media marketing", "email marketing", "content marketing", "affiliate marketing", "performance marketing", "growth marketing", "ppc"] },
-    { "uri": "custom:salesforce", "tier2": "Salesforce", "tier1": "customer relationship management", "terms": ["salesforce", "salesforce crm", "salesforce platform", "salesforce development", "salesforce admin", "apex", "visualforce", "crm"] },
-    { "uri": "custom:customer-service", "tier2": "Customer Service", "tier1": "customer support", "terms": ["customer service", "customer support", "customer care", "customer success", "client service", "help desk", "service desk", "customer operations", "customer experience", "cx"] },
-    { "uri": "custom:project-management", "tier2": "Project Management", "tier1": "management and administration", "terms": ["project management", "program management", "programme management", "project coordination", "project planning", "project delivery", "pmp", "prince2"] },
-    { "uri": "custom:agile", "tier2": "Agile", "tier1": "management and administration", "terms": ["agile", "scrum", "kanban", "safe agile", "agile methodology", "sprint planning", "jira", "confluence", "trello", "asana", "monday.com"] },
-    { "uri": "custom:communication", "tier2": "Communication", "tier1": "transversal skills", "terms": ["communication", "communication skills", "verbal communication", "written communication", "interpersonal communication", "presentation skills", "public speaking", "stakeholder management", "stakeholder communication"] },
-    { "uri": "custom:leadership", "tier2": "Leadership", "tier1": "transversal skills", "terms": ["leadership", "team leadership", "people management", "engineering management", "management skills", "coaching", "mentoring", "people development"] },
-    { "uri": "custom:content-writing", "tier2": "Content Writing", "tier1": "content creation", "terms": ["content writing", "content creation", "copywriting", "copy writing", "blog writing", "technical writing", "creative writing", "UX writing"] },
-    { "uri": "custom:ui-ux", "tier2": "UI/UX Design", "tier1": "design", "terms": ["ui/ux", "ux", "ui", "ux design", "ui design", "user experience", "user interface", "product design", "figma", "sketch", "adobe xd", "prototyping", "wireframing", "usability testing"] },
-    { "uri": "custom:graphic-design", "tier2": "Graphic Design", "tier1": "design", "terms": ["graphic design", "visual design", "adobe photoshop", "photoshop", "adobe illustrator", "illustrator", "indesign", "canva", "branding", "logo design"] },
-    { "uri": "custom:video-production", "tier2": "Video Production", "tier1": "media production", "terms": ["video production", "video editing", "video marketing", "after effects", "premiere pro", "adobe premiere", "final cut", "videography", "motion graphics"] },
-    { "uri": "custom:accounting", "tier2": "Accounting", "tier1": "finance", "terms": ["accounting", "bookkeeping", "financial accounting", "accounts payable", "accounts receivable", "quickbooks", "sage", "xero", "financial statements", "ledger"] },
-    { "uri": "custom:finance", "tier2": "Finance", "tier1": "finance", "terms": ["finance", "financial analysis", "financial modelling", "financial modeling", "investment", "banking", "fintech", "financial services", "treasury", "corporate finance", "valuation"] },
-    { "uri": "custom:testing", "tier2": "Software Testing", "tier1": "software quality assurance", "terms": ["testing", "software testing", "qa", "quality assurance", "test automation", "automated testing", "manual testing", "selenium", "cypress", "jest", "pytest", "unit testing", "integration testing", "e2e testing", "end-to-end testing"] },
-    { "uri": "custom:microservices", "tier2": "Microservices", "tier1": "software architecture", "terms": ["microservices", "micro services", "service mesh", "api gateway", "event-driven", "message queue", "kafka", "rabbitmq", "grpc"] },
-    { "uri": "custom:blockchain", "tier2": "Blockchain", "tier1": "emerging technologies", "terms": ["blockchain", "smart contracts", "solidity", "ethereum", "web3", "defi", "nft", "crypto", "cryptocurrency"] },
-    { "uri": "custom:data-science", "tier2": "Data Science", "tier1": "data analysis and business intelligence", "terms": ["data science", "data scientist", "statistical analysis", "statistics", "r programming", "r language", "rstudio", "spss", "sas", "data modeling", "data modelling"] },
-    { "uri": "custom:sql-advanced", "tier2": "SQL", "tier1": "database management", "terms": ["sql", "mysql", "postgresql", "postgres", "sqlite", "oracle", "ms sql", "microsoft sql", "sql server", "t-sql", "pl/sql", "database query", "relational database"] },
-    { "uri": "custom:networking", "tier2": "Network Administration", "tier1": "network and systems administration", "terms": ["networking", "network administration", "network engineer", "cisco", "ccna", "ccnp", "network security", "firewall", "vpn", "tcp/ip", "dns", "dhcp"] },
-    { "uri": "custom:sys-admin", "tier2": "Systems Administration", "tier1": "network and systems administration", "terms": ["sys admin", "sysadmin", "system admin", "systems administration", "systems engineer", "it support", "technical support", "it operations", "helpdesk"] },
-    { "uri": "custom:cybersecurity", "tier2": "Cybersecurity", "tier1": "cybersecurity", "terms": ["cybersecurity", "cyber security", "information security", "infosec", "soc", "security operations", "siem", "vulnerability assessment", "penetration testing", "pentest", "ethical hacking", "owasp", "iam", "identity management"] }
+    {
+      "uri": "custom:python",
+      "tier2": "Python",
+      "tier1": "software and applications development",
+      "terms": [
+        "python",
+        "python3",
+        "python 3",
+        "django",
+        "flask",
+        "fastapi",
+        "pandas",
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "uri": "custom:javascript",
+      "tier2": "JavaScript",
+      "tier1": "software and applications development",
+      "terms": [
+        "javascript",
+        "js",
+        "es6",
+        "es2015",
+        "vanilla js",
+        "node",
+        "node.js",
+        "nodejs"
+      ]
+    },
+    {
+      "uri": "custom:typescript",
+      "tier2": "TypeScript",
+      "tier1": "software and applications development",
+      "terms": [
+        "typescript",
+        "ts"
+      ]
+    },
+    {
+      "uri": "custom:react",
+      "tier2": "React",
+      "tier1": "software and applications development",
+      "terms": [
+        "react",
+        "react.js",
+        "reactjs",
+        "react js",
+        "react native",
+        "next.js",
+        "nextjs",
+        "next js"
+      ]
+    },
+    {
+      "uri": "custom:angular",
+      "tier2": "Angular",
+      "tier1": "software and applications development",
+      "terms": [
+        "angular",
+        "angularjs",
+        "angular.js"
+      ]
+    },
+    {
+      "uri": "custom:vue",
+      "tier2": "Vue.js",
+      "tier1": "software and applications development",
+      "terms": [
+        "vue",
+        "vue.js",
+        "vuejs",
+        "nuxt",
+        "nuxt.js"
+      ]
+    },
+    {
+      "uri": "custom:java",
+      "tier2": "Java",
+      "tier1": "software and applications development",
+      "terms": [
+        "java",
+        "spring",
+        "spring boot",
+        "springboot",
+        "maven",
+        "gradle",
+        "hibernate"
+      ]
+    },
+    {
+      "uri": "custom:php",
+      "tier2": "PHP",
+      "tier1": "software and applications development",
+      "terms": [
+        "php",
+        "laravel",
+        "symfony",
+        "codeigniter",
+        "wordpress",
+        "drupal"
+      ]
+    },
+    {
+      "uri": "custom:ruby",
+      "tier2": "Ruby",
+      "tier1": "software and applications development",
+      "terms": [
+        "ruby",
+        "ruby on rails",
+        "rails",
+        "ror",
+        "ruby/rails"
+      ]
+    },
+    {
+      "uri": "custom:go",
+      "tier2": "Go",
+      "tier1": "software and applications development",
+      "terms": [
+        "golang",
+        "go lang"
+      ]
+    },
+    {
+      "uri": "custom:rust",
+      "tier2": "Rust",
+      "tier1": "software and applications development",
+      "terms": [
+        "rust",
+        "rust lang",
+        "rustlang"
+      ]
+    },
+    {
+      "uri": "custom:swift",
+      "tier2": "Swift",
+      "tier1": "software and applications development",
+      "terms": [
+        "swift",
+        "swiftui",
+        "xcode",
+        "ios development"
+      ]
+    },
+    {
+      "uri": "custom:kotlin",
+      "tier2": "Kotlin",
+      "tier1": "software and applications development",
+      "terms": [
+        "kotlin",
+        "android development",
+        "android studio"
+      ]
+    },
+    {
+      "uri": "custom:csharp",
+      "tier2": "C#",
+      "tier1": "software and applications development",
+      "terms": [
+        "c#",
+        "csharp",
+        ".net",
+        "dotnet",
+        "asp.net",
+        "aspnet",
+        "blazor"
+      ]
+    },
+    {
+      "uri": "custom:cpp",
+      "tier2": "C++",
+      "tier1": "software and applications development",
+      "terms": [
+        "c++",
+        "cpp",
+        "c plus plus"
+      ]
+    },
+    {
+      "uri": "custom:graphql",
+      "tier2": "GraphQL",
+      "tier1": "software and applications development",
+      "terms": [
+        "graphql",
+        "graph ql"
+      ]
+    },
+    {
+      "uri": "custom:rest-api",
+      "tier2": "REST APIs",
+      "tier1": "software and applications development",
+      "terms": [
+        "rest",
+        "rest api",
+        "restful",
+        "rest apis",
+        "api development",
+        "api design",
+        "web api",
+        "http api"
+      ]
+    },
+    {
+      "uri": "custom:git",
+      "tier2": "Git",
+      "tier1": "software and applications development",
+      "terms": [
+        "git",
+        "github",
+        "gitlab",
+        "bitbucket",
+        "version control",
+        "source control"
+      ]
+    },
+    {
+      "uri": "custom:docker",
+      "tier2": "Docker",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "docker",
+        "dockerfile",
+        "docker-compose",
+        "containerisation",
+        "containerization",
+        "containers"
+      ]
+    },
+    {
+      "uri": "custom:kubernetes",
+      "tier2": "Kubernetes",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "kubernetes",
+        "k8s",
+        "helm",
+        "kubectl"
+      ]
+    },
+    {
+      "uri": "custom:aws",
+      "tier2": "Amazon Web Services",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "aws",
+        "amazon web services",
+        "amazon aws",
+        "ec2",
+        "s3",
+        "lambda",
+        "dynamodb",
+        "cloudformation",
+        "eks",
+        "ecs"
+      ]
+    },
+    {
+      "uri": "custom:azure",
+      "tier2": "Microsoft Azure",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "azure",
+        "microsoft azure",
+        "azure cloud",
+        "azure devops",
+        "azure ad",
+        "azure sql"
+      ]
+    },
+    {
+      "uri": "custom:gcp",
+      "tier2": "Google Cloud Platform",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "gcp",
+        "google cloud",
+        "google cloud platform",
+        "bigquery",
+        "firebase",
+        "cloud run",
+        "app engine"
+      ]
+    },
+    {
+      "uri": "custom:devops",
+      "tier2": "DevOps",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "devops",
+        "dev ops",
+        "ci/cd",
+        "cicd",
+        "continuous integration",
+        "continuous delivery",
+        "continuous deployment",
+        "jenkins",
+        "github actions",
+        "gitlab ci",
+        "circleci",
+        "travis ci",
+        "ansible",
+        "terraform",
+        "infrastructure as code"
+      ]
+    },
+    {
+      "uri": "custom:linux",
+      "tier2": "Linux",
+      "tier1": "cloud and infrastructure",
+      "terms": [
+        "linux",
+        "ubuntu",
+        "debian",
+        "centos",
+        "redhat",
+        "rhel",
+        "unix",
+        "bash",
+        "shell scripting",
+        "shell script",
+        "bash scripting"
+      ]
+    },
+    {
+      "uri": "custom:mongodb",
+      "tier2": "MongoDB",
+      "tier1": "database management",
+      "terms": [
+        "mongodb",
+        "mongo",
+        "mongoose",
+        "nosql",
+        "no-sql",
+        "document database"
+      ]
+    },
+    {
+      "uri": "custom:redis",
+      "tier2": "Redis",
+      "tier1": "database management",
+      "terms": [
+        "redis",
+        "memcached",
+        "caching",
+        "in-memory database"
+      ]
+    },
+    {
+      "uri": "custom:elasticsearch",
+      "tier2": "Elasticsearch",
+      "tier1": "database management",
+      "terms": [
+        "elasticsearch",
+        "elastic search",
+        "opensearch",
+        "kibana",
+        "logstash",
+        "elk stack",
+        "elk"
+      ]
+    },
+    {
+      "uri": "custom:microsoft-excel",
+      "tier2": "Microsoft Excel",
+      "tier1": "data analysis and business intelligence",
+      "terms": [
+        "excel",
+        "ms excel",
+        "microsoft excel",
+        "spreadsheet",
+        "spreadsheets",
+        "excel spreadsheet",
+        "vlookup",
+        "pivot table",
+        "pivot tables",
+        "google sheets",
+        "g suite",
+        "gsuite"
+      ]
+    },
+    {
+      "uri": "custom:power-bi",
+      "tier2": "Power BI",
+      "tier1": "data analysis and business intelligence",
+      "terms": [
+        "power bi",
+        "powerbi",
+        "microsoft power bi",
+        "power bi desktop",
+        "power bi report"
+      ]
+    },
+    {
+      "uri": "custom:tableau",
+      "tier2": "Tableau",
+      "tier1": "data analysis and business intelligence",
+      "terms": [
+        "tableau",
+        "tableau desktop",
+        "tableau server"
+      ]
+    },
+    {
+      "uri": "custom:data-analysis",
+      "tier2": "Data Analysis",
+      "tier1": "data analysis and business intelligence",
+      "terms": [
+        "data analysis",
+        "data analytics",
+        "analytics",
+        "business analytics",
+        "data insights",
+        "data interpretation",
+        "data entry"
+      ]
+    },
+    {
+      "uri": "custom:ml",
+      "tier2": "Machine Learning",
+      "tier1": "artificial intelligence",
+      "terms": [
+        "machine learning",
+        "ml",
+        "ai/ml",
+        "deep learning",
+        "neural network",
+        "neural networks",
+        "nlp",
+        "natural language processing",
+        "computer vision",
+        "reinforcement learning",
+        "tensorflow",
+        "pytorch",
+        "keras",
+        "scikit-learn",
+        "sklearn",
+        "xgboost",
+        "hugging face"
+      ]
+    },
+    {
+      "uri": "custom:ai",
+      "tier2": "Artificial Intelligence",
+      "tier1": "artificial intelligence",
+      "terms": [
+        "artificial intelligence",
+        "ai tools",
+        "generative ai",
+        "gen ai",
+        "large language model",
+        "llm",
+        "chatgpt",
+        "openai",
+        "langchain",
+        "rag",
+        "prompt engineering"
+      ]
+    },
+    {
+      "uri": "custom:digital-marketing",
+      "tier2": "Digital Marketing",
+      "tier1": "marketing",
+      "terms": [
+        "digital marketing",
+        "online marketing",
+        "seo",
+        "search engine optimisation",
+        "search engine optimization",
+        "sem",
+        "google ads",
+        "facebook ads",
+        "instagram ads",
+        "social media marketing",
+        "email marketing",
+        "content marketing",
+        "affiliate marketing",
+        "performance marketing",
+        "growth marketing",
+        "ppc"
+      ]
+    },
+    {
+      "uri": "custom:salesforce",
+      "tier2": "Salesforce",
+      "tier1": "customer relationship management",
+      "terms": [
+        "salesforce",
+        "salesforce crm",
+        "salesforce platform",
+        "salesforce development",
+        "salesforce admin",
+        "apex",
+        "visualforce",
+        "crm"
+      ]
+    },
+    {
+      "uri": "custom:customer-service",
+      "tier2": "Customer Service",
+      "tier1": "customer support",
+      "terms": [
+        "customer service",
+        "customer support",
+        "customer care",
+        "customer success",
+        "client service",
+        "help desk",
+        "service desk",
+        "customer operations",
+        "customer experience",
+        "cx"
+      ]
+    },
+    {
+      "uri": "custom:project-management",
+      "tier2": "Project Management",
+      "tier1": "management and administration",
+      "terms": [
+        "project management",
+        "program management",
+        "programme management",
+        "project coordination",
+        "project planning",
+        "project delivery",
+        "pmp",
+        "prince2"
+      ]
+    },
+    {
+      "uri": "custom:agile",
+      "tier2": "Agile",
+      "tier1": "management and administration",
+      "terms": [
+        "agile",
+        "scrum",
+        "kanban",
+        "safe agile",
+        "agile methodology",
+        "sprint planning",
+        "jira",
+        "confluence",
+        "trello",
+        "asana",
+        "monday.com"
+      ]
+    },
+    {
+      "uri": "custom:communication",
+      "tier2": "Communication",
+      "tier1": "transversal skills",
+      "terms": [
+        "communication",
+        "communication skills",
+        "verbal communication",
+        "written communication",
+        "interpersonal communication",
+        "presentation skills",
+        "public speaking",
+        "stakeholder management",
+        "stakeholder communication"
+      ]
+    },
+    {
+      "uri": "custom:leadership",
+      "tier2": "Leadership",
+      "tier1": "transversal skills",
+      "terms": [
+        "leadership",
+        "team leadership",
+        "people management",
+        "engineering management",
+        "management skills",
+        "coaching",
+        "mentoring",
+        "people development"
+      ]
+    },
+    {
+      "uri": "custom:content-writing",
+      "tier2": "Content Writing",
+      "tier1": "content creation",
+      "terms": [
+        "content writing",
+        "content creation",
+        "copywriting",
+        "copy writing",
+        "blog writing",
+        "technical writing",
+        "creative writing",
+        "UX writing"
+      ]
+    },
+    {
+      "uri": "custom:ui-ux",
+      "tier2": "UI/UX Design",
+      "tier1": "design",
+      "terms": [
+        "ui/ux",
+        "ux",
+        "ui",
+        "ux design",
+        "ui design",
+        "user experience",
+        "user interface",
+        "product design",
+        "figma",
+        "sketch",
+        "adobe xd",
+        "prototyping",
+        "wireframing",
+        "usability testing"
+      ]
+    },
+    {
+      "uri": "custom:graphic-design",
+      "tier2": "Graphic Design",
+      "tier1": "design",
+      "terms": [
+        "graphic design",
+        "visual design",
+        "adobe photoshop",
+        "photoshop",
+        "adobe illustrator",
+        "illustrator",
+        "indesign",
+        "canva",
+        "branding",
+        "logo design"
+      ]
+    },
+    {
+      "uri": "custom:video-production",
+      "tier2": "Video Production",
+      "tier1": "media production",
+      "terms": [
+        "video production",
+        "video editing",
+        "video marketing",
+        "after effects",
+        "premiere pro",
+        "adobe premiere",
+        "final cut",
+        "videography",
+        "motion graphics"
+      ]
+    },
+    {
+      "uri": "custom:accounting",
+      "tier2": "Accounting",
+      "tier1": "finance",
+      "terms": [
+        "accounting",
+        "bookkeeping",
+        "financial accounting",
+        "accounts payable",
+        "accounts receivable",
+        "quickbooks",
+        "sage",
+        "xero",
+        "financial statements",
+        "ledger"
+      ]
+    },
+    {
+      "uri": "custom:finance",
+      "tier2": "Finance",
+      "tier1": "finance",
+      "terms": [
+        "finance",
+        "financial analysis",
+        "financial modelling",
+        "financial modeling",
+        "investment",
+        "banking",
+        "fintech",
+        "financial services",
+        "treasury",
+        "corporate finance",
+        "valuation"
+      ]
+    },
+    {
+      "uri": "custom:testing",
+      "tier2": "Software Testing",
+      "tier1": "software quality assurance",
+      "terms": [
+        "testing",
+        "software testing",
+        "qa",
+        "quality assurance",
+        "test automation",
+        "automated testing",
+        "manual testing",
+        "selenium",
+        "cypress",
+        "jest",
+        "pytest",
+        "unit testing",
+        "integration testing",
+        "e2e testing",
+        "end-to-end testing"
+      ]
+    },
+    {
+      "uri": "custom:microservices",
+      "tier2": "Microservices",
+      "tier1": "software architecture",
+      "terms": [
+        "microservices",
+        "micro services",
+        "service mesh",
+        "api gateway",
+        "event-driven",
+        "message queue",
+        "kafka",
+        "rabbitmq",
+        "grpc"
+      ]
+    },
+    {
+      "uri": "custom:blockchain",
+      "tier2": "Blockchain",
+      "tier1": "emerging technologies",
+      "terms": [
+        "blockchain",
+        "smart contracts",
+        "solidity",
+        "ethereum",
+        "web3",
+        "defi",
+        "nft",
+        "crypto",
+        "cryptocurrency"
+      ]
+    },
+    {
+      "uri": "custom:data-science",
+      "tier2": "Data Science",
+      "tier1": "data analysis and business intelligence",
+      "terms": [
+        "data science",
+        "data scientist",
+        "statistical analysis",
+        "statistics",
+        "r programming",
+        "r language",
+        "rstudio",
+        "spss",
+        "sas",
+        "data modeling",
+        "data modelling"
+      ]
+    },
+    {
+      "uri": "custom:sql-advanced",
+      "tier2": "SQL",
+      "tier1": "database management",
+      "terms": [
+        "sql",
+        "mysql",
+        "postgresql",
+        "postgres",
+        "sqlite",
+        "oracle",
+        "ms sql",
+        "microsoft sql",
+        "sql server",
+        "t-sql",
+        "pl/sql",
+        "database query",
+        "relational database"
+      ]
+    },
+    {
+      "uri": "custom:networking",
+      "tier2": "Network Administration",
+      "tier1": "network and systems administration",
+      "terms": [
+        "networking",
+        "network administration",
+        "network engineer",
+        "cisco",
+        "ccna",
+        "ccnp",
+        "network security",
+        "firewall",
+        "vpn",
+        "tcp/ip",
+        "dns",
+        "dhcp"
+      ]
+    },
+    {
+      "uri": "custom:sys-admin",
+      "tier2": "Systems Administration",
+      "tier1": "network and systems administration",
+      "terms": [
+        "sys admin",
+        "sysadmin",
+        "system admin",
+        "systems administration",
+        "systems engineer",
+        "it support",
+        "technical support",
+        "it operations",
+        "helpdesk"
+      ]
+    },
+    {
+      "uri": "custom:cybersecurity",
+      "tier2": "Cybersecurity",
+      "tier1": "cybersecurity",
+      "terms": [
+        "cybersecurity",
+        "cyber security",
+        "information security",
+        "infosec",
+        "soc",
+        "security operations",
+        "siem",
+        "vulnerability assessment",
+        "penetration testing",
+        "pentest",
+        "ethical hacking",
+        "owasp",
+        "iam",
+        "identity management"
+      ]
+    },
+    {
+      "uri": "custom:html",
+      "tier2": "HTML",
+      "tier1": "software and applications development",
+      "terms": [
+        "html",
+        "html5",
+        "xhtml"
+      ]
+    },
+    {
+      "uri": "custom:css",
+      "tier2": "CSS",
+      "tier1": "software and applications development",
+      "terms": [
+        "css",
+        "css3",
+        "cascading style sheets",
+        "sass",
+        "scss"
+      ]
+    },
+    {
+      "uri": "custom:ecommerce",
+      "tier2": "E-commerce systems",
+      "tier1": "software and applications development",
+      "terms": [
+        "e-commerce",
+        "ecommerce",
+        "e commerce"
+      ]
+    }
   ],
   "groupFallbacks": [
-    { "pattern": "coding|coder|programmer|backend developer|frontend developer|fullstack|full-stack|full stack|software engineer|software dev", "tier1": "software and applications development", "tier2": null },
-    { "pattern": "data professional|data expert|data driven|data-driven", "tier1": "data analysis and business intelligence", "tier2": null },
-    { "pattern": "cloud engineer|cloud architect|cloud professional|cloud services", "tier1": "cloud and infrastructure", "tier2": null },
-    { "pattern": "security analyst|security engineer|security professional|cyber professional", "tier1": "cybersecurity", "tier2": null },
-    { "pattern": "ml engineer|machine learning engineer|ai engineer|ai researcher", "tier1": "artificial intelligence", "tier2": null }
+    {
+      "pattern": "coding|coder|programmer|backend developer|frontend developer|fullstack|full-stack|full stack|software engineer|software dev",
+      "tier1": "software and applications development",
+      "tier2": null
+    },
+    {
+      "pattern": "data professional|data expert|data driven|data-driven",
+      "tier1": "data analysis and business intelligence",
+      "tier2": null
+    },
+    {
+      "pattern": "cloud engineer|cloud architect|cloud professional|cloud services",
+      "tier1": "cloud and infrastructure",
+      "tier2": null
+    },
+    {
+      "pattern": "security analyst|security engineer|security professional|cyber professional",
+      "tier1": "cybersecurity",
+      "tier2": null
+    },
+    {
+      "pattern": "ml engineer|machine learning engineer|ai engineer|ai researcher",
+      "tier1": "artificial intelligence",
+      "tier2": null
+    }
   ]
 }

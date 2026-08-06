@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { geoCentroid, geoMercator, geoPath } from "d3-geo";
 import { ArrowLeft } from "lucide-react";
 import { formatInt } from "@/app/components/charts/shared";
-import { COUNTRIES, ISO3_TO_COUNTRY } from "@/lib/constants";
+import { ISO3_TO_COUNTRY } from "@/lib/constants";
+import { useCountrySelection } from "@/lib/use-country-selection";
 import {
   REGION_LABEL_LIMIT,
   colorForRegionalJobs,
@@ -55,38 +55,19 @@ export function AfricaChoroplethMap({
   const [regionsLoading, setRegionsLoading] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<RegionalMetric | null>(null);
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const selectedCountry = searchParams.get("country") ?? "All Countries";
+  // Shared with the workforce-readiness panel — see lib/use-country-selection.
+  const { selected, select } = useCountrySelection();
+  const selectedCountry = selected ?? "All Countries";
 
-  const filterableCountries = useMemo(() => new Set<string>(COUNTRIES), []);
-  const regionsMeta =
-    selectedCountry !== "All Countries" ? getCountryRegionsMeta(selectedCountry) : null;
-  const drillDown = selectedCountry !== "All Countries";
+  const regionsMeta = selected ? getCountryRegionsMeta(selected) : null;
+  const drillDown = selected !== null;
   const regions: RegionalMetric[] = regionalJobs?.regions ?? [];
   const showRegionLabels = regions.length <= REGION_LABEL_LIMIT;
-
-  function setCountryParam(country: string | null) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (!country || country === "All Countries") {
-      params.delete("country");
-    } else {
-      params.set("country", country);
-    }
-    const qs = params.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
-  }
-
-  function selectCountry(country: string) {
-    if (!filterableCountries.has(country)) return;
-    setCountryParam(country);
-  }
 
   function goBackToAfrica() {
     setHoveredRegion(null);
     setRegionGeo([]);
-    setCountryParam(null);
+    select(null); // resets this panel and the readiness panel together
   }
 
   useEffect(() => {
@@ -359,7 +340,7 @@ export function AfricaChoroplethMap({
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-500">
           <span>Fewer jobs</span>
-          <div className="h-2 w-28 rounded-full bg-gradient-to-r from-slate-100 via-amber-200 to-orange-600" />
+          <div className="h-2 w-28 rounded-full bg-linear-to-r from-slate-100 via-amber-200 to-orange-600" />
           <span>More jobs</span>
         </div>
       </div>
@@ -393,7 +374,7 @@ export function AfricaChoroplethMap({
                 className="cursor-pointer transition-all duration-150"
                 onMouseEnter={() => setHovered(countryName)}
                 onMouseLeave={() => setHovered(null)}
-                onClick={() => selectCountry(countryName)}
+                onClick={() => select(countryName)}
               />
             );
           })}
