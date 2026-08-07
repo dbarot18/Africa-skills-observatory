@@ -576,10 +576,10 @@ export type EmployerInsights = {
   singlePostingEmployers: number;
   mergedNameCount: number;
   salaryDisclosure: { withSalary: number; total: number; pct: number };
+  /** EVERY named employer, ranked by postings. The page shows a slice and can expand. */
   rows: EmployerRow[];
 };
 
-const TOP_EMPLOYERS = 15;
 
 export async function getEmployerInsights(
   where: Record<string, unknown>,
@@ -618,17 +618,16 @@ export async function getEmployerInsights(
 
   const namedPostings = totalJobs - unknownPostings;
   const ranked = [...merged.values()].sort((a, b) => b.postings - a.postings);
-  const top = ranked.slice(0, TOP_EMPLOYERS);
 
-  // Skills for the top employers only — the full join across 2,000+ employers
-  // would be far more data than the page shows.
-  const topRawNames = top.flatMap((e) => [...e.variants.keys()]);
-  const skillLinks = topRawNames.length
-    ? await prisma.jobSkill.findMany({
-        where: { job: { ...where, company: { in: topRawNames } } },
-        select: { job: { select: { company: true } }, skill: { select: { name: true } } },
-      })
-    : [];
+  // Skills for EVERY employer, not just the leaders. The page can expand to the
+  // full list, and computing skills for only the top slice would leave the rest
+  // rendering "no skills extracted" — which reads as a finding about those
+  // employers when it would really mean "not calculated". One pass over the
+  // links avoids that: the join is bounded by JobSkill rows, not employer count.
+  const skillLinks = await prisma.jobSkill.findMany({
+    where: { job: where },
+    select: { job: { select: { company: true } }, skill: { select: { name: true } } },
+  });
 
   const skillsByEmployer = new Map<string, Map<string, number>>();
   for (const link of skillLinks) {
@@ -639,12 +638,12 @@ export async function getEmployerInsights(
     skillsByEmployer.set(key, counts);
   }
 
-  const rows: EmployerRow[] = top.map((entry) => {
+  const rows: EmployerRow[] = ranked.map((entry) => {
     const variants = [...entry.variants.entries()].map(([name, postings]) => ({ name, postings }));
     const key = employerKey(variants[0].name);
     const skills = [...(skillsByEmployer.get(key) ?? new Map<string, number>()).entries()]
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 4)
+      .slice(0, 3)
       .map(([name]) => name);
     return {
       employer: bestDisplayName(variants),

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -9,9 +10,13 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { Search } from "lucide-react";
 import type { DashboardData } from "@/lib/dashboard-data";
 import { InfoTip } from "@/app/components/info-tip";
 import { formatInt } from "@/app/components/charts/shared";
+
+/** Rows shown before "Show All" — matches the Top-10 default on Overview's skills. */
+const DEFAULT_ROWS = 15;
 
 /**
  * Employer demand. Everything here comes from Job.company and the skill links
@@ -25,6 +30,32 @@ export function EmployersContent({ data }: { data: DashboardData }) {
   const e = data.employerInsights;
   const country = data.meta.country;
   const hasRows = e.rows.length > 0;
+
+  const [showAll, setShowAll] = useState(false);
+  const [query, setQuery] = useState("");
+
+  // Rank is the employer's position in the FULL ranking, carried onto each row.
+  // Using the array index would renumber from 1 whenever the list is filtered,
+  // so searching a small employer would show it as rank 1.
+  const rankedRows = useMemo(
+    () => e.rows.map((row, i) => ({ ...row, rank: i + 1 })),
+    [e.rows],
+  );
+
+  // Search matches on the same normalised key used to merge names, so "standard
+  // bank" finds "Standard Bank Group" whichever way the user types it.
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!q) return rankedRows;
+    return rankedRows.filter((r) =>
+      r.employer.toLowerCase().replace(/[^a-z0-9]/g, "").includes(q),
+    );
+  }, [rankedRows, query]);
+
+  // A search should look through every employer, not just the visible slice —
+  // otherwise searching a small company silently returns nothing.
+  const searching = query.trim().length > 0;
+  const visible = searching || showAll ? filtered : filtered.slice(0, DEFAULT_ROWS);
 
   // Top 10 keeps the bars readable; the table below carries the full 15.
   const chartData = e.rows.slice(0, 10).map((r) => ({
@@ -201,10 +232,66 @@ export function EmployersContent({ data }: { data: DashboardData }) {
           extracted from that employer&rsquo;s own postings.
         </p>
 
-        {hasRows && (
-          <div className="mt-4 overflow-x-auto">
+        {/* Search + expand. Every employer is present in the data; these only
+            decide how many are on screen. */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-56 flex-1 sm:max-w-xs">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={`Search ${formatInt(e.namedEmployers)} employers…`}
+              aria-label="Search employers by name"
+              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400"
+            />
+          </div>
+
+          {!searching && (
+            <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+              <button
+                type="button"
+                onClick={() => setShowAll(false)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${!showAll ? "bg-white text-blue-600 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+              >
+                Top {DEFAULT_ROWS}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${showAll ? "bg-white text-blue-600 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+              >
+                Show All
+              </button>
+            </div>
+          )}
+        </div>
+
+        <p className="mt-2 text-xs text-slate-500">
+          {searching ? (
+            <>
+              {formatInt(filtered.length)}{" "}
+              {filtered.length === 1 ? "employer matches" : "employers match"} &ldquo;{query.trim()}
+              &rdquo; &mdash; searched across all {formatInt(e.namedEmployers)}.
+            </>
+          ) : (
+            <>
+              Showing {formatInt(visible.length)} of {formatInt(e.namedEmployers)} employers.
+            </>
+          )}
+        </p>
+
+        {hasRows && visible.length === 0 && (
+          <p className="mt-4 text-sm text-slate-500">
+            No employer name matches &ldquo;{query.trim()}&rdquo;. Names come from the posting feeds
+            as written, so an employer may appear under a trading name or abbreviation.
+          </p>
+        )}
+
+        {hasRows && visible.length > 0 && (
+          <div className="mt-3 max-h-144 overflow-auto">
             <table className="w-full text-sm">
-              <thead>
+              <thead className="sticky top-0 bg-white">
                 <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
                   <th className="pb-2 pr-3 font-medium">#</th>
                   <th className="pb-2 pr-3 font-medium">Employer</th>
@@ -225,9 +312,9 @@ export function EmployersContent({ data }: { data: DashboardData }) {
                 </tr>
               </thead>
               <tbody>
-                {e.rows.map((row, i) => (
+                {visible.map((row) => (
                   <tr key={row.employer} className="border-b border-slate-100 last:border-0">
-                    <td className="py-2 pr-3 text-slate-400">{i + 1}</td>
+                    <td className="py-2 pr-3 tabular-nums text-slate-400">{row.rank}</td>
                     <td className="py-2 pr-3 font-medium text-slate-900">
                       {row.employer}
                       {row.variantsMerged > 1 && (
