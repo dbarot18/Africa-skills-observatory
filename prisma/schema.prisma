@@ -35,6 +35,11 @@ model Job {
   // 538 buffers) and fell to an index scan (0.036 ms, 3 buffers), 44x faster,
   // and no longer degrades as the table grows.
   @@index([title, company, country])
+  // Supports the same-URL duplicate check in upsertIngestedJob, which also runs
+  // once per ingested posting. Not @unique: 174 duplicate rows already exist and
+  // a unique constraint would fail to create until they are cleaned up — and
+  // would then make ingest throw rather than skip.
+  @@index([url])
 }
 
 model Skill {

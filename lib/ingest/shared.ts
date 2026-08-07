@@ -70,6 +70,20 @@ function dedupKey(title: string, company: string, country: string) {
 }
 
 export async function upsertIngestedJob(job: IngestJobInput) {
+  // Same posting URL under a different externalId is the same posting. Freehire
+  // re-lists a role with a lightly reworded title ("Senior Software Engineer
+  // (Backend): Cards" -> "Senior Software Engineer Backend Cards"), which
+  // changes its slug and therefore the externalId, so the title+company+country
+  // check below cannot see it. The URL is the stable identity. This caught 113
+  // groups / 174 rows on the deployed database.
+  if (job.url) {
+    const sameUrl = await prisma.job.findFirst({
+      where: { url: job.url, NOT: { externalId: job.externalId } },
+      select: { id: true },
+    });
+    if (sameUrl) return { isNew: false };
+  }
+
   // Cross-source duplicate check: if a known-company job with the same
   // title+company+country already exists under a different externalId, skip it.
   if (job.company !== "Unknown") {
