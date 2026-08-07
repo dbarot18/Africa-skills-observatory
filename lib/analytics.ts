@@ -526,3 +526,162 @@ export async function getWeeklySalaryTrend(where: Record<string, unknown>, weeks
   }
   return points;
 }
+
+/**
+ * Employer demand, derived entirely from Job.company.
+ *
+ * Two things this deliberately does NOT do:
+ *
+ * 1. No pay-by-employer. Only ~1.7% of postings disclose a salary at all, and
+ *    the largest employers disclose none — ranking them by pay would be built
+ *    on a handful of rows. Coverage is reported instead so the absence is
+ *    visible rather than implied.
+ * 2. No industry, size, or rating. The database stores a company NAME and
+ *    nothing else; there is no employer reference data behind it.
+ *
+ * Names are merged on a normalised key because one source (Freehire) emits
+ * lowercase slugs: "standardbankgroup" and "Standard Bank Group" are the same
+ * employer and were splitting 162 postings across two rows. This is the same
+ * class of defect as invariant 9 in the skill taxonomy.
+ */
+export type EmployerRow = {
+  employer: string;
+  postings: number;
+  demandPct: number;
+  countries: number;
+  topSkills: string[];
+  /** How many raw spellings merged into this row; >1 means normalisation fired. */
+  variantsMerged: number;
+};
+
+export type EmployerInsights = {
+  namedEmployers: number;
+  namedPostings: number;
+  unknownPostings: number;
+  unknownPct: number;
+  /** Share of NAMED postings from the ten largest employers — demand concentration. */
+  top10SharePct: number;
+  singlePostingEmployers: number;
+  mergedNameCount: number;
+  salaryDisclosure: { withSalary: number; total: number; pct: number };
+  rows: EmployerRow[];
+};
+
+/** Collapses spelling variants: case, spacing, punctuation. */
+function employerKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Prefers the most human-readable spelling of a merged employer: one with
+ * internal capitals or spaces ("Standard Bank Group") over a slug
+ * ("standardbankgroup"), then the most frequent.
+ */
+function bestDisplayName(variants: { name: string; postings: number }[]): string {
+  return [...variants].sort((a, b) => {
+    const score = (s: string) => (/[A-Z]/.test(s) ? 2 : 0) + (/[\s.]/.test(s) ? 1 : 0);
+    const diff = score(b.name) - score(a.name);
+    return diff !== 0 ? diff : b.postings - a.postings;
+  })[0].name;
+}
+
+const UNKNOWN_EMPLOYER = "Unknown";
+const TOP_EMPLOYERS = 15;
+
+export async function getEmployerInsights(
+  where: Record<string, unknown>,
+  totalJobs: number,
+): Promise<EmployerInsights> {
+  // One pass gives both posting counts and country reach per raw name.
+  const [byCompanyCountry, withSalary] = await Promise.all([
+    prisma.job.groupBy({
+      by: ["company", "country"],
+      where,
+      _count: { _all: true },
+    }),
+    prisma.job.count({ where: { ...where, salaryMinUsd: { not: null } } }),
+  ]);
+
+  const merged = new Map<
+    string,
+    { variants: Map<string, number>; countries: Set<string>; postings: number }
+  >();
+  let unknownPostings = 0;
+
+  for (const row of byCompanyCountry) {
+    const name = row.company?.trim() ?? "";
+    const n = row._count._all;
+    if (!name || name === UNKNOWN_EMPLOYER) {
+      unknownPostings += n;
+      continue;
+    }
+    const key = employerKey(name);
+    if (!key) {
+      unknownPostings += n;
+      continue;
+    }
+    const entry = merged.get(key) ?? { variants: new Map(), countries: new Set(), postings: 0 };
+    entry.variants.set(name, (entry.variants.get(name) ?? 0) + n);
+    entry.countries.add(row.country);
+    entry.postings += n;
+    merged.set(key, entry);
+  }
+
+  const namedPostings = totalJobs - unknownPostings;
+  const ranked = [...merged.values()].sort((a, b) => b.postings - a.postings);
+  const top = ranked.slice(0, TOP_EMPLOYERS);
+
+  // Skills for the top employers only — the full join across 2,000+ employers
+  // would be far more data than the page shows.
+  const topRawNames = top.flatMap((e) => [...e.variants.keys()]);
+  const skillLinks = topRawNames.length
+    ? await prisma.jobSkill.findMany({
+        where: { job: { ...where, company: { in: topRawNames } } },
+        select: { job: { select: { company: true } }, skill: { select: { name: true } } },
+      })
+    : [];
+
+  const skillsByEmployer = new Map<string, Map<string, number>>();
+  for (const link of skillLinks) {
+    const key = employerKey(link.job.company ?? "");
+    if (!key) continue;
+    const counts = skillsByEmployer.get(key) ?? new Map<string, number>();
+    counts.set(link.skill.name, (counts.get(link.skill.name) ?? 0) + 1);
+    skillsByEmployer.set(key, counts);
+  }
+
+  const rows: EmployerRow[] = top.map((entry) => {
+    const variants = [...entry.variants.entries()].map(([name, postings]) => ({ name, postings }));
+    const key = employerKey(variants[0].name);
+    const skills = [...(skillsByEmployer.get(key) ?? new Map<string, number>()).entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([name]) => name);
+    return {
+      employer: bestDisplayName(variants),
+      postings: entry.postings,
+      demandPct: namedPostings ? Number(((entry.postings / namedPostings) * 100).toFixed(1)) : 0,
+      countries: entry.countries.size,
+      topSkills: skills,
+      variantsMerged: variants.length,
+    };
+  });
+
+  const top10 = ranked.slice(0, 10).reduce((sum, e) => sum + e.postings, 0);
+
+  return {
+    namedEmployers: merged.size,
+    namedPostings,
+    unknownPostings,
+    unknownPct: totalJobs ? Number(((unknownPostings / totalJobs) * 100).toFixed(1)) : 0,
+    top10SharePct: namedPostings ? Number(((top10 / namedPostings) * 100).toFixed(1)) : 0,
+    singlePostingEmployers: ranked.filter((e) => e.postings === 1).length,
+    mergedNameCount: ranked.filter((e) => e.variants.size > 1).length,
+    salaryDisclosure: {
+      withSalary,
+      total: totalJobs,
+      pct: totalJobs ? Number(((withSalary / totalJobs) * 100).toFixed(1)) : 0,
+    },
+    rows,
+  };
+}

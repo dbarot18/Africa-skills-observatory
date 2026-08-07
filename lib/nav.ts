@@ -2,6 +2,7 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Building2,
   Download,
   DollarSign,
   LayoutDashboard,
@@ -10,6 +11,7 @@ import {
 export const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/salary", label: "Salary Insights", icon: DollarSign },
+  { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
   { href: "/sources", label: "Data Sources", icon: BookOpen },
   { href: "/reports", label: "Reports", icon: Download },
@@ -28,6 +30,10 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/salary": {
     title: "Salary Insights",
     subtitle: "Compensation from postings that disclose salary (coverage varies)",
+  },
+  "/employers": {
+    title: "Employer Insights",
+    subtitle: "Who is hiring, derived from posting volume — not headcount or pay",
   },
   "/gaps": {
     title: "Skill Gap",

@@ -5,6 +5,7 @@ import {
   generateInsights,
   getDemandMix,
   getEmergingTechnologies,
+  getEmployerInsights,
   getSyllabusGap,
   getWeeklyCompanyTrend,
   getWeeklyJobTrend,
@@ -164,7 +165,7 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
     country === "All Countries" ? Promise.resolve(null) : getRegionalJobBreakdown(country),
   ]);
 
-  const [emergingTechnologies, demandMix, syllabusGap] = await Promise.all([
+  const [emergingTechnologies, demandMix, syllabusGap, employerInsights] = await Promise.all([
     getEmergingTechnologies(where),
     getDemandMix(where, totalJobs),
     // Curriculum supply exists only for the countries in COUNTRY_CURRICULA (see
@@ -172,6 +173,7 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
     // gone stale twice. Every other country, and "All Countries", resolves to
     // null and the UI renders a coverage note, never a substitute number.
     hasSyllabus(country) ? getSyllabusGap(country, where) : Promise.resolve(null),
+    getEmployerInsights(where, totalJobs),
   ]);
 
   // Education attainment comes from the build-time cache
@@ -253,6 +255,7 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
     workforceContext: workforceIndicators,
     attainment,
     emergingTechnologies,
+    employerInsights,
     youthEmployment: getYouthEmploymentSnapshot(country, topSkillsWithName),
     demographics,
     insights,
