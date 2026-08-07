@@ -1,4 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import {
+  bestDisplayName,
+  countDistinctEmployers,
+  employerKey,
+  isNamedEmployer,
+} from "@/lib/employer-name";
 import { categorizeSkill, TECH_KEYWORDS } from "@/lib/skill-categories";
 import {
   COUNTRY_CURRICULA,
@@ -492,7 +498,13 @@ export async function getWeeklyCompanyTrend(where: Record<string, unknown>, week
       distinct: ["company"],
       select: { company: true },
     });
-    points.push({ weekStart: start.toISOString(), weekEnd: end.toISOString(), value: companies.length });
+    // Merged, not companies.length — a raw DISTINCT counts "Standard Bank Group"
+    // and "standardbankgroup" as two employers.
+    points.push({
+      weekStart: start.toISOString(),
+      weekEnd: end.toISOString(),
+      value: countDistinctEmployers(companies.map((c) => c.company)),
+    });
   }
   return points;
 }
@@ -567,25 +579,6 @@ export type EmployerInsights = {
   rows: EmployerRow[];
 };
 
-/** Collapses spelling variants: case, spacing, punctuation. */
-function employerKey(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
-/**
- * Prefers the most human-readable spelling of a merged employer: one with
- * internal capitals or spaces ("Standard Bank Group") over a slug
- * ("standardbankgroup"), then the most frequent.
- */
-function bestDisplayName(variants: { name: string; postings: number }[]): string {
-  return [...variants].sort((a, b) => {
-    const score = (s: string) => (/[A-Z]/.test(s) ? 2 : 0) + (/[\s.]/.test(s) ? 1 : 0);
-    const diff = score(b.name) - score(a.name);
-    return diff !== 0 ? diff : b.postings - a.postings;
-  })[0].name;
-}
-
-const UNKNOWN_EMPLOYER = "Unknown";
 const TOP_EMPLOYERS = 15;
 
 export async function getEmployerInsights(
@@ -611,15 +604,11 @@ export async function getEmployerInsights(
   for (const row of byCompanyCountry) {
     const name = row.company?.trim() ?? "";
     const n = row._count._all;
-    if (!name || name === UNKNOWN_EMPLOYER) {
+    if (!isNamedEmployer(name)) {
       unknownPostings += n;
       continue;
     }
     const key = employerKey(name);
-    if (!key) {
-      unknownPostings += n;
-      continue;
-    }
     const entry = merged.get(key) ?? { variants: new Map(), countries: new Set(), postings: 0 };
     entry.variants.set(name, (entry.variants.get(name) ?? 0) + n);
     entry.countries.add(row.country);

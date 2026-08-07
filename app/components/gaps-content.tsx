@@ -15,6 +15,7 @@ import {
 import type { DashboardData } from "@/lib/dashboard-data";
 import type { SkillGapRow } from "@/lib/analytics";
 import { GAP_COLORS } from "@/app/components/charts/shared";
+import { InfoTip } from "@/app/components/info-tip";
 import {
   curriculumCoverageList,
   curriculumSupplyUnits,
@@ -263,14 +264,20 @@ function CurriculumGapTable({ rows, supplyUnit }: { rows: SkillGapRow[]; supplyU
           ))}
         </tbody>
       </table>
-      <p className="mt-3 text-xs text-slate-500">
-        Demand % is a skill&rsquo;s share of all skill mentions in job postings; Supply % is its
-        share of this country&rsquo;s total curriculum weight, measured in {supplyUnit}. Both sum to
-        100%, so Gap Score = Demand &minus; Supply compares like with like &mdash; it measures
-        relative emphasis mismatch, not absolute shortage. Positive means under-taught relative to
-        demand; negative means taught more heavily than demand. Every curriculum source uses its
-        own unit ({formatList(curriculumSupplyUnits())}), so supply shares and raw weights are not
-        comparable across countries and must not be ranked against each other.
+      <p className="mt-3 flex items-center gap-1 text-xs text-slate-500">
+        Gap Score = Demand &minus; Supply, in {supplyUnit}
+        <InfoTip label="How the gap score is calculated">
+          Demand % is a skill&rsquo;s share of all skill mentions in job postings; Supply % is its
+          share of this country&rsquo;s total curriculum weight, measured in {supplyUnit}. Both sum
+          to 100%, so subtracting them compares like with like &mdash; it measures relative
+          emphasis mismatch, not absolute shortage. Positive means under-taught relative to demand;
+          negative means taught more heavily than demand.
+          <span className="mt-2 block">
+            Every curriculum source uses its own unit ({formatList(curriculumSupplyUnits())}), so
+            supply shares and raw weights are not comparable across countries and must not be
+            ranked against each other.
+          </span>
+        </InfoTip>
       </p>
     </div>
   );
@@ -334,53 +341,72 @@ export function GapsContent({ data }: { data: DashboardData }) {
             </div>
           </div>
 
-          {/* What the source does and does not cover — travels with its numbers. */}
-          <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs leading-relaxed text-amber-900">
-            <p>
-              <span className="font-semibold">Coverage:</span> {sg.coverageNote}
-            </p>
+          {/* What the source does and does not cover — travels with its numbers,
+              but as headings plus hover detail. Printed in full this ran to six
+              paragraphs above the figures it qualifies, and got skipped. */}
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs text-amber-900">
+            <span className="font-semibold">How to read this</span>
+
+            <span className="flex items-center gap-1">
+              What the source covers
+              <InfoTip label="What this curriculum source covers">{sg.coverageNote}</InfoTip>
+            </span>
+
             {sg.weighting === "presence-only" && (
-              <p className="mt-2">
-                <span className="font-semibold">No published weights:</span> this source names the
-                skills it teaches but gives no hours, credits or exam items, so there is no
-                emphasis to compare against demand. The coverage rate below is real; supply share,
-                per-skill gap score and the gap index are not computable and show as &ldquo;&mdash;&rdquo;.
-                They are not zero, and nothing has been split evenly to fill them in.
-              </p>
+              <span className="flex items-center gap-1">
+                No published weights
+                <InfoTip label="Why supply share is unavailable">
+                  This source names the skills it teaches but gives no hours, credits or exam
+                  items, so there is no emphasis to compare against demand. The coverage rate is
+                  real; supply share, per-skill gap score and the gap index are not computable and
+                  show as &ldquo;&mdash;&rdquo;. They are not zero, and nothing has been split
+                  evenly to fill them in.
+                </InfoTip>
+              </span>
             )}
-            <p className="mt-2">
-              <span className="font-semibold">Comparison scope:</span> supply comes from{" "}
-              {programCount(sg)}, but demand is every skill mention across all {sg.country} job
-              postings in the database, in every sector. Where a source covers one field and the
-              postings span many, the coverage rate reads low because of that scope difference as
-              much as any curriculum shortfall. Read the per-skill rows, not the headline rate
-              alone.
-            </p>
+
+            <span className="flex items-center gap-1">
+              Comparison scope
+              <InfoTip label="About the comparison scope">
+                Supply comes from {programCount(sg)}, but demand is every skill mention across all{" "}
+                {sg.country} job postings in the database, in every sector. Where a source covers
+                one field and the postings span many, the coverage rate reads low because of that
+                scope difference as much as any curriculum shortfall. Read the per-skill rows, not
+                the headline rate alone.
+              </InfoTip>
+            </span>
+
             {sg.totalMentions < SMALL_SAMPLE_MENTIONS && (
-              <p className="mt-2">
-                <span className="font-semibold">Small demand sample:</span> the gap below rests on{" "}
-                {sg.totalMentions.toLocaleString()} skill mentions from{" "}
-                {data.meta.totalJobs.toLocaleString()} {sg.country} postings. At this size a single
-                posting can move a skill&rsquo;s demand share by a percentage point or more, so
-                treat individual rows as indicative and prefer the direction of the gap to its exact
-                magnitude. The figures are shown as measured; nothing is smoothed or imputed.
-              </p>
+              <span className="flex items-center gap-1 font-medium">
+                Small demand sample
+                <InfoTip label="About the small sample">
+                  The gap rests on {sg.totalMentions.toLocaleString()} skill mentions from{" "}
+                  {data.meta.totalJobs.toLocaleString()} {sg.country} postings. At this size a
+                  single posting can move a skill&rsquo;s demand share by a percentage point or
+                  more, so treat individual rows as indicative and prefer the direction of the gap
+                  to its exact magnitude. The figures are shown as measured; nothing is smoothed or
+                  imputed.
+                </InfoTip>
+              </span>
             )}
+
             {sg.unmappedWeight > 0 && sg.unmappedNote && (
-              <p className="mt-2">
-                <span className="font-semibold">
-                  Unmatched curriculum weight ({sg.unmappedSupplyPct}%):
-                </span>{" "}
-                {sg.unmappedNote}
-              </p>
+              <span className="flex items-center gap-1">
+                Unmatched weight ({sg.unmappedSupplyPct}%)
+                <InfoTip label="About unmatched curriculum weight">{sg.unmappedNote}</InfoTip>
+              </span>
             )}
+
             {sg.statedButUnweighted && (
-              <p className="mt-2">
-                <span className="font-semibold">
-                  Declared but unassessed ({sg.statedButUnweighted.skills.join(", ")}):
-                </span>{" "}
-                {sg.statedButUnweighted.note}
-              </p>
+              <span className="flex items-center gap-1">
+                Declared but unassessed
+                <InfoTip label="About declared but unassessed skills">
+                  <span className="block font-medium text-slate-700">
+                    {sg.statedButUnweighted.skills.join(", ")}
+                  </span>
+                  {sg.statedButUnweighted.note}
+                </InfoTip>
+              </span>
             )}
           </div>
 

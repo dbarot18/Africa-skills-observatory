@@ -14,6 +14,7 @@ import {
   growthPct,
 } from "@/lib/analytics";
 import { hasSyllabus } from "@/lib/syllabus-data";
+import { countDistinctEmployers } from "@/lib/employer-name";
 import {
   getCountryAttainment,
   getNationalAttainment,
@@ -134,7 +135,10 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
   ]);
 
   const jobGrowth = growthPct(recentJobs, olderJobs);
-  const companyGrowth = growthPct(recentCompanies.length, olderCompanies.length);
+  const companyGrowth = growthPct(
+    countDistinctEmployers(recentCompanies.map((c) => c.company)),
+    countDistinctEmployers(olderCompanies.map((c) => c.company)),
+  );
   const skillsGrowth = growthPct(recentSkillCount, olderSkillCount);
   const salaryGrowth = growthPct(
     Math.round(recentSalaryAvg._avg.salaryMinUsd ?? 0),
@@ -211,14 +215,16 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
   return {
     kpis: {
       totalJobs,
-      uniqueCompanies: companies.length,
+      // Merged and placeholder-free, so this agrees with Employer Insights.
+      // companies.length is a raw SQL DISTINCT and counts spelling variants twice.
+      uniqueCompanies: countDistinctEmployers(companies.map((c) => c.company)),
       inDemandSkills: await prisma.skill.count({
         where: { jobs: { some: { job: where } } },
       }),
       avgSalaryUsd,
       salaryCoveragePct: asPercent(jobsWithSalary, totalJobs),
       jobsLast30Days: recentJobs,
-      companiesLast30Days: recentCompanies.length,
+      companiesLast30Days: countDistinctEmployers(recentCompanies.map((c) => c.company)),
       skillsLast30Days: recentSkillCount,
       growthPct: jobGrowth,
       companyGrowthPct: companyGrowth,
