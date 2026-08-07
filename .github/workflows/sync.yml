@@ -41,17 +41,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # v5 for both: v4 targets Node 20, which GitHub has deprecated and now
+      # force-runs on Node 24 with a warning on every run.
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      # `npm install`, not `npm ci`. package-lock.json is generated on Windows,
+      # where npm prunes the wasm32-wasi optional dependencies (Tailwind oxide,
+      # napi-rs, sharp) and so never records their transitive @emnapi/core and
+      # @emnapi/runtime. On this Linux runner npm needs them, finds them absent
+      # from the lock, and `npm ci` aborts with EUSAGE before a single line of
+      # sync code runs. `npm install` resolves for the platform it is actually
+      # on. Switch back to `npm ci` once the lock is regenerated on Linux.
+      #
+      # Dev dependencies are required: `npm run sync` runs through tsx.
+      - run: npm install --no-audit --no-fund
 
-      # postinstall already runs `prisma generate`, but npm ci can skip scripts
-      # in some runner configurations and the client is needed below.
+      # postinstall already runs `prisma generate`, but npm can skip scripts in
+      # some runner configurations and the client is needed below.
       - run: npx prisma generate
 
       - name: Sync all job sources
