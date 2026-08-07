@@ -154,20 +154,36 @@ export async function runSourceSync(
   source: string,
   fn: () => Promise<SyncResult>,
 ): Promise<SyncResult & { source: string }> {
+  // All 13 sources run concurrently and the caller prints nothing until every
+  // one has settled, so without these lines a sync looks frozen for its whole
+  // duration — in CI that is indistinguishable from a hang, and the run gets
+  // cancelled on suspicion. Log start and finish per source so the tail of the
+  // log always shows what is still outstanding.
+  const startedAt = Date.now();
+  console.log(`[sync] ${source}: started`);
+  const elapsed = () => `${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
+
   try {
     const result = await fn();
     const hasErrors = (result.errors?.length ?? 0) > 0;
+    const status =
+      hasErrors && result.inserted === 0 && result.updated === 0 ? "error" : "success";
     await recordSyncRun(
       source,
       result.inserted,
       result.updated,
-      hasErrors && result.inserted === 0 && result.updated === 0 ? "error" : "success",
+      status,
       result.errors?.join("; "),
+    );
+    console.log(
+      `[sync] ${source}: ${status} in ${elapsed()} — ${result.inserted} new, ${result.updated} updated` +
+        (hasErrors ? ` (${result.errors?.join("; ")})` : ""),
     );
     return { ...result, source };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     await recordSyncRun(source, 0, 0, "error", message);
+    console.log(`[sync] ${source}: failed in ${elapsed()} — ${message}`);
     return { inserted: 0, updated: 0, source, errors: [message] };
   }
 }

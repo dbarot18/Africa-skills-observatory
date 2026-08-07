@@ -101,6 +101,12 @@ export async function syncFreehireJobs(): Promise<SyncResult> {
     }
 
     const total = payload.meta?.total ?? 0;
+    // Freehire supplies ~98% of the corpus and walks up to 101 pages, each
+    // costing ~5 sequential round trips per job. It is by far the longest step,
+    // so it reports per page — otherwise the whole sync sits silent behind it.
+    console.log(
+      `[sync] Freehire: offset ${offset}${total ? `/${total}` : ""} — ${inserted} new, ${updated} updated`,
+    );
     if (total && offset + pageSize >= total) break;
   }
 
