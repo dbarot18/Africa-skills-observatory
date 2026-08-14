@@ -29,6 +29,14 @@ export type DataSourceEntry = {
    * that drifts. Never a country without an ingested curriculum.
    */
   curriculumCountry?: string;
+  /**
+   * Render the LIVE model, wire format and host for this source instead of
+   * describing them in prose. Same reasoning as `curriculumCountry`: a hardcoded
+   * vendor name in the summary is a claim that goes stale the moment someone
+   * points AI_BASE_URL somewhere else, and provenance copy that drifts is the
+   * failure this page exists to prevent.
+   */
+  modelProvenance?: boolean;
 };
 
 export const DATA_SOURCES: DataSourceEntry[] = [
@@ -52,6 +60,25 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     verifyUrl: "/jobs",
     verifyLabel: "Open Jobs Overview",
     refresh: "npm run sync  (or Sync Data in the header)",
+  },
+  {
+    id: "ai-parser",
+    title: "AI Job Parser",
+    kind: "jobs",
+    feeds: "demand",
+    summary:
+      "Job postings read from public job sites by an agent that is given generic primitives — fetch, read JSON-LD, parse HTML, parse JSON — and no per-site scrapers, so it works out each page itself. It runs only where the official APIs return nothing, plus any URL added by hand on the AI Job Parser page. Nothing the model says is taken on trust: country, salary and skills are all re-derived with the same helpers every other source uses, a field the page does not publish is stored null rather than estimated, and rows are stored with source 'AI Parser' or 'AI Parser (<source>)', never under the name of the API they stand in for. The model actually in use is shown below.",
+    modelProvenance: true,
+    powers: [
+      "Postings from sources whose API key is not configured",
+      "Postings from boards whose markup the fixed scrapers cannot read",
+      "Ad-hoc ingestion from a pasted job-site URL",
+    ],
+    verifyUrl: "/parser",
+    verifyLabel: "Open AI Job Parser",
+    refresh: "Runs inside npm run sync; parse on demand from /parser",
+    caveat:
+      "Model-read, not API-supplied. The model locates postings on a page and reports each field's text; it is not trusted with the values. Country is re-derived with the same city/country taxonomy every other source uses, salary with the same labelled-amount parser, and skills are matched against the ESCO taxonomy — so the model cannot introduce a skill or country that does not already exist. A field the page does not publish is stored as null, never estimated, and a value the model hedged ('Lagos (inferred from context)') is discarded rather than stored. Posting dates are parsed from the site's own text; where a date cannot be read the record is skipped whenever a recency window is in force, so 'today's jobs' is a real filter and not a label. Where a source's own site blocks automated reads, the fallback is a different board covering the same market — which is why these rows are never labelled as the original source.",
   },
   {
     id: "world-bank",
