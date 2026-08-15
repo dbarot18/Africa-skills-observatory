@@ -24,8 +24,8 @@ Defined in `lib/syllabus-data.ts`. Each source declares its own `supplyUnit` and
 
 | Country | Source | Programmes | Unit | Total weight |
 |---|---|---|---|---|
-| Nigeria | NUC CCMAS 2022 | 7 B.Sc. computing programmes | programme slots | 67 |
-| Ethiopia | MoE National Exit Exam Test Blueprint, BSc CS, 2015 E.C. (2023) — `public/data/blueprint.pdf` | 1 (BSc Computer Science) | exit-exam items | 100 (12 unmapped) |
+| Nigeria | NUC CCMAS, Computing + Administration & Management volumes — `public/data/nigeria-ccmas-administration-management.pdf` | 29 B.Sc. programmes (7 computing · 22 business/management) | programme slots | 167 |
+| Ethiopia | MoE national exit examination, 2 programmes: Test Blueprint, BSc CS, 2015 E.C. (2023) — `public/data/blueprint.pdf`; Identified Competency Focus Areas, BA Accounting & Finance, July 2022 — `public/data/ethiopia-moe-exit-competencies-accounting-finance.docx` | 2 (BSc Computer Science · BA Accounting and Finance) | exit-exam weight points, 100 per programme exam | 200 (12 unmapped) |
 | Rwanda | Rwanda TVET Board (RTB) RQF Level 5 curricula, ICT & Multimedia — `public/data/Rwanda.pdf` | 2 (Software Development FHO · Networking & Internet Technologies BDC) | curriculum learning hours | 1,684 (461 unmapped) |
 | Kenya | TVET CDACC occupational standards & curricula, ICT/CS KNQF Level 6 | 1 | **none published** | — (presence-only) |
 | Ghana | NaCCA **Senior High School** curriculum, all subjects | 8 subject groups | **none published** | — (presence-only) |
@@ -42,9 +42,34 @@ Note the app's canonical label is **"Ivory Coast"**, not "Côte d'Ivoire" — th
 is what `Job.country` carries, and keying the curriculum on the French name
 would silently match nothing.
 
-Ethiopia's weights are the Ministry's own per-course item counts from Table 6-1,
-not an estimate. The blueprint is an *examination* specification, not a full
-curriculum: content taught but not examined is out of scope.
+Nigeria and Ethiopia each carry **two disciplines, not one**. Both were extended
+for the same reason: Finance and Accounting are the largest demand signals in
+both countries' posting samples, and against a computing-only curriculum they
+scored as entirely untaught, which is false. Adding the business programmes took
+Nigeria's coverage from ~45% to 66.5% and Ethiopia's from ~6% to 23.2%. Nigeria's
+denominator moved from 7 programmes to 29, so every computing skill's supply
+*share* fell — the scope widened, the computing figures did not change. Do not
+"fix" that as if it were a regression.
+
+Ethiopia's two documents are different types — the CS one states per-course exam
+*item* counts (Table 6-1), the Accounting one states per-theme exam *percentages*
+— and they share one unit only because the CS exam is exactly 100 items, so one
+item is one percentage point **by construction**. Every CS weight kept its exact
+original number; nothing was rescaled or converted by proportion. If a third
+Ethiopian programme is added, it must publish exam weights to join; a document
+publishing only credit hours cannot (this is why BA Management was held back).
+Treating each programme's exam as an equal 100-point unit is an explicit choice —
+neither document publishes enrolment or any other basis for weighting one above
+the other. Both are *examination* specifications, not full curricula: content
+taught but not examined is out of scope.
+
+The Accounting & Finance document is primary MoE text but is **not hosted on a
+Ministry domain** — moe.gov.et exposes no retrievable copy and eaes.gov.et fails
+its TLS handshake, so the cited copy is re-hosted by Wachemo University, a public
+Ethiopian HEI. That is not the same defect as a secondary summary (rule 13) and
+must not be labelled as one, but the host does belong in the record. NUC CCMAS is
+CC-BY-SA 3.0 IGO: attribution to the National Universities Commission is a licence
+condition, not a courtesy.
 
 Rwanda is a **TVET Certificate at RQF Level 5** — a vocational qualification, not
 a university degree, so it is not the Rwandan analogue of Nigeria's B.Sc. minimum
@@ -105,6 +130,33 @@ Category shares (Technical / Digital / Soft / Business) are **demand mix**, not 
 gap. They live in `demandMix` with `topCategoryShare`; the old `skillGap.overall`
 name is what made them read as a gap. Label them as demand wherever shown.
 
+## Technology-only scope
+
+The gap is computed over TECHNOLOGY skills only — `lib/technology-skills.ts`
+classifies by the taxonomy's own tier1 group, and `getSyllabusGap` applies it to
+**both sides**. This is the one thing that must not drift: filtering supply
+alone strips Accounting from Ethiopia's curriculum while accounting jobs stay in
+demand, and the site then reports that Ethiopia does not teach accounting —
+contradicted by its own ministry exit exam, and exactly the error rule 15 warns
+about. Filter both or neither.
+
+Three skills are technology despite ESCO filing them under business functions,
+and are overridden: **Agile** and **Business intelligence** ("management and
+administration") and **Salesforce** ("customer relationship management"). Those
+three alone carry 2,339 mentions.
+
+Supply is renormalised over the technology subset. Leaving the excluded finance
+and accounting weight in the denominator would shrink every technology skill's
+supply share and manufacture a gap that is only an artefact of the filter. The
+curriculum data in `lib/syllabus-data.ts` still holds the non-technology entries
+— they are filtered at computation, not deleted, so provenance and `evidence`
+survive and the scope can be widened again. `/sources` shows the whole ingested
+document, so its total is deliberately larger than the gap denominator.
+
+Nigeria's and Ethiopia's business programmes are therefore still ingested and
+still needed: they are what makes the source's own totals honest. Do not delete
+them to "clean up" the technology view.
+
 ## Non-negotiable rules
 
 1. NEVER fabricate data. No supply data for a country means null + a coverage
@@ -124,9 +176,9 @@ Learned from ingesting the second country; violating any of these silently
 distorts the gap.
 
 6. Supply units are per-country and NOT comparable across countries. Nigeria's
-   "programme slots", Ethiopia's "exit-exam items" and Rwanda's "curriculum
-   learning hours" measure three different things, and the totals (67 / 100 /
-   1,684) are on unrelated scales. Always render `supplyUnit`; never rank
+   "programme slots", Ethiopia's "exit-exam weight points" and Rwanda's
+   "curriculum learning hours" measure three different things, and the totals
+   (167 / 200 / 1,684) are on unrelated scales. Always render `supplyUnit`; never rank
    countries by `supplyPct` or raw weight. Qualification level differs too:
    Nigeria and Ethiopia are degree-level, Rwanda is a TVET Level 5 certificate.
 7. Curriculum weight with no taxonomy counterpart stays in the denominator
@@ -163,8 +215,25 @@ distorts the gap.
     `sourceFile` path for a document that is not actually in the repo — an
     unreadable path is a false provenance claim, same class of error as an
     invented URL (rule 2).
-14. Coverage rate is scope-sensitive. A one-programme source compared against
+14. Coverage rate is scope-sensitive. A narrow-scope source compared against
     all-sector postings reads low for scope reasons as much as any curriculum
-    shortfall — Ethiopia's 6% coverage is mostly that its postings are dominated
-    by finance, accounting and NGO roles. Always show the scope caveat next to
-    the headline rate, and prefer the per-skill rows for conclusions.
+    shortfall — Ethiopia's coverage was 6% when its only source was a Computer
+    Science exam while its postings are dominated by finance, accounting and NGO
+    roles; adding the Accounting & Finance programme took it to 23%, and the
+    remaining shortfall is still largely scope. Always show the scope caveat next
+    to the headline rate, and prefer the per-skill rows for conclusions.
+
+15. A low coverage rate can be a **taxonomy** finding rather than a curriculum
+    one, and the two must not be conflated. `lib/esco-taxonomy.json` is ESCO's
+    ICT branch plus a small set of hand-added business skills; it has no `tier2`
+    for Economics, Insurance, Taxation, Entrepreneurship, generic Procurement,
+    Supply Chain, Human Resources, Statistics, Operations Management or Strategic
+    Management. Most of Nigeria's 22 business programmes are built on exactly
+    those subjects. Four verified national curricula were held back for this
+    reason alone (see DATASETS.md) — most starkly Ethiopia's BA Logistics and
+    Supply Chain Management, a fully weighted ministry exit-exam programme of
+    which the taxonomy can represent 7.5%, while Procurement/Supply Chain Officer
+    is one of the largest title clusters in the Ethiopian sample. Merging it as-is
+    would render as "Ethiopia does not teach supply chain", the opposite of the
+    truth. Extending the taxonomy would now do more for the gap measure than
+    ingesting another curriculum volume.

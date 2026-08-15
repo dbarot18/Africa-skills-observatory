@@ -6,6 +6,7 @@ import {
   Download,
   DollarSign,
   LayoutDashboard,
+  Layers,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
@@ -13,6 +14,7 @@ export const NAV_ITEMS = [
   { href: "/salary", label: "Salary Insights", icon: DollarSign },
   { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
+  { href: "/atlas", label: "Spatial Atlas", icon: Layers },
   { href: "/sources", label: "Data Sources", icon: BookOpen },
   { href: "/reports", label: "Reports", icon: Download },
   { href: "/alerts", label: "Alerts", icon: Bell },
@@ -34,6 +36,10 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/employers": {
     title: "Employer Insights",
     subtitle: "Who is hiring, derived from posting volume — not headcount or pay",
+  },
+  "/atlas": {
+    title: "Spatial Atlas",
+    subtitle: "GIS layers mapped against job-posting demand",
   },
   "/gaps": {
     title: "Skill Gap",

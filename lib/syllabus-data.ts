@@ -35,8 +35,13 @@ export type CountryCurriculum = {
   country: string;
   /** Human-readable citation for the source document. */
   source: string;
-  /** Path to the source document in this repo, if it is checked in. */
-  sourceFile?: string;
+  /**
+   * Paths to the source documents in this repo, for the ones that are checked
+   * in. A country may rest on more than one document. Every path listed here
+   * MUST resolve to a file that actually exists — a path to a missing document
+   * is a false provenance claim, the same class of error as an invented URL.
+   */
+  sourceFiles?: string[];
   /** What one unit of `weight` means. Never compare weights across countries. */
   supplyUnit: string;
   /**
@@ -92,11 +97,37 @@ export type CountryCurriculum = {
 };
 
 // ─── Nigeria ─────────────────────────────────────────────────────────────────
-// NUC CCMAS 2022 — Core Curriculum and Minimum Academic Standards.
-// 7 B.Sc. Computing & ICT programmes: CS · Cyb · DS · ICT · IS · IT · SE
-// Weight = number of the 7 programmes whose minimum standards carry the skill.
+// NUC CCMAS — Core Curriculum and Minimum Academic Standards for Nigerian
+// Universities. TWO discipline volumes, 29 B.Sc. programmes between them:
+//
+//   * Computing & ICT — 7 programmes: CS · Cyb · DS · ICT · IS · IT · SE
+//   * Administration and Management — 22 business and management programmes,
+//     from public/data/nigeria-ccmas-administration-management.pdf, the NUC's
+//     own volume, downloaded from https://www.nuc.edu.ng/ccmas/.
+//
+// Weight = number of the 29 programmes whose minimum standards carry the skill.
+// The helper derives it from the programme list, so weight is always exactly
+// evidence.length and cannot drift away from the evidence it claims to rest on.
+//
+// WHY the second volume was added: Finance (358 mentions) and Accounting (68)
+// are Nigeria's two largest demand signals, and against a computing-only
+// curriculum they scored as entirely untaught. That was false — the NUC
+// publishes national minimum standards for both. Adding the volume moves the
+// denominator from 7 programmes / 67 slots to 29 / 167, so every Computing
+// skill's supply SHARE falls even though nothing about computing changed. That
+// is the scope widening, not a revision of the computing figures.
+//
+// EDITION, stated rather than smoothed over: the Administration and Management
+// volume NUC currently serves is labelled "(New) – 2023" on its download page.
+// This record previously cited "NUC CCMAS 2022" for the Computing mapping, and
+// which edition that mapping was read from is not established. Rather than
+// assert a year for the computing half that has not been verified, the source
+// is cited without one and the open question is recorded here.
+//
+// LICENCE: CCMAS is published under CC-BY-SA 3.0 IGO. Attribution to the
+// National Universities Commission is a licence condition, not a courtesy.
 
-const NG_PROGRAMMES = [
+const NG_COMPUTING_PROGRAMMES = [
   "Computer Science",
   "Cybersecurity",
   "Data Science",
@@ -106,6 +137,38 @@ const NG_PROGRAMMES = [
   "Software Engineering",
 ] as const;
 
+/**
+ * The 22 B.Sc. programmes in the Administration and Management volume.
+ *
+ * A skill is credited to a programme only where a CORE (status C) course in
+ * that programme's own course structure evidences it — never from admission
+ * requirements, programme objectives or optional courses.
+ */
+const NG_MANAGEMENT_PROGRAMMES = [
+  "Accounting",
+  "Actuarial Science",
+  "Aviation Management",
+  "Business Administration",
+  "Business Information Technology",
+  "Cooperatives and Rural Development",
+  "Employment Relations and Human Resource Management",
+  "Entrepreneurship",
+  "Finance/Banking and Finance",
+  "Hospitality and Tourism Management",
+  "Information Resources Management",
+  "Insurance",
+  "Local Government and Development Studies",
+  "Logistics and Supply Chain Management",
+  "Marketing",
+  "Office and Information Management",
+  "Procurement Management",
+  "Project Management",
+  "Public Administration",
+  "Securities and Investments Management",
+  "Taxation",
+  "Transport Management",
+] as const;
+
 /** Nigeria's unit is "taught in programme X", so weight is just the count. */
 function ngEntry(skill: string, programs: string[]): CurriculumEntry {
   return { skill, weight: programs.length, evidence: programs };
@@ -113,22 +176,53 @@ function ngEntry(skill: string, programs: string[]): CurriculumEntry {
 
 const NIGERIA: CountryCurriculum = {
   country: "Nigeria",
-  source: "NUC CCMAS 2022",
+  source: "NUC CCMAS — Computing and Administration & Management volumes (National Universities Commission, CC-BY-SA 3.0 IGO)",
+  sourceFiles: ["public/data/nigeria-ccmas-administration-management.pdf"],
   supplyUnit: "programme slots",
   weighting: "weighted",
   granularity: "programme",
-  totalPrograms: 7,
+  totalPrograms: 29,
   programUnit: "B.Sc. degree programme",
-  programNames: [...NG_PROGRAMMES],
+  programNames: [...NG_COMPUTING_PROGRAMMES, ...NG_MANAGEMENT_PROGRAMMES],
   unmappedWeight: 0,
+  unmappedNote:
+    "Most of the Administration and Management volume's subject matter has no " +
+    "counterpart in the ESCO-derived taxonomy and therefore cannot be scored at " +
+    "all: entrepreneurship (a core course in all 22 programmes), insurance and " +
+    "actuarial studies (10), economics (12), generic procurement and supply " +
+    "chain (~6) and taxation (2). Unlike an hours- or items-based source, a " +
+    "programme-slot count has no fixed budget, so unmatched content does not " +
+    "mechanically deflate the mapped skills — unmappedWeight is genuinely 0. But " +
+    "the coverage rate for this volume is as much a statement about the taxonomy " +
+    "as about the curriculum, and should not be read as a teaching shortfall.",
   coverageNote:
-    "Core Curriculum and Minimum Academic Standards for 7 B.Sc. Computing & ICT " +
-    "programmes. CCMAS sets the national minimum, so it under-reports content " +
-    "individual universities add on top.",
+    "Core Curriculum and Minimum Academic Standards for 29 B.Sc. programmes — 7 " +
+    "Computing & ICT and 22 Administration and Management — counted in one unit, " +
+    "programme slots, at one qualification level (bachelor's degree). Adding the " +
+    "management volume moved the denominator from 7 programmes to 29, so every " +
+    "Computing skill's supply share is lower than when this source covered " +
+    "computing alone. CCMAS sets the national minimum, so it under-reports what " +
+    "individual universities add on top. Management course lists were read from a " +
+    "PDF whose course-structure tables extract imperfectly, so each programme " +
+    "count is a FLOOR: a missed course produces a false negative, never a false " +
+    "positive, which biases supply down and therefore overstates the gap. " +
+    "Computer technology is credited to the 22 management programmes only, from " +
+    "their common 'AMS 103 Introduction to Computing' core; it is obviously also " +
+    "taught in the 7 computing programmes, but the computing mapping does not " +
+    "assert it and it has not been back-filled from assumption.",
   curriculum: [
-    // General competencies — all 7 programmes
-    ngEntry("Communication", [...NG_PROGRAMMES]),
-    ngEntry("Leadership", [...NG_PROGRAMMES]),
+    // General competencies — all 7 computing programmes
+    ngEntry("Communication", [...NG_COMPUTING_PROGRAMMES, ...NG_MANAGEMENT_PROGRAMMES]),
+    ngEntry("Leadership", [
+      ...NG_COMPUTING_PROGRAMMES,
+      // "BUA 205: Leadership and Governance"; "EHR 401 Strategic Human Resource
+      // Management"; "PMG 212: Effective Project Team Leadership";
+      // "AVM 206: Organizational Behaviour"
+      "Aviation Management",
+      "Business Administration",
+      "Employment Relations and Human Resource Management",
+      "Project Management",
+    ]),
 
     // Core computing / programming
     ngEntry("Python", ["Computer Science", "Cybersecurity", "Data Science"]),
@@ -142,15 +236,40 @@ const NIGERIA: CountryCurriculum = {
     ngEntry("Software Testing", ["Computer Science", "Software Engineering"]),
     ngEntry("DevOps", ["Software Engineering"]),
     ngEntry("Docker", ["Software Engineering"]),
-    ngEntry("Project Management", ["Computer Science", "Information Systems", "Software Engineering"]),
+    // "AMS 104 Principles of Project Management" is a common core across the
+    // management volume; several programmes add a discipline-specific course
+    // ("AVM 407 Project management in Aviation", "PMG 414 Non-Profit Project
+    // Management"). Counted once per programme either way (invariant 9).
+    ngEntry("Project Management", [
+      "Computer Science",
+      "Information Systems",
+      "Software Engineering",
+      ...NG_MANAGEMENT_PROGRAMMES,
+    ]),
 
     // Data & AI
     ngEntry("SQL", ["Computer Science", "Data Science", "Information Systems"]),
-    ngEntry("Data Analysis", ["Data Science", "Information Systems"]),
+    // "LGD 401 Data Analysis And Presentation". Deliberately NOT credited to
+    // Business Administration or Finance/Banking: their hits were "Quantitative
+    // Analysis in Management" and "FIN 204 Quantitative Analysis", whose stated
+    // content is decision trees, linear programming, simulation, sequencing and
+    // inventory — operations research, not data analysis (rule 10).
+    ngEntry("Data Analysis", [
+      "Data Science",
+      "Information Systems",
+      "Local Government and Development Studies",
+    ]),
     ngEntry("Data Science", ["Data Science"]),
     ngEntry("Machine Learning", ["Computer Science", "Data Science"]),
     ngEntry("Artificial Intelligence", ["Computer Science", "Data Science"]),
-    ngEntry("Microsoft Excel", ["ICT", "Information Systems", "Information Technology"]),
+    // "OIM 215: Desktop Publishing and Spreadsheet Applications";
+    // "OIM 404: Database Management & Spreadsheet Applications"
+    ngEntry("Microsoft Excel", [
+      "ICT",
+      "Information Systems",
+      "Information Technology",
+      "Office and Information Management",
+    ]),
 
     // Infrastructure / cloud
     ngEntry("Linux", ["Cybersecurity", "ICT", "Information Technology"]),
@@ -160,6 +279,78 @@ const NIGERIA: CountryCurriculum = {
     ngEntry("Amazon Web Services", ["ICT", "Information Technology"]),
     ngEntry("Microsoft Azure", ["ICT", "Information Technology"]),
     ngEntry("Google Cloud Platform", ["ICT", "Information Technology"]),
+
+    // ── Administration and Management volume only ────────────────────────────
+    // "AMS 103 Introduction to Computing" is a common core in this volume. See
+    // coverageNote for why it is not back-filled onto the computing programmes.
+    ngEntry("Computer technology", [...NG_MANAGEMENT_PROGRAMMES]),
+    // "FIN 101 Introduction to Finance"; "FIN 209 Elements of Banking";
+    // "BUA 305 Financial Management"; "SIM 214 Investment Decision-Making I";
+    // "PAD 311 Public Finance"; "BIT 323 Elements of e-money and e-banking"
+    ngEntry("Finance", [
+      "Accounting",
+      "Actuarial Science",
+      "Aviation Management",
+      "Business Administration",
+      "Business Information Technology",
+      "Cooperatives and Rural Development",
+      "Finance/Banking and Finance",
+      "Local Government and Development Studies",
+      "Project Management",
+      "Public Administration",
+      "Securities and Investments Management",
+      "Transport Management",
+    ]),
+    // "ACC 101 Introduction to Financial Accounting I"; "AVM 402 Cost
+    // Accounting"; "ENT 102 Elements of Book-Keeping"; "LGD 305 Public Sector
+    // Accounting"; "TAX 416 Oil and Gas Accounting". NOT credited to Logistics
+    // and Supply Chain Management: its only hit was in admission requirements
+    // prose, not a course (rule 10).
+    ngEntry("Accounting", [
+      "Accounting",
+      "Aviation Management",
+      "Entrepreneurship",
+      "Local Government and Development Studies",
+      "Taxation",
+    ]),
+    // "ACC 307 Auditing and Assurance I" / "ACC 403 Audit and Assurance II";
+    // "CRD 402 Cooperative Auditing and Cash Management"
+    ngEntry("Audit techniques", ["Accounting", "Cooperatives and Rural Development"]),
+    // "BIT 122 E-Commerce and E-Business"; "BIT 312 Digital Business Strategy";
+    // "BUA 319 E-Commerce"; "ENT 427 E-Business"
+    ngEntry("Electronic business", [
+      "Business Administration",
+      "Business Information Technology",
+      "Entrepreneurship",
+    ]),
+    // "BIT 224 Digital Marketing"; "MKT 304 Digital Marketing Management".
+    // NOT credited to Office and Information Management: its hit was "PIM 402
+    // Research Data Management & social media in Enterprises", and social media
+    // in enterprises is not social media marketing (rule 10).
+    ngEntry("Digital Marketing", ["Business Information Technology", "Marketing"]),
+    // "AVM 307 Customer Relationship Management"; "LSM 305 Customer Service
+    // Management"
+    ngEntry("Customer Service", ["Aviation Management", "Logistics and Supply Chain Management"]),
+    // "PIM 414 Business Data Analytics". Invariant 9: "business analytics" is a
+    // surface form of BOTH `Business analytics` and `Business intelligence`.
+    // Attributed here to `Business analytics` alone — the exact surface-form
+    // match — and deliberately not counted twice.
+    ngEntry("Business analytics", ["Office and Information Management"]),
+    // "PRM 304 Electronic Procurement and Digitalization". Only the ELECTRONIC
+    // procurement course maps; the volume's generic procurement and supply-chain
+    // courses have no taxonomy counterpart at all (see unmappedNote).
+    ngEntry("Utilize e-procurement", ["Procurement Management"]),
+
+    // NOT asserted from this volume, recorded so the decision is not silently
+    // re-made: six programmes carry a business-statistics core course ("BUA 203
+    // Business Statistics", "ACS 203 Mathematical Statistics", "AVM 103 Aviation
+    // Statistics", "ENT 125 Business Statistics", "PIM 308 Statistics in
+    // Information Management"). The taxonomy makes "statistics" a surface form
+    // of `Data Science`, so the mapping is mechanically available — but a
+    // business-statistics course is not a data-science course, and asserting it
+    // would put 6 programme slots behind a skill the volume never names (rule
+    // 10). Likewise "BIT 412 Cloud Computing and Big Data Management for
+    // Businesses" is not `Data Analysis`.
   ],
 };
 
@@ -188,35 +379,100 @@ const NIGERIA: CountryCurriculum = {
 // "client-side interactivity"), no Machine Learning (AI outcomes cover reasoning,
 // knowledge representation and search, not ML as a separate competency).
 
+// SECOND PROGRAMME — BA Accounting and Finance.
+// "Identified Competency Focus Areas and Core Courses for National Exit
+// Examination: Program: BA in Accounting and Finance", Ministry of Education,
+// July 2022, Addis Ababa. Source: public/data/ethiopia-moe-exit-competencies-
+// accounting-finance.docx.
+//
+// Added because Finance (37 mentions) and Accounting (13) are Ethiopia's two
+// largest demand signals and were being scored against a Computer Science exam
+// blueprint — i.e. as entirely untaught, which is false.
+//
+// PROVENANCE, stated exactly: this is the Ministry's own text, not a summary of
+// it, so it is NOT marked "[secondary summary]". But it is NOT hosted on a
+// Ministry domain. moe.gov.et serves no retrievable copy (its resource pages
+// render document links client-side and expose no file URLs) and eaes.gov.et
+// fails its TLS handshake. The copy used is re-hosted by Wachemo University, a
+// public Ethiopian HEI, at wcu.edu.et/ExitExamCoreCompetancy/ (the directory
+// name is misspelled on the server; that is the real path). Non-ministry host,
+// ministry document — both halves of that belong in the record.
+//
+// UNIT UNIFICATION — why both programmes share one unit without rescaling.
+// The two documents are different document types: the CS one is a Test
+// Blueprint stating per-course exam ITEM counts, the Accounting one is the
+// upstream competency guideline stating per-theme exam PERCENTAGES. They meet
+// because the CS blueprint fixes the exam at exactly 100 items, so one item is
+// one percentage point of that exam by construction. Every CS weight below
+// therefore keeps its exact original numeric value and only the unit LABEL
+// changed; nothing was recomputed, rescaled or converted by proportion. The
+// alternative — restating both in credit hours — would have meant re-deriving
+// Computer Science from the blueprint and discarding the Ministry's own
+// statement of assessed emphasis, which is the more authoritative figure.
+//
+// The equal-weighting of the two programmes IS an assumption and is named as
+// such in coverageNote: neither document publishes enrolment or any other basis
+// for weighting one programme's exam above the other's.
+
 const ETHIOPIA: CountryCurriculum = {
   country: "Ethiopia",
-  source: "MoE National Exit Exam Test Blueprint — BSc Computer Science, 2015 E.C. (2023)",
-  sourceFile: "public/data/blueprint.pdf",
-  supplyUnit: "exit-exam items",
+  source:
+    "MoE national exit examination, 2 programmes — Test Blueprint, BSc Computer Science, 2015 E.C. (2023); " +
+    "Identified Competency Focus Areas and Core Courses, BA Accounting and Finance, July 2022 " +
+    "[MoE document, hosted by Wachemo University, not on a Ministry domain]",
+  sourceFiles: [
+    "public/data/blueprint.pdf",
+    "public/data/ethiopia-moe-exit-competencies-accounting-finance.docx",
+  ],
+  supplyUnit: "exit-exam weight points (100 per programme exam)",
   weighting: "weighted",
   granularity: "course",
-  totalPrograms: 1,
-  programUnit: "BSc degree programme",
-  programNames: ["Computer Science"],
+  totalPrograms: 2,
+  programUnit: "degree programme",
+  programNames: ["BSc Computer Science", "BA Accounting and Finance"],
   unmappedWeight: 12,
   unmappedNote:
-    "Automata and Complexity Theory (6 items) and Compiler Design (6 items) have " +
-    "no counterpart in the ESCO-derived skill taxonomy, so they cannot be matched " +
-    "against posting demand. Their 12 items stay in the denominator — removing " +
-    "them would inflate every other skill's supply share.",
+    "Computer Science: Automata and Complexity Theory (6 points) and Compiler " +
+    "Design (6 points) have no counterpart in the ESCO-derived skill taxonomy, so " +
+    "they cannot be matched against posting demand. Their 12 points stay in the " +
+    "denominator — removing them would inflate every other skill's supply share. " +
+    "Accounting and Finance: unmapped weight is genuinely 0, which is unusual — " +
+    "every one of that exam's 15 core courses falls inside accounting, finance or " +
+    "auditing, and the taxonomy represents all three.",
   statedButUnweighted: {
-    skills: ["Teamwork", "Communication", "Handling Ethical Issues in Computer Technology"],
+    skills: [
+      "Teamwork",
+      "Communication",
+      "Handling Ethical Issues in Computer Technology",
+      "Microsoft Excel",
+    ],
     note:
-      "Section 3.3 names these as expected graduate attitudes, but Table 6-1 " +
-      "allocates 0 of 100 items to the affective and psychomotor domains — all 100 " +
-      "are cognitive. They are declared, not assessed, so they carry no supply " +
-      "weight and are excluded from the gap rather than recorded as absent.",
+      "Computer Science: section 3.3 names Teamwork, Communication and handling " +
+      "ethical issues as expected graduate attitudes, but Table 6-1 allocates 0 of " +
+      "100 items to the affective and psychomotor domains — all 100 are cognitive. " +
+      "Accounting and Finance: learning outcome 12 names IT skills 'including but " +
+      "not limited to the use of: the Internet, online Learning Management " +
+      "Platforms, Spreadsheet software, accounting and Income Tax software', and " +
+      "the competencies section requires graduates to 'communicate cost and other " +
+      "types of information to management' — yet all 100 of its weight points sit " +
+      "in the five accounting, finance and auditing themes. Professional ethics is " +
+      "declared and unassessed there too, but has no taxonomy counterpart. In both " +
+      "programmes these are declared, not assessed: they carry no supply weight and " +
+      "are excluded from the gap rather than recorded as absent.",
   },
   coverageNote:
-    "Exit-examination blueprint, not a full curriculum: it covers the 15 core " +
-    "courses (49 credit hours) selected for national assessment in one programme, " +
-    "BSc Computer Science. Content taught but not examined is out of scope, so " +
-    "supply here measures assessed emphasis rather than everything delivered.",
+    "Exit-examination scope, not a full curriculum: two programmes, each covering " +
+    "only the core courses selected for national assessment — BSc Computer Science " +
+    "(15 courses, 49 credit hours) and BA Accounting and Finance (15 courses, 82 " +
+    "ECTS / 51 credit hours). Content taught but not examined is out of scope, so " +
+    "supply measures assessed emphasis rather than everything delivered. Each " +
+    "programme's exam is treated as one equal 100-point unit; neither document " +
+    "publishes enrolment or any other basis for weighting one above the other, so " +
+    "that equal split is an explicit choice, not a measured fact. Two programmes " +
+    "measured against all-sector postings is still narrow scope — but unlike the " +
+    "Computer Science blueprint alone, Accounting and Finance sits directly on the " +
+    "largest demand signals in the Ethiopian sample, so its per-skill rows are " +
+    "unusually informative.",
   curriculum: [
     // Theme: System Development — 27 items
     {
@@ -300,6 +556,50 @@ const ETHIOPIA: CountryCurriculum = {
     },
 
     // Theme: Compiler and Complexity — 12 items → unmappedWeight, see above.
+
+    // ── BA Accounting and Finance — 100 points, the Ministry's own theme exam
+    //    weights (34 + 12 + 30 + 12 + 12 = 100%). Credit hours are published too
+    //    and agree closely (18/51 = 35.3% vs 34%, 15/51 = 29.4% vs 30%), but the
+    //    percentages ARE the exam weight, so they are the like-for-like figure.
+    {
+      skill: "Accounting",
+      weight: 52,
+      evidence: [
+        "Accounting and Finance — theme 'Financial Accounting and Reporting & Accounting Information System' (34% of the exam, 18 credit hours): Intermediate Financial Accounting I/II, Advanced Financial Accounting I/II, Accounting Information Systems",
+        "Accounting and Finance — theme 'Managerial Accounting' (12%): Cost and Management Accounting I/II",
+        "Accounting and Finance — 'Accounting for Public Sector and Civil Society', 6 of the 12% allocated to theme 'Public Finance and Public Sector Accounting' (see note on the split)",
+        "Graduate outcome: 'demonstrate knowledge of preparation of financial statements or financial schedules and disclosures in accordance with the requirement of International Financial Reporting Standards (IFRS)'",
+      ],
+    },
+    {
+      skill: "Finance",
+      weight: 36,
+      evidence: [
+        "Accounting and Finance — theme 'Corporate Finance and Financial Institutions' (30% of the exam, 15 credit hours): Financial Management I/II, Financial Markets and Institutions, Investment analysis and portfolio management, Project Analysis and Evaluation",
+        "Accounting and Finance — 'Public Finance and Taxation', 6 of the 12% allocated to theme 'Public Finance and Public Sector Accounting' (see note on the split)",
+        "Competency: 'As Financial manager – run revenue and expenditure management; plan for cash; make capital investment decisions; engage in risk management and budgeting'",
+      ],
+    },
+    // SPLIT DERIVATION, flagged rather than hidden: theme 5 'Public Finance and
+    // Public Sector Accounting' carries 12% across exactly two courses, one
+    // finance and one accounting. The document gives no per-course percentage,
+    // but it does publish per-course credit hours, and they are EQUAL (3 and 3).
+    // The 6/6 split follows the document's own figures, so no weight is invented.
+    // Same treatment as the 3/3 split already applied to Computer Science's
+    // "Network and System Administration".
+    {
+      skill: "Audit techniques",
+      weight: 12,
+      evidence: [
+        "Accounting and Finance — theme 'Auditing and Assurance Services' (12% of the exam, 6 credit hours): Auditing Principles and Practices I/II",
+        "Graduate profile: 'Audit financial statements and the underlying accounting systems, controls and records, and express an independent professional opinion about them as per International Standards for Auditing (ISA)'",
+      ],
+    },
+    // `Audit techniques` is kept as its own skill rather than folded into
+    // `Accounting`: it is the precise ESCO match (tier1 "accounting and
+    // taxation"). It has zero demand in the posting sample, so it renders as
+    // uncontested supply. That is an honest result, not a defect — and doing
+    // both (folding AND listing) would double-count it (invariant 9).
   ],
 };
 
@@ -365,7 +665,7 @@ const RWANDA: CountryCurriculum = {
   source:
     "Rwanda TVET Board (RTB) — RQF Level 5 Curricula, ICT & Multimedia sector: " +
     "Software Development (FHO) and Networking & Internet Technologies (BDC)",
-  sourceFile: "public/data/Rwanda.pdf",
+  sourceFiles: ["public/data/Rwanda.pdf"],
   supplyUnit: "curriculum learning hours",
   weighting: "weighted",
   granularity: "course",

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "01-overview",
+    "path": "/",
+    "caption": "Overview: Africa-wide demand, with national education attainment as context.",
+    "file": "01-overview.png"
+  },
+  {
+    "id": "02-attainment-maps",
+    "path": "/?country=Nigeria",
+    "scrollY": 1500,
+    "caption": "Paired choropleths. Left: job postings by region. Right: DHS educational attainment. Both follow one country selection.",
+    "file": "02-attainment-maps.png"
+  },
+  {
+    "id": "03-gaps-nigeria",
+    "path": "/gaps?country=Nigeria",
+    "caption": "Curriculum gap, Nigeria (NUC CCMAS). Caveats sit behind hover tips; the technology-only scope is stated first.",
+    "file": "03-gaps-nigeria.png"
+  },
+  {
+    "id": "04-gaps-nigeria-table",
+    "path": "/gaps?country=Nigeria",
+    "scrollToText": "Computer technology",
+    "caption": "Per-skill demand, supply and gap score. Positive gap = under-taught relative to demand.",
+    "file": "04-gaps-nigeria-table.png"
+  },
+  {
+    "id": "05-gaps-kenya-null",
+    "path": "/gaps?country=Kenya",
+    "scrollToText": "Taught, emphasis unknown",
+    "caption": "A presence-only source (Kenya, TVET CDACC). Skills the curriculum names are marked 'Taught, emphasis unknown' with an em-dash for supply and gap score, because the source publishes no hours. Skills it does not name show a real 0% supply. The two states are distinct and are never conflated.",
+    "file": "05-gaps-kenya-null.png"
+  },
+  {
+    "id": "06-employers",
+    "path": "/employers",
+    "caption": "Employer insights: posting volume by employer, after merging spelling variants.",
+    "file": "06-employers.png"
+  },
+  {
+    "id": "07-employers-table",
+    "path": "/employers",
+    "scrollToText": "Employer detail",
+    "caption": "Searchable employer list with per-employer skill demand.",
+    "file": "07-employers-table.png"
+  },
+  {
+    "id": "08-salary",
+    "path": "/salary",
+    "caption": "Salary insights, over the 1.6% of postings that disclose pay.",
+    "file": "08-salary.png"
+  },
+  {
+    "id": "09-sources",
+    "path": "/sources",
+    "caption": "Every indicator traced to a named source, with its caveats and a verification link.",
+    "file": "09-sources.png"
+  }
+]

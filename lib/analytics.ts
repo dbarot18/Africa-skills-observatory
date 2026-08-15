@@ -1,16 +1,32 @@
 import { prisma } from "@/lib/prisma";
+import taxonomy from "@/lib/esco-taxonomy.json";
 import {
   bestDisplayName,
   countDistinctEmployers,
   employerKey,
   isNamedEmployer,
 } from "@/lib/employer-name";
+import { isTechnologySkill } from "@/lib/technology-skills";
+
+/**
+ * tier1 for a curriculum skill that no posting mentions, so it has no Skill row
+ * to read a group from. Without this such an entry would be classified with a
+ * null tier1 and dropped as "not technology" purely for lacking demand.
+ */
+const TIER1_BY_SKILL = new Map(
+  (taxonomy.entries as { tier2: string; tier1: string }[]).map((e) => [
+    e.tier2.toLowerCase(),
+    e.tier1,
+  ]),
+);
+function taxonomyTier1(skill: string): string | null {
+  return TIER1_BY_SKILL.get(skill.toLowerCase()) ?? null;
+}
 import { categorizeSkill, TECH_KEYWORDS } from "@/lib/skill-categories";
 import {
   COUNTRY_CURRICULA,
   getCurriculumCoverage,
   programCoverageOf,
-  totalSupplyWeight,
 } from "@/lib/syllabus-data";
 
 const MS_DAY = 24 * 60 * 60 * 1000;
@@ -40,9 +56,13 @@ export async function getSkillMentionsInPeriod(
 
   const skills = await prisma.skill.findMany({
     where: { id: { in: mentions.map((m) => m.skillId) } },
-    select: { id: true, name: true },
+    select: { id: true, name: true, tier1: true },
   });
-  const nameMap = new Map(skills.map((s) => [s.id, s.name]));
+  // Technology only — this feeds the emerging-technology trend, where a rising
+  // "Leadership" or "Accounting" is not an emerging technology.
+  const nameMap = new Map(
+    skills.filter((s) => isTechnologySkill(s.name, s.tier1)).map((s) => [s.id, s.name]),
+  );
 
   const result = new Map<string, number>();
   for (const row of mentions) {
@@ -102,9 +122,16 @@ export async function getDemandMix(
 
   const skills = await prisma.skill.findMany({
     where: { id: { in: topSkills.map((s) => s.skillId) } },
-    select: { id: true, name: true },
+    select: { id: true, name: true, tier1: true },
   });
-  const nameMap = new Map(skills.map((s) => [s.id, s.name]));
+  // Technology only, like every other demand figure on the site. Note what this
+  // does to the chart: with finance, sales and soft skills removed, the "soft"
+  // and "business" slices necessarily fall to near zero. That is a property of
+  // the filter, not a finding about African employers, and the chart's caption
+  // says so — it now describes the mix WITHIN technology demand.
+  const nameMap = new Map(
+    skills.filter((s) => isTechnologySkill(s.name, s.tier1)).map((s) => [s.id, s.name]),
+  );
 
   const categoryDemand: Record<string, number> = {
     technical: 0,
@@ -155,7 +182,7 @@ export type SkillGapRow = {
 export type SyllabusGapResult = {
   country: string;
   source: string;
-  sourceFile?: string;
+  sourceFiles?: string[];
   supplyUnit: string;
   weighting: "weighted" | "presence-only";
   granularity: "programme" | "course";
@@ -204,13 +231,33 @@ export async function getSyllabusGap(
   });
   const skillMap = new Map(skillRecords.map((s) => [s.id, s]));
 
-  const totalMentions = skillRows.reduce((s, r) => s + r._count.skillId, 0) || 1;
+  // TECHNOLOGY-ONLY SCOPE, applied to demand and supply together. Filtering one
+  // side alone would make a technology curriculum look like it fails to teach
+  // finance — see lib/technology-skills.ts.
+  const techSkillRows = skillRows.filter((r) => {
+    const rec = skillMap.get(r.skillId);
+    return rec ? isTechnologySkill(rec.name, rec.tier1) : false;
+  });
+
+  const totalMentions = techSkillRows.reduce((s, r) => s + r._count.skillId, 0) || 1;
 
   // Demand is a skill's share of all mentions; supply is its share of the whole
   // curriculum's weight. Both sum to 100 across their own universe, so
   // subtracting them compares like with like. Using programme breadth instead
   // (programs.length / totalPrograms) mixes units and swamps the result.
-  const totalWeight = totalSupplyWeight(curriculum) || 1;
+  // Supply is renormalised over TECHNOLOGY weight only, so shares still sum to
+  // 100 against the technology demand above. Leaving the excluded finance and
+  // accounting weight in the denominator would shrink every technology skill's
+  // supply share and manufacture a gap that is only an artefact of the filter.
+  const techEntries = curriculum.curriculum.filter((entry) => {
+    const rec = skillRecords.find((s) => s.name.toLowerCase() === entry.skill.toLowerCase());
+    // A curriculum skill with no demand row has no tier1 to classify by. Fall
+    // back to the taxonomy so it is judged the same way, never dropped silently.
+    return isTechnologySkill(entry.skill, rec?.tier1 ?? taxonomyTier1(entry.skill));
+  });
+  const totalWeight =
+    techEntries.reduce((sum, entry) => sum + (entry.weight ?? 0), 0) + curriculum.unmappedWeight ||
+    1;
 
   const allSkills: SkillGapRow[] = [];
   let coveredMentions = 0;
@@ -222,7 +269,7 @@ export async function getSyllabusGap(
   // mentions desc, so the weight lands on the variant employers actually use.
   const claimedEntries = new Set<string>();
 
-  for (const row of skillRows) {
+  for (const row of techSkillRows) {
     const rec = skillMap.get(row.skillId);
     if (!rec) continue;
     const mentions = row._count.skillId;
@@ -262,7 +309,11 @@ export async function getSyllabusGap(
   // A curriculum skill with no demand is over-taught, not absent. Omitting these
   // rows would drop the negative half of the distribution and stop the per-skill
   // gaps summing to zero.
-  for (const entry of curriculum.curriculum) {
+  // Curriculum entries no posting mentions — taught, but not visible in demand.
+  // Restricted to technology entries: without this the excluded finance and
+  // accounting weight came straight back as supply rows against 0% demand,
+  // pushing the supply column past 100% and the gap index past its own ceiling.
+  for (const entry of techEntries) {
     if (matchedCurriculumSkills.has(entry.skill.toLowerCase())) continue;
     const supplyPct =
       entry.weight === null ? null : Number(((entry.weight / totalWeight) * 100).toFixed(1));
@@ -315,7 +366,7 @@ export async function getSyllabusGap(
   return {
     country,
     source: curriculum.source,
-    sourceFile: curriculum.sourceFile,
+    sourceFiles: curriculum.sourceFiles,
     supplyUnit: curriculum.supplyUnit,
     weighting: curriculum.weighting,
     granularity: curriculum.granularity,
@@ -626,11 +677,18 @@ export async function getEmployerInsights(
   // links avoids that: the join is bounded by JobSkill rows, not employer count.
   const skillLinks = await prisma.jobSkill.findMany({
     where: { job: where },
-    select: { job: { select: { company: true } }, skill: { select: { name: true } } },
+    select: {
+      job: { select: { company: true } },
+      skill: { select: { name: true, tier1: true } },
+    },
   });
 
   const skillsByEmployer = new Map<string, Map<string, number>>();
   for (const link of skillLinks) {
+    // Technology only, matching the rest of the site: an employer's row should
+    // not be filled with Accounting, Leadership and Customer Service when the
+    // platform is scoped to technology demand.
+    if (!isTechnologySkill(link.skill.name, link.skill.tier1)) continue;
     const key = employerKey(link.job.company ?? "");
     if (!key) continue;
     const counts = skillsByEmployer.get(key) ?? new Map<string, number>();

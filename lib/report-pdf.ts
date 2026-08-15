@@ -302,7 +302,7 @@ export async function generatePdfReport(
         .fillColor(MUTED)
         .font("Helvetica")
         .text(
-          `Source: ${sg.source}${sg.sourceFile ? ` (${sg.sourceFile})` : ""} — ` +
+          `Source: ${sg.source}${sg.sourceFiles?.length ? ` (${sg.sourceFiles.join(", ")})` : ""} — ` +
             `${formatList([...sg.programNames])}. Supply is a skill's share of this source's total ` +
             `${sg.supplyUnit}; demand is its share of ${sg.totalMentions.toLocaleString()} skill ` +
             `mentions across ${data.meta.totalJobs.toLocaleString()} ${sg.country} postings in every ` +

@@ -15,7 +15,9 @@ import {
 } from "@/lib/analytics";
 import { hasSyllabus } from "@/lib/syllabus-data";
 import { countDistinctEmployers } from "@/lib/employer-name";
+import { isTechnologySkill } from "@/lib/technology-skills";
 import {
+  attainmentCountries,
   getCountryAttainment,
   getNationalAttainment,
   nationalSurveyYearSpan,
@@ -57,10 +59,19 @@ export async function getTopSkills(where: Record<string, unknown>, totalJobs: nu
   });
   const skillMap = new Map(skillRecords.map((item) => [item.id, item]));
 
-  // Use total mentions across displayed skills so all bars share 100%
-  const totalMentions = topSkills.reduce((sum, item) => sum + item._count.skillId, 0);
+  // Technology only. The platform is scoped to technology demand, so Finance,
+  // Accounting, Leadership and Customer Service are out — and they are excluded
+  // BEFORE the percentage denominator is taken, or every remaining share would
+  // be computed against a total that includes skills no longer shown.
+  const techSkills = topSkills.filter((item) => {
+    const rec = skillMap.get(item.skillId);
+    return rec ? isTechnologySkill(rec.name, rec.tier1) : false;
+  });
 
-  return topSkills.map((item) => {
+  // Use total mentions across displayed skills so all bars share 100%
+  const totalMentions = techSkills.reduce((sum, item) => sum + item._count.skillId, 0);
+
+  return techSkills.map((item) => {
     const rec = skillMap.get(item.skillId);
     return {
       name: rec?.name ?? "Unknown",
@@ -188,6 +199,10 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
     national: getNationalAttainment(),
     nationalYearSpan: nationalSurveyYearSpan(),
     country: country === "All Countries" ? null : getCountryAttainment(country),
+    // Which countries have a regional breakdown, passed through rather than
+    // imported by the client component — lib/education-attainment.ts pulls in a
+    // 220 KB JSON cache that has no business in the browser bundle.
+    regionalCountries: attainmentCountries(),
   };
 
   const [jobsTrend, companiesTrend, skillsTrend, salaryTrend] = await Promise.all([
@@ -218,9 +233,9 @@ export async function getDashboardData(country: CountryFilter = "All Countries")
       // Merged and placeholder-free, so this agrees with Employer Insights.
       // companies.length is a raw SQL DISTINCT and counts spelling variants twice.
       uniqueCompanies: countDistinctEmployers(companies.map((c) => c.company)),
-      inDemandSkills: await prisma.skill.count({
-        where: { jobs: { some: { job: where } } },
-      }),
+      // Counts what the site actually shows: technology skills. Counting all of
+      // them would report more skills than any page lists.
+      inDemandSkills: topSkillsWithName.length,
       avgSalaryUsd,
       salaryCoveragePct: asPercent(jobsWithSalary, totalJobs),
       jobsLast30Days: recentJobs,

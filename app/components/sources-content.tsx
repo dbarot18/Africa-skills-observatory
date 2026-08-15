@@ -56,6 +56,13 @@ function CurriculumProvenance({ country }: { country: string }) {
           {curriculum.unmappedWeight > 0
             ? `, of which ${curriculum.unmappedWeight.toLocaleString()} unmatched by the taxonomy and kept in the denominator`
             : ""}
+          {/* This is the whole ingested document. /gaps renormalises over the
+              technology subset, so the two totals differ by design — stating it
+              here stops the difference reading as a bug. */}
+          <span className="mt-1 block text-slate-500">
+            Whole document as ingested. The Skill Gap page is technology-only and renormalises
+            over that subset, so its denominator is smaller.
+          </span>
         </dd>
       </div>
       <div>
@@ -66,12 +73,14 @@ function CurriculumProvenance({ country }: { country: string }) {
           {curriculum.totalPrograms} &middot; {formatList([...curriculum.programNames])}
         </dd>
       </div>
-      {curriculum.sourceFile && (
+      {curriculum.sourceFiles && curriculum.sourceFiles.length > 0 && (
         <div className="sm:col-span-2">
           <dt className="font-semibold uppercase tracking-wide text-slate-400">
-            Document in this repo
+            {curriculum.sourceFiles.length === 1 ? "Document" : "Documents"} in this repo
           </dt>
-          <dd className="mt-0.5 font-mono text-slate-700">{curriculum.sourceFile}</dd>
+          <dd className="mt-0.5 font-mono text-slate-700">
+            {curriculum.sourceFiles.join(" · ")}
+          </dd>
         </div>
       )}
       <div className="sm:col-span-2">

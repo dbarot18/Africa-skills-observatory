@@ -39,6 +39,7 @@ import { DemographicsGapCard } from "@/app/components/demographics-gap-card";
 import { WorkforceContextStrip } from "@/app/components/workforce-context-strip";
 import { useCountrySelection } from "@/lib/use-country-selection";
 import { curriculumCountryNames, formatList } from "@/lib/curriculum-countries";
+import { InfoTip } from "@/app/components/info-tip";
 
 function trendFrom(change: number | null): "up" | "down" {
   return (change ?? 0) >= 0 ? "up" : "down";
@@ -266,9 +267,26 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
                 <SubnationalAttainmentMap data={data.attainment.country} />
               </>
             ) : (
-              <p className="mt-4 text-sm text-slate-500">
-                Not available — the DHS Program has no subnational education survey for {country}.
-              </p>
+              // The Africa map above shows a national figure for far more
+              // countries than have a regional breakdown built. Saying "DHS has
+              // no survey" asserted something about the source that was never
+              // checked — the real limit is which countries this app fetched
+              // ADM1 data for. Derive that list rather than restating a number,
+              // which would go stale the moment the build list changes.
+              <div className="mt-4 space-y-2 text-sm text-slate-500">
+                <p>
+                  No regional breakdown has been built for {country} yet, so nothing is shown
+                  here rather than a figure carried over from the national number.
+                </p>
+                <p className="text-xs">
+                  {country}&rsquo;s national figure on the Africa map is real and comes from its
+                  own DHS survey. Regional detail is currently built for{" "}
+                  <span className="font-medium text-slate-600">
+                    {formatList(data.attainment.regionalCountries)}
+                  </span>
+                  ; whether DHS publishes a regional survey for {country} has not been checked.
+                </p>
+              </div>
             )}
           </article>
 
@@ -310,9 +328,15 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
         {/* Demand mix only — no supply series exists for these countries, so
             none is drawn. The curriculum comparison lives on /gaps. */}
         <article data-report-capture="demand-mix" className="dashboard-card p-5 lg:col-span-6">
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">Skill Demand by Category</h2>
-          <p className="mb-2 text-xs text-slate-500">
-            Share of categorized skill mentions in job postings. Demand only — not a gap.
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">Mix within technology demand</h2>
+          <p className="mb-2 flex items-start gap-1 text-xs text-slate-500">
+            <span>Share of technology skill mentions in job postings. Demand only — not a gap.</span>
+            <InfoTip label="Why the soft and business shares are zero">
+              The platform is scoped to technology, so finance, accounting, leadership,
+              communication, customer service and marketing are excluded before this is computed.
+              The soft and business slices are near zero by construction — a property of the scope,
+              not evidence that employers do not want those skills.
+            </InfoTip>
           </p>
           <div className="relative h-44">
             <ResponsiveContainer width="100%" height="100%">

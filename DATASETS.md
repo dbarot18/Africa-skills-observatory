@@ -274,3 +274,50 @@ npm run sync
 ```
 
 To add a new country or source, see `lib/sources/` and register it in `lib/sync-jobs.ts`.
+
+---
+
+## Curriculum sources researched but NOT ingested
+
+Verified and downloadable, held back deliberately. Recorded so nobody re-does the
+research, and so the reason each was rejected stays attached to the document.
+Researched 2026-08-09.
+
+| Document | URL (fetched, HTTP 200) | Why held back |
+|---|---|---|
+| NUC CCMAS **Social Sciences** (14 B.Sc. programmes) | `https://www.nuc.edu.ng/wp-content/uploads/2026/03/Social-Sciences-CCMAS-FINAL-2023-A.pdf` | Almost everything it contributes is the two General Studies courses every Nigerian undergraduate takes (GST 111 Communication, AMS 103 Introduction to Computing), already counted from other volumes. Its discipline content — economics, statistics, entrepreneurship, psychology, sociology — has no taxonomy counterpart. Would add 14 programmes to the denominator and lower every existing skill's share for no informational gain. |
+| Ethiopia MoE competency doc, **BA Management** | `https://wcu.edu.et/ExitExamCoreCompetancy/Identified%20Competencies,%20BA%20in%20Management.docx` | Publishes credit hours but **no exam-weight percentages**, so it cannot join Ethiopia's unified unit without violating invariant 6. Only 9 of 50 credit hours map (Leadership 3, Project Management 3, Finance 3). |
+| Ethiopia MoE competency doc, **BA Logistics and Supply Chain Management** | `https://wcu.edu.et/ExitExamCoreCompetancy/Identified%20Competencies,%20BA%20in%20Logisics%20and%20Supply%20Chain%20Mgt.docx` (the misspelling is in the real path) | Taxonomy can represent **3 of 40 credit hours** (7.5%) — only "Ecommerce and Supply Chain Information System". Merging it would render as "Ethiopia does not teach supply chain" while Procurement/Supply Chain Officer is one of its largest posting title clusters. A taxonomy gap, not a curriculum gap. See invariant 15. |
+| Ethiopia MoE competency doc, **BA Economics** | `https://wcu.edu.et/ExitExamCoreCompetancy/Identified%20Competencies,%20BA%20in%20Economics.docx` | Maps to **nothing**: 0 of 65 credit hours. `Economics` is not a taxonomy `tier2`. Contributes denominator only. |
+
+Worth doing next, in order: **NUC CCMAS Communication and Media Studies**
+(`https://www.nuc.edu.ng/wp-content/uploads/2026/03/Communication-and-Media-Studies-CCMAS-2023-FINAL.pdf`)
+— Nigeria's demand carries Digital Marketing 56, Graphic Design 46, Content
+Writing 14, and this volume should name several taxonomy-visible skills;
+**Ethiopia BA Public Administration and Development Management** (weighted, and
+Ethiopia's postings include Policy Analyst and Economic Affairs roles); and the
+**Ethiopia BSc Computer Science competency document**, which would give the
+existing `blueprint.pdf` a citable non-GitHub provenance. All seventeen CCMAS
+volumes are linked from `https://www.nuc.edu.ng/ccmas/`, and ~60 Ethiopian
+programme documents are indexed under `https://wcu.edu.et/ExitExamCoreCompetancy/`.
+
+### Dead ends — do not re-research
+
+- **`nuc-ccmas.ng`** (the dedicated CCMAS portal) returns HTTP 500 WordPress
+  database errors on every path including `/robots.txt`. Because robots itself is
+  unreadable, treat the host as disallowed. Not needed — `nuc.edu.ng` serves the
+  same PDFs and its robots.txt disallows only `/wp-admin/`. The Wayback Machine
+  has HTML snapshots of the portal's landing pages but **no capture of any PDF**.
+- **No official MoE-hosted Ethiopian exit-exam document exists that can be
+  verified.** `moe.gov.et/robots.txt` is fully permissive and the site is up, but
+  its sitemap has one entry and its Resources sections render document links
+  client-side with no file URLs in the served HTML. `eaes.gov.et` fails its TLS
+  handshake outright. Do not write a moe.gov.et document URL — there isn't one.
+- **The Ethiopian non-computing *Test Blueprints*** (the Table 6-1 item-count
+  documents, as distinct from the competency documents actually used) exist for
+  Accounting & Finance, Management, IT and others — but **only on Studocu, Scribd,
+  Course Hero and SlideShare**. Not citable, not ingested.
+- **Nigerian CCMAS credit-unit weights** are published in the volumes but
+  `pdftotext -layout` mangles the course-structure tables badly enough that
+  per-programme sums cannot be trusted. This is why Nigeria uses presence-per-
+  programme rather than credit units. Fixing it needs a table-aware extractor.

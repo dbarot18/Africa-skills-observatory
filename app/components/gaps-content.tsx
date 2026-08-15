@@ -16,6 +16,7 @@ import type { DashboardData } from "@/lib/dashboard-data";
 import type { SkillGapRow } from "@/lib/analytics";
 import { GAP_COLORS } from "@/app/components/charts/shared";
 import { InfoTip } from "@/app/components/info-tip";
+import { TECHNOLOGY_SCOPE_NOTE } from "@/lib/technology-skills";
 import {
   curriculumCoverageList,
   curriculumSupplyUnits,
@@ -347,6 +348,11 @@ export function GapsContent({ data }: { data: DashboardData }) {
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs text-amber-900">
             <span className="font-semibold">How to read this</span>
 
+            <span className="flex items-center gap-1 font-medium">
+              Technology only
+              <InfoTip label="About the technology-only scope">{TECHNOLOGY_SCOPE_NOTE}</InfoTip>
+            </span>
+
             <span className="flex items-center gap-1">
               What the source covers
               <InfoTip label="What this curriculum source covers">{sg.coverageNote}</InfoTip>
@@ -567,16 +573,24 @@ export function GapsContent({ data }: { data: DashboardData }) {
       <section className="grid gap-4 lg:grid-cols-2">
         <article className="dashboard-card p-5 lg:col-span-2">
           <h2 className="text-sm font-semibold text-slate-900">
-            Skill Demand Mix by Category &mdash;{" "}
+            Mix within technology demand &mdash;{" "}
             {country === "All Countries" ? "Africa-wide aggregate" : country}
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Share of categorized skill mentions across{" "}
-            {data.meta.totalJobs.toLocaleString()}{" "}
-            {country === "All Countries" ? "" : `${country} `}job postings &mdash; every posting in
-            the database, no date window. This is demand composition, not a gap: no curriculum
-            supply enters this chart, and the four shares sum to 100%. Available for every country
-            with postings, unlike the gap above.
+          <p className="mt-1 flex items-start gap-1 text-xs text-slate-500">
+            <span>
+              Share of technology skill mentions across{" "}
+              {data.meta.totalJobs.toLocaleString()}{" "}
+              {country === "All Countries" ? "" : `${country} `}job postings &mdash; every posting in
+              the database, no date window. Demand composition, not a gap: no curriculum supply
+              enters this chart.
+            </span>
+            <InfoTip label="Why the soft and business shares are zero" align="right">
+              The platform is scoped to technology, so finance, accounting, leadership,
+              communication, customer service and marketing skills are excluded before this chart is
+              computed. The soft and business slices are therefore near zero by construction. That
+              is a property of the scope, not a finding that African employers do not value those
+              skills &mdash; they are among the largest demand signals in the unfiltered corpus.
+            </InfoTip>
           </p>
           {country === "All Countries" && (
             <details className="mb-4 mt-1 text-xs text-slate-500">

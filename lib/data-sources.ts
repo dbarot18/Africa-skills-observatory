@@ -121,33 +121,36 @@ export const DATA_SOURCES: DataSourceEntry[] = [
   },
   {
     id: "nuc-syllabus",
-    title: "Nigeria NUC CCMAS 2022 (parsed syllabus)",
+    title: "Nigeria NUC CCMAS — Computing and Administration & Management (parsed syllabus)",
     kind: "education",
     feeds: "supply",
     curriculumCountry: "Nigeria",
     summary:
-      "National Universities Commission Core Curriculum and Minimum Academic Standards for seven B.Sc. computing programmes (CS, Cybersecurity, Data Science, ICT, IS, IT, Software Engineering). Skills are mapped to job-market terms and compared against top skills from Nigeria job postings.",
+      "National Universities Commission Core Curriculum and Minimum Academic Standards, two discipline volumes covering 29 B.Sc. programmes: seven Computing & ICT (CS, Cybersecurity, Data Science, ICT, IS, IT, Software Engineering) and 22 Administration and Management (Accounting, Banking and Finance, Marketing, Procurement, HRM, Insurance, Taxation and others). The management volume was added because Finance and Accounting are Nigeria's largest posting-demand signals and a computing-only curriculum scored them as untaught.",
     powers: ["Curriculum Gap Analysis on Skill Mix (Nigeria)"],
-    verifyUrl: "https://www.nuc.edu.ng/",
-    verifyLabel: "National Universities Commission",
-    refresh: "Static mapping in lib/syllabus-data.ts — extend for more countries as syllabi are parsed",
+    verifyUrl: "https://www.nuc.edu.ng/ccmas/",
+    verifyLabel: "National Universities Commission — CCMAS volumes",
+    refresh:
+      "Static mapping in lib/syllabus-data.ts, parsed from public/data/nigeria-ccmas-administration-management.pdf — extend as further CCMAS volumes are parsed",
     caveat:
-      "Matching uses keyword overlap between syllabus skill terms and extracted job-posting skills. It is a structured comparison, not a full document parse of every course module.",
+      "Published under CC-BY-SA 3.0 IGO; attribution to the National Universities Commission is a licence condition. Adding the management volume moved the denominator from 7 programmes to 29, so every computing skill's supply share is lower than when this source covered computing alone — the scope widened, the computing figures did not change. Management course lists were read from a PDF whose course-structure tables extract imperfectly, so each programme count is a floor: missed courses understate supply and therefore overstate the gap. Most of the management volume's subject matter — insurance, taxation, procurement, economics, entrepreneurship, public administration — has no counterpart in the skill taxonomy and cannot be scored at all, so its coverage rate is partly a taxonomy finding rather than a curriculum one. Edition: the management volume NUC currently serves is labelled 2023; which edition the older computing mapping was read from is not established, so no year is asserted for it. Matching uses keyword overlap between syllabus skill terms and extracted job-posting skills — a structured comparison, not a full document parse of every course module.",
   },
   {
     id: "etv-exit-exam-blueprint",
-    title: "Ethiopia MoE Exit Exam Test Blueprint 2015 E.C. (parsed)",
+    title: "Ethiopia MoE national exit examination — Computer Science and Accounting & Finance (parsed)",
     kind: "education",
     feeds: "supply",
     curriculumCountry: "Ethiopia",
     summary:
-      "Federal Ministry of Education, Higher Education Sub-sector test blueprint for the BSc Computer Science national exit examination (2015 E.C. / 2023). Table 6-1 fixes a 100-item exam across 15 core courses (49 credit hours) in 6 themes; each course's item count is used directly as its supply weight.",
+      "Federal Ministry of Education documents for two programmes of the national exit examination. BSc Computer Science: the Higher Education Sub-sector test blueprint (2015 E.C. / 2023), whose Table 6-1 fixes a 100-item exam across 15 core courses in 6 themes. BA Accounting and Finance: 'Identified Competency Focus Areas and Core Courses' (July 2022), which fixes 15 core courses in 5 themes with the Ministry's own theme exam weights (34/12/30/12/12%). Accounting and Finance was added because Finance and Accounting are Ethiopia's largest posting-demand signals and a Computer Science blueprint scored them as untaught.",
     powers: ["Curriculum Gap Analysis on Skill Mix (Ethiopia)"],
-    verifyUrl: "https://moe.gov.et/",
-    verifyLabel: "Federal Ministry of Education, Ethiopia",
-    refresh: "Static mapping in lib/syllabus-data.ts, parsed from public/data/blueprint.pdf",
+    verifyUrl:
+      "https://wcu.edu.et/ExitExamCoreCompetancy/Identified%20Competencies,%20BA%20in%20Accounting%20and%20Finance.docx",
+    verifyLabel: "MoE competency document (hosted by Wachemo University)",
+    refresh:
+      "Static mapping in lib/syllabus-data.ts, parsed from public/data/blueprint.pdf and public/data/ethiopia-moe-exit-competencies-accounting-finance.docx",
     caveat:
-      "An examination blueprint, not a full curriculum: it covers only the courses selected for national assessment, in one programme. Supply is measured in exit-exam items, its own unit — every curriculum source here uses a different unit, so supply shares and raw weights are never comparable across countries. 12 of the 100 items (Automata & Complexity Theory, Compiler Design) have no counterpart in the skill taxonomy and stay in the denominator as unmatched.",
+      "Examination scope, not a full curriculum: only the courses selected for national assessment, in two programmes out of the country's full offering. Supply is measured in exit-exam weight points, 100 per programme exam — the Computer Science blueprint fixes exactly 100 items, so one item is one point by construction and no CS weight was rescaled or converted; the Accounting percentages are the Ministry's own. Treating each programme's exam as an equal 100-point unit is an explicit choice: neither document publishes enrolment or any other basis for weighting one above the other. Every curriculum source here uses a different unit, so supply shares and raw weights are never comparable across countries. 12 of Computer Science's 100 points (Automata & Complexity Theory, Compiler Design) have no counterpart in the skill taxonomy and stay in the denominator as unmatched; Accounting and Finance has none unmatched. Provenance: the Accounting and Finance document is the Ministry's own text, not a summary of it, but no retrievable copy exists on a Ministry domain (moe.gov.et exposes no file URLs for it; eaes.gov.et fails its TLS handshake), so the verify link points to the copy re-hosted by Wachemo University, a public Ethiopian HEI.",
   },
   {
     id: "mfpa-bts-c2i",

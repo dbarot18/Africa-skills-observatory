@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-08-11T02:05:43.159Z",
+  "totalJobs": 14308,
+  "skills": 269,
+  "links": 31266,
+  "withSalary": 229,
+  "countriesWithPostings": 53,
+  "topCountries": [
+    {
+      "country": "South Africa",
+      "jobs": 7646
+    },
+    {
+      "country": "Nigeria",
+      "jobs": 3038
+    },
+    {
+      "country": "Kenya",
+      "jobs": 967
+    },
+    {
+      "country": "Ethiopia",
+      "jobs": 447
+    },
+    {
+      "country": "Ghana",
+      "jobs": 276
+    },
+    {
+      "country": "Mauritius",
+      "jobs": 231
+    },
+    {
+      "country": "Angola",
+      "jobs": 187
+    },
+    {
+      "country": "Tanzania",
+      "jobs": 138
+    },
+    {
+      "country": "Ivory Coast",
+      "jobs": 135
+    },
+    {
+      "country": "Rwanda",
+      "jobs": 129
+    },
+    {
+      "country": "Uganda",
+      "jobs": 128
+    },
+    {
+      "country": "Mozambique",
+      "jobs": 122
+    }
+  ],
+  "sources": [
+    {
+      "source": "Freehire",
+      "jobs": 14062
+    },
+    {
+      "source": "Adzuna",
+      "jobs": 89
+    },
+    {
+      "source": "UN Careers",
+      "jobs": 78
+    },
+    {
+      "source": "Fuzu",
+      "jobs": 40
+    },
+    {
+      "source": "UNDP",
+      "jobs": 29
+    },
+    {
+      "source": "UN Women",
+      "jobs": 9
+    },
+    {
+      "source": "Remotive",
+      "jobs": 1
+    }
+  ],
+  "gaps": {
+    "Nigeria": {
+      "postings": 3038,
+      "mentions": 3278,
+      "coverage": 56,
+      "gap": 44,
+      "gapIndex": 50.8,
+      "weighting": "weighted",
+      "unit": "programme slots",
+      "programs": 29,
+      "programUnit": "B.Sc. degree programme",
+      "source": "NUC CCMAS — Computing and Administration & Management volumes (National Universities Commission, CC-BY-SA 3.0 IGO)"
+    },
+    "Ethiopia": {
+      "postings": 447,
+      "mentions": 270,
+      "coverage": 11,
+      "gap": 89,
+      "gapIndex": 89.1,
+      "weighting": "weighted",
+      "unit": "exit-exam weight points (100 per programme exam)",
+      "programs": 2,
+      "programUnit": "degree programme",
+      "source": "MoE national exit examination, 2 programmes — Test Blueprint, BSc Computer Science, 2015 E.C. (2023); Identified Competency Focus Areas and Core Courses, BA Accounting and Finance, July 2022 [MoE document, hosted by Wachemo University, not on a Ministry domain]"
+    },
+    "Rwanda": {
+      "postings": 129,
+      "mentions": 187,
+      "coverage": 21,
+      "gap": 79,
+      "gapIndex": 79.2,
+      "weighting": "weighted",
+      "unit": "curriculum learning hours",
+      "programs": 2,
+      "programUnit": "TVET Level 5 curriculum",
+      "source": "Rwanda TVET Board (RTB) — RQF Level 5 Curricula, ICT & Multimedia sector: Software Development (FHO) and Networking & Internet Technologies (BDC)"
+    },
+    "Kenya": {
+      "postings": 967,
+      "mentions": 1562,
+      "coverage": 22,
+      "gap": 78,
+      "gapIndex": null,
+      "weighting": "presence-only",
+      "unit": "unweighted (skill named, emphasis not published)",
+      "programs": 6,
+      "programUnit": "occupational-standard cluster",
+      "source": "TVET CDACC Occupational Standards & Curricula — ICT / Computer Science Level 6"
+    },
+    "Ghana": {
+      "postings": 276,
+      "mentions": 412,
+      "coverage": 5,
+      "gap": 95,
+      "gapIndex": null,
+      "weighting": "presence-only",
+      "unit": "unweighted (skill named, emphasis not published)",
+      "programs": 8,
+      "programUnit": "SHS subject group",
+      "source": "NaCCA Senior High School curriculum — skills reference (nacca.gov.gh)"
+    },
+    "Senegal": {
+      "postings": 93,
+      "mentions": 284,
+      "coverage": 14,
+      "gap": 86,
+      "gapIndex": null,
+      "weighting": "presence-only",
+      "unit": "unweighted (skill named, emphasis not published)",
+      "programs": 2,
+      "programUnit": "qualification",
+      "source": "MFPA / METFP competency-based framework (APC) — BTS & C2i, with UNCHK FORCE-N digital training [secondary summary]"
+    },
+    "Ivory Coast": {
+      "postings": 135,
+      "mentions": 130,
+      "coverage": 3,
+      "gap": 97,
+      "gapIndex": null,
+      "weighting": "presence-only",
+      "unit": "unweighted (skill named, emphasis not published)",
+      "programs": 3,
+      "programUnit": "qualification",
+      "source": "METFPA / DPFC competency-based framework (APC) & Programme TICE — CQP, BT & BTS Informatique [secondary summary]"
+    },
+    "South Africa": {
+      "postings": 7648,
+      "mentions": 15880,
+      "coverage": 11,
+      "gap": 89,
+      "gapIndex": null,
+      "weighting": "presence-only",
+      "unit": "unweighted (skill named, emphasis not published)",
+      "programs": 9,
+      "programUnit": "CAPS subject group",
+      "source": "DBE National Curriculum Statement (NCS) Grades R–12 / CAPS, quality-assured by Umalusi [secondary summary]"
+    }
+  }
+}
