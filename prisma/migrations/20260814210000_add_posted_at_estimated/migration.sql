@@ -1,0 +1,11 @@
+-- Distinguishes a real publication date from an ingest-time stamp.
+--
+-- When a source publishes no usable date and no recency window is in force, the
+-- ingest path stored postedAt = now(). That is indistinguishable from a posting
+-- genuinely published at that moment, so undated rows looked permanently fresh.
+-- postedAt cannot be null (it is required and ordered on), so the uncertainty
+-- needs its own column.
+--
+-- Defaults to false: every existing row keeps its current meaning, and the
+-- backfill for known-dateless sources is a separate, explicit step.
+ALTER TABLE "Job" ADD COLUMN "postedAtEstimated" BOOLEAN NOT NULL DEFAULT false;

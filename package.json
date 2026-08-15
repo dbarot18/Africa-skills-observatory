@@ -13,6 +13,7 @@
     "db:seed": "prisma db seed",
     "sync": "tsx scripts/sync.ts",
     "sync:official": "tsx scripts/sync-official.ts",
+    "parser:seed": "tsx scripts/seed-parser-endpoints.ts",
     "build:regions": "node scripts/build-regional-geojson.mjs",
     "build:youth": "node scripts/build-youth-employment.mjs",
     "build:demographics": "node scripts/build-demographics.mjs",

@@ -73,4 +73,8 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           JOOBLE_COUNTRY_KEYS: ${{ secrets.JOOBLE_COUNTRY_KEYS }}
           RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
+          # Without this the AI parser tiers are silently inert on the scheduled
+          # run: every fallback records "TINKER_API_KEY not configured" and the
+          # sources it backstops stay at zero.
+          TINKER_API_KEY: ${{ secrets.TINKER_API_KEY }}
         run: npm run sync

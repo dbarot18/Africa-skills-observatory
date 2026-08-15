@@ -21,6 +21,65 @@ const FEEDS_LABEL = {
   supply: "Feeds: curriculum supply side",
 } as const;
 
+export type ModelInfo = {
+  configured: boolean;
+  model: string;
+  /** HTTP wire format, not a vendor. See the note where this is rendered. */
+  wireFormat: string | null;
+  host: string | null;
+  problem: string | null;
+};
+
+/**
+ * Which model is ACTUALLY answering, read from the environment at request time.
+ *
+ * Prose cannot carry this. The parser runs on whatever is configured, so a summary
+ * naming one vendor is wrong for every other deployment — and the wire-format name
+ * is the specific thing that misleads: "anthropic" is the Messages API shape,
+ * which is what Tinker serves Inkling Small over, so seeing it alone reads as a
+ * claim that Claude is being called. The host is what actually answers, so it is
+ * given equal billing and the format is labelled as a protocol.
+ */
+function ModelProvenance({ info }: { info: ModelInfo }) {
+  if (!info.configured) {
+    return (
+      <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs leading-relaxed text-amber-900">
+        <span className="font-medium">No model is configured, so this source is inert.</span>{" "}
+        {info.problem ?? "The AI parser cannot run."} The official API sources are unaffected.
+      </p>
+    );
+  }
+
+  return (
+    <dl className="mt-4 grid gap-x-6 gap-y-2 rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs sm:grid-cols-2">
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Model in use</dt>
+        <dd className="mt-0.5 font-mono text-slate-700">{info.model}</dd>
+      </div>
+      <div>
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Served from</dt>
+        <dd className="mt-0.5 font-mono text-slate-700">{info.host ?? "unknown"}</dd>
+      </div>
+      <div className="sm:col-span-2">
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Wire format</dt>
+        <dd className="mt-0.5 text-slate-700">
+          <span className="font-mono">{info.wireFormat ?? "unknown"}</span> — an HTTP request shape,
+          not the vendor. The host above is who answers.
+        </dd>
+      </div>
+      <div className="sm:col-span-2">
+        <dt className="font-semibold uppercase tracking-wide text-slate-400">Swappable</dt>
+        <dd className="mt-0.5 text-slate-700">
+          Any tool-using model reachable over the Anthropic Messages, OpenAI Chat Completions, AWS
+          Bedrock Converse, Google Gemini/Vertex or Ollama APIs. Tool use is the only hard
+          requirement — the parser gets structured records by forcing a{" "}
+          <span className="font-mono">submit_jobs</span> call rather than parsing prose.
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
 /**
  * Provenance detail for a curriculum source, read live from COUNTRY_CURRICULA so
  * the unit, granularity and programme list on this page can never drift from the
@@ -102,7 +161,7 @@ function CurriculumProvenance({ country }: { country: string }) {
   );
 }
 
-export function SourcesContent() {
+export function SourcesContent({ modelInfo }: { modelInfo?: ModelInfo }) {
   return (
     <div className="space-y-6">
       <article className="dashboard-card p-6">
@@ -171,6 +230,8 @@ export function SourcesContent() {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{source.summary}</p>
+
+            {source.modelProvenance && modelInfo && <ModelProvenance info={modelInfo} />}
 
             {source.curriculumCountry && (
               <CurriculumProvenance country={source.curriculumCountry} />

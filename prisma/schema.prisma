@@ -24,9 +24,23 @@ model Job {
   url          String
   technologies String?
   postedAt     DateTime
+
+  // True when the source published NO usable date and postedAt is the ingest
+  // timestamp rather than a real publication date. Without this the two are
+  // indistinguishable in the table, so an undated posting looked permanently
+  // fresh and silently polluted every time series — "unknown" has to be
+  // representable (CLAUDE.md rule 5) and postedAt itself cannot be null.
+  postedAtEstimated Boolean @default(false)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   skills       JobSkill[]
+
+  // Normalised "title||company||country" (lowercased, punctuation stripped) used
+  // by the cross-source duplicate check. The check used to compare the raw
+  // columns, so "Sr. Software Engineer" and "Sr Software Engineer" at the same
+  // company both survived — a normaliser existed but its result was discarded.
+  // Stored rather than computed so the comparison stays indexable.
+  dedupKey     String?
 
   // Supports the cross-source duplicate check in upsertIngestedJob, which runs
   // once per ingested posting. Without it that query is a sequential scan of the
@@ -40,6 +54,39 @@ model Job {
   // a unique constraint would fail to create until they are cleaned up — and
   // would then make ingest throw rather than skip.
   @@index([url])
+  // Same reasoning as the (title, company, country) index above: the normalised
+  // duplicate check runs once per ingested posting and must not scan the table.
+  @@index([dedupKey])
+}
+
+/**
+ * A URL the AI Job Parser reads on each sync.
+ *
+ * Two kinds of row. `fallbackFor` set means this endpoint stands in for a
+ * built-in source that failed or returned nothing (tier 2) — the parser only runs
+ * it when that source produces no rows. `fallbackFor` null means someone added the
+ * URL by hand from the parser page (tier 3), and it runs every sync.
+ *
+ * Kept in the database rather than a config file so the scheduled sync
+ * (scripts/sync.ts) sees the same endpoints the dashboard does.
+ */
+model ParsedEndpoint {
+  id          Int       @id @default(autoincrement())
+  /** Human label shown in the UI and used in the SyncRun source string. */
+  label       String
+  url         String    @unique
+  /** JSON object of extra request headers, e.g. an API key. Never logged. */
+  headers     String?
+  /** Built-in source this backstops, e.g. "Adzuna". Null for manually added URLs. */
+  fallbackFor String?
+  /** Recency window in days; 0 means no window. */
+  recencyDays Int       @default(7)
+  enabled     Boolean   @default(true)
+  lastRunAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([fallbackFor])
 }
 
 model Skill {

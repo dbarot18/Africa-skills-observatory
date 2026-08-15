@@ -6,8 +6,9 @@ import { parseSalaryToUsd } from "@/lib/salary";
 /**
  * Upsert a Skill by its unique name, tolerant of concurrent creation.
  *
- * Job sources run in parallel (Promise.all in syncAllJobSources) and share one
- * skill namespace, so two sources can race to create the same new skill: both
+ * Job sources run in parallel (`runTieredSync` in lib/sync-jobs.ts, which now
+ * also overlaps the AI tiers with tier 1) and share one skill namespace, so two
+ * writers can race to create the same new skill: both
  * see it missing, both INSERT, and one fails the unique constraint on
  * Skill.name (Postgres error P2002). SQLite serialized writes locally so this
  * never surfaced there; Neon allows real concurrency, so it does. On a P2002,
@@ -61,10 +62,27 @@ export type IngestJobInput = {
   salaryMaxUsd?: number;
   currency?: string;
   postedAt: Date;
+  /**
+   * Set when the source published no usable date and `postedAt` is the ingest
+   * timestamp. Recorded rather than left implicit — see Job.postedAtEstimated.
+   */
+  postedAtEstimated?: boolean;
   skills: string[];
 };
 
-function dedupKey(title: string, company: string, country: string) {
+/**
+ * Normalised identity for the cross-source duplicate check: lowercased, with
+ * punctuation stripped and whitespace collapsed.
+ *
+ * This is stored on Job.dedupKey and queried, rather than computed and thrown
+ * away. It previously was the latter — the value was assigned and then discarded
+ * with `void key`, while the actual query matched the raw title/company/country
+ * columns exactly. So punctuation and case variants of the same posting both
+ * survived: "Sr. Software Engineer" vs "Sr Software Engineer", "ACME Ltd." vs
+ * "ACME Ltd". That matters much more now the AI parser scrapes the same boards
+ * the APIs already cover, where near-miss titles are the norm.
+ */
+export function dedupKey(title: string, company: string, country: string) {
   const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
   return `${n(title)}||${n(company)}||${n(country)}`;
 }
@@ -85,23 +103,17 @@ export async function upsertIngestedJob(job: IngestJobInput) {
   }
 
   // Cross-source duplicate check: if a known-company job with the same
-  // title+company+country already exists under a different externalId, skip it.
+  // normalised title+company+country already exists under a different
+  // externalId, skip it. Matched on the normalised key so punctuation and case
+  // variants of one posting collapse together.
+  const key = dedupKey(job.title, job.company, job.country);
   if (job.company !== "Unknown") {
-    const key = dedupKey(job.title, job.company, job.country);
     const existing = await prisma.job.findFirst({
-      where: {
-        title: job.title,
-        company: job.company,
-        country: job.country,
-        NOT: { externalId: job.externalId },
-      },
+      where: { dedupKey: key, NOT: { externalId: job.externalId } },
       select: { id: true },
     });
-    if (existing) {
-      // Already stored from another source — treat as seen, not new
-      void key;
-      return { isNew: false };
-    }
+    // Already stored from another source — treat as seen, not new
+    if (existing) return { isNew: false };
   }
 
   const createdJob = await prisma.job.upsert({
@@ -119,12 +131,16 @@ export async function upsertIngestedJob(job: IngestJobInput) {
       url: job.url,
       technologies: job.technologies,
       postedAt: job.postedAt,
+      postedAtEstimated: job.postedAtEstimated ?? false,
+      dedupKey: key,
     },
     update: {
       title: job.title,
       company: job.company,
       country: job.country,
       city: job.city,
+      // Recomputed on update so a title correction keeps the key in step.
+      dedupKey: key,
       // Coalesce to null (not undefined) so a re-parse that no longer finds a
       // salary clears a previously stored one, letting parser fixes propagate.
       salaryMinUsd: job.salaryMinUsd ?? null,
@@ -132,6 +148,7 @@ export async function upsertIngestedJob(job: IngestJobInput) {
       url: job.url,
       technologies: job.technologies,
       postedAt: job.postedAt,
+      postedAtEstimated: job.postedAtEstimated ?? false,
     },
     select: { id: true, createdAt: true, updatedAt: true },
   });
@@ -150,11 +167,25 @@ export async function upsertIngestedJob(job: IngestJobInput) {
   return { isNew };
 }
 
+export type SyncStatus = "success" | "error" | "skipped";
+
+/**
+ * A source that has no API key configured is not broken, and reporting it as an
+ * error is actively misleading — four of the five red rows on the Reports page
+ * were only ever "no key set". `skipped` is that third state. SyncRun.status is a
+ * free-form String, so this needs no migration.
+ */
+const NOT_CONFIGURED = /not configured|no api key|missing key|keys not configured/i;
+
+export function isNotConfigured(errors: string[] | undefined): boolean {
+  return Boolean(errors?.length) && errors!.every((e) => NOT_CONFIGURED.test(e));
+}
+
 export async function recordSyncRun(
   source: string,
   inserted: number,
   updated: number,
-  status: "success" | "error",
+  status: SyncStatus,
   message?: string,
 ) {
   await prisma.syncRun.create({
@@ -180,8 +211,12 @@ export async function runSourceSync(
   try {
     const result = await fn();
     const hasErrors = (result.errors?.length ?? 0) > 0;
-    const status =
-      hasErrors && result.inserted === 0 && result.updated === 0 ? "error" : "success";
+    const producedNothing = result.inserted === 0 && result.updated === 0;
+    const status: SyncStatus = !hasErrors || !producedNothing
+      ? "success"
+      : isNotConfigured(result.errors)
+        ? "skipped"
+        : "error";
     await recordSyncRun(
       source,
       result.inserted,
