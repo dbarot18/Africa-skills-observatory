@@ -1,0 +1,230 @@
+import { NextRequest, NextResponse } from "next/server";
+import {
+  configurationProblem,
+  endpointUrl,
+  isModelConfigured,
+  modelName,
+} from "@/lib/agent/model-client";
+import { answerQuestion, type TurnSummary } from "@/lib/copilot/agent";
+import { COUNTRIES } from "@/lib/dashboard-data";
+import { curateCandidates, detectInsightCandidates, loadInsightSnapshot } from "@/lib/copilot/detectors";
+
+/**
+ * Ask the dataset a question.
+ *
+ * Read-only by construction: the copilot's tools only ever call analytics
+ * functions, so unlike /api/parser there is no preview-then-confirm step — there
+ * is nothing to confirm, because nothing is ever written.
+ *
+ * Two actions:
+ *   ask      run the agent over a question and return a verified answer.
+ *   insights deterministic insight candidates for a country. No model needed;
+ *            the panel renders from these even when nothing is configured.
+ */
+
+// The agent's own wall clock is 45s; this leaves room for the request itself.
+export const maxDuration = 60;
+
+/**
+ * Model calls cost money and this page is public.
+ *
+ * Its own counter, not the parser's: that one is module-scope inside
+ * `app/api/parser/route.ts`, and sharing it would make asking a question block a
+ * page parse and vice versa. Per-instance and best-effort — on a serverless host
+ * each instance has its own, which is the same honest limitation the parser route
+ * documents rather than pretending to global rate limiting.
+ */
+const COOLDOWN_SECONDS = 5;
+let lastRunAt = 0;
+
+const MAX_QUESTION_CHARS = 500;
+
+function validCountry(raw: unknown): string {
+  const value = typeof raw === "string" ? raw.trim() : "";
+  return (COUNTRIES as readonly string[]).includes(value) ? value : "All Countries";
+}
+
+function parseHistory(raw: unknown): TurnSummary[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .slice(-3)
+    .map((entry) => {
+      const turn = (entry ?? {}) as Record<string, unknown>;
+      return {
+        question: String(turn.question ?? "").slice(0, MAX_QUESTION_CHARS),
+        answer: String(turn.answer ?? "").slice(0, 600),
+        country: typeof turn.country === "string" ? turn.country : undefined,
+      };
+    })
+    .filter((turn) => turn.question && turn.answer);
+}
+
+export async function POST(request: NextRequest) {
+  // Same opt-in lock as /api/sync and /api/parser, for the same reason: the page
+  // cannot hold a secret, so the cooldown is the standing protection and this is
+  // the lock for anyone who wants one.
+  if (process.env.SYNC_REQUIRE_SECRET === "1") {
+    const expected = process.env.SYNC_SECRET;
+    if (!expected || request.headers.get("x-sync-secret") !== expected) {
+      return NextResponse.json(
+        { ok: false, message: "Unauthorized. Provide x-sync-secret header." },
+        { status: 401 },
+      );
+    }
+  }
+
+  let body: { question?: string; country?: string; history?: unknown; action?: string };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, message: "Expected a JSON body." }, { status: 400 });
+  }
+
+  const country = validCountry(body.country);
+
+  // Insight candidates are pure analytics — no model, so no key and no cooldown.
+  if (body.action === "insights") {
+    try {
+      const snapshot = await loadInsightSnapshot(country);
+      const candidates = curateCandidates(detectInsightCandidates(snapshot));
+      return NextResponse.json({
+        ok: true,
+        action: "insights",
+        country,
+        totalJobs: snapshot.totalJobs,
+        candidates,
+        modelConfigured: isModelConfigured(),
+      });
+    } catch (error) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: "Could not compute insights.",
+          error: error instanceof Error ? error.message : "Unknown error",
+        },
+        { status: 500 },
+      );
+    }
+  }
+
+  if (!isModelConfigured()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          configurationProblem() ??
+          `${modelName()} is not configured, so questions cannot be answered.`,
+      },
+      { status: 503 },
+    );
+  }
+
+  const question = typeof body.question === "string" ? body.question.trim() : "";
+  if (!question) {
+    return NextResponse.json({ ok: false, message: "A question is required." }, { status: 400 });
+  }
+  if (question.length > MAX_QUESTION_CHARS) {
+    return NextResponse.json(
+      { ok: false, message: `Questions are limited to ${MAX_QUESTION_CHARS} characters.` },
+      { status: 400 },
+    );
+  }
+
+  const elapsed = (Date.now() - lastRunAt) / 1000;
+  if (lastRunAt > 0 && elapsed < COOLDOWN_SECONDS) {
+    return NextResponse.json(
+      {
+        ok: false,
+        mode: "cooldown",
+        message: `Asked ${Math.floor(elapsed)}s ago — wait ${Math.ceil(COOLDOWN_SECONDS - elapsed)}s.`,
+      },
+      { status: 429 },
+    );
+  }
+  lastRunAt = Date.now();
+
+  try {
+    const run = await answerQuestion({
+      question,
+      country,
+      history: parseHistory(body.history),
+    });
+
+    if (!run.ok) {
+      // The agent ran but could not reach the model and had nothing to salvage.
+      return NextResponse.json(
+        {
+          ok: false,
+          mode: run.mode,
+          message: run.message ?? "The question could not be answered.",
+          model: run.model,
+          iterations: run.iterations,
+          trace: run.trace,
+        },
+        { status: 502 },
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      // "abstained" and "blocked" are correct outcomes, not errors — they are the
+      // gate working, so they come back 200 with an explanation.
+      mode: run.mode,
+      model: run.model,
+      endpointHost: safeHost(),
+      country: run.country,
+      question: run.question,
+      answer: run.answer,
+      figures: run.figures,
+      caveats: run.caveats,
+      suggestedChart: run.suggestedChart,
+      abstention: run.abstention,
+      issues: run.issues,
+      repaired: run.repaired,
+      iterations: run.iterations,
+      trace: run.trace,
+      // Full tool results, so "how this was computed" can be audited.
+      evidence: run.evidence.map((entry) => ({
+        id: entry.id,
+        tool: entry.tool,
+        args: entry.args,
+        ok: !entry.isError,
+        ms: entry.ms,
+        result: entry.result,
+      })),
+      verification: {
+        figuresShown: run.figures?.length ?? 0,
+        issues: run.issues.length,
+        blocked: run.mode === "blocked",
+      },
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: "The copilot run failed.",
+        error: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+function safeHost(): string | null {
+  try {
+    return new URL(endpointUrl()).host;
+  } catch {
+    return null;
+  }
+}
+
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    model: modelName(),
+    endpointHost: safeHost(),
+    configured: isModelConfigured(),
+    message:
+      "POST { question, country?, history? } to ask, or { action: 'insights', country? } for deterministic insight candidates.",
+  });
+}

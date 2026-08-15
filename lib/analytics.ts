@@ -376,7 +376,9 @@ export async function generateInsights(
     insights.push({
       icon: "excel",
       text: `${topSkillName} is the most frequently requested skill across tracked job postings.`,
-      href: "/skills",
+      // "/skills" was removed when skill analysis merged into the Overview page;
+      // this link had been 404ing since.
+      href: "/",
     });
   }
 
