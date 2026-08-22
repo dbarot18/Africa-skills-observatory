@@ -51,8 +51,11 @@ export function AfricaChoroplethMap({
   regionalJobs?: RegionalJobBreakdown | null;
 }) {
   const [geo, setGeo] = useState<GeoFeature[]>([]);
-  const [regionGeo, setRegionGeo] = useState<GeoFeature[]>([]);
-  const [regionsLoading, setRegionsLoading] = useState(false);
+  // Cached per boundary path. regionGeo and regionsLoading are DERIVED from it
+  // rather than held separately: the previous version called setState three
+  // times synchronously inside the fetch effect, which triggers cascading
+  // renders and is what React's set-state-in-effect rule flags.
+  const [loadedRegionGeo, setLoadedRegionGeo] = useState<Record<string, GeoFeature[]>>({});
   const [hovered, setHovered] = useState<string | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<RegionalMetric | null>(null);
   // Shared with the workforce-readiness panel — see lib/use-country-selection.
@@ -66,7 +69,6 @@ export function AfricaChoroplethMap({
 
   function goBackToAfrica() {
     setHoveredRegion(null);
-    setRegionGeo([]);
     select(null); // resets this panel and the readiness panel together
   }
 
@@ -79,33 +81,27 @@ export function AfricaChoroplethMap({
 
   const geoJsonPath = regionalJobs?.geoJsonPath ?? regionsMeta?.geoJsonPath;
 
+  const regionGeo = geoJsonPath ? (loadedRegionGeo[geoJsonPath] ?? []) : [];
+  const regionsLoading = Boolean(geoJsonPath) && loadedRegionGeo[geoJsonPath!] === undefined;
+
   useEffect(() => {
-    if (!geoJsonPath) {
-      setRegionGeo([]);
-      setRegionsLoading(false);
-      return;
-    }
+    if (!geoJsonPath || loadedRegionGeo[geoJsonPath] !== undefined) return;
     let cancelled = false;
-    setRegionsLoading(true);
-    setRegionGeo([]);
     fetch(geoJsonPath)
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load ${geoJsonPath}`);
         return r.json();
       })
       .then((data) => {
-        if (!cancelled) setRegionGeo(data.features ?? []);
+        if (!cancelled) setLoadedRegionGeo((prev) => ({ ...prev, [geoJsonPath]: data.features ?? [] }));
       })
       .catch(() => {
-        if (!cancelled) setRegionGeo([]);
+        if (!cancelled) setLoadedRegionGeo((prev) => ({ ...prev, [geoJsonPath]: [] }));
       })
-      .finally(() => {
-        if (!cancelled) setRegionsLoading(false);
-      });
     return () => {
       cancelled = true;
     };
-  }, [geoJsonPath]);
+  }, [geoJsonPath, loadedRegionGeo]);
 
   const continentPath = useMemo(() => {
     if (geo.length === 0) return null;

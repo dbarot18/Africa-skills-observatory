@@ -82,6 +82,14 @@ export function SyncButton() {
   return (
     <div className="flex flex-col items-end gap-1">
       <button
+        // Form-filler extensions (LastPass, 1Password, Dashlane and similar) stamp
+        // an fdprocessedid attribute onto buttons before React hydrates, which
+        // React reports as a server/client mismatch. The markup is correct —
+        // verified in a clean browser, where no such attribute appears and the
+        // console is silent — so this suppresses a warning caused by a third
+        // party mutating the DOM, not a real mismatch. Scoped to this element,
+        // so genuine mismatches elsewhere still surface.
+        suppressHydrationWarning
         type="button"
         onClick={syncNow}
         disabled={isSyncing}

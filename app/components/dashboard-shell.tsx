@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Menu, X } from "lucide-react";
 import { Globe2 } from "lucide-react";
 import { NAV_ITEMS, PAGE_META } from "@/lib/nav";
@@ -15,11 +15,17 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
   const selectedCountry = searchParams.get("country") ?? "All Countries";
   const meta = PAGE_META[pathname] ?? PAGE_META["/"];
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // The drawer is keyed to the route it was opened on, so a navigation closes it
+  // without an effect. A setState-in-effect reset renders one frame of the new
+  // route with the drawer still open, and trips React's cascading-render rule.
+  const routeKey = `${pathname}?${searchParams.toString()}`;
+  const [openOnRoute, setOpenOnRoute] = useState<string | null>(null);
+  const mobileOpen = openOnRoute === routeKey;
+  const setMobileOpen = useCallback(
+    (next: boolean) => setOpenOnRoute(next ? routeKey : null),
+    [routeKey],
+  );
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname, searchParams]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
