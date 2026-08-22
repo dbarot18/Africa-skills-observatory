@@ -8,6 +8,7 @@ import { Globe2 } from "lucide-react";
 import { NAV_ITEMS, PAGE_META } from "@/lib/nav";
 import { CountryFilter } from "@/app/components/country-filter";
 import { SyncButton } from "@/app/components/sync-button";
+import { CopilotPanel } from "@/app/components/copilot-panel";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -121,6 +122,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </header>
         <main className="space-y-5 p-4 sm:p-6">{children}</main>
       </div>
+
+      {/* Docked beside every page: questions are usually about whatever chart is
+          on screen, and the panel reads the same country filter the page uses. */}
+      <CopilotPanel />
     </div>
   );
 }

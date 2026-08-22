@@ -62,6 +62,23 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     refresh: "npm run sync  (or Sync Data in the header)",
   },
   {
+    id: "ai-copilot",
+    title: "AI Analyst (copilot)",
+    kind: "derived",
+    summary:
+      "Answers questions about the postings already in this database. The model chooses which analytics function to call and over what slice; it never writes SQL and never does arithmetic, so every figure it reports is a figure the dashboard's own code computed. Each number is then checked against the tool results before the answer is shown — an answer containing a figure no tool returned is withheld, and only the measured figures are displayed. It has no tool that can write anything.",
+    modelProvenance: true,
+    powers: [
+      "The 'What stands out' panel, detected in code from thresholds over live figures",
+      "Ad-hoc questions about skills, employers, trends and curriculum coverage",
+    ],
+    verifyUrl: "/",
+    verifyLabel: "Open the dashboard (panel is bottom-right)",
+    refresh: "Answers are computed live on each question; nothing is cached or stored",
+    caveat:
+      "The model can still be wrong about wording, framing or which slice best answers a question — verification catches fabricated numbers, not every misinterpretation. It also inherits every limit of the demand data: soft skills are unmeasurable, salary is disclosed on a small minority of postings, and curriculum supply exists for a handful of countries only. Where a source publishes no weights, gap figures are null and render as '—'.",
+  },
+  {
     id: "ai-parser",
     title: "AI Job Parser",
     kind: "jobs",
