@@ -18,7 +18,8 @@
     "build:youth": "node scripts/build-youth-employment.mjs",
     "build:demographics": "node scripts/build-demographics.mjs",
     "build:attainment": "node scripts/build-education-attainment.mjs",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "build:profiles": "node scripts/build-country-profiles.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

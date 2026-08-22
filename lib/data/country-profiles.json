@@ -1,0 +1,4117 @@
+{
+  "generatedAt": "2026-08-20T03:58:32.438Z",
+  "source": {
+    "title": "Layer: Africa All Data",
+    "publisher": "Georgia Department of Education",
+    "portal": "Africa GeoPortal (ArcGIS Online)",
+    "itemUrl": "https://africageoportal.maps.arcgis.com/home/item.html?id=f0c8f87b699a4229af92dd363bf607ca",
+    "licence": "CC BY-NC-SA 4.0 — NonCommercial, ShareAlike, educational use only",
+    "caveat": "A schools teaching layer, not a statistical release: figures are transcribed from CIA World Factbook and World Bank at dates the layer does not state. Newest values are 2019 population and 2021 GDP growth."
+  },
+  "profiles": {
+    "Algeria": {
+      "country": "Algeria",
+      "iso": "DZ",
+      "region": "northern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 42972880,
+      "growthRate": 1.48,
+      "areaSqKm": 2317505.27734843,
+      "densitySqMi": 47.99,
+      "urbanPct": 74,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 11057863
+        },
+        {
+          "year": 1970,
+          "value": 14464985
+        },
+        {
+          "year": 1980,
+          "value": 19221665
+        },
+        {
+          "year": 1990,
+          "value": 25758869
+        },
+        {
+          "year": 2000,
+          "value": 31042235
+        },
+        {
+          "year": 2010,
+          "value": 35977455
+        },
+        {
+          "year": 2019,
+          "value": 43053054
+        }
+      ],
+      "gdpTotalUsdM": 167983.14,
+      "gdpPerCapitaPpp": 15200,
+      "gdpPerCapitaWb": 3307,
+      "gdpGrowth": 1.4,
+      "gdpGrowth2021": 3.5,
+      "unemploymentPct": 11.7,
+      "belowPovertyPct": 5.5,
+      "gdpBySector": {
+        "primary": 13.3,
+        "secondary": 39.3,
+        "tertiary": 47.4
+      },
+      "labourBySector": {
+        "primary": 11,
+        "secondary": 31,
+        "tertiary": 58
+      },
+      "ageStructure": {
+        "young": 31,
+        "working": 63,
+        "old": 6
+      },
+      "lifeExpectancy": 77.54,
+      "lifeExpectancyMale": 75,
+      "lifeExpectancyFemale": 78,
+      "literacyPct": 81.4,
+      "literacyMalePct": 87.4,
+      "literacyFemalePct": 75.3,
+      "infantMortality": 17.57,
+      "maternalMortality": 112,
+      "birthRate": 19.99,
+      "deathRate": 4.35,
+      "fertilityRate": 2.59,
+      "netMigration": -0.85,
+      "physiciansPer1000": 1.79
+    },
+    "Angola": {
+      "country": "Angola",
+      "iso": "AO",
+      "region": "middle Africa",
+      "incomeGroup": "lower-middle",
+      "population": 32522340,
+      "growthRate": 3.4,
+      "areaSqKm": 1247367.94947403,
+      "densitySqMi": 65.79,
+      "urbanPct": 67,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 5454933
+        },
+        {
+          "year": 1970,
+          "value": 5890365
+        },
+        {
+          "year": 1980,
+          "value": 8341289
+        },
+        {
+          "year": 1990,
+          "value": 11848386
+        },
+        {
+          "year": 2000,
+          "value": 16395473
+        },
+        {
+          "year": 2010,
+          "value": 23356246
+        },
+        {
+          "year": 2019,
+          "value": 31825295
+        }
+      ],
+      "gdpTotalUsdM": 72546.99,
+      "gdpPerCapitaPpp": 6800,
+      "gdpPerCapitaWb": 1631,
+      "gdpGrowth": -2.5,
+      "gdpGrowth2021": 1.1,
+      "unemploymentPct": 6.6,
+      "belowPovertyPct": 32.8,
+      "gdpBySector": {
+        "primary": 10.2,
+        "secondary": 61.4,
+        "tertiary": 2834
+      },
+      "labourBySector": {
+        "primary": 85,
+        "secondary": null,
+        "tertiary": 15
+      },
+      "ageStructure": {
+        "young": 45,
+        "working": 52,
+        "old": 3
+      },
+      "lifeExpectancy": 61.29,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 65,
+      "literacyPct": 71.1,
+      "literacyMalePct": 82,
+      "literacyFemalePct": 60.7,
+      "infantMortality": 62.34,
+      "maternalMortality": 241,
+      "birthRate": 42.69,
+      "deathRate": 8.49,
+      "fertilityRate": 5.96,
+      "netMigration": -0.21,
+      "physiciansPer1000": 0.21
+    },
+    "Benin": {
+      "country": "Benin",
+      "iso": "BJ",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 12864634,
+      "growthRate": 3.39,
+      "areaSqKm": 116184.16566876,
+      "densitySqMi": 257.91,
+      "urbanPct": 49,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2431622
+        },
+        {
+          "year": 1970,
+          "value": 2912340
+        },
+        {
+          "year": 1980,
+          "value": 3717165
+        },
+        {
+          "year": 1990,
+          "value": 4978496
+        },
+        {
+          "year": 2000,
+          "value": 6865951
+        },
+        {
+          "year": 2010,
+          "value": 9199259
+        },
+        {
+          "year": 2019,
+          "value": 11801151
+        }
+      ],
+      "gdpTotalUsdM": 17785.64,
+      "gdpPerCapitaPpp": 2300,
+      "gdpPerCapitaWb": 1291,
+      "gdpGrowth": 5.6,
+      "gdpGrowth2021": 7.2,
+      "unemploymentPct": 1,
+      "belowPovertyPct": 38.5,
+      "gdpBySector": {
+        "primary": 26.1,
+        "secondary": 22.8,
+        "tertiary": 51.1
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 42,
+        "working": 55,
+        "old": 3
+      },
+      "lifeExpectancy": 61.42,
+      "lifeExpectancyMale": 58,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 42.4,
+      "literacyMalePct": 54,
+      "literacyFemalePct": 31.1,
+      "infantMortality": 58.73,
+      "maternalMortality": 397,
+      "birthRate": 42.05,
+      "deathRate": 8.42,
+      "fertilityRate": 5.53,
+      "netMigration": 0.26,
+      "physiciansPer1000": 0.1
+    },
+    "Botswana": {
+      "country": "Botswana",
+      "iso": "BW",
+      "region": "southern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 2317233,
+      "growthRate": 1.46,
+      "areaSqKm": 578339.54028689,
+      "densitySqMi": 10.29,
+      "urbanPct": 72,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 502745
+        },
+        {
+          "year": 1970,
+          "value": 627715
+        },
+        {
+          "year": 1980,
+          "value": 897868
+        },
+        {
+          "year": 1990,
+          "value": 1286756
+        },
+        {
+          "year": 2000,
+          "value": 1643334
+        },
+        {
+          "year": 2010,
+          "value": 1987105
+        },
+        {
+          "year": 2019,
+          "value": 2303697
+        }
+      ],
+      "gdpTotalUsdM": 17613.85,
+      "gdpPerCapitaPpp": 17000,
+      "gdpPerCapitaWb": 6349,
+      "gdpGrowth": 2.4,
+      "gdpGrowth2021": 11.4,
+      "unemploymentPct": 20,
+      "belowPovertyPct": 19.3,
+      "gdpBySector": {
+        "primary": 1.8,
+        "secondary": 27.5,
+        "tertiary": 70.6
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 33,
+        "working": 63,
+        "old": 4
+      },
+      "lifeExpectancy": 64.82,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 64,
+      "literacyPct": 88.5,
+      "literacyMalePct": 88,
+      "literacyFemalePct": 88.9,
+      "infantMortality": 26.78,
+      "maternalMortality": 144,
+      "birthRate": 20.93,
+      "deathRate": 9.21,
+      "fertilityRate": 2.45,
+      "netMigration": 2.89,
+      "physiciansPer1000": 0.3
+    },
+    "Burkina Faso": {
+      "country": "Burkina Faso",
+      "iso": "BF",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 20835400,
+      "growthRate": 2.63,
+      "areaSqKm": 272341.23334104,
+      "densitySqMi": 192.05,
+      "urbanPct": 31,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 4829288
+        },
+        {
+          "year": 1970,
+          "value": 5624600
+        },
+        {
+          "year": 1980,
+          "value": 6822843
+        },
+        {
+          "year": 1990,
+          "value": 8811034
+        },
+        {
+          "year": 2000,
+          "value": 11607942
+        },
+        {
+          "year": 2010,
+          "value": 15605217
+        },
+        {
+          "year": 2019,
+          "value": 20321378
+        }
+      ],
+      "gdpTotalUsdM": 19737.62,
+      "gdpPerCapitaPpp": 1900,
+      "gdpPerCapitaWb": 858,
+      "gdpGrowth": 6.4,
+      "gdpGrowth2021": 6.9,
+      "unemploymentPct": 77,
+      "belowPovertyPct": 41.4,
+      "gdpBySector": {
+        "primary": 31,
+        "secondary": 23.9,
+        "tertiary": 44.9
+      },
+      "labourBySector": {
+        "primary": 90,
+        "secondary": null,
+        "tertiary": 10
+      },
+      "ageStructure": {
+        "young": 44,
+        "working": 53,
+        "old": 3
+      },
+      "lifeExpectancy": 62.66,
+      "lifeExpectancyMale": 58,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 41.2,
+      "literacyMalePct": 49.2,
+      "literacyFemalePct": 31,
+      "infantMortality": 52.03,
+      "maternalMortality": 320,
+      "birthRate": 35.1,
+      "deathRate": 8.15,
+      "fertilityRate": 4.51,
+      "netMigration": -0.64,
+      "physiciansPer1000": 0.1
+    },
+    "Burundi": {
+      "country": "Burundi",
+      "iso": "BI",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 11865821,
+      "growthRate": 2.94,
+      "areaSqKm": 27185.95984052,
+      "densitySqMi": 1102.08,
+      "urbanPct": 14,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2797932
+        },
+        {
+          "year": 1970,
+          "value": 3479074
+        },
+        {
+          "year": 1980,
+          "value": 4157298
+        },
+        {
+          "year": 1990,
+          "value": 5438957
+        },
+        {
+          "year": 2000,
+          "value": 6378871
+        },
+        {
+          "year": 2010,
+          "value": 8675602
+        },
+        {
+          "year": 2019,
+          "value": 11530580
+        }
+      ],
+      "gdpTotalUsdM": 2902.03,
+      "gdpPerCapitaPpp": 700,
+      "gdpPerCapitaWb": 234,
+      "gdpGrowth": 0,
+      "gdpGrowth2021": 1.8,
+      "unemploymentPct": null,
+      "belowPovertyPct": 64.6,
+      "gdpBySector": {
+        "primary": 39.5,
+        "secondary": 16.4,
+        "tertiary": 44.2
+      },
+      "labourBySector": {
+        "primary": 93.6,
+        "secondary": 2.3,
+        "tertiary": 4.1
+      },
+      "ageStructure": {
+        "young": 46,
+        "working": 52,
+        "old": 2
+      },
+      "lifeExpectancy": 66.71,
+      "lifeExpectancyMale": 60,
+      "lifeExpectancyFemale": 64,
+      "literacyPct": 68.4,
+      "literacyMalePct": 76.3,
+      "literacyFemalePct": 61.2,
+      "infantMortality": 40.11,
+      "maternalMortality": 548,
+      "birthRate": 36.45,
+      "deathRate": 6.21,
+      "fertilityRate": 5.28,
+      "netMigration": -0.84,
+      "physiciansPer1000": 0.1
+    },
+    "Cabo Verde": {
+      "country": "Cabo Verde",
+      "iso": "CV",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 583255,
+      "growthRate": 1.26,
+      "areaSqKm": 4031.28328733,
+      "densitySqMi": null,
+      "urbanPct": 74,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 201765
+        },
+        {
+          "year": 1970,
+          "value": 268627
+        },
+        {
+          "year": 1980,
+          "value": 283847
+        },
+        {
+          "year": 1990,
+          "value": 337950
+        },
+        {
+          "year": 2000,
+          "value": 428188
+        },
+        {
+          "year": 2010,
+          "value": 492654
+        },
+        {
+          "year": 2019,
+          "value": 549935
+        }
+      ],
+      "gdpTotalUsdM": 1936.17,
+      "gdpPerCapitaPpp": 7000,
+      "gdpPerCapitaWb": 3064,
+      "gdpGrowth": 4,
+      "gdpGrowth2021": 7,
+      "unemploymentPct": 9,
+      "belowPovertyPct": 35,
+      "gdpBySector": {
+        "primary": 8.9,
+        "secondary": 17.5,
+        "tertiary": 73.7
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 26,
+        "working": 68,
+        "old": 6
+      },
+      "lifeExpectancy": 73.19,
+      "lifeExpectancyMale": 70,
+      "lifeExpectancyFemale": 78,
+      "literacyPct": 86.8,
+      "literacyMalePct": null,
+      "literacyFemalePct": null,
+      "infantMortality": 19.73,
+      "maternalMortality": 58,
+      "birthRate": 19.13,
+      "deathRate": 5.9,
+      "fertilityRate": 2.16,
+      "netMigration": -0.59,
+      "physiciansPer1000": 0.8
+    },
+    "Cameroon": {
+      "country": "Cameroon",
+      "iso": "CM",
+      "region": "middle Africa",
+      "incomeGroup": "lower-middle",
+      "population": 27744988,
+      "growthRate": 2.78,
+      "areaSqKm": 464756.51151269,
+      "densitySqMi": 143.7,
+      "urbanPct": 58,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 5176918
+        },
+        {
+          "year": 1970,
+          "value": 6519762
+        },
+        {
+          "year": 1980,
+          "value": 8621406
+        },
+        {
+          "year": 1990,
+          "value": 11780088
+        },
+        {
+          "year": 2000,
+          "value": 15513945
+        },
+        {
+          "year": 2010,
+          "value": 20341241
+        },
+        {
+          "year": 2019,
+          "value": 25876380
+        }
+      ],
+      "gdpTotalUsdM": 45238.61,
+      "gdpPerCapitaPpp": 3700,
+      "gdpPerCapitaWb": 1537,
+      "gdpGrowth": 3.5,
+      "gdpGrowth2021": 3.6,
+      "unemploymentPct": 4.3,
+      "belowPovertyPct": 37.5,
+      "gdpBySector": {
+        "primary": 16.7,
+        "secondary": 26.5,
+        "tertiary": 56.8
+      },
+      "labourBySector": {
+        "primary": 70,
+        "secondary": 13,
+        "tertiary": 17
+      },
+      "ageStructure": {
+        "young": 42,
+        "working": 55,
+        "old": 3
+      },
+      "lifeExpectancy": 62.3,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 77.1,
+      "literacyMalePct": 82.6,
+      "literacyFemalePct": 71.6,
+      "infantMortality": 51.49,
+      "maternalMortality": 529,
+      "birthRate": 36.3,
+      "deathRate": 8.13,
+      "fertilityRate": 4.66,
+      "netMigration": -0.33,
+      "physiciansPer1000": 0.1
+    },
+    "Central African Republic": {
+      "country": "Central African Republic",
+      "iso": "CF",
+      "region": "northern Africa",
+      "incomeGroup": "low income",
+      "population": 45561556,
+      "growthRate": 2.69,
+      "areaSqKm": 0.00000206,
+      "densitySqMi": 44.42,
+      "urbanPct": 36,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 7544491
+        },
+        {
+          "year": 1970,
+          "value": 10281700
+        },
+        {
+          "year": 1980,
+          "value": 14507468
+        },
+        {
+          "year": 1990,
+          "value": 20147590
+        },
+        {
+          "year": 2000,
+          "value": 27275015
+        },
+        {
+          "year": 2010,
+          "value": 34545013
+        },
+        {
+          "year": 2019,
+          "value": 42813238
+        }
+      ],
+      "gdpTotalUsdM": 34326.06,
+      "gdpPerCapitaPpp": 4300,
+      "gdpPerCapitaWb": 615,
+      "gdpGrowth": 1.4,
+      "gdpGrowth2021": -1.9,
+      "unemploymentPct": 19.6,
+      "belowPovertyPct": 46.5,
+      "gdpBySector": {
+        "primary": 39.6,
+        "secondary": 2.6,
+        "tertiary": 57.8
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": 7,
+        "tertiary": 13
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 55,
+        "old": 4
+      },
+      "lifeExpectancy": 66.5,
+      "lifeExpectancyMale": 63,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 60.7,
+      "literacyMalePct": 65.4,
+      "literacyFemalePct": 56.1,
+      "infantMortality": 41.75,
+      "maternalMortality": 295,
+      "birthRate": 33.8,
+      "deathRate": 6.45,
+      "fertilityRate": 4.72,
+      "netMigration": -0.44,
+      "physiciansPer1000": 0.3
+    },
+    "Chad": {
+      "country": "Chad",
+      "iso": "TD",
+      "region": "middle Africa",
+      "incomeGroup": "low income",
+      "population": 16877356,
+      "growthRate": 3.16,
+      "areaSqKm": 1271850.32310436,
+      "densitySqMi": 32.5,
+      "urbanPct": 24,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3001609
+        },
+        {
+          "year": 1970,
+          "value": 3643604
+        },
+        {
+          "year": 1980,
+          "value": 4514430
+        },
+        {
+          "year": 1990,
+          "value": 5963252
+        },
+        {
+          "year": 2000,
+          "value": 8355654
+        },
+        {
+          "year": 2010,
+          "value": 11952136
+        },
+        {
+          "year": 2019,
+          "value": 15946876
+        }
+      ],
+      "gdpTotalUsdM": 11779.98,
+      "gdpPerCapitaPpp": 2300,
+      "gdpPerCapitaWb": 652,
+      "gdpGrowth": -3.1,
+      "gdpGrowth2021": -1.2,
+      "unemploymentPct": null,
+      "belowPovertyPct": 42.3,
+      "gdpBySector": {
+        "primary": 52.3,
+        "secondary": 17.7,
+        "tertiary": 33.1
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": 20,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 48,
+        "working": 50,
+        "old": 2
+      },
+      "lifeExpectancy": 58.29,
+      "lifeExpectancyMale": 51,
+      "lifeExpectancyFemale": 55,
+      "literacyPct": 22.3,
+      "literacyMalePct": 31.3,
+      "literacyFemalePct": 14,
+      "infantMortality": 68.59,
+      "maternalMortality": 1140,
+      "birthRate": 41.67,
+      "deathRate": 9.97,
+      "fertilityRate": 5.68,
+      "netMigration": -0.14,
+      "physiciansPer1000": 0.1
+    },
+    "Comoros": {
+      "country": "Comoros",
+      "iso": "KM",
+      "region": "eastern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 846281,
+      "growthRate": 1.44,
+      "areaSqKm": 1716.24167967,
+      "densitySqMi": 1970.19,
+      "urbanPct": 30,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 191121
+        },
+        {
+          "year": 1970,
+          "value": 230054
+        },
+        {
+          "year": 1980,
+          "value": 307829
+        },
+        {
+          "year": 1990,
+          "value": 411594
+        },
+        {
+          "year": 2000,
+          "value": 542357
+        },
+        {
+          "year": 2010,
+          "value": 689692
+        },
+        {
+          "year": 2019,
+          "value": 850886
+        }
+      ],
+      "gdpTotalUsdM": 1327.96,
+      "gdpPerCapitaPpp": 1600,
+      "gdpPerCapitaWb": 1407,
+      "gdpGrowth": 2.7,
+      "gdpGrowth2021": 2.1,
+      "unemploymentPct": 6.5,
+      "belowPovertyPct": 42.4,
+      "gdpBySector": {
+        "primary": 47.7,
+        "secondary": 11.8,
+        "tertiary": 40.5
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": null,
+        "tertiary": 20
+      },
+      "ageStructure": {
+        "young": 38,
+        "working": 58,
+        "old": 4
+      },
+      "lifeExpectancy": 65.65,
+      "lifeExpectancyMale": 61,
+      "lifeExpectancyFemale": 66,
+      "literacyPct": 58.8,
+      "literacyMalePct": 64.6,
+      "literacyFemalePct": 53,
+      "infantMortality": 55.04,
+      "maternalMortality": 273,
+      "birthRate": 23.6,
+      "deathRate": 6.88,
+      "fertilityRate": 2.95,
+      "netMigration": -2.33,
+      "physiciansPer1000": 0.27
+    },
+    "Republic of the Congo": {
+      "country": "Republic of the Congo",
+      "iso": "CG",
+      "region": "middle Africa",
+      "incomeGroup": "lower-middle",
+      "population": 5293070,
+      "growthRate": 2.29,
+      "areaSqKm": 344023.89259902,
+      "densitySqMi": 40.34,
+      "urbanPct": 68,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 1018253
+        },
+        {
+          "year": 1970,
+          "value": 1326885
+        },
+        {
+          "year": 1980,
+          "value": 1777934
+        },
+        {
+          "year": 1990,
+          "value": 2356737
+        },
+        {
+          "year": 2000,
+          "value": 3127411
+        },
+        {
+          "year": 2010,
+          "value": 4273731
+        },
+        {
+          "year": 2019,
+          "value": 5380508
+        }
+      ],
+      "gdpTotalUsdM": 12523.96,
+      "gdpPerCapitaPpp": 6800,
+      "gdpPerCapitaWb": 1900,
+      "gdpGrowth": -3.1,
+      "gdpGrowth2021": 6.2,
+      "unemploymentPct": 36,
+      "belowPovertyPct": 40.9,
+      "gdpBySector": {
+        "primary": 9.3,
+        "secondary": 51,
+        "tertiary": 39.7
+      },
+      "labourBySector": {
+        "primary": 36,
+        "secondary": 21,
+        "tertiary": 44
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 56,
+        "old": 3
+      },
+      "lifeExpectancy": 61.27,
+      "lifeExpectancyMale": 62,
+      "lifeExpectancyFemale": 65,
+      "literacyPct": 80.3,
+      "literacyMalePct": 86.1,
+      "literacyFemalePct": 74.6,
+      "infantMortality": 50.67,
+      "maternalMortality": 378,
+      "birthRate": 32.57,
+      "deathRate": 8.74,
+      "fertilityRate": 4.45,
+      "netMigration": -0.88,
+      "physiciansPer1000": 0.1
+    },
+    "Democratic Republic of the Congo": {
+      "country": "Democratic Republic of the Congo",
+      "iso": "CD",
+      "region": "middle Africa",
+      "incomeGroup": "low income",
+      "population": 101780264,
+      "growthRate": 3.18,
+      "areaSqKm": 2326623.40840097,
+      "densitySqMi": 95.84,
+      "urbanPct": 46,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 15248251
+        },
+        {
+          "year": 1970,
+          "value": 20011036
+        },
+        {
+          "year": 1980,
+          "value": 26358908
+        },
+        {
+          "year": 1990,
+          "value": 34612023
+        },
+        {
+          "year": 2000,
+          "value": 47105826
+        },
+        {
+          "year": 2010,
+          "value": 64563854
+        },
+        {
+          "year": 2019,
+          "value": 86790567
+        }
+      ],
+      "gdpTotalUsdM": 53958.57,
+      "gdpPerCapitaPpp": 800,
+      "gdpPerCapitaWb": 544,
+      "gdpGrowth": 3.4,
+      "gdpGrowth2021": -2.2,
+      "unemploymentPct": null,
+      "belowPovertyPct": 63,
+      "gdpBySector": {
+        "primary": 19.7,
+        "secondary": 43.6,
+        "tertiary": 36.7
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 47,
+        "working": 50,
+        "old": 3
+      },
+      "lifeExpectancy": 61.01,
+      "lifeExpectancyMale": 57,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 77,
+      "literacyMalePct": 88.1,
+      "literacyFemalePct": 74.6,
+      "infantMortality": 64.46,
+      "maternalMortality": 473,
+      "birthRate": 41.03,
+      "deathRate": 8.37,
+      "fertilityRate": 5.77,
+      "netMigration": -0.87,
+      "physiciansPer1000": 0.1
+    },
+    "Ivory Coast": {
+      "country": "Ivory Coast",
+      "iso": "CI",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 27481086,
+      "growthRate": 2.24,
+      "areaSqKm": 321325.72370049,
+      "densitySqMi": 206.55,
+      "urbanPct": 52,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3503553
+        },
+        {
+          "year": 1970,
+          "value": 5102064
+        },
+        {
+          "year": 1980,
+          "value": 8033650
+        },
+        {
+          "year": 1990,
+          "value": 11924877
+        },
+        {
+          "year": 2000,
+          "value": 16454668
+        },
+        {
+          "year": 2010,
+          "value": 20532950
+        },
+        {
+          "year": 2019,
+          "value": 25716544
+        }
+      ],
+      "gdpTotalUsdM": 69764.83,
+      "gdpPerCapitaPpp": 5760,
+      "gdpPerCapitaWb": 2326,
+      "gdpGrowth": null,
+      "gdpGrowth2021": 7,
+      "unemploymentPct": null,
+      "belowPovertyPct": 39.5,
+      "gdpBySector": {
+        "primary": 20.1,
+        "secondary": 26.6,
+        "tertiary": 53.3
+      },
+      "labourBySector": {
+        "primary": 68,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 57,
+        "old": 2
+      },
+      "lifeExpectancy": 61.34,
+      "lifeExpectancyMale": 57,
+      "lifeExpectancyFemale": 60,
+      "literacyPct": 89.9,
+      "literacyMalePct": 93.1,
+      "literacyFemalePct": 86.7,
+      "infantMortality": 59.09,
+      "maternalMortality": null,
+      "birthRate": 29.1,
+      "deathRate": 7.92,
+      "fertilityRate": 3.67,
+      "netMigration": 1.23,
+      "physiciansPer1000": 0.2
+    },
+    "Djibouti": {
+      "country": "Djibouti",
+      "iso": "DJ",
+      "region": "eastern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 921804,
+      "growthRate": 2.05,
+      "areaSqKm": 21435.39416425,
+      "densitySqMi": 122.98,
+      "urbanPct": 78,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 83636
+        },
+        {
+          "year": 1970,
+          "value": 159659
+        },
+        {
+          "year": 1980,
+          "value": 358960
+        },
+        {
+          "year": 1990,
+          "value": 590398
+        },
+        {
+          "year": 2000,
+          "value": 717584
+        },
+        {
+          "year": 2010,
+          "value": 840198
+        },
+        {
+          "year": 2019,
+          "value": 973560
+        }
+      ],
+      "gdpTotalUsdM": 3371.1,
+      "gdpPerCapitaPpp": 3600,
+      "gdpPerCapitaWb": 3220,
+      "gdpGrowth": 6.7,
+      "gdpGrowth2021": 4.8,
+      "unemploymentPct": 40,
+      "belowPovertyPct": 21.2,
+      "gdpBySector": {
+        "primary": 2.4,
+        "secondary": 17.3,
+        "tertiary": 80.2
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 30,
+        "working": 65,
+        "old": 5
+      },
+      "lifeExpectancy": 64.68,
+      "lifeExpectancyMale": 60,
+      "lifeExpectancyFemale": 65,
+      "literacyPct": null,
+      "literacyMalePct": null,
+      "literacyFemalePct": null,
+      "infantMortality": 41.64,
+      "maternalMortality": 248,
+      "birthRate": 22.73,
+      "deathRate": 7.31,
+      "fertilityRate": 2.19,
+      "netMigration": 5.08,
+      "physiciansPer1000": 0.22
+    },
+    "Egypt": {
+      "country": "Egypt",
+      "iso": "EG",
+      "region": "northern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 104124440,
+      "growthRate": 2.25,
+      "areaSqKm": 998411.98921571,
+      "densitySqMi": 259.76,
+      "urbanPct": 44,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 26632894
+        },
+        {
+          "year": 1970,
+          "value": 34513850
+        },
+        {
+          "year": 1980,
+          "value": 43309063
+        },
+        {
+          "year": 1990,
+          "value": 56134475
+        },
+        {
+          "year": 2000,
+          "value": 68831561
+        },
+        {
+          "year": 2010,
+          "value": 82761235
+        },
+        {
+          "year": 2019,
+          "value": 100388073
+        }
+      ],
+      "gdpTotalUsdM": 404142.77,
+      "gdpPerCapitaPpp": 12700,
+      "gdpPerCapitaWb": 3569,
+      "gdpGrowth": 4.2,
+      "gdpGrowth2021": 3.3,
+      "unemploymentPct": 7.86,
+      "belowPovertyPct": 32.5,
+      "gdpBySector": {
+        "primary": 11.7,
+        "secondary": 34.3,
+        "tertiary": 54
+      },
+      "labourBySector": {
+        "primary": 26,
+        "secondary": 25,
+        "tertiary": 49
+      },
+      "ageStructure": {
+        "young": 34,
+        "working": 62,
+        "old": 4
+      },
+      "lifeExpectancy": 73.74,
+      "lifeExpectancyMale": 73,
+      "lifeExpectancyFemale": 76,
+      "literacyPct": 71.2,
+      "literacyMalePct": 76.5,
+      "literacyFemalePct": 65.5,
+      "infantMortality": 17.05,
+      "maternalMortality": 37,
+      "birthRate": 27.22,
+      "deathRate": 4.42,
+      "fertilityRate": 3.29,
+      "netMigration": -0.34,
+      "physiciansPer1000": 0.7
+    },
+    "Equatorial Guinea": {
+      "country": "Equatorial Guinea",
+      "iso": "GQ",
+      "region": "middle Africa",
+      "incomeGroup": "upper-middle",
+      "population": 836178,
+      "growthRate": 2.34,
+      "areaSqKm": 26921.64857214,
+      "densitySqMi": 131.57,
+      "urbanPct": 74,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 255333
+        },
+        {
+          "year": 1970,
+          "value": 303982
+        },
+        {
+          "year": 1980,
+          "value": 249929
+        },
+        {
+          "year": 1990,
+          "value": 419188
+        },
+        {
+          "year": 2000,
+          "value": 606181
+        },
+        {
+          "year": 2010,
+          "value": 943639
+        },
+        {
+          "year": 2019,
+          "value": 1355986
+        }
+      ],
+      "gdpTotalUsdM": 12269.39,
+      "gdpPerCapitaPpp": 37400,
+      "gdpPerCapitaWb": 7198,
+      "gdpGrowth": -3.2,
+      "gdpGrowth2021": -0.9,
+      "unemploymentPct": 8.6,
+      "belowPovertyPct": 44,
+      "gdpBySector": {
+        "primary": 2.5,
+        "secondary": 54.6,
+        "tertiary": 42.9
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 38,
+        "working": 59,
+        "old": 3
+      },
+      "lifeExpectancy": 65.65,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 63,
+      "literacyPct": 95.3,
+      "literacyMalePct": 97.4,
+      "literacyFemalePct": 93,
+      "infantMortality": 59.68,
+      "maternalMortality": 301,
+      "birthRate": 30.65,
+      "deathRate": 7.3,
+      "fertilityRate": 4.11,
+      "netMigration": 0,
+      "physiciansPer1000": 0.4
+    },
+    "Eritrea": {
+      "country": "Eritrea",
+      "iso": "ER",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 6081196,
+      "growthRate": 0.94,
+      "areaSqKm": 120903.8892343,
+      "densitySqMi": 131.36,
+      "urbanPct": 42,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 1007590
+        },
+        {
+          "year": 1970,
+          "value": 1310945
+        },
+        {
+          "year": 1980,
+          "value": 1733416
+        },
+        {
+          "year": 1990,
+          "value": 2258653
+        },
+        {
+          "year": 2000,
+          "value": 2292416
+        },
+        {
+          "year": 2010,
+          "value": 3170435
+        },
+        {
+          "year": 2019,
+          "value": 6081196
+        }
+      ],
+      "gdpTotalUsdM": 2065,
+      "gdpPerCapitaPpp": 1600,
+      "gdpPerCapitaWb": null,
+      "gdpGrowth": 5,
+      "gdpGrowth2021": 8.7,
+      "unemploymentPct": 5.8,
+      "belowPovertyPct": 50,
+      "gdpBySector": {
+        "primary": 11.7,
+        "secondary": 29.6,
+        "tertiary": 58.7
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": 20,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 39,
+        "working": 57,
+        "old": 4
+      },
+      "lifeExpectancy": 66.17,
+      "lifeExpectancyMale": 64,
+      "lifeExpectancyFemale": 69,
+      "literacyPct": 76.6,
+      "literacyMalePct": 84.4,
+      "literacyFemalePct": 68.9,
+      "infantMortality": 43.3,
+      "maternalMortality": 480,
+      "birthRate": 27.93,
+      "deathRate": 6.89,
+      "fertilityRate": 3.73,
+      "netMigration": -11.61,
+      "physiciansPer1000": 0.1
+    },
+    "Eswatini": {
+      "country": "Eswatini",
+      "iso": "SZ",
+      "region": "southern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 1104479,
+      "growthRate": 0.76,
+      "areaSqKm": 17110.42032988,
+      "densitySqMi": 171.26,
+      "urbanPct": 24,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 336583
+        },
+        {
+          "year": 1970,
+          "value": 431253
+        },
+        {
+          "year": 1980,
+          "value": 587858
+        },
+        {
+          "year": 1990,
+          "value": 822420
+        },
+        {
+          "year": 2000,
+          "value": 1005435
+        },
+        {
+          "year": 2010,
+          "value": 1064837
+        },
+        {
+          "year": 2019,
+          "value": 1148130
+        }
+      ],
+      "gdpTotalUsdM": 4941.37,
+      "gdpPerCapitaPpp": 10100,
+      "gdpPerCapitaWb": 3435,
+      "gdpGrowth": 1.6,
+      "gdpGrowth2021": 7.9,
+      "unemploymentPct": 28,
+      "belowPovertyPct": 58.9,
+      "gdpBySector": {
+        "primary": 6.5,
+        "secondary": 45,
+        "tertiary": 48.6
+      },
+      "labourBySector": {
+        "primary": 11,
+        "secondary": 30,
+        "tertiary": 59
+      },
+      "ageStructure": {
+        "young": 35,
+        "working": 61,
+        "old": 4
+      },
+      "lifeExpectancy": 58.56,
+      "lifeExpectancyMale": 53,
+      "lifeExpectancyFemale": 61,
+      "literacyPct": 88.4,
+      "literacyMalePct": 88.3,
+      "literacyFemalePct": 88.5,
+      "infantMortality": 42.83,
+      "maternalMortality": 437,
+      "birthRate": 24.45,
+      "deathRate": 10.12,
+      "fertilityRate": 2.52,
+      "netMigration": -6.75,
+      "physiciansPer1000": 0.1
+    },
+    "Ethiopia": {
+      "country": "Ethiopia",
+      "iso": "ET",
+      "region": "eastern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 108113152,
+      "growthRate": 2.55,
+      "areaSqKm": 1127547.58295114,
+      "densitySqMi": 255.95,
+      "urbanPct": 22,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 22151278
+        },
+        {
+          "year": 1970,
+          "value": 28415077
+        },
+        {
+          "year": 1980,
+          "value": 35141712
+        },
+        {
+          "year": 1990,
+          "value": 47887865
+        },
+        {
+          "year": 2000,
+          "value": 66224804
+        },
+        {
+          "year": 2010,
+          "value": 87639964
+        },
+        {
+          "year": 2019,
+          "value": 112078730
+        }
+      ],
+      "gdpTotalUsdM": 111271.11,
+      "gdpPerCapitaPpp": 2200,
+      "gdpPerCapitaWb": 936,
+      "gdpGrowth": 10.9,
+      "gdpGrowth2021": 5.9,
+      "unemploymentPct": 17.5,
+      "belowPovertyPct": 23.5,
+      "gdpBySector": {
+        "primary": 34.8,
+        "secondary": 21.6,
+        "tertiary": 43.6
+      },
+      "labourBySector": {
+        "primary": 72.7,
+        "secondary": 7.4,
+        "tertiary": 19.9
+      },
+      "ageStructure": {
+        "young": 40,
+        "working": 57,
+        "old": 3
+      },
+      "lifeExpectancy": 67.54,
+      "lifeExpectancyMale": 62,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 51.8,
+      "literacyMalePct": 57.2,
+      "literacyFemalePct": 44.4,
+      "infantMortality": 35.76,
+      "maternalMortality": 401,
+      "birthRate": 31.57,
+      "deathRate": 5.92,
+      "fertilityRate": 4.14,
+      "netMigration": -0.2,
+      "physiciansPer1000": 0.1
+    },
+    "Gabon": {
+      "country": "Gabon",
+      "iso": "GA",
+      "region": "middle Africa",
+      "incomeGroup": "upper-middle",
+      "population": 2230908,
+      "growthRate": 2.43,
+      "areaSqKm": 260692.629097,
+      "densitySqMi": 21.4,
+      "urbanPct": 90,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 500928
+        },
+        {
+          "year": 1970,
+          "value": 589314
+        },
+        {
+          "year": 1980,
+          "value": 726328
+        },
+        {
+          "year": 1990,
+          "value": 949488
+        },
+        {
+          "year": 2000,
+          "value": 1228360
+        },
+        {
+          "year": 2010,
+          "value": 1624140
+        },
+        {
+          "year": 2019,
+          "value": 2172579
+        }
+      ],
+      "gdpTotalUsdM": 18269.35,
+      "gdpPerCapitaPpp": 18100,
+      "gdpPerCapitaWb": 6882,
+      "gdpGrowth": 0.5,
+      "gdpGrowth2021": 1.5,
+      "unemploymentPct": 28,
+      "belowPovertyPct": 33.4,
+      "gdpBySector": {
+        "primary": 5,
+        "secondary": 44.7,
+        "tertiary": 50.4
+      },
+      "labourBySector": {
+        "primary": 64,
+        "secondary": 12,
+        "tertiary": 24
+      },
+      "ageStructure": {
+        "young": 36,
+        "working": 60,
+        "old": 4
+      },
+      "lifeExpectancy": 69.03,
+      "lifeExpectancyMale": 63,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 84.7,
+      "literacyMalePct": 85.9,
+      "literacyFemalePct": 83.4,
+      "infantMortality": 30.37,
+      "maternalMortality": 597,
+      "birthRate": 26.27,
+      "deathRate": 5.86,
+      "fertilityRate": 3.41,
+      "netMigration": 3.85,
+      "physiciansPer1000": 0.7
+    },
+    "Gambia": {
+      "country": "Gambia",
+      "iso": "GM",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 2173999,
+      "growthRate": 1.86,
+      "areaSqKm": 10722.72220516,
+      "densitySqMi": 568.87,
+      "urbanPct": 63,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 365047
+        },
+        {
+          "year": 1970,
+          "value": 464410
+        },
+        {
+          "year": 1980,
+          "value": 637246
+        },
+        {
+          "year": 1990,
+          "value": 955593
+        },
+        {
+          "year": 2000,
+          "value": 1317703
+        },
+        {
+          "year": 2010,
+          "value": 1793196
+        },
+        {
+          "year": 2019,
+          "value": 2347706
+        }
+      ],
+      "gdpTotalUsdM": 2078.07,
+      "gdpPerCapitaPpp": 2600,
+      "gdpPerCapitaWb": 757,
+      "gdpGrowth": 4.6,
+      "gdpGrowth2021": 4.3,
+      "unemploymentPct": null,
+      "belowPovertyPct": 48.6,
+      "gdpBySector": {
+        "primary": 20.4,
+        "secondary": 14.2,
+        "tertiary": 65.4
+      },
+      "labourBySector": {
+        "primary": 75,
+        "secondary": 19,
+        "tertiary": 6
+      },
+      "ageStructure": {
+        "young": 43,
+        "working": 55,
+        "old": 2
+      },
+      "lifeExpectancy": 65.84,
+      "lifeExpectancyMale": 61,
+      "lifeExpectancyFemale": 64,
+      "literacyPct": 50.8,
+      "literacyMalePct": 61.8,
+      "literacyFemalePct": 41.6,
+      "infantMortality": 54.9,
+      "maternalMortality": 27,
+      "birthRate": 26.97,
+      "deathRate": 6.72,
+      "fertilityRate": 3.21,
+      "netMigration": -1.64,
+      "physiciansPer1000": 0.1
+    },
+    "Ghana": {
+      "country": "Ghana",
+      "iso": "GH",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 29340248,
+      "growthRate": 2.15,
+      "areaSqKm": 239038.95195493,
+      "densitySqMi": 327.84,
+      "urbanPct": 58,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 6635230
+        },
+        {
+          "year": 1970,
+          "value": 8735495
+        },
+        {
+          "year": 1980,
+          "value": 11056116
+        },
+        {
+          "year": 1990,
+          "value": 14773277
+        },
+        {
+          "year": 2000,
+          "value": 19278856
+        },
+        {
+          "year": 2010,
+          "value": 24779619
+        },
+        {
+          "year": 2019,
+          "value": 30417856
+        }
+      ],
+      "gdpTotalUsdM": 77594.28,
+      "gdpPerCapitaPpp": 4700,
+      "gdpPerCapitaWb": 2254,
+      "gdpGrowth": 8.4,
+      "gdpGrowth2021": 5.4,
+      "unemploymentPct": 11.9,
+      "belowPovertyPct": 23.4,
+      "gdpBySector": {
+        "primary": 18.3,
+        "secondary": 24.5,
+        "tertiary": 57.2
+      },
+      "labourBySector": {
+        "primary": 48,
+        "secondary": 14,
+        "tertiary": 41
+      },
+      "ageStructure": {
+        "young": 37,
+        "working": 59,
+        "old": 4
+      },
+      "lifeExpectancy": 68.16,
+      "lifeExpectancyMale": 62,
+      "lifeExpectancyFemale": 66,
+      "literacyPct": 79,
+      "literacyMalePct": 83.5,
+      "literacyFemalePct": 74.5,
+      "infantMortality": 32.11,
+      "maternalMortality": null,
+      "birthRate": 29.6,
+      "deathRate": 6.58,
+      "fertilityRate": 3.9,
+      "netMigration": -1.56,
+      "physiciansPer1000": 0.14
+    },
+    "Guinea": {
+      "country": "Guinea",
+      "iso": "GN",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 12527440,
+      "growthRate": 2.76,
+      "areaSqKm": 245052.85466623,
+      "densitySqMi": 134.73,
+      "urbanPct": 37,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3494162
+        },
+        {
+          "year": 1970,
+          "value": 4154605
+        },
+        {
+          "year": 1980,
+          "value": 4871435
+        },
+        {
+          "year": 1990,
+          "value": 6352283
+        },
+        {
+          "year": 2000,
+          "value": 8240730
+        },
+        {
+          "year": 2010,
+          "value": 10192176
+        },
+        {
+          "year": 2019,
+          "value": 12771246
+        }
+      ],
+      "gdpTotalUsdM": 15850.52,
+      "gdpPerCapitaPpp": 2200,
+      "gdpPerCapitaWb": 1079,
+      "gdpGrowth": 8.2,
+      "gdpGrowth2021": 3.9,
+      "unemploymentPct": 2.7,
+      "belowPovertyPct": 43.7,
+      "gdpBySector": {
+        "primary": 19.8,
+        "secondary": 32.1,
+        "tertiary": 48.1
+      },
+      "labourBySector": {
+        "primary": 76,
+        "secondary": 24,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 42,
+        "working": 55,
+        "old": 3
+      },
+      "lifeExpectancy": 63.15,
+      "lifeExpectancyMale": 58,
+      "lifeExpectancyFemale": 60,
+      "literacyPct": 39.6,
+      "literacyMalePct": 54.4,
+      "literacyFemalePct": 27.2,
+      "infantMortality": 52.37,
+      "maternalMortality": 576,
+      "birthRate": 36.06,
+      "deathRate": 8.44,
+      "fertilityRate": 4.92,
+      "netMigration": 0,
+      "physiciansPer1000": 0.1
+    },
+    "Guinea-Bissau": {
+      "country": "Guinea-Bissau",
+      "iso": "GW",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 1927104,
+      "growthRate": 2.52,
+      "areaSqKm": 33257.4405319,
+      "densitySqMi": 158.45,
+      "urbanPct": 45,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 616136
+        },
+        {
+          "year": 1970,
+          "value": 704939
+        },
+        {
+          "year": 1980,
+          "value": 781677
+        },
+        {
+          "year": 1990,
+          "value": 975261
+        },
+        {
+          "year": 2000,
+          "value": 1201301
+        },
+        {
+          "year": 2010,
+          "value": 1522599
+        },
+        {
+          "year": 2019,
+          "value": 1920922
+        }
+      ],
+      "gdpTotalUsdM": 1638.52,
+      "gdpPerCapitaPpp": 1900,
+      "gdpPerCapitaWb": 728,
+      "gdpGrowth": 5.9,
+      "gdpGrowth2021": 3.8,
+      "unemploymentPct": null,
+      "belowPovertyPct": 67,
+      "gdpBySector": {
+        "primary": 50,
+        "secondary": 13.1,
+        "tertiary": 36.9
+      },
+      "labourBySector": {
+        "primary": 82,
+        "secondary": 18,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 40,
+        "working": 27,
+        "old": 33
+      },
+      "lifeExpectancy": 62.83,
+      "lifeExpectancyMale": 57,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 59.9,
+      "literacyMalePct": 71.8,
+      "literacyFemalePct": 48.3,
+      "infantMortality": 51.87,
+      "maternalMortality": 667,
+      "birthRate": 36.85,
+      "deathRate": 7.88,
+      "fertilityRate": 4.75,
+      "netMigration": -3.82,
+      "physiciansPer1000": 0.13
+    },
+    "Kenya": {
+      "country": "Kenya",
+      "iso": "KE",
+      "region": "eastern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 53527936,
+      "growthRate": 2.18,
+      "areaSqKm": 581864.66560384,
+      "densitySqMi": 232.89,
+      "urbanPct": 28,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 8120080
+        },
+        {
+          "year": 1970,
+          "value": 11301394
+        },
+        {
+          "year": 1980,
+          "value": 16417197
+        },
+        {
+          "year": 1990,
+          "value": 23724579
+        },
+        {
+          "year": 2000,
+          "value": 31964557
+        },
+        {
+          "year": 2010,
+          "value": 42030676
+        },
+        {
+          "year": 2019,
+          "value": 52573973
+        }
+      ],
+      "gdpTotalUsdM": 110347.08,
+      "gdpPerCapitaPpp": 3500,
+      "gdpPerCapitaWb": 1872,
+      "gdpGrowth": 5.39,
+      "gdpGrowth2021": 7.5,
+      "unemploymentPct": 40,
+      "belowPovertyPct": 36.1,
+      "gdpBySector": {
+        "primary": 34.5,
+        "secondary": 17.8,
+        "tertiary": 47.5
+      },
+      "labourBySector": {
+        "primary": 61.1,
+        "secondary": 6.7,
+        "tertiary": 32.2
+      },
+      "ageStructure": {
+        "young": 38,
+        "working": 59,
+        "old": 3
+      },
+      "lifeExpectancy": 68.95,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 64,
+      "literacyPct": 81.5,
+      "literacyMalePct": 85,
+      "literacyFemalePct": 78.2,
+      "infantMortality": 29.79,
+      "maternalMortality": 342,
+      "birthRate": 27.18,
+      "deathRate": 5.18,
+      "fertilityRate": 3.43,
+      "netMigration": -0.2,
+      "physiciansPer1000": 0.2
+    },
+    "Lesotho": {
+      "country": "Lesotho",
+      "iso": "LS",
+      "region": "southern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 1969334,
+      "growthRate": 0.17,
+      "areaSqKm": 30515.9430344,
+      "densitySqMi": 178.71,
+      "urbanPct": 29,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 837270
+        },
+        {
+          "year": 1970,
+          "value": 1028926
+        },
+        {
+          "year": 1980,
+          "value": 1340255
+        },
+        {
+          "year": 1990,
+          "value": 1703747
+        },
+        {
+          "year": 2000,
+          "value": 2032804
+        },
+        {
+          "year": 2010,
+          "value": 1995581
+        },
+        {
+          "year": 2019,
+          "value": 2125268
+        }
+      ],
+      "gdpTotalUsdM": 2518.47,
+      "gdpPerCapitaPpp": 3300,
+      "gdpPerCapitaWb": 1051,
+      "gdpGrowth": -1.6,
+      "gdpGrowth2021": 1.3,
+      "unemploymentPct": 28.1,
+      "belowPovertyPct": 49.7,
+      "gdpBySector": {
+        "primary": 5.8,
+        "secondary": 39.2,
+        "tertiary": 54.9
+      },
+      "labourBySector": {
+        "primary": 86,
+        "secondary": 14,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 34,
+        "working": 62,
+        "old": 4
+      },
+      "lifeExpectancy": 53.01,
+      "lifeExpectancyMale": 50,
+      "lifeExpectancyFemale": 56,
+      "literacyPct": 79.4,
+      "literacyMalePct": 70.1,
+      "literacyFemalePct": 88.3,
+      "infantMortality": 41.5,
+      "maternalMortality": 544,
+      "birthRate": 23.17,
+      "deathRate": 15.39,
+      "fertilityRate": 2.5,
+      "netMigration": -6.09,
+      "physiciansPer1000": 0.1
+    },
+    "Liberia": {
+      "country": "Liberia",
+      "iso": "LR",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 5073296,
+      "growthRate": 2.74,
+      "areaSqKm": 96004.2088445,
+      "densitySqMi": 133.68,
+      "urbanPct": 53,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 1118657
+        },
+        {
+          "year": 1970,
+          "value": 1400730
+        },
+        {
+          "year": 1980,
+          "value": 1853001
+        },
+        {
+          "year": 1990,
+          "value": 2075912
+        },
+        {
+          "year": 2000,
+          "value": 2848456
+        },
+        {
+          "year": 2010,
+          "value": 3891356
+        },
+        {
+          "year": 2019,
+          "value": 4937374
+        }
+      ],
+      "gdpTotalUsdM": 3486.74,
+      "gdpPerCapitaPpp": 1300,
+      "gdpPerCapitaWb": 601,
+      "gdpGrowth": 2.5,
+      "gdpGrowth2021": 5,
+      "unemploymentPct": 2.8,
+      "belowPovertyPct": 50.9,
+      "gdpBySector": {
+        "primary": 34,
+        "secondary": 13.8,
+        "tertiary": 52.2
+      },
+      "labourBySector": {
+        "primary": 70,
+        "secondary": 8,
+        "tertiary": 22
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 56,
+        "old": 3
+      },
+      "lifeExpectancy": 64.74,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 48.3,
+      "literacyMalePct": 62.7,
+      "literacyFemalePct": 34.1,
+      "infantMortality": 47.44,
+      "maternalMortality": 661,
+      "birthRate": 37.29,
+      "deathRate": 6.95,
+      "fertilityRate": 4.9,
+      "netMigration": -2.89,
+      "physiciansPer1000": 0.02
+    },
+    "Libya": {
+      "country": "Libya",
+      "iso": "LY",
+      "region": "northern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 6890535,
+      "growthRate": 1.88,
+      "areaSqKm": 1617575.31232545,
+      "densitySqMi": 10.79,
+      "urbanPct": 81,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 1448417
+        },
+        {
+          "year": 1970,
+          "value": 2133526
+        },
+        {
+          "year": 1980,
+          "value": 3219466
+        },
+        {
+          "year": 1990,
+          "value": 4436661
+        },
+        {
+          "year": 2000,
+          "value": 5357891
+        },
+        {
+          "year": 2010,
+          "value": 6197663
+        },
+        {
+          "year": 2019,
+          "value": 6777452
+        }
+      ],
+      "gdpTotalUsdM": 41879.58,
+      "gdpPerCapitaPpp": 9600,
+      "gdpPerCapitaWb": 7614,
+      "gdpGrowth": 64,
+      "gdpGrowth2021": 31.4,
+      "unemploymentPct": 30,
+      "belowPovertyPct": 33,
+      "gdpBySector": {
+        "primary": 1.3,
+        "secondary": 52.3,
+        "tertiary": 46.4
+      },
+      "labourBySector": {
+        "primary": 17,
+        "secondary": 23,
+        "tertiary": 59
+      },
+      "ageStructure": {
+        "young": 28,
+        "working": 67,
+        "old": 5
+      },
+      "lifeExpectancy": 76.68,
+      "lifeExpectancyMale": 70,
+      "lifeExpectancyFemale": 75,
+      "literacyPct": 91,
+      "literacyMalePct": 96.7,
+      "literacyFemalePct": 85.6,
+      "infantMortality": 11.49,
+      "maternalMortality": 72,
+      "birthRate": 22.95,
+      "deathRate": 3.47,
+      "fertilityRate": 3.17,
+      "netMigration": -0.68,
+      "physiciansPer1000": 2.1
+    },
+    "Madagascar": {
+      "country": "Madagascar",
+      "iso": "MG",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 26955736,
+      "growthRate": 2.37,
+      "areaSqKm": 592996.72009445,
+      "densitySqMi": 118.05,
+      "urbanPct": 39,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 5099373
+        },
+        {
+          "year": 1970,
+          "value": 6576305
+        },
+        {
+          "year": 1980,
+          "value": 8716553
+        },
+        {
+          "year": 1990,
+          "value": 11598633
+        },
+        {
+          "year": 2000,
+          "value": 15766806
+        },
+        {
+          "year": 2010,
+          "value": 21151640
+        },
+        {
+          "year": 2019,
+          "value": 26969307
+        }
+      ],
+      "gdpTotalUsdM": 14637.4,
+      "gdpPerCapitaPpp": 1600,
+      "gdpPerCapitaWb": 478,
+      "gdpGrowth": 4.2,
+      "gdpGrowth2021": 4.4,
+      "unemploymentPct": 1.8,
+      "belowPovertyPct": 70.7,
+      "gdpBySector": {
+        "primary": 24,
+        "secondary": 19.5,
+        "tertiary": 56.4
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 39,
+        "working": 58,
+        "old": 3
+      },
+      "lifeExpectancy": 67.28,
+      "lifeExpectancyMale": 63,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 76.7,
+      "literacyMalePct": 78.4,
+      "literacyFemalePct": 75.1,
+      "infantMortality": 37.83,
+      "maternalMortality": 335,
+      "birthRate": 29.89,
+      "deathRate": 6.17,
+      "fertilityRate": 3.78,
+      "netMigration": 0,
+      "physiciansPer1000": 0.2
+    },
+    "Malawi": {
+      "country": "Malawi",
+      "iso": "MW",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 21196628,
+      "growthRate": 3.29,
+      "areaSqKm": 118486.43994587,
+      "densitySqMi": 410.83,
+      "urbanPct": 18,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3659984
+        },
+        {
+          "year": 1970,
+          "value": 4703782
+        },
+        {
+          "year": 1980,
+          "value": 6250440
+        },
+        {
+          "year": 1990,
+          "value": 9404500
+        },
+        {
+          "year": 2000,
+          "value": 11148758
+        },
+        {
+          "year": 2010,
+          "value": 14539612
+        },
+        {
+          "year": 2019,
+          "value": 18628747
+        }
+      ],
+      "gdpTotalUsdM": 12626.72,
+      "gdpPerCapitaPpp": 1200,
+      "gdpPerCapitaWb": 636,
+      "gdpGrowth": 4,
+      "gdpGrowth2021": 2.8,
+      "unemploymentPct": 20.4,
+      "belowPovertyPct": 51.5,
+      "gdpBySector": {
+        "primary": 28.6,
+        "secondary": 15.4,
+        "tertiary": 56
+      },
+      "labourBySector": {
+        "primary": 77,
+        "secondary": 4,
+        "tertiary": 19
+      },
+      "ageStructure": {
+        "young": 43,
+        "working": 54,
+        "old": 3
+      },
+      "lifeExpectancy": 63.21,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 66,
+      "literacyPct": 62.1,
+      "literacyMalePct": 69.8,
+      "literacyFemalePct": 55.2,
+      "infantMortality": 39.5,
+      "maternalMortality": 349,
+      "birthRate": 40.12,
+      "deathRate": 7.21,
+      "fertilityRate": 5.31,
+      "netMigration": 0,
+      "physiciansPer1000": 0
+    },
+    "Mali": {
+      "country": "Mali",
+      "iso": "ML",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 19553396,
+      "growthRate": 2.93,
+      "areaSqKm": 1252296.18666232,
+      "densitySqMi": 40.47,
+      "urbanPct": 45,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 5263733
+        },
+        {
+          "year": 1970,
+          "value": 5949045
+        },
+        {
+          "year": 1980,
+          "value": 7090126
+        },
+        {
+          "year": 1990,
+          "value": 8449913
+        },
+        {
+          "year": 2000,
+          "value": 10946445
+        },
+        {
+          "year": 2010,
+          "value": 15049353
+        },
+        {
+          "year": 2019,
+          "value": 19658031
+        }
+      ],
+      "gdpTotalUsdM": 19143.74,
+      "gdpPerCapitaPpp": 2200,
+      "gdpPerCapitaWb": 862,
+      "gdpGrowth": 5.4,
+      "gdpGrowth2021": 3.1,
+      "unemploymentPct": 7.9,
+      "belowPovertyPct": 42.1,
+      "gdpBySector": {
+        "primary": 41.8,
+        "secondary": 18.1,
+        "tertiary": 40.5
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": null,
+        "tertiary": 20
+      },
+      "ageStructure": {
+        "young": 47,
+        "working": 51,
+        "old": 2
+      },
+      "lifeExpectancy": 61.6,
+      "lifeExpectancyMale": 58,
+      "lifeExpectancyFemale": 60,
+      "literacyPct": 35.5,
+      "literacyMalePct": 46.2,
+      "literacyFemalePct": 25.7,
+      "infantMortality": 64.02,
+      "maternalMortality": 562,
+      "birthRate": 42.15,
+      "deathRate": 9.01,
+      "fertilityRate": 5.72,
+      "netMigration": -3.86,
+      "physiciansPer1000": 0.14
+    },
+    "Mauritania": {
+      "country": "Mauritania",
+      "iso": "MR",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 4005475,
+      "growthRate": 2.07,
+      "areaSqKm": 1038480.58489508,
+      "densitySqMi": 11.29,
+      "urbanPct": 56,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 850384
+        },
+        {
+          "year": 1970,
+          "value": 1146780
+        },
+        {
+          "year": 1980,
+          "value": 1540640
+        },
+        {
+          "year": 1990,
+          "value": 2034346
+        },
+        {
+          "year": 2000,
+          "value": 2630219
+        },
+        {
+          "year": 2010,
+          "value": 3494195
+        },
+        {
+          "year": 2019,
+          "value": 4525696
+        }
+      ],
+      "gdpTotalUsdM": 8227.58,
+      "gdpPerCapitaPpp": 4500,
+      "gdpPerCapitaWb": 1702,
+      "gdpGrowth": 3.5,
+      "gdpGrowth2021": 2.4,
+      "unemploymentPct": 10.2,
+      "belowPovertyPct": 31,
+      "gdpBySector": {
+        "primary": 27.8,
+        "secondary": 29.3,
+        "tertiary": 42.9
+      },
+      "labourBySector": {
+        "primary": 50,
+        "secondary": 1,
+        "tertiary": 48
+      },
+      "ageStructure": {
+        "young": 42,
+        "working": 55,
+        "old": 3
+      },
+      "lifeExpectancy": 64.5,
+      "lifeExpectancyMale": 63,
+      "lifeExpectancyFemale": 66,
+      "literacyPct": 53.5,
+      "literacyMalePct": 63.7,
+      "literacyFemalePct": 43.4,
+      "infantMortality": 47.91,
+      "maternalMortality": 766,
+      "birthRate": 28.97,
+      "deathRate": 7.53,
+      "fertilityRate": 3.65,
+      "netMigration": -0.75,
+      "physiciansPer1000": 0.2
+    },
+    "Mauritius": {
+      "country": "Mauritius",
+      "iso": "MU",
+      "region": "eastern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 1379365,
+      "growthRate": 0.53,
+      "areaSqKm": 2144.95396273,
+      "densitySqMi": 2319.51,
+      "urbanPct": 41,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 659351
+        },
+        {
+          "year": 1970,
+          "value": 826000
+        },
+        {
+          "year": 1980,
+          "value": 966039
+        },
+        {
+          "year": 1990,
+          "value": 1058775
+        },
+        {
+          "year": 2000,
+          "value": 1186873
+        },
+        {
+          "year": 2010,
+          "value": 1250400
+        },
+        {
+          "year": 2019,
+          "value": 1265711
+        }
+      ],
+      "gdpTotalUsdM": 11156.66,
+      "gdpPerCapitaPpp": 22300,
+      "gdpPerCapitaWb": 8633,
+      "gdpGrowth": 3.8,
+      "gdpGrowth2021": 3.7,
+      "unemploymentPct": 6.65,
+      "belowPovertyPct": 10.3,
+      "gdpBySector": {
+        "primary": 4,
+        "secondary": 21.8,
+        "tertiary": 74.1
+      },
+      "labourBySector": {
+        "primary": 8,
+        "secondary": 30,
+        "tertiary": 62
+      },
+      "ageStructure": {
+        "young": 17,
+        "working": 71,
+        "old": 12
+      },
+      "lifeExpectancy": 76.45,
+      "lifeExpectancyMale": 71,
+      "lifeExpectancyFemale": 78,
+      "literacyPct": 91.3,
+      "literacyMalePct": 93.4,
+      "literacyFemalePct": 89.4,
+      "infantMortality": 9.04,
+      "maternalMortality": 61,
+      "birthRate": 12.6,
+      "deathRate": 7.31,
+      "fertilityRate": 1.73,
+      "netMigration": 0,
+      "physiciansPer1000": 2.5
+    },
+    "Morocco": {
+      "country": "Morocco",
+      "iso": "MA",
+      "region": "northern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 35561656,
+      "growthRate": 0.95,
+      "areaSqKm": 672228.4902289,
+      "densitySqMi": 232.41,
+      "urbanPct": 64,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 12328532
+        },
+        {
+          "year": 1970,
+          "value": 16004731
+        },
+        {
+          "year": 1980,
+          "value": 19990012
+        },
+        {
+          "year": 1990,
+          "value": 24807462
+        },
+        {
+          "year": 2000,
+          "value": 28793679
+        },
+        {
+          "year": 2010,
+          "value": 32343389
+        },
+        {
+          "year": 2019,
+          "value": 36471769
+        }
+      ],
+      "gdpTotalUsdM": 132725.26,
+      "gdpPerCapitaPpp": 8600,
+      "gdpPerCapitaWb": 3059,
+      "gdpGrowth": 2.5,
+      "gdpGrowth2021": 7.9,
+      "unemploymentPct": 9.23,
+      "belowPovertyPct": 4.8,
+      "gdpBySector": {
+        "primary": 14,
+        "secondary": 29.5,
+        "tertiary": 56.5
+      },
+      "labourBySector": {
+        "primary": 39,
+        "secondary": 20,
+        "tertiary": 41
+      },
+      "ageStructure": {
+        "young": 25,
+        "working": 67,
+        "old": 8
+      },
+      "lifeExpectancy": 73.29,
+      "lifeExpectancyMale": 72,
+      "lifeExpectancyFemale": 76,
+      "literacyPct": 73.8,
+      "literacyMalePct": 83.3,
+      "literacyFemalePct": 64.6,
+      "infantMortality": 18.22,
+      "maternalMortality": 70,
+      "birthRate": 17.88,
+      "deathRate": 6.55,
+      "fertilityRate": 2.31,
+      "netMigration": -1.86,
+      "physiciansPer1000": 0.73
+    },
+    "Mozambique": {
+      "country": "Mozambique",
+      "iso": "MZ",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 30098196,
+      "growthRate": 2.6,
+      "areaSqKm": 786341.41015774,
+      "densitySqMi": 99.06,
+      "urbanPct": 38,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 7184869
+        },
+        {
+          "year": 1970,
+          "value": 9022741
+        },
+        {
+          "year": 1980,
+          "value": 11630194
+        },
+        {
+          "year": 1990,
+          "value": 12987292
+        },
+        {
+          "year": 2000,
+          "value": 17711927
+        },
+        {
+          "year": 2010,
+          "value": 23531574
+        },
+        {
+          "year": 2019,
+          "value": 30366036
+        }
+      ],
+      "gdpTotalUsdM": 16095.83,
+      "gdpPerCapitaPpp": 1300,
+      "gdpPerCapitaWb": 449,
+      "gdpGrowth": 3.11,
+      "gdpGrowth2021": 2.4,
+      "unemploymentPct": 24.5,
+      "belowPovertyPct": 46.1,
+      "gdpBySector": {
+        "primary": 23.9,
+        "secondary": 19.3,
+        "tertiary": 56.8
+      },
+      "labourBySector": {
+        "primary": 74,
+        "secondary": 4,
+        "tertiary": 22
+      },
+      "ageStructure": {
+        "young": 44,
+        "working": 53,
+        "old": 3
+      },
+      "lifeExpectancy": 55.87,
+      "lifeExpectancyMale": 56,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 60.7,
+      "literacyMalePct": 72.6,
+      "literacyFemalePct": 50.3,
+      "infantMortality": 64.72,
+      "maternalMortality": 289,
+      "birthRate": 38.63,
+      "deathRate": 10.95,
+      "fertilityRate": 4.97,
+      "netMigration": -1.66,
+      "physiciansPer1000": 0.1
+    },
+    "Namibia": {
+      "country": "Namibia",
+      "iso": "NA",
+      "region": "southern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 2630073,
+      "growthRate": 1.84,
+      "areaSqKm": 824755.53669323,
+      "densitySqMi": 7.8,
+      "urbanPct": 53,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 634142
+        },
+        {
+          "year": 1970,
+          "value": 817469
+        },
+        {
+          "year": 1980,
+          "value": 1057727
+        },
+        {
+          "year": 1990,
+          "value": 1432905
+        },
+        {
+          "year": 2000,
+          "value": 1794571
+        },
+        {
+          "year": 2010,
+          "value": 2118874
+        },
+        {
+          "year": 2019,
+          "value": 2494530
+        }
+      ],
+      "gdpTotalUsdM": 12236.25,
+      "gdpPerCapitaPpp": 11200,
+      "gdpPerCapitaWb": 4157,
+      "gdpGrowth": -1.56,
+      "gdpGrowth2021": 2.7,
+      "unemploymentPct": 34,
+      "belowPovertyPct": 17.4,
+      "gdpBySector": {
+        "primary": 6.7,
+        "secondary": 26.3,
+        "tertiary": 67
+      },
+      "labourBySector": {
+        "primary": 31,
+        "secondary": 14,
+        "tertiary": 54
+      },
+      "ageStructure": {
+        "young": 36,
+        "working": 60,
+        "old": 4
+      },
+      "lifeExpectancy": 65.26,
+      "lifeExpectancyMale": 56,
+      "lifeExpectancyFemale": 63,
+      "literacyPct": 91.5,
+      "literacyMalePct": 91.6,
+      "literacyFemalePct": 91.4,
+      "infantMortality": 31.38,
+      "maternalMortality": 195,
+      "birthRate": 25.69,
+      "deathRate": 7.32,
+      "fertilityRate": 3.07,
+      "netMigration": 0,
+      "physiciansPer1000": 0.6
+    },
+    "Niger": {
+      "country": "Niger",
+      "iso": "NE",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 22772360,
+      "growthRate": 3.66,
+      "areaSqKm": 1182010.2619899,
+      "densitySqMi": 50.98,
+      "urbanPct": 17,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3388764
+        },
+        {
+          "year": 1970,
+          "value": 4510644
+        },
+        {
+          "year": 1980,
+          "value": 5989004
+        },
+        {
+          "year": 1990,
+          "value": 8026591
+        },
+        {
+          "year": 2000,
+          "value": 11331557
+        },
+        {
+          "year": 2010,
+          "value": 16464025
+        },
+        {
+          "year": 2019,
+          "value": 23310715
+        }
+      ],
+      "gdpTotalUsdM": 14950.95,
+      "gdpPerCapitaPpp": 1200,
+      "gdpPerCapitaWb": 568,
+      "gdpGrowth": 4.9,
+      "gdpGrowth2021": 1.4,
+      "unemploymentPct": 0.3,
+      "belowPovertyPct": 40.8,
+      "gdpBySector": {
+        "primary": 41.6,
+        "secondary": 19.5,
+        "tertiary": 38.7
+      },
+      "labourBySector": {
+        "primary": 79,
+        "secondary": 3,
+        "tertiary": 18
+      },
+      "ageStructure": {
+        "young": 49,
+        "working": 49,
+        "old": 2
+      },
+      "lifeExpectancy": 59.3,
+      "lifeExpectancyMale": 61,
+      "lifeExpectancyFemale": 63,
+      "literacyPct": 35.1,
+      "literacyMalePct": 43.6,
+      "literacyFemalePct": 26.7,
+      "infantMortality": 67.72,
+      "maternalMortality": 509,
+      "birthRate": 47.51,
+      "deathRate": 10.19,
+      "fertilityRate": 7,
+      "netMigration": -0.69,
+      "physiciansPer1000": 0.04
+    },
+    "Nigeria": {
+      "country": "Nigeria",
+      "iso": "NG",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 214028304,
+      "growthRate": 2.53,
+      "areaSqKm": 908526.3335195,
+      "densitySqMi": 569.85,
+      "urbanPct": 53,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 45138458
+        },
+        {
+          "year": 1970,
+          "value": 55982144
+        },
+        {
+          "year": 1980,
+          "value": 73423633
+        },
+        {
+          "year": 1990,
+          "value": 95212450
+        },
+        {
+          "year": 2000,
+          "value": 122283850
+        },
+        {
+          "year": 2010,
+          "value": 158503197
+        },
+        {
+          "year": 2019,
+          "value": 200963599
+        }
+      ],
+      "gdpTotalUsdM": 440776.97,
+      "gdpPerCapitaPpp": 5900,
+      "gdpPerCapitaWb": 2097,
+      "gdpGrowth": 0.8,
+      "gdpGrowth2021": 3.6,
+      "unemploymentPct": 16.5,
+      "belowPovertyPct": 40.1,
+      "gdpBySector": {
+        "primary": 21.1,
+        "secondary": 22.5,
+        "tertiary": 56.4
+      },
+      "labourBySector": {
+        "primary": 70,
+        "secondary": 10,
+        "tertiary": 20
+      },
+      "ageStructure": {
+        "young": 43,
+        "working": 54,
+        "old": 3
+      },
+      "lifeExpectancy": 60.4,
+      "lifeExpectancyMale": 53,
+      "lifeExpectancyFemale": 54,
+      "literacyPct": 62,
+      "literacyMalePct": 71.3,
+      "literacyFemalePct": 52.7,
+      "infantMortality": 59.82,
+      "maternalMortality": 917,
+      "birthRate": 34.59,
+      "deathRate": 9.09,
+      "fertilityRate": 4.72,
+      "netMigration": -0.21,
+      "physiciansPer1000": 0.45
+    },
+    "Rwanda": {
+      "country": "Rwanda",
+      "iso": "RW",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 12712431,
+      "growthRate": 1.85,
+      "areaSqKm": 25136.70273271,
+      "densitySqMi": 1306.26,
+      "urbanPct": 18,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2935582
+        },
+        {
+          "year": 1970,
+          "value": 3757358
+        },
+        {
+          "year": 1980,
+          "value": 5153312
+        },
+        {
+          "year": 1990,
+          "value": 7288882
+        },
+        {
+          "year": 2000,
+          "value": 7933681
+        },
+        {
+          "year": 2010,
+          "value": 10039338
+        },
+        {
+          "year": 2019,
+          "value": 12626950
+        }
+      ],
+      "gdpTotalUsdM": 11070.36,
+      "gdpPerCapitaPpp": 2100,
+      "gdpPerCapitaWb": 786,
+      "gdpGrowth": 6.1,
+      "gdpGrowth2021": 10.9,
+      "unemploymentPct": 2.7,
+      "belowPovertyPct": 38.2,
+      "gdpBySector": {
+        "primary": 30.9,
+        "secondary": 17.6,
+        "tertiary": 51.5
+      },
+      "labourBySector": {
+        "primary": 75,
+        "secondary": 7,
+        "tertiary": 18
+      },
+      "ageStructure": {
+        "young": 38,
+        "working": 59,
+        "old": 3
+      },
+      "lifeExpectancy": 65.11,
+      "lifeExpectancyMale": 64,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 73.2,
+      "literacyMalePct": 77.6,
+      "literacyFemalePct": 69.4,
+      "infantMortality": 27.96,
+      "maternalMortality": 248,
+      "birthRate": 27.87,
+      "deathRate": 6.07,
+      "fertilityRate": 3.52,
+      "netMigration": -3.33,
+      "physiciansPer1000": 0.14
+    },
+    "Sao Tome and Principe": {
+      "country": "Sao Tome and Principe",
+      "iso": "ST",
+      "region": "middle Africa",
+      "incomeGroup": "lower-middle",
+      "population": 211122,
+      "growthRate": 1.55,
+      "areaSqKm": 1142.07725333,
+      "densitySqMi": null,
+      "urbanPct": 75,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 64302
+        },
+        {
+          "year": 1970,
+          "value": 74564
+        },
+        {
+          "year": 1980,
+          "value": 95794
+        },
+        {
+          "year": 1990,
+          "value": 119209
+        },
+        {
+          "year": 2000,
+          "value": 142262
+        },
+        {
+          "year": 2010,
+          "value": 180371
+        },
+        {
+          "year": 2019,
+          "value": 215056
+        }
+      ],
+      "gdpTotalUsdM": 547.09,
+      "gdpPerCapitaPpp": 3200,
+      "gdpPerCapitaWb": 2158,
+      "gdpGrowth": 3.9,
+      "gdpGrowth2021": 1.9,
+      "unemploymentPct": 12.2,
+      "belowPovertyPct": 66.7,
+      "gdpBySector": {
+        "primary": 11.8,
+        "secondary": 1438,
+        "tertiary": 73.4
+      },
+      "labourBySector": {
+        "primary": 26,
+        "secondary": 21,
+        "tertiary": 53
+      },
+      "ageStructure": {
+        "young": 39,
+        "working": 57,
+        "old": 4
+      },
+      "lifeExpectancy": 66.34,
+      "lifeExpectancyMale": 65,
+      "lifeExpectancyFemale": 70,
+      "literacyPct": 92.8,
+      "literacyMalePct": 96.2,
+      "literacyFemalePct": 89.5,
+      "infantMortality": 41.71,
+      "maternalMortality": 130,
+      "birthRate": 29.7,
+      "deathRate": 6.31,
+      "fertilityRate": 3.82,
+      "netMigration": -7.93,
+      "physiciansPer1000": 0.3
+    },
+    "Senegal": {
+      "country": "Senegal",
+      "iso": "SN",
+      "region": "western Africa",
+      "incomeGroup": "lower-middle",
+      "population": 15736368,
+      "growthRate": 2.29,
+      "areaSqKm": 196014.86371613,
+      "densitySqMi": 213.82,
+      "urbanPct": 49,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3206749
+        },
+        {
+          "year": 1970,
+          "value": 4257505
+        },
+        {
+          "year": 1980,
+          "value": 5583165
+        },
+        {
+          "year": 1990,
+          "value": 7526307
+        },
+        {
+          "year": 2000,
+          "value": 9797734
+        },
+        {
+          "year": 2010,
+          "value": 12678148
+        },
+        {
+          "year": 2019,
+          "value": 16296364
+        }
+      ],
+      "gdpTotalUsdM": 27625.39,
+      "gdpPerCapitaPpp": 3500,
+      "gdpPerCapitaWb": 1463,
+      "gdpGrowth": 7.2,
+      "gdpGrowth2021": 6.1,
+      "unemploymentPct": 48,
+      "belowPovertyPct": 46.7,
+      "gdpBySector": {
+        "primary": 16.9,
+        "secondary": 24.3,
+        "tertiary": 58.8
+      },
+      "labourBySector": {
+        "primary": 76,
+        "secondary": 22,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 56,
+        "old": 3
+      },
+      "lifeExpectancy": 63.21,
+      "lifeExpectancyMale": 68,
+      "lifeExpectancyFemale": 71,
+      "literacyPct": 51.9,
+      "literacyMalePct": 64.8,
+      "literacyFemalePct": 39.8,
+      "infantMortality": 45.74,
+      "maternalMortality": 315,
+      "birthRate": 31.82,
+      "deathRate": 7.61,
+      "fertilityRate": 4.04,
+      "netMigration": -1.27,
+      "physiciansPer1000": 0.1
+    },
+    "Seychelles": {
+      "country": "Seychelles",
+      "iso": "SC",
+      "region": "eastern Africa",
+      "incomeGroup": "high income",
+      "population": 95981,
+      "growthRate": 0.67,
+      "areaSqKm": 377.6930302,
+      "densitySqMi": 1137.95,
+      "urbanPct": 58,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 41700
+        },
+        {
+          "year": 1970,
+          "value": 53600
+        },
+        {
+          "year": 1980,
+          "value": 63261
+        },
+        {
+          "year": 1990,
+          "value": 69507
+        },
+        {
+          "year": 2000,
+          "value": 81131
+        },
+        {
+          "year": 2010,
+          "value": 89770
+        },
+        {
+          "year": 2019,
+          "value": 97625
+        }
+      ],
+      "gdpTotalUsdM": 1320.05,
+      "gdpPerCapitaPpp": 29300,
+      "gdpPerCapitaWb": 12194,
+      "gdpGrowth": 5.3,
+      "gdpGrowth2021": 7.8,
+      "unemploymentPct": 3,
+      "belowPovertyPct": 25.3,
+      "gdpBySector": {
+        "primary": 2.5,
+        "secondary": 13.8,
+        "tertiary": 83.7
+      },
+      "labourBySector": {
+        "primary": 3,
+        "secondary": 23,
+        "tertiary": 74
+      },
+      "ageStructure": {
+        "young": 22,
+        "working": 66,
+        "old": 12
+      },
+      "lifeExpectancy": 75.61,
+      "lifeExpectancyMale": 71,
+      "lifeExpectancyFemale": 76,
+      "literacyPct": 95.9,
+      "literacyMalePct": 95.4,
+      "literacyFemalePct": 96.4,
+      "infantMortality": 9.25,
+      "maternalMortality": null,
+      "birthRate": 12.83,
+      "deathRate": 7.05,
+      "fertilityRate": 1.83,
+      "netMigration": 0.96,
+      "physiciansPer1000": 2.5
+    },
+    "Sierra Leone": {
+      "country": "Sierra Leone",
+      "iso": "SL",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 6624933,
+      "growthRate": 2.44,
+      "areaSqKm": 72485.59834675,
+      "densitySqMi": 276.78,
+      "urbanPct": 43,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2317636
+        },
+        {
+          "year": 1970,
+          "value": 2744891
+        },
+        {
+          "year": 1980,
+          "value": 3388495
+        },
+        {
+          "year": 1990,
+          "value": 4319762
+        },
+        {
+          "year": 2000,
+          "value": 4584571
+        },
+        {
+          "year": 2010,
+          "value": 6415634
+        },
+        {
+          "year": 2019,
+          "value": 7813215
+        }
+      ],
+      "gdpTotalUsdM": 4200.38,
+      "gdpPerCapitaPpp": 1600,
+      "gdpPerCapitaWb": 509,
+      "gdpGrowth": 3.7,
+      "gdpGrowth2021": 4.1,
+      "unemploymentPct": 15,
+      "belowPovertyPct": 56.8,
+      "gdpBySector": {
+        "primary": 60.7,
+        "secondary": 6.5,
+        "tertiary": 32.9
+      },
+      "labourBySector": {
+        "primary": 61,
+        "secondary": 6,
+        "tertiary": 33
+      },
+      "ageStructure": {
+        "young": 39,
+        "working": 58,
+        "old": 3
+      },
+      "lifeExpectancy": 59.78,
+      "lifeExpectancyMale": 57,
+      "lifeExpectancyFemale": 60,
+      "literacyPct": 43.2,
+      "literacyMalePct": 51.6,
+      "literacyFemalePct": 39.8,
+      "infantMortality": 63.61,
+      "maternalMortality": 1120,
+      "birthRate": 35.39,
+      "deathRate": 9.77,
+      "fertilityRate": 4.62,
+      "netMigration": -1.23,
+      "physiciansPer1000": 0.1
+    },
+    "Somalia": {
+      "country": "Somalia",
+      "iso": "SO",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 11757124,
+      "growthRate": 2.25,
+      "areaSqKm": 636274.03429991,
+      "densitySqMi": 62.7,
+      "urbanPct": 47,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2755972
+        },
+        {
+          "year": 1970,
+          "value": 3444568
+        },
+        {
+          "year": 1980,
+          "value": 6281134
+        },
+        {
+          "year": 1990,
+          "value": 7225092
+        },
+        {
+          "year": 2000,
+          "value": 8872254
+        },
+        {
+          "year": 2010,
+          "value": 12043883
+        },
+        {
+          "year": 2019,
+          "value": 15442905
+        }
+      ],
+      "gdpTotalUsdM": 7292.72,
+      "gdpPerCapitaPpp": null,
+      "gdpPerCapitaWb": 438,
+      "gdpGrowth": 2.3,
+      "gdpGrowth2021": 4,
+      "unemploymentPct": null,
+      "belowPovertyPct": null,
+      "gdpBySector": {
+        "primary": 60.2,
+        "secondary": 7.4,
+        "tertiary": 32.5
+      },
+      "labourBySector": {
+        "primary": 71,
+        "secondary": null,
+        "tertiary": 29
+      },
+      "ageStructure": {
+        "young": 47,
+        "working": 50,
+        "old": 3
+      },
+      "lifeExpectancy": 53.95,
+      "lifeExpectancyMale": 53,
+      "lifeExpectancyFemale": 57,
+      "literacyPct": 39,
+      "literacyMalePct": null,
+      "literacyFemalePct": null,
+      "infantMortality": 89.52,
+      "maternalMortality": 829,
+      "birthRate": 38.65,
+      "deathRate": 12.36,
+      "fertilityRate": 5.51,
+      "netMigration": -3.83,
+      "physiciansPer1000": 0.02
+    },
+    "South Africa": {
+      "country": "South Africa",
+      "iso": "ZA",
+      "region": "southern Africa",
+      "incomeGroup": "upper-middle",
+      "population": 56463616,
+      "growthRate": 0.97,
+      "areaSqKm": 1220227.87928867,
+      "densitySqMi": 124.32,
+      "urbanPct": 68,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 17099840
+        },
+        {
+          "year": 1970,
+          "value": 22069776
+        },
+        {
+          "year": 1980,
+          "value": 28556769
+        },
+        {
+          "year": 1990,
+          "value": 36800509
+        },
+        {
+          "year": 2000,
+          "value": 44967708
+        },
+        {
+          "year": 2010,
+          "value": 51216964
+        },
+        {
+          "year": 2019,
+          "value": 58558270
+        }
+      ],
+      "gdpTotalUsdM": 419946.43,
+      "gdpPerCapitaPpp": 13600,
+      "gdpPerCapitaWb": 5656,
+      "gdpGrowth": 0.06,
+      "gdpGrowth2021": 4.9,
+      "unemploymentPct": 28.53,
+      "belowPovertyPct": 55.5,
+      "gdpBySector": {
+        "primary": 2.8,
+        "secondary": 29.7,
+        "tertiary": 67.5
+      },
+      "labourBySector": {
+        "primary": 5,
+        "secondary": 24,
+        "tertiary": 72
+      },
+      "ageStructure": {
+        "young": 28,
+        "working": 66,
+        "old": 6
+      },
+      "lifeExpectancy": 64.75,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 64,
+      "literacyPct": 95,
+      "literacyMalePct": 95.5,
+      "literacyFemalePct": 94.5,
+      "infantMortality": 27.81,
+      "maternalMortality": 119,
+      "birthRate": 19.23,
+      "deathRate": 9.29,
+      "fertilityRate": 2.22,
+      "netMigration": -0.24,
+      "physiciansPer1000": 0.8
+    },
+    "South Sudan": {
+      "country": "South Sudan",
+      "iso": "SS",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 10561244,
+      "growthRate": 2.76,
+      "areaSqKm": 0.00010174,
+      "densitySqMi": 46.23,
+      "urbanPct": 21,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 2842724
+        },
+        {
+          "year": 1970,
+          "value": 3494004
+        },
+        {
+          "year": 1980,
+          "value": 4502604
+        },
+        {
+          "year": 1990,
+          "value": 5492623
+        },
+        {
+          "year": 2000,
+          "value": 6199394
+        },
+        {
+          "year": 2010,
+          "value": 9508364
+        },
+        {
+          "year": 2019,
+          "value": 11062113
+        }
+      ],
+      "gdpTotalUsdM": 11997.8,
+      "gdpPerCapitaPpp": 1600,
+      "gdpPerCapitaWb": null,
+      "gdpGrowth": -5.2,
+      "gdpGrowth2021": -10.8,
+      "unemploymentPct": null,
+      "belowPovertyPct": 76.4,
+      "gdpBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "labourBySector": {
+        "primary": null,
+        "secondary": null,
+        "tertiary": null
+      },
+      "ageStructure": {
+        "young": 44,
+        "working": 53,
+        "old": 3
+      },
+      "lifeExpectancy": 55.54,
+      "lifeExpectancyMale": 53,
+      "lifeExpectancyFemale": 56,
+      "literacyPct": 34.5,
+      "literacyMalePct": 40.3,
+      "literacyFemalePct": 28.9,
+      "infantMortality": 69.93,
+      "maternalMortality": 1150,
+      "birthRate": 38.78,
+      "deathRate": 11.35,
+      "fertilityRate": 5.54,
+      "netMigration": 0.2,
+      "physiciansPer1000": null
+    },
+    "Sudan": {
+      "country": "Sudan",
+      "iso": "SD",
+      "region": "northern Africa",
+      "incomeGroup": "low income",
+      "population": 45561556,
+      "growthRate": 2.69,
+      "areaSqKm": 0.00000206,
+      "densitySqMi": 44.42,
+      "urbanPct": 36,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 7544491
+        },
+        {
+          "year": 1970,
+          "value": 10281700
+        },
+        {
+          "year": 1980,
+          "value": 14507468
+        },
+        {
+          "year": 1990,
+          "value": 20147590
+        },
+        {
+          "year": 2000,
+          "value": 27275015
+        },
+        {
+          "year": 2010,
+          "value": 34545013
+        },
+        {
+          "year": 2019,
+          "value": 42813238
+        }
+      ],
+      "gdpTotalUsdM": 34326.06,
+      "gdpPerCapitaPpp": 4300,
+      "gdpPerCapitaWb": 615,
+      "gdpGrowth": 1.4,
+      "gdpGrowth2021": -1.9,
+      "unemploymentPct": 19.6,
+      "belowPovertyPct": 46.5,
+      "gdpBySector": {
+        "primary": 39.6,
+        "secondary": 2.6,
+        "tertiary": 57.8
+      },
+      "labourBySector": {
+        "primary": 80,
+        "secondary": 7,
+        "tertiary": 13
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 55,
+        "old": 4
+      },
+      "lifeExpectancy": 66.5,
+      "lifeExpectancyMale": 63,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 60.7,
+      "literacyMalePct": 65.4,
+      "literacyFemalePct": 56.1,
+      "infantMortality": 41.75,
+      "maternalMortality": 295,
+      "birthRate": 33.8,
+      "deathRate": 6.45,
+      "fertilityRate": 4.72,
+      "netMigration": -0.44,
+      "physiciansPer1000": 0.3
+    },
+    "Tanzania": {
+      "country": "Tanzania",
+      "iso": "TZ",
+      "region": "eastern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 58552844,
+      "growthRate": 2.71,
+      "areaSqKm": 941390.53769002,
+      "densitySqMi": 159.39,
+      "urbanPct": 36,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 10052152
+        },
+        {
+          "year": 1970,
+          "value": 13535481
+        },
+        {
+          "year": 1980,
+          "value": 18538259
+        },
+        {
+          "year": 1990,
+          "value": 25203845
+        },
+        {
+          "year": 2000,
+          "value": 33499180
+        },
+        {
+          "year": 2010,
+          "value": 44346525
+        },
+        {
+          "year": 2019,
+          "value": 58005463
+        }
+      ],
+      "gdpTotalUsdM": 67775.1,
+      "gdpPerCapitaPpp": 3200,
+      "gdpPerCapitaWb": 1076,
+      "gdpGrowth": 6.98,
+      "gdpGrowth2021": 4.3,
+      "unemploymentPct": 10.3,
+      "belowPovertyPct": 26.4,
+      "gdpBySector": {
+        "primary": 23.4,
+        "secondary": 28.6,
+        "tertiary": 47.6
+      },
+      "labourBySector": {
+        "primary": 67,
+        "secondary": 6,
+        "tertiary": 27
+      },
+      "ageStructure": {
+        "young": 43,
+        "working": 54,
+        "old": 3
+      },
+      "lifeExpectancy": 63.92,
+      "lifeExpectancyMale": 64,
+      "lifeExpectancyFemale": 68,
+      "literacyPct": 77.9,
+      "literacyMalePct": 83.2,
+      "literacyFemalePct": 73.1,
+      "infantMortality": 36.43,
+      "maternalMortality": 524,
+      "birthRate": 34.6,
+      "deathRate": 7.13,
+      "fertilityRate": 4.59,
+      "netMigration": -0.4,
+      "physiciansPer1000": 0.1
+    },
+    "Togo": {
+      "country": "Togo",
+      "iso": "TG",
+      "region": "western Africa",
+      "incomeGroup": "low income",
+      "population": 8608444,
+      "growthRate": 2.55,
+      "areaSqKm": 57117.883315,
+      "densitySqMi": 372.56,
+      "urbanPct": 43,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 1580513
+        },
+        {
+          "year": 1970,
+          "value": 2115522
+        },
+        {
+          "year": 1980,
+          "value": 2720839
+        },
+        {
+          "year": 1990,
+          "value": 3774312
+        },
+        {
+          "year": 2000,
+          "value": 4924402
+        },
+        {
+          "year": 2010,
+          "value": 6421679
+        },
+        {
+          "year": 2019,
+          "value": 8082366
+        }
+      ],
+      "gdpTotalUsdM": 8413.2,
+      "gdpPerCapitaPpp": 1700,
+      "gdpPerCapitaWb": 915,
+      "gdpGrowth": 4.4,
+      "gdpGrowth2021": 5.3,
+      "unemploymentPct": 6.9,
+      "belowPovertyPct": 55.1,
+      "gdpBySector": {
+        "primary": 28.8,
+        "secondary": 21.8,
+        "tertiary": 49.8
+      },
+      "labourBySector": {
+        "primary": 65,
+        "secondary": 5,
+        "tertiary": 30
+      },
+      "ageStructure": {
+        "young": 40,
+        "working": 57,
+        "old": 3
+      },
+      "lifeExpectancy": 66.55,
+      "lifeExpectancyMale": 61,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 66.5,
+      "literacyMalePct": 80,
+      "literacyFemalePct": 55.1,
+      "infantMortality": 38.46,
+      "maternalMortality": 396,
+      "birthRate": 31.97,
+      "deathRate": 6.52,
+      "fertilityRate": 4.22,
+      "netMigration": 0,
+      "physiciansPer1000": 0.1
+    },
+    "Tunisia": {
+      "country": "Tunisia",
+      "iso": "TN",
+      "region": "northern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 11721177,
+      "growthRate": 0.81,
+      "areaSqKm": 155381.8083664,
+      "densitySqMi": 193.33,
+      "urbanPct": 70,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 4178236
+        },
+        {
+          "year": 1970,
+          "value": 5063809
+        },
+        {
+          "year": 1980,
+          "value": 6374039
+        },
+        {
+          "year": 1990,
+          "value": 8242496
+        },
+        {
+          "year": 2000,
+          "value": 9708350
+        },
+        {
+          "year": 2010,
+          "value": 10635244
+        },
+        {
+          "year": 2019,
+          "value": 11694719
+        }
+      ],
+      "gdpTotalUsdM": 46840.04,
+      "gdpPerCapitaPpp": 11900,
+      "gdpPerCapitaWb": 3597,
+      "gdpGrowth": 2,
+      "gdpGrowth2021": 4.3,
+      "unemploymentPct": 15.5,
+      "belowPovertyPct": 15.2,
+      "gdpBySector": {
+        "primary": 10.1,
+        "secondary": 26.2,
+        "tertiary": 63.8
+      },
+      "labourBySector": {
+        "primary": 15,
+        "secondary": 33,
+        "tertiary": 52
+      },
+      "ageStructure": {
+        "young": 25,
+        "working": 66,
+        "old": 9
+      },
+      "lifeExpectancy": 76.31,
+      "lifeExpectancyMale": 71,
+      "lifeExpectancyFemale": 77,
+      "literacyPct": 81.8,
+      "literacyMalePct": 89.6,
+      "literacyFemalePct": 74.2,
+      "infantMortality": 10.95,
+      "maternalMortality": 43,
+      "birthRate": 15.89,
+      "deathRate": 6.39,
+      "fertilityRate": 2.06,
+      "netMigration": -1.35,
+      "physiciansPer1000": 1.3
+    },
+    "Uganda": {
+      "country": "Uganda",
+      "iso": "UG",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 43252968,
+      "growthRate": 3.35,
+      "areaSqKm": 242075.06676168,
+      "densitySqMi": 466.79,
+      "urbanPct": 26,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 6767095
+        },
+        {
+          "year": 1970,
+          "value": 9405600
+        },
+        {
+          "year": 1980,
+          "value": 12442334
+        },
+        {
+          "year": 1990,
+          "value": 17354392
+        },
+        {
+          "year": 2000,
+          "value": 23650172
+        },
+        {
+          "year": 2010,
+          "value": 32428167
+        },
+        {
+          "year": 2019,
+          "value": 44269594
+        }
+      ],
+      "gdpTotalUsdM": 40434.7,
+      "gdpPerCapitaPpp": 2400,
+      "gdpPerCapitaWb": 822,
+      "gdpGrowth": 4.8,
+      "gdpGrowth2021": 3.5,
+      "unemploymentPct": 9.4,
+      "belowPovertyPct": 21.4,
+      "gdpBySector": {
+        "primary": 28.2,
+        "secondary": 21.1,
+        "tertiary": 50.7
+      },
+      "labourBySector": {
+        "primary": 71,
+        "secondary": 7,
+        "tertiary": 22
+      },
+      "ageStructure": {
+        "young": 45,
+        "working": 53,
+        "old": 2
+      },
+      "lifeExpectancy": 68.2,
+      "lifeExpectancyMale": 60,
+      "lifeExpectancyFemale": 65,
+      "literacyPct": 76.5,
+      "literacyMalePct": 82.7,
+      "literacyFemalePct": 70.8,
+      "infantMortality": 32.56,
+      "maternalMortality": 375,
+      "birthRate": 42.27,
+      "deathRate": 5.33,
+      "fertilityRate": 5.54,
+      "netMigration": -3.48,
+      "physiciansPer1000": 0.2
+    },
+    "Zambia": {
+      "country": "Zambia",
+      "iso": "ZM",
+      "region": "eastern Africa",
+      "incomeGroup": "low income",
+      "population": 17426624,
+      "growthRate": 2.88,
+      "areaSqKm": 751918.75130946,
+      "densitySqMi": 61.36,
+      "urbanPct": 45,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3070776
+        },
+        {
+          "year": 1970,
+          "value": 4179067
+        },
+        {
+          "year": 1980,
+          "value": 5851825
+        },
+        {
+          "year": 1990,
+          "value": 8036845
+        },
+        {
+          "year": 2000,
+          "value": 10415944
+        },
+        {
+          "year": 2010,
+          "value": 13605984
+        },
+        {
+          "year": 2019,
+          "value": 17861030
+        }
+      ],
+      "gdpTotalUsdM": 21203.06,
+      "gdpPerCapitaPpp": 4000,
+      "gdpPerCapitaWb": 985,
+      "gdpGrowth": 3.4,
+      "gdpGrowth2021": 4.6,
+      "unemploymentPct": 15,
+      "belowPovertyPct": 54.4,
+      "gdpBySector": {
+        "primary": 7.5,
+        "secondary": 35.3,
+        "tertiary": 57
+      },
+      "labourBySector": {
+        "primary": 55,
+        "secondary": 10,
+        "tertiary": 35
+      },
+      "ageStructure": {
+        "young": 43,
+        "working": 55,
+        "old": 2
+      },
+      "lifeExpectancy": 53.55,
+      "lifeExpectancyMale": 59,
+      "lifeExpectancyFemale": 65,
+      "literacyPct": 86.7,
+      "literacyMalePct": 90.6,
+      "literacyFemalePct": 83.1,
+      "infantMortality": 55.97,
+      "maternalMortality": 213,
+      "birthRate": 40.43,
+      "deathRate": 11.59,
+      "fertilityRate": 5.49,
+      "netMigration": 0,
+      "physiciansPer1000": 0.16
+    },
+    "Zimbabwe": {
+      "country": "Zimbabwe",
+      "iso": "ZW",
+      "region": "eastern Africa",
+      "incomeGroup": "lower-middle",
+      "population": 14546314,
+      "growthRate": 1.93,
+      "areaSqKm": 389863.27685637,
+      "densitySqMi": 96.9,
+      "urbanPct": 32,
+      "populationSeries": [
+        {
+          "year": 1960,
+          "value": 3776681
+        },
+        {
+          "year": 1970,
+          "value": 5289303
+        },
+        {
+          "year": 1980,
+          "value": 7408624
+        },
+        {
+          "year": 1990,
+          "value": 10432421
+        },
+        {
+          "year": 2000,
+          "value": 11881477
+        },
+        {
+          "year": 2010,
+          "value": 12697723
+        },
+        {
+          "year": 2019,
+          "value": 14645468
+        }
+      ],
+      "gdpTotalUsdM": 26217.73,
+      "gdpPerCapitaPpp": 2300,
+      "gdpPerCapitaWb": 1215,
+      "gdpGrowth": 3.7,
+      "gdpGrowth2021": 8.5,
+      "unemploymentPct": 11.3,
+      "belowPovertyPct": 38.3,
+      "gdpBySector": {
+        "primary": 12,
+        "secondary": 22.2,
+        "tertiary": 65.8
+      },
+      "labourBySector": {
+        "primary": 68,
+        "secondary": 7,
+        "tertiary": 25
+      },
+      "ageStructure": {
+        "young": 41,
+        "working": 56,
+        "old": 3
+      },
+      "lifeExpectancy": 62.33,
+      "lifeExpectancyMale": 56,
+      "lifeExpectancyFemale": 62,
+      "literacyPct": 86.5,
+      "literacyMalePct": 90.1,
+      "literacyFemalePct": 83.3,
+      "infantMortality": 30.32,
+      "maternalMortality": 458,
+      "birthRate": 33.57,
+      "deathRate": 9.29,
+      "fertilityRate": 3.93,
+      "netMigration": -5.02,
+      "physiciansPer1000": 0.2
+    }
+  }
+}

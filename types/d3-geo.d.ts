@@ -21,4 +21,16 @@ declare module "d3-geo" {
   export function geoMercator(): GeoProjection;
   export function geoPath(projection?: GeoProjection): GeoPath;
   export function geoCentroid(object: GeoObject): [number, number];
+
+  /**
+   * Lat/long grid generator. Calling the graticule returns a MultiLineString
+   * covering the globe, which geoPath renders like any other geometry — the SVG
+   * viewBox clips whatever falls outside the projected extent.
+   */
+  export interface GeoGraticuleGenerator {
+    (): GeoObject;
+    step(step: [number, number]): this;
+    extent(extent: [[number, number], [number, number]]): this;
+  }
+  export function geoGraticule(): GeoGraticuleGenerator;
 }

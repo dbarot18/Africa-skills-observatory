@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { geoMercator, geoPath } from "d3-geo";
+import { geoGraticule, geoMercator, geoPath } from "d3-geo";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Layers, MapPin, X } from "lucide-react";
 import type { DashboardData } from "@/lib/dashboard-data";
 import type { AtlasLayer } from "@/lib/atlas-layers";
+import type { AtlasIndicators, CountryProfile, ProfileSource } from "@/lib/country-profiles";
+import { CountryProfileCard } from "@/app/components/country-profile";
+import { useCountrySelection } from "@/lib/use-country-selection";
 import { InfoTip } from "@/app/components/info-tip";
 import { formatInt } from "@/app/components/charts/shared";
 
@@ -42,6 +45,9 @@ const regionName = (f: GeoFeature) => f.properties.shapeName ?? f.properties.nam
 const RAMP = ["#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8"];
 const NO_DATA = "#e2e8f0";
 
+/** 10-degree lat/long grid behind the continent, so the ocean gaps read as a map. */
+const GRATICULE = geoGraticule().step([10, 10])();
+
 type LayerDef = {
   id: string;
   label: string;
@@ -55,10 +61,18 @@ export function AtlasContent({
   data,
   layers,
   country,
+  profile,
+  profileSource,
+  flag,
+  indicators,
 }: {
   data: DashboardData;
   layers: AtlasLayer[];
   country: string;
+  profile: CountryProfile | null;
+  profileSource: ProfileSource;
+  flag: string;
+  indicators: Record<string, AtlasIndicators>;
 }) {
   const regional = data.regionalJobs;
   const attainment = data.attainment.country;
@@ -119,6 +133,20 @@ export function AtlasContent({
         values: new Map(attainment.regions.map((r) => [r.shapeName, r.value])),
         note: `${attainment.source} ${attainment.surveyYear}. Regions with no surveyed value are grey, never zero.`,
       });
+      // Only offered where the survey actually published it — an empty layer
+      // button would look like the data was there and every region scored zero.
+      const withMedian = attainment.regions.filter((r) => r.medianYears !== undefined);
+      if (withMedian.length > 0) {
+        out.push({
+          id: "medianYears",
+          label: "Median years of schooling",
+          unit: "years",
+          values: new Map(withMedian.map((r) => [r.shapeName, r.medianYears as number])),
+          note:
+            `${attainment.source} ${attainment.surveyYear}. Median years of education completed, ` +
+            `population aged 6+. Separates regions that the secondary-or-higher rate flattens together.`,
+        });
+      }
     }
     return out;
   }, [regional, attainment]);
@@ -177,22 +205,23 @@ export function AtlasContent({
     [regional],
   );
 
-  /* ── No country selected ── */
+  /* ── No country selected: the whole continent ── */
   if (country === "All Countries") {
-    return (
-      <EmptyShell
-        title="Select a country to open the atlas"
-        body="The atlas draws administrative regions for one country at a time. Choose a country in the header — regional boundaries are currently built for the countries with an ingested admin-1 layer."
-      />
-    );
+    return <AfricaView data={data} indicators={indicators} />;
   }
 
   if (!geoPathUrl) {
+    // No region map, but the country profile is independent of boundaries and is
+    // most of the value on this page — show it rather than an empty page.
     return (
-      <EmptyShell
-        title={`No administrative boundaries built for ${country}`}
-        body={`Nothing is drawn rather than showing ${country} as a single undifferentiated shape. Regional boundaries come from geoBoundaries and are cached per country at build time.`}
-      />
+      <div className="space-y-4">
+        <EmptyShell
+          title={`No administrative boundaries built for ${country}`}
+          body={`Nothing is drawn rather than showing ${country} as a single undifferentiated shape. Regional boundaries come from geoBoundaries and are cached per country at build time; the country profile below does not depend on them.`}
+          showSlot={false}
+        />
+        {profile && <CountryProfileCard profile={profile} source={profileSource} flag={flag} />}
+      </div>
     );
   }
 
@@ -347,6 +376,19 @@ export function AtlasContent({
                       : "Not surveyed in this region — not zero"
                   }
                 />
+                <Metric
+                  label="Median years of schooling"
+                  value={
+                    detail?.att?.medianYears !== undefined ? `${detail.att.medianYears}` : "—"
+                  }
+                  sub={
+                    detail?.att?.medianYears !== undefined
+                      ? "Population aged 6+, median years completed"
+                      : detail?.att
+                        ? "Survey published no median for this region"
+                        : "Not surveyed in this region — not zero"
+                  }
+                />
               </dl>
 
               {!detail?.postings && !detail?.att && (
@@ -400,7 +442,10 @@ export function AtlasContent({
         </section>
       )}
 
-      {layers.length === 0 && <ArcGisSlot />}
+      {/* Country profile. Sits below the map because the map is the navigation
+          and this is the detail it drills into. */}
+      {profile && <CountryProfileCard profile={profile} source={profileSource} flag={flag} />}
+
     </div>
   );
 }
@@ -415,7 +460,282 @@ function Metric({ label, value, sub }: { label: string; value: string; sub: stri
   );
 }
 
-function EmptyShell({ title, body }: { title: string; body: string }) {
+/**
+ * Africa-wide view: every country shaded by one indicator, click to drill in.
+ *
+ * The country layers come from the ingested profiles, so this is where that data
+ * earns its place — a continent comparison the per-country page cannot show.
+ * Postings sit alongside them so the socio-economic picture and the demand
+ * picture are read on the same geometry.
+ */
+function AfricaView({
+  data,
+  indicators,
+}: {
+  data: DashboardData;
+  indicators: Record<string, AtlasIndicators>;
+}) {
+  const { select } = useCountrySelection();
+  const [geo, setGeo] = useState<Record<string, GeoFeature[]>>({});
+  const [active, setActive] = useState("postings");
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  const PATH = "/data/africa-continent.geojson";
+  const features = geo[PATH] ?? [];
+  const loading = geo[PATH] === undefined;
+
+  useEffect(() => {
+    if (geo[PATH] !== undefined) return;
+    let cancelled = false;
+    fetch(PATH)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((fc: { features: GeoFeature[] }) => {
+        if (!cancelled) setGeo((p) => ({ ...p, [PATH]: fc.features ?? [] }));
+      })
+      .catch(() => {
+        if (!cancelled) setGeo((p) => ({ ...p, [PATH]: [] }));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [geo]);
+
+  const postings = useMemo(
+    () => new Map(data.jobsByCountry.map((c) => [c.country, c.jobs])),
+    [data.jobsByCountry],
+  );
+
+  const layers: (LayerDef & { fmt: (v: number) => string })[] = useMemo(() => {
+    const fromProfile = (
+      id: string,
+      label: string,
+      unit: string,
+      pick: (p: AtlasIndicators) => number | null,
+      fmt: (v: number) => string,
+      note: string,
+    ) => {
+      const values = new Map<string, number>();
+      for (const [name, p] of Object.entries(indicators)) {
+        const v = pick(p);
+        if (v !== null) values.set(name, v);
+      }
+      return { id, label, unit, values, note, fmt };
+    };
+    return [
+      {
+        id: "postings",
+        label: "Job postings",
+        unit: "postings",
+        values: postings,
+        note: "Live count from the job database. Countries with no postings ingested are grey, not zero.",
+        fmt: (v: number) => `${formatInt(v)} postings`,
+      },
+      fromProfile("gdp", "GDP per capita (PPP)", "US$", (p) => p.gdpPerCapitaPpp, (v) => `$${formatInt(v)}`,
+        "Africa All Data (GaDOE, CC BY-NC-SA 4.0). Transcribed from CIA World Factbook at an unstated date."),
+      fromProfile("literacy", "Literacy", "%", (p) => p.literacyPct, (v) => `${v}%`,
+        "Adult literacy rate. Africa All Data (GaDOE, CC BY-NC-SA 4.0)."),
+      fromProfile("unemployment", "Unemployment", "%", (p) => p.unemploymentPct, (v) => `${v}%`,
+        "Share of labour force. Africa All Data (GaDOE, CC BY-NC-SA 4.0)."),
+      fromProfile("poverty", "Below poverty line", "%", (p) => p.belowPovertyPct, (v) => `${v}%`,
+        "National poverty rate. Africa All Data (GaDOE, CC BY-NC-SA 4.0)."),
+      fromProfile("life", "Life expectancy", "years", (p) => p.lifeExpectancy, (v) => `${v} yrs`,
+        "At birth. Africa All Data (GaDOE, CC BY-NC-SA 4.0)."),
+    ];
+  }, [postings, indicators]);
+
+  const layer = layers.find((l) => l.id === active) ?? layers[0];
+
+  const { pathGen, scale } = useMemo(() => {
+    if (features.length === 0) return { pathGen: null, scale: null };
+    const projection = geoMercator().fitExtent(
+      [
+        [8, 8],
+        [592, 512],
+      ],
+      { type: "FeatureCollection", features },
+    );
+    // Quantile bins, as in the region map: postings are heavily skewed and an
+    // even split over the raw range would paint one country dark and the rest flat.
+    const sorted = [...layer.values.values()].sort((a, b) => a - b);
+    const thresholds = sorted.length
+      ? RAMP.slice(1).map((_, i) => sorted[Math.floor(((i + 1) / RAMP.length) * sorted.length)] ?? Infinity)
+      : [];
+    return {
+      pathGen: geoPath(projection),
+      scale: (v: number | undefined) => {
+        if (v === undefined) return NO_DATA;
+        let b = 0;
+        while (b < thresholds.length && v >= thresholds[b]) b += 1;
+        return RAMP[Math.min(b, RAMP.length - 1)];
+      },
+    };
+  }, [features, layer]);
+
+  const ranked = useMemo(
+    () =>
+      [...layer.values.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10)
+        .map(([name, v]) => ({ name, value: v, label: layer.fmt(v) })),
+    [layer],
+  );
+
+  const covered = layer.values.size;
+
+  return (
+    <div className="space-y-4">
+      <section className="dashboard-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Layer</span>
+            <div className="flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+              {layers.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setActive(l.id)}
+                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                    layer.id === l.id ? "bg-white text-blue-600 shadow-sm" : "text-slate-500 hover:text-slate-700"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="flex items-center gap-1 text-xs text-slate-500">
+            Click a country to open its profile
+            <InfoTip label="About this map" align="right">
+              Rendered from cached geometry, not an embedded GIS map, so a click can move the whole
+              dashboard to that country rather than only showing the layer&rsquo;s own attributes.
+              Countries the layer does not cover are grey and are never drawn as zero.
+            </InfoTip>
+          </p>
+        </div>
+        <p className="mt-2 text-xs text-slate-500">
+          {layer.note} <span className="text-slate-400">· {covered} of 54 countries have a value.</span>
+        </p>
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section className="dashboard-card p-4 lg:col-span-2">
+          {loading ? (
+            <div className="flex h-128 items-center justify-center text-sm text-slate-400">
+              Loading Africa…
+            </div>
+          ) : features.length === 0 ? (
+            <div className="flex h-128 items-center justify-center text-sm text-slate-500">
+              Continent outline could not be loaded.
+            </div>
+          ) : (
+            <>
+              <svg viewBox="0 0 600 520" className="h-128 w-full" role="img" aria-label={`${layer.label} by country`}>
+                {/* Backdrop: a graticule and a soft landmass halo, drawn from the
+                    same projection so they stay registered with the countries at
+                    any size. Generated rather than a background image — a raster
+                    would need an external asset, would not line up with the
+                    projection, and would blur on a high-DPI screen. */}
+                <defs>
+                  <filter id="atlas-halo" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="6" />
+                  </filter>
+                </defs>
+                {pathGen && (
+                  <g className="pointer-events-none">
+                    <path d={pathGen(GRATICULE as never) ?? undefined} fill="none" stroke="#e8eef6" strokeWidth={0.7} />
+                    {features.map((f) => (
+                      <path
+                        key={`halo-${regionName(f)}`}
+                        d={pathGen(f as never) ?? undefined}
+                        fill="#bfd4ee"
+                        opacity={0.5}
+                        filter="url(#atlas-halo)"
+                      />
+                    ))}
+                  </g>
+                )}
+                {pathGen &&
+                  features.map((f) => {
+                    const name = f.properties.name ?? f.properties.shapeName ?? "";
+                    const v = layer.values.get(name);
+                    const isHot = hovered === name;
+                    return (
+                      <path
+                        key={name}
+                        d={pathGen(f as never) ?? undefined}
+                        fill={scale ? scale(v) : NO_DATA}
+                        stroke={isHot ? "#0f172a" : "#ffffff"}
+                        strokeWidth={isHot ? 1.4 : 0.5}
+                        className="cursor-pointer"
+                        onMouseEnter={() => setHovered(name)}
+                        onMouseLeave={() => setHovered(null)}
+                        onClick={() => select(name)}
+                      >
+                        <title>
+                          {name}
+                          {v === undefined ? " — no data" : ` — ${layer.fmt(v)}`}
+                        </title>
+                      </path>
+                    );
+                  })}
+              </svg>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                <span className="flex items-center gap-1">
+                  lowest
+                  {RAMP.map((c) => (
+                    <span key={c} className="inline-block h-3 w-5 rounded-sm" style={{ backgroundColor: c }} />
+                  ))}
+                  highest
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="inline-block h-3 w-5 rounded-sm" style={{ backgroundColor: NO_DATA }} />
+                  no data
+                </span>
+                <span>ranked into {RAMP.length} equal groups — hover for the actual value</span>
+              </div>
+            </>
+          )}
+        </section>
+
+        <section className="dashboard-card p-5">
+          <h2 className="text-sm font-semibold text-slate-900">Top 10 — {layer.label}</h2>
+          <p className="mt-0.5 text-xs text-slate-500">Click a row to open that country</p>
+          <ol className="mt-3 space-y-1">
+            {ranked.map((r, i) => (
+              <li key={r.name}>
+                <button
+                  type="button"
+                  onClick={() => select(r.name)}
+                  onMouseEnter={() => setHovered(r.name)}
+                  onMouseLeave={() => setHovered(null)}
+                  className={`flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-xs transition-colors ${
+                    hovered === r.name ? "bg-slate-100" : "hover:bg-slate-50"
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="w-4 shrink-0 text-slate-400">{i + 1}</span>
+                    <span className="truncate font-medium text-slate-700">{r.name}</span>
+                  </span>
+                  <span className="shrink-0 tabular-nums text-slate-600">{r.label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function EmptyShell({
+  title,
+  body,
+  showSlot = true,
+}: {
+  title: string;
+  body: string;
+  showSlot?: boolean;
+}) {
   return (
     <div className="space-y-4">
       <section className="dashboard-card p-6">
@@ -429,7 +749,7 @@ function EmptyShell({ title, body }: { title: string; body: string }) {
           </div>
         </div>
       </section>
-      <ArcGisSlot />
+      {showSlot && <ArcGisSlot />}
     </div>
   );
 }

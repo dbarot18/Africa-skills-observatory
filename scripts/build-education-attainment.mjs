@@ -22,19 +22,40 @@ import path from "node:path";
 import { geoBounds } from "d3-geo";
 
 // App display names (lib/constants.ts). DHS codes are resolved from the API.
+//
+// Second group added after confirming against the DHS API that every country on
+// the national map also publishes SUBNATIONAL data — the count came back 77 with
+// 0 exceptions, so the old nine were a build-list limit, not a data limit. These
+// ten are the African surveys from 2020 onward; the vintage spread already runs
+// 1990–2024 and older surveys would widen it further, so they are held back
+// rather than added wholesale.
 const TARGET_COUNTRIES = [
   "Nigeria", "Kenya", "Ghana", "Rwanda", "Tanzania",
   "Ethiopia", "Senegal", "Ivory Coast", "South Africa",
+  // 2020+ surveys
+  "Malawi", "Zambia", "Angola", "Democratic Republic of the Congo", "Lesotho",
+  "Mali", "Mozambique", "Burkina Faso", "Madagascar", "Mauritania",
 ];
 
 // Only needed where the app's display name differs from DHS's country name.
-const DHS_COUNTRY_NAME = { "Ivory Coast": "Cote d'Ivoire" };
+const DHS_COUNTRY_NAME = {
+  "Ivory Coast": "Cote d'Ivoire",
+  "Democratic Republic of the Congo": "Congo Democratic Republic",
+};
 
 // Population age 6+. The _B_ variant is both sexes (there are also _W_ / _M_
 // sex-split variants — do not use those, they would need reweighting by the
 // sex composition of each region, which DHS does not publish here).
 const IND_SECONDARY = "ED_EDAT_B_CSC"; // some/completed secondary education
 const IND_HIGHER = "ED_EDAT_B_HGH"; // attended higher education
+/**
+ * Median years of education completed. A single number per region rather than a
+ * share, so it separates regions that the secondary-or-higher rate flattens
+ * together. Also _B_ — literacy and employment exist ONLY as _W_/_M_, which
+ * would need a per-region sex split DHS does not publish alongside them, so
+ * they are not fetched here.
+ */
+const IND_MEDIAN_YEARS = "ED_EDAT_B_MYR";
 
 const GEO_DIR = "public/data/adm1";
 const OUT_FILE = "lib/data/education-attainment.json";
@@ -179,7 +200,8 @@ async function main() {
     try {
       rows = (await getJson(
         `https://api.dhsprogram.com/rest/dhs/data?countryIds=${code}` +
-          `&indicatorIds=${IND_SECONDARY},${IND_HIGHER}&breakdown=subnational&f=json&perpage=5000`,
+          `&indicatorIds=${IND_SECONDARY},${IND_HIGHER},${IND_MEDIAN_YEARS}` +
+          `&breakdown=subnational&f=json&perpage=5000`,
         `DHS ${code}`,
       )).Data;
     } catch (e) {
@@ -225,6 +247,14 @@ async function main() {
     const higher = new Map(
       levelRows.filter((r) => r.IndicatorId === IND_HIGHER).map((r) => [r.CharacteristicLabel, r.Value]),
     );
+    // Median years is reported per region independently; a region can carry an
+    // attainment rate without one, so it stays optional rather than defaulting
+    // to 0 — zero years of schooling is a real and very different claim.
+    const medianYears = new Map(
+      levelRows
+        .filter((r) => r.IndicatorId === IND_MEDIAN_YEARS)
+        .map((r) => [r.CharacteristicLabel, r.Value]),
+    );
 
     // ── join ────────────────────────────────────────────────────────────────
     const shapeByNorm = new Map(features.map((f) => [norm(f.properties.shapeName), f.properties.shapeName]));
@@ -256,7 +286,13 @@ async function main() {
       // Secondary and higher are mutually exclusive DHS attainment tiers, so
       // "secondary or higher" is their sum.
       const value = Number((r.Value + (higher.get(r.CharacteristicLabel) ?? 0)).toFixed(1));
-      regions.push({ shapeName, dhsName, value });
+      const my = medianYears.get(r.CharacteristicLabel);
+      regions.push({
+        shapeName,
+        dhsName,
+        value,
+        ...(my === undefined ? {} : { medianYears: Number(my.toFixed(1)) }),
+      });
     }
 
     if (unmatched.length) {

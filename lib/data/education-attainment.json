@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T02:58:44.644Z",
+  "generatedAt": "2026-08-20T03:53:54.038Z",
   "indicators": [
     "ED_EDAT_B_CSC",
     "ED_EDAT_B_HGH"
@@ -358,8 +358,8 @@
     },
     "RWA": {
       "countryName": "Rwanda",
-      "value": 7.3,
-      "surveyYear": 2019,
+      "value": 8.7,
+      "surveyYear": 2025,
       "dhsCountryCode": "RW"
     },
     "SLE": {
@@ -485,187 +485,224 @@
         {
           "shapeName": "Abuja Federal Capital Territory",
           "dhsName": "FCT Abuja",
-          "value": 54.8
+          "value": 54.8,
+          "medianYears": 11.2
         },
         {
           "shapeName": "Benue",
           "dhsName": "Benue",
-          "value": 33.2
+          "value": 33.2,
+          "medianYears": 7.3
         },
         {
           "shapeName": "Kogi",
           "dhsName": "Kogi",
-          "value": 31.6
+          "value": 31.6,
+          "medianYears": 5.5
         },
         {
           "shapeName": "Kwara",
           "dhsName": "Kwara",
-          "value": 34.6
+          "value": 34.6,
+          "medianYears": 5.3
         },
         {
           "shapeName": "Nasarawa",
           "dhsName": "Nasarawa",
-          "value": 35.4
+          "value": 35.4,
+          "medianYears": 5.7
         },
         {
           "shapeName": "Niger",
           "dhsName": "Niger",
-          "value": 16.7
+          "value": 16.7,
+          "medianYears": 0
         },
         {
           "shapeName": "Plateau",
           "dhsName": "Plateau",
-          "value": 26
+          "value": 26,
+          "medianYears": 5.6
         },
         {
           "shapeName": "Adamawa",
           "dhsName": "Adamawa",
-          "value": 23.9
+          "value": 23.9,
+          "medianYears": 5
         },
         {
           "shapeName": "Bauchi",
           "dhsName": "Bauchi",
-          "value": 16.8
+          "value": 16.8,
+          "medianYears": 0
         },
         {
           "shapeName": "Borno",
           "dhsName": "Borno",
-          "value": 17.2
+          "value": 17.2,
+          "medianYears": 0
         },
         {
           "shapeName": "Gombe",
           "dhsName": "Gombe",
-          "value": 22.5
+          "value": 22.5,
+          "medianYears": 0
         },
         {
           "shapeName": "Taraba",
           "dhsName": "Taraba",
-          "value": 22.7
+          "value": 22.7,
+          "medianYears": 3.7
         },
         {
           "shapeName": "Yobe",
           "dhsName": "Yobe",
-          "value": 13.3
+          "value": 13.3,
+          "medianYears": 0
         },
         {
           "shapeName": "Jigawa",
           "dhsName": "Jigawa",
-          "value": 11.6
+          "value": 11.6,
+          "medianYears": 0
         },
         {
           "shapeName": "Kaduna",
           "dhsName": "Kaduna",
-          "value": 22.2
+          "value": 22.2,
+          "medianYears": 3.3
         },
         {
           "shapeName": "Kano",
           "dhsName": "Kano",
-          "value": 22.6
+          "value": 22.6,
+          "medianYears": 3.4
         },
         {
           "shapeName": "Katsina",
           "dhsName": "Katsina",
-          "value": 18.1
+          "value": 18.1,
+          "medianYears": 2.7
         },
         {
           "shapeName": "Kebbi",
           "dhsName": "Kebbi",
-          "value": 8
+          "value": 8,
+          "medianYears": 0
         },
         {
           "shapeName": "Sokoto",
           "dhsName": "Sokoto",
-          "value": 10
+          "value": 10,
+          "medianYears": 0
         },
         {
           "shapeName": "Zamfara",
           "dhsName": "Zamfara",
-          "value": 14.2
+          "value": 14.2,
+          "medianYears": 0
         },
         {
           "shapeName": "Abia",
           "dhsName": "Abia",
-          "value": 45.1
+          "value": 45.1,
+          "medianYears": 9.6
         },
         {
           "shapeName": "Anambra",
           "dhsName": "Anambra",
-          "value": 38
+          "value": 38,
+          "medianYears": 8.1
         },
         {
           "shapeName": "Ebonyi",
           "dhsName": "Ebonyi",
-          "value": 22.1
+          "value": 22.1,
+          "medianYears": 5.5
         },
         {
           "shapeName": "Enugu",
           "dhsName": "Enugu",
-          "value": 41.7
+          "value": 41.7,
+          "medianYears": 8.5
         },
         {
           "shapeName": "Imo",
           "dhsName": "Imo",
-          "value": 46.8
+          "value": 46.8,
+          "medianYears": 10.3
         },
         {
           "shapeName": "Ekiti",
           "dhsName": "Ekiti",
-          "value": 47.1
+          "value": 47.1,
+          "medianYears": 10.3
         },
         {
           "shapeName": "Lagos",
           "dhsName": "Lagos",
-          "value": 58.4
+          "value": 58.4,
+          "medianYears": 11.3
         },
         {
           "shapeName": "Ogun",
           "dhsName": "Ogun",
-          "value": 42.2
+          "value": 42.2,
+          "medianYears": 8.6
         },
         {
           "shapeName": "Ondo",
           "dhsName": "Ondo",
-          "value": 44.5
+          "value": 44.5,
+          "medianYears": 9.2
         },
         {
           "shapeName": "Osun",
           "dhsName": "Osun",
-          "value": 46.4
+          "value": 46.4,
+          "medianYears": 9.9
         },
         {
           "shapeName": "Oyo",
           "dhsName": "Oyo",
-          "value": 45
+          "value": 45,
+          "medianYears": 9.1
         },
         {
           "shapeName": "Akwa Ibom",
           "dhsName": "Akwa Ibom",
-          "value": 40.4
+          "value": 40.4,
+          "medianYears": 8.5
         },
         {
           "shapeName": "Bayelsa",
           "dhsName": "Bayelsa",
-          "value": 51.3
+          "value": 51.3,
+          "medianYears": 11.1
         },
         {
           "shapeName": "Cross River",
           "dhsName": "Cross River",
-          "value": 40.6
+          "value": 40.6,
+          "medianYears": 9.4
         },
         {
           "shapeName": "Delta",
           "dhsName": "Delta",
-          "value": 43.8
+          "value": 43.8,
+          "medianYears": 9.5
         },
         {
           "shapeName": "Edo",
           "dhsName": "Edo",
-          "value": 47.1
+          "value": 47.1,
+          "medianYears": 10.3
         },
         {
           "shapeName": "Rivers",
           "dhsName": "Rivers",
-          "value": 52.8
+          "value": 52.8,
+          "medianYears": 11.1
         }
       ],
       "unmatchedDhsRegions": [],
@@ -684,237 +721,284 @@
         {
           "shapeName": "Mombasa",
           "dhsName": "Mombasa",
-          "value": 35.8
+          "value": 35.8,
+          "medianYears": 7.4
         },
         {
           "shapeName": "Kwale",
           "dhsName": "Kwale",
-          "value": 13
+          "value": 13,
+          "medianYears": 4.8
         },
         {
           "shapeName": "Kilifi",
           "dhsName": "Kilifi",
-          "value": 13.8
+          "value": 13.8,
+          "medianYears": 4.9
         },
         {
           "shapeName": "Tana River",
           "dhsName": "Tana River",
-          "value": 7.8
+          "value": 7.8,
+          "medianYears": 0.9
         },
         {
           "shapeName": "Lamu",
           "dhsName": "Lamu",
-          "value": 13.5
+          "value": 13.5,
+          "medianYears": 5.2
         },
         {
           "shapeName": "Taita Taveta",
           "dhsName": "Taita Taveta",
-          "value": 23.1
+          "value": 23.1,
+          "medianYears": 7
         },
         {
           "shapeName": "Garissa",
           "dhsName": "Garissa",
-          "value": 11.4
+          "value": 11.4,
+          "medianYears": 0
         },
         {
           "shapeName": "Wajir",
           "dhsName": "Wajir",
-          "value": 7.8
+          "value": 7.8,
+          "medianYears": 0
         },
         {
           "shapeName": "Mandera",
           "dhsName": "Mandera",
-          "value": 5.8
+          "value": 5.8,
+          "medianYears": 0
         },
         {
           "shapeName": "Marsabit",
           "dhsName": "Marsabit",
-          "value": 7.8
+          "value": 7.8,
+          "medianYears": 0.7
         },
         {
           "shapeName": "Isiolo",
           "dhsName": "Isiolo",
-          "value": 18.1
+          "value": 18.1,
+          "medianYears": 4.3
         },
         {
           "shapeName": "Meru",
           "dhsName": "Meru",
-          "value": 19.3
+          "value": 19.3,
+          "medianYears": 6.3
         },
         {
           "shapeName": "Tharaka",
           "dhsName": "Tharaka-Nithi",
-          "value": 22.7
+          "value": 22.7,
+          "medianYears": 6.4
         },
         {
           "shapeName": "Embu",
           "dhsName": "Embu",
-          "value": 27.8
+          "value": 27.8,
+          "medianYears": 7.1
         },
         {
           "shapeName": "Kitui",
           "dhsName": "Kitui",
-          "value": 18
+          "value": 18,
+          "medianYears": 6.5
         },
         {
           "shapeName": "Machakos",
           "dhsName": "Machakos",
-          "value": 31.5
+          "value": 31.5,
+          "medianYears": 7.2
         },
         {
           "shapeName": "Makueni",
           "dhsName": "Makueni",
-          "value": 22.5
+          "value": 22.5,
+          "medianYears": 6.8
         },
         {
           "shapeName": "Nyandarua",
           "dhsName": "Nyandarua",
-          "value": 22.8
+          "value": 22.8,
+          "medianYears": 7.1
         },
         {
           "shapeName": "Nyeri",
           "dhsName": "Nyeri",
-          "value": 38.5
+          "value": 38.5,
+          "medianYears": 7.6
         },
         {
           "shapeName": "Kirinyaga",
           "dhsName": "Kirinyaga",
-          "value": 29.9
+          "value": 29.9,
+          "medianYears": 7.2
         },
         {
           "shapeName": "Murang'a",
           "dhsName": "Murang'a",
-          "value": 23
+          "value": 23,
+          "medianYears": 7.1
         },
         {
           "shapeName": "Kiambu",
           "dhsName": "Kiambu",
-          "value": 41.6
+          "value": 41.6,
+          "medianYears": 7.7
         },
         {
           "shapeName": "Turkana",
           "dhsName": "Turkana",
-          "value": 8.4
+          "value": 8.4,
+          "medianYears": 0
         },
         {
           "shapeName": "West Pokot",
           "dhsName": "West Pokot",
-          "value": 10.3
+          "value": 10.3,
+          "medianYears": 2.7
         },
         {
           "shapeName": "Samburu",
           "dhsName": "Samburu",
-          "value": 12.4
+          "value": 12.4,
+          "medianYears": 0.2
         },
         {
           "shapeName": "Trans Nzoia",
           "dhsName": "Trans-Nzoia",
-          "value": 20
+          "value": 20,
+          "medianYears": 6.3
         },
         {
           "shapeName": "Uasin Gishu",
           "dhsName": "Uasin Gishu",
-          "value": 39.3
+          "value": 39.3,
+          "medianYears": 7.4
         },
         {
           "shapeName": "Elgeyo-Marakwet",
           "dhsName": "Elgeyo Marakwet",
-          "value": 23.6
+          "value": 23.6,
+          "medianYears": 6.7
         },
         {
           "shapeName": "Nandi",
           "dhsName": "Nandi",
-          "value": 21.9
+          "value": 21.9,
+          "medianYears": 6.7
         },
         {
           "shapeName": "Baringo",
           "dhsName": "Baringo",
-          "value": 21.1
+          "value": 21.1,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Laikipia",
           "dhsName": "Laikipia",
-          "value": 28
+          "value": 28,
+          "medianYears": 7
         },
         {
           "shapeName": "Nakuru",
           "dhsName": "Nakuru",
-          "value": 28.3
+          "value": 28.3,
+          "medianYears": 7.1
         },
         {
           "shapeName": "Narok",
           "dhsName": "Narok",
-          "value": 14.7
+          "value": 14.7,
+          "medianYears": 4.9
         },
         {
           "shapeName": "Kajiado",
           "dhsName": "Kajiado",
-          "value": 37.5
+          "value": 37.5,
+          "medianYears": 7.2
         },
         {
           "shapeName": "Kericho",
           "dhsName": "Kericho",
-          "value": 25.7
+          "value": 25.7,
+          "medianYears": 6.9
         },
         {
           "shapeName": "Bomet",
           "dhsName": "Bomet",
-          "value": 19.3
+          "value": 19.3,
+          "medianYears": 6.5
         },
         {
           "shapeName": "Kakamega",
           "dhsName": "Kakamega",
-          "value": 18.9
+          "value": 18.9,
+          "medianYears": 6.3
         },
         {
           "shapeName": "Vihiga",
           "dhsName": "Vihiga",
-          "value": 17.4
+          "value": 17.4,
+          "medianYears": 6.5
         },
         {
           "shapeName": "Bungoma",
           "dhsName": "Bungoma",
-          "value": 21.5
+          "value": 21.5,
+          "medianYears": 6.5
         },
         {
           "shapeName": "Busia",
           "dhsName": "Busia",
-          "value": 13.5
+          "value": 13.5,
+          "medianYears": 5.8
         },
         {
           "shapeName": "Siaya",
           "dhsName": "Siaya",
-          "value": 14.2
+          "value": 14.2,
+          "medianYears": 6.4
         },
         {
           "shapeName": "Kisumu",
           "dhsName": "Kisumu",
-          "value": 23.2
+          "value": 23.2,
+          "medianYears": 7
         },
         {
           "shapeName": "Homa Bay",
           "dhsName": "Homa Bay",
-          "value": 15.2
+          "value": 15.2,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Migori",
           "dhsName": "Migori",
-          "value": 12
+          "value": 12,
+          "medianYears": 5.7
         },
         {
           "shapeName": "Kisii",
           "dhsName": "Kisii",
-          "value": 24.2
+          "value": 24.2,
+          "medianYears": 6.6
         },
         {
           "shapeName": "Nyamira",
           "dhsName": "Nyamira",
-          "value": 22.2
+          "value": 22.2,
+          "medianYears": 6.6
         },
         {
           "shapeName": "Nairobi",
           "dhsName": "Nairobi",
-          "value": 53.6
+          "value": 53.6,
+          "medianYears": 9.2
         }
       ],
       "unmatchedDhsRegions": [],
@@ -933,82 +1017,98 @@
         {
           "shapeName": "Western Region",
           "dhsName": "Western (post 2022)",
-          "value": 18.6
+          "value": 18.6,
+          "medianYears": 6.9
         },
         {
           "shapeName": "Western North Region",
           "dhsName": "Western North",
-          "value": 14.4
+          "value": 14.4,
+          "medianYears": 5.7
         },
         {
           "shapeName": "Central Region",
           "dhsName": "Central",
-          "value": 15.7
+          "value": 15.7,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Greater Accra Region",
           "dhsName": "Greater Accra",
-          "value": 30
+          "value": 30,
+          "medianYears": 8.4
         },
         {
           "shapeName": "Volta Region",
           "dhsName": "Volta (post 2022)",
-          "value": 16.7
+          "value": 16.7,
+          "medianYears": 6.2
         },
         {
           "shapeName": "Oti Region",
           "dhsName": "Oti",
-          "value": 9.8
+          "value": 9.8,
+          "medianYears": 2.7
         },
         {
           "shapeName": "Eastern Region",
           "dhsName": "Eastern",
-          "value": 15.9
+          "value": 15.9,
+          "medianYears": 6.7
         },
         {
           "shapeName": "Ashanti Region",
           "dhsName": "Ashanti",
-          "value": 19.6
+          "value": 19.6,
+          "medianYears": 6.8
         },
         {
           "shapeName": "Ahafo Region",
           "dhsName": "Ahafo",
-          "value": 13.7
+          "value": 13.7,
+          "medianYears": 5.4
         },
         {
           "shapeName": "Bono Region",
           "dhsName": "Bono",
-          "value": 18.8
+          "value": 18.8,
+          "medianYears": 6.4
         },
         {
           "shapeName": "Bono East Region",
           "dhsName": "Bono East",
-          "value": 14.3
+          "value": 14.3,
+          "medianYears": 3.6
         },
         {
           "shapeName": "Northern Region",
           "dhsName": "Northern(post 2022)",
-          "value": 13.8
+          "value": 13.8,
+          "medianYears": 0.1
         },
         {
           "shapeName": "Savannah Region",
           "dhsName": "Savannah",
-          "value": 8.5
+          "value": 8.5,
+          "medianYears": 0
         },
         {
           "shapeName": "North East Region",
           "dhsName": "Northeast",
-          "value": 8.2
+          "value": 8.2,
+          "medianYears": 0
         },
         {
           "shapeName": "Upper West Region",
           "dhsName": "Upper West",
-          "value": 11.8
+          "value": 11.8,
+          "medianYears": 1.7
         },
         {
           "shapeName": "Upper East Region",
           "dhsName": "Upper East",
-          "value": 15.3
+          "value": 15.3,
+          "medianYears": 3.3
         }
       ],
       "unmatchedDhsRegions": [],
@@ -1018,7 +1118,7 @@
       "country": "Rwanda",
       "iso3": "RWA",
       "dhsCountryCode": "RW",
-      "surveyYear": 2019,
+      "surveyYear": 2025,
       "adminLevelRank": "1",
       "geoJsonPath": "/data/adm1/rwa.geojson",
       "source": "DHS Program (Demographic and Health Survey)",
@@ -1027,27 +1127,32 @@
         {
           "shapeName": "City of Kigali",
           "dhsName": "Kigali",
-          "value": 21
+          "value": 22.6,
+          "medianYears": 5.5
         },
         {
           "shapeName": "Southern Province",
           "dhsName": "South",
-          "value": 4.6
+          "value": 6.8,
+          "medianYears": 3.6
         },
         {
           "shapeName": "Western Province",
           "dhsName": "West",
-          "value": 5.5
+          "value": 6.7,
+          "medianYears": 3.4
         },
         {
           "shapeName": "Northern Province",
           "dhsName": "North",
-          "value": 5.8
+          "value": 6.8,
+          "medianYears": 3.8
         },
         {
           "shapeName": "Eastern Province",
           "dhsName": "East",
-          "value": 5.4
+          "value": 5.8,
+          "medianYears": 3.5
         }
       ],
       "unmatchedDhsRegions": [],
@@ -1066,152 +1171,182 @@
         {
           "shapeName": "Tabora",
           "dhsName": "Tabora",
-          "value": 4.1
+          "value": 4.1,
+          "medianYears": 2.6
         },
         {
           "shapeName": "Kigoma",
           "dhsName": "Kigoma",
-          "value": 6
+          "value": 6,
+          "medianYears": 3.9
         },
         {
           "shapeName": "Kilimanjaro",
           "dhsName": "Kilimanjaro",
-          "value": 16.1
+          "value": 16.1,
+          "medianYears": 6.4
         },
         {
           "shapeName": "Tanga",
           "dhsName": "Tanga",
-          "value": 8.7
+          "value": 8.7,
+          "medianYears": 4.4
         },
         {
           "shapeName": "Arusha",
           "dhsName": "Arusha",
-          "value": 16
+          "value": 16,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Manyara",
           "dhsName": "Manyara",
-          "value": 6.5
+          "value": 6.5,
+          "medianYears": 4.4
         },
         {
           "shapeName": "Dodoma",
           "dhsName": "Dodoma",
-          "value": 11.1
+          "value": 11.1,
+          "medianYears": 5.9
         },
         {
           "shapeName": "Singida",
           "dhsName": "Singida",
-          "value": 6.5
+          "value": 6.5,
+          "medianYears": 5.1
         },
         {
           "shapeName": "Iringa",
           "dhsName": "Iringa",
-          "value": 15.1
+          "value": 15.1,
+          "medianYears": 6.2
         },
         {
           "shapeName": "Njombe",
           "dhsName": "Njombe",
-          "value": 12.7
+          "value": 12.7,
+          "medianYears": 6.2
         },
         {
           "shapeName": "Ruvuma",
           "dhsName": "Ruvuma",
-          "value": 8.3
+          "value": 8.3,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Kagera",
           "dhsName": "Kagera",
-          "value": 8.7
+          "value": 8.7,
+          "medianYears": 4.8
         },
         {
           "shapeName": "Mwanza",
           "dhsName": "Mwanza",
-          "value": 13.4
+          "value": 13.4,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Mara",
           "dhsName": "Mara",
-          "value": 11
+          "value": 11,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Shinyanga",
           "dhsName": "Shinyanga",
-          "value": 7
+          "value": 7,
+          "medianYears": 3.9
         },
         {
           "shapeName": "Simiyu",
           "dhsName": "Simiyu",
-          "value": 5.5
+          "value": 5.5,
+          "medianYears": 2.1
         },
         {
           "shapeName": "Geita",
           "dhsName": "Geita",
-          "value": 6.5
+          "value": 6.5,
+          "medianYears": 3.8
         },
         {
           "shapeName": "Dar es Salaam",
           "dhsName": "Dar es Salaam",
-          "value": 30.3
+          "value": 30.3,
+          "medianYears": 6.7
         },
         {
           "shapeName": "Pwani",
           "dhsName": "Pwani",
-          "value": 13.5
+          "value": 13.5,
+          "medianYears": 6.1
         },
         {
           "shapeName": "Morogoro",
           "dhsName": "Morogoro",
-          "value": 7.2
+          "value": 7.2,
+          "medianYears": 5.7
         },
         {
           "shapeName": "Lindi",
           "dhsName": "Lindi",
-          "value": 6.2
+          "value": 6.2,
+          "medianYears": 5.3
         },
         {
           "shapeName": "Mtwara",
           "dhsName": "Mtwara",
-          "value": 7.9
+          "value": 7.9,
+          "medianYears": 6
         },
         {
           "shapeName": "Mbeya",
           "dhsName": "Mbeya (since 2016)",
-          "value": 14.8
+          "value": 14.8,
+          "medianYears": 6.2
         },
         {
           "shapeName": "Rukwa",
           "dhsName": "Rukwa",
-          "value": 5.3
+          "value": 5.3,
+          "medianYears": 3.6
         },
         {
           "shapeName": "Katavi",
           "dhsName": "Katavi",
-          "value": 5.5
+          "value": 5.5,
+          "medianYears": 2.7
         },
         {
           "shapeName": "Zanzibar North",
           "dhsName": "Kaskazini Unguja",
-          "value": 11.6
+          "value": 11.6,
+          "medianYears": 4.1
         },
         {
           "shapeName": "Zanzibar South & Central",
           "dhsName": "Kusini Unguja",
-          "value": 17
+          "value": 17,
+          "medianYears": 7
         },
         {
           "shapeName": "Zanzibar Urban/West",
           "dhsName": "Mjini Magharibi",
-          "value": 26.3
+          "value": 26.3,
+          "medianYears": 9
         },
         {
           "shapeName": "North Pemba",
           "dhsName": "Kaskazini Pemba",
-          "value": 11.2
+          "value": 11.2,
+          "medianYears": 3.5
         },
         {
           "shapeName": "South Pemba",
           "dhsName": "Kusini Pemba",
-          "value": 13
+          "value": 13,
+          "medianYears": 4.4
         }
       ],
       "unmatchedDhsRegions": [
@@ -1232,52 +1367,62 @@
         {
           "shapeName": "Tigray",
           "dhsName": "Tigray",
-          "value": 7.8
+          "value": 7.8,
+          "medianYears": 1.9
         },
         {
           "shapeName": "Afar",
           "dhsName": "Afar",
-          "value": 5.5
+          "value": 5.5,
+          "medianYears": 0
         },
         {
           "shapeName": "Amhara",
           "dhsName": "Amhara",
-          "value": 8.1
+          "value": 8.1,
+          "medianYears": 2
         },
         {
           "shapeName": "Oromia",
           "dhsName": "Oromia",
-          "value": 6.2
+          "value": 6.2,
+          "medianYears": 1.7
         },
         {
           "shapeName": "Somali",
           "dhsName": "Somali",
-          "value": 5.4
+          "value": 5.4,
+          "medianYears": 0
         },
         {
           "shapeName": "Beneshangul Gumu",
           "dhsName": "Benishangul-Gumuz",
-          "value": 11.5
+          "value": 11.5,
+          "medianYears": 2.5
         },
         {
           "shapeName": "Gambela",
           "dhsName": "Gambela",
-          "value": 15.2
+          "value": 15.2,
+          "medianYears": 4.3
         },
         {
           "shapeName": "Hareri",
           "dhsName": "Harari",
-          "value": 19.9
+          "value": 19.9,
+          "medianYears": 4.6
         },
         {
           "shapeName": "Addis Ababa",
           "dhsName": "Addis Ababa",
-          "value": 32.6
+          "value": 32.6,
+          "medianYears": 7.9
         },
         {
           "shapeName": "Dire Dawa",
           "dhsName": "Dire Dawa",
-          "value": 16.2
+          "value": 16.2,
+          "medianYears": 4.2
         }
       ],
       "unmatchedDhsRegions": [
@@ -1303,72 +1448,86 @@
         {
           "shapeName": "Saint Louis",
           "dhsName": "Saint Louis",
-          "value": 4.3
+          "value": 4.3,
+          "medianYears": 0
         },
         {
           "shapeName": "Louga",
           "dhsName": "Louga",
-          "value": 3.3
+          "value": 3.3,
+          "medianYears": 0
         },
         {
           "shapeName": "Matam",
           "dhsName": "Matam",
-          "value": 2.2
+          "value": 2.2,
+          "medianYears": 0
         },
         {
           "shapeName": "Dakar",
           "dhsName": "Dakar",
-          "value": 13.5
+          "value": 13.5,
+          "medianYears": 4.3
         },
         {
           "shapeName": "Thies",
           "dhsName": "Thiès",
-          "value": 6.7
+          "value": 6.7,
+          "medianYears": 1.2
         },
         {
           "shapeName": "Diourbel",
           "dhsName": "Diourbel",
-          "value": 2.3
+          "value": 2.3,
+          "medianYears": 0
         },
         {
           "shapeName": "Fatick",
           "dhsName": "Fatick",
-          "value": 5.6
+          "value": 5.6,
+          "medianYears": 0.9
         },
         {
           "shapeName": "Kaffrine",
           "dhsName": "Kaffrine",
-          "value": 1.6
+          "value": 1.6,
+          "medianYears": 0
         },
         {
           "shapeName": "Kaolack",
           "dhsName": "Kaolack (2010)",
-          "value": 5
+          "value": 5,
+          "medianYears": 0
         },
         {
           "shapeName": "Ziguinchor",
           "dhsName": "Ziguinchor",
-          "value": 10.6
+          "value": 10.6,
+          "medianYears": 4.8
         },
         {
           "shapeName": "Sedhiou",
           "dhsName": "Sédhiou",
-          "value": 3.4
+          "value": 3.4,
+          "medianYears": 0
         },
         {
           "shapeName": "Kolda",
           "dhsName": "Kolda (2010)",
-          "value": 3.6
+          "value": 3.6,
+          "medianYears": 1.1
         },
         {
           "shapeName": "Kedougou",
           "dhsName": "Kédougou",
-          "value": 3.6
+          "value": 3.6,
+          "medianYears": 1.7
         },
         {
           "shapeName": "Tambacounda",
           "dhsName": "Tambacounda (2010)",
-          "value": 2.6
+          "value": 2.6,
+          "medianYears": 0
         }
       ],
       "unmatchedDhsRegions": [],
@@ -1387,72 +1546,86 @@
         {
           "shapeName": "District Autonome D'Abidjan",
           "dhsName": "Abidjan",
-          "value": 18.5
+          "value": 18.5,
+          "medianYears": 5.5
         },
         {
           "shapeName": "District Autonome De Yamoussoukro",
           "dhsName": "Yamoussoukro",
-          "value": 10.8
+          "value": 10.8,
+          "medianYears": 4.2
         },
         {
           "shapeName": "Lacs",
           "dhsName": "Lacs",
-          "value": 4.3
+          "value": 4.3,
+          "medianYears": 2.5
         },
         {
           "shapeName": "Comoe",
           "dhsName": "Comoé",
-          "value": 6.8
+          "value": 6.8,
+          "medianYears": 2.7
         },
         {
           "shapeName": "Valle Du Bandama",
           "dhsName": "Vallée du Bandama",
-          "value": 7.2
+          "value": 7.2,
+          "medianYears": 1.8
         },
         {
           "shapeName": "Sassandra-Marahoue",
           "dhsName": "Sassandra-Marahoué",
-          "value": 3.2
+          "value": 3.2,
+          "medianYears": 1.1
         },
         {
           "shapeName": "Savanes",
           "dhsName": "Savanes",
-          "value": 3.4
+          "value": 3.4,
+          "medianYears": 0
         },
         {
           "shapeName": "Zanzan",
           "dhsName": "Zanzan",
-          "value": 2.9
+          "value": 2.9,
+          "medianYears": 0
         },
         {
           "shapeName": "Denguele",
           "dhsName": "Denguélé",
-          "value": 3.2
+          "value": 3.2,
+          "medianYears": 0
         },
         {
           "shapeName": "Woroba",
           "dhsName": "Woroba",
-          "value": 1.9
+          "value": 1.9,
+          "medianYears": 0
         },
         {
           "shapeName": "Montagnes",
           "dhsName": "Montagnes",
-          "value": 2.5
+          "value": 2.5,
+          "medianYears": 1.4
         },
         {
           "shapeName": "Bas-Sassandra",
           "dhsName": "Bas Sassandra",
-          "value": 4
+          "value": 4,
+          "medianYears": 1.4
         },
         {
           "shapeName": "Goh-Djiboua",
           "dhsName": "Goh-Djiboua",
-          "value": 4.4
+          "value": 4.4,
+          "medianYears": 2.2
         },
         {
           "shapeName": "Lagunes",
           "dhsName": "Lagunes",
-          "value": 5.6
+          "value": 5.6,
+          "medianYears": 3
         }
       ],
       "unmatchedDhsRegions": [],
@@ -1471,51 +1644,989 @@
         {
           "shapeName": "Western Cape",
           "dhsName": "Western  Cape",
-          "value": 35.3
+          "value": 35.3,
+          "medianYears": 9.4
         },
         {
           "shapeName": "Eastern Cape",
           "dhsName": "Eastern Cape",
-          "value": 18.5
+          "value": 18.5,
+          "medianYears": 7.2
         },
         {
           "shapeName": "Nothern Cape",
           "dhsName": "Northern Cape",
-          "value": 20.8
+          "value": 20.8,
+          "medianYears": 7.7
         },
         {
           "shapeName": "Free State",
           "dhsName": "Free State",
-          "value": 24.7
+          "value": 24.7,
+          "medianYears": 8.1
         },
         {
           "shapeName": "KwaZulu-Natal",
           "dhsName": "KwaZulu Natal",
-          "value": 26.8
+          "value": 26.8,
+          "medianYears": 8.5
         },
         {
           "shapeName": "North West",
           "dhsName": "North West",
-          "value": 21.9
+          "value": 21.9,
+          "medianYears": 7.8
         },
         {
           "shapeName": "Gauteng",
           "dhsName": "Gauteng",
-          "value": 37.2
+          "value": 37.2,
+          "medianYears": 9.9
         },
         {
           "shapeName": "Mpumalanga",
           "dhsName": "Mpumalanga",
-          "value": 23
+          "value": 23,
+          "medianYears": 8.2
         },
         {
           "shapeName": "Limpopo",
           "dhsName": "Northern Province",
-          "value": 19.3
+          "value": 19.3,
+          "medianYears": 7.7
         }
       ],
       "unmatchedDhsRegions": [],
       "shapesWithoutData": []
+    },
+    "Malawi": {
+      "country": "Malawi",
+      "iso3": "MWI",
+      "dhsCountryCode": "MW",
+      "surveyYear": 2024,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/mwi.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Northern Region",
+          "dhsName": "Northern",
+          "value": 7.5,
+          "medianYears": 5
+        },
+        {
+          "shapeName": "Central Region",
+          "dhsName": "Central",
+          "value": 7.3,
+          "medianYears": 3.7
+        },
+        {
+          "shapeName": "Southern Region",
+          "dhsName": "Southern",
+          "value": 6.4,
+          "medianYears": 3.5
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Zambia": {
+      "country": "Zambia",
+      "iso3": "ZMB",
+      "dhsCountryCode": "ZM",
+      "surveyYear": 2024,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/zmb.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Central",
+          "dhsName": "Central",
+          "value": 11.9,
+          "medianYears": 5.8
+        },
+        {
+          "shapeName": "Copperbelt",
+          "dhsName": "Copperbelt",
+          "value": 23.7,
+          "medianYears": 7.3
+        },
+        {
+          "shapeName": "Eastern",
+          "dhsName": "Eastern",
+          "value": 7.3,
+          "medianYears": 3.6
+        },
+        {
+          "shapeName": "Luapula",
+          "dhsName": "Luapula",
+          "value": 7.3,
+          "medianYears": 4.1
+        },
+        {
+          "shapeName": "Lusaka",
+          "dhsName": "Lusaka",
+          "value": 26.6,
+          "medianYears": 7.7
+        },
+        {
+          "shapeName": "Muchinga",
+          "dhsName": "Muchinga",
+          "value": 10.7,
+          "medianYears": 5.4
+        },
+        {
+          "shapeName": "Northern",
+          "dhsName": "Northern",
+          "value": 6.3,
+          "medianYears": 4.2
+        },
+        {
+          "shapeName": "North-Western",
+          "dhsName": "North-Western",
+          "value": 12.6,
+          "medianYears": 4.8
+        },
+        {
+          "shapeName": "Southern",
+          "dhsName": "Southern",
+          "value": 10.7,
+          "medianYears": 5.6
+        },
+        {
+          "shapeName": "Western",
+          "dhsName": "Western",
+          "value": 10.7,
+          "medianYears": 4.9
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Angola": {
+      "country": "Angola",
+      "iso3": "AGO",
+      "dhsCountryCode": "AO",
+      "surveyYear": 2023,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/ago.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Cabinda",
+          "dhsName": "Cabinda",
+          "value": 18,
+          "medianYears": 5.8
+        },
+        {
+          "shapeName": "Zaire",
+          "dhsName": "Zaire",
+          "value": 13.2,
+          "medianYears": 5.1
+        },
+        {
+          "shapeName": "Uíge",
+          "dhsName": "Uíge",
+          "value": 8.5,
+          "medianYears": 3.3
+        },
+        {
+          "shapeName": "Luanda",
+          "dhsName": "Luanda",
+          "value": 27.2,
+          "medianYears": 7.3
+        },
+        {
+          "shapeName": "Cuanza Norte",
+          "dhsName": "Cuanza Norte",
+          "value": 6.9,
+          "medianYears": 3.6
+        },
+        {
+          "shapeName": "Cuanza Sul",
+          "dhsName": "Cuanza Sul",
+          "value": 4.5,
+          "medianYears": 2.4
+        },
+        {
+          "shapeName": "Malanje",
+          "dhsName": "Malanje",
+          "value": 7.6,
+          "medianYears": 2.3
+        },
+        {
+          "shapeName": "Lunda Norte",
+          "dhsName": "Lunda Norte",
+          "value": 6.2,
+          "medianYears": 1.1
+        },
+        {
+          "shapeName": "Benguela",
+          "dhsName": "Benguela",
+          "value": 12.1,
+          "medianYears": 3.9
+        },
+        {
+          "shapeName": "Huambo",
+          "dhsName": "Huambo",
+          "value": 7,
+          "medianYears": 3
+        },
+        {
+          "shapeName": "Bié",
+          "dhsName": "Bié",
+          "value": 7.1,
+          "medianYears": 1.4
+        },
+        {
+          "shapeName": "Moxico",
+          "dhsName": "Moxico",
+          "value": 7.5,
+          "medianYears": 1.1
+        },
+        {
+          "shapeName": "Cuando Cubango",
+          "dhsName": "Cuando Cubango",
+          "value": 7.1,
+          "medianYears": 2.3
+        },
+        {
+          "shapeName": "Namibe",
+          "dhsName": "Namibe",
+          "value": 12.2,
+          "medianYears": 4.1
+        },
+        {
+          "shapeName": "Huíla",
+          "dhsName": "Huíla",
+          "value": 6.4,
+          "medianYears": 2.3
+        },
+        {
+          "shapeName": "Cunene",
+          "dhsName": "Cunene",
+          "value": 6.6,
+          "medianYears": 0.8
+        },
+        {
+          "shapeName": "Lunda Sul",
+          "dhsName": "Lunda Sul",
+          "value": 11.1,
+          "medianYears": 3.8
+        },
+        {
+          "shapeName": "Bengo",
+          "dhsName": "Bengo",
+          "value": 7.7,
+          "medianYears": 3.7
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Democratic Republic of the Congo": {
+      "country": "Democratic Republic of the Congo",
+      "iso3": "COD",
+      "dhsCountryCode": "CD",
+      "surveyYear": 2023,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/cod.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Kinshasa",
+          "dhsName": "Kinshasa",
+          "value": 43.4,
+          "medianYears": 10
+        },
+        {
+          "shapeName": "Kongo-Central",
+          "dhsName": "Bas-Congo",
+          "value": 13,
+          "medianYears": 4.6
+        },
+        {
+          "shapeName": "Kwango",
+          "dhsName": "Kwango",
+          "value": 14.9,
+          "medianYears": 4.2
+        },
+        {
+          "shapeName": "Kwilu",
+          "dhsName": "Kwilu",
+          "value": 19.9,
+          "medianYears": 6.5
+        },
+        {
+          "shapeName": "Mai-Ndombe",
+          "dhsName": "Mai-Ndombe",
+          "value": 18,
+          "medianYears": 6.1
+        },
+        {
+          "shapeName": "Équateur",
+          "dhsName": "Equateur (>= 2015)",
+          "value": 17.5,
+          "medianYears": 6
+        },
+        {
+          "shapeName": "Mongala",
+          "dhsName": "Mongala",
+          "value": 7.7,
+          "medianYears": 4.2
+        },
+        {
+          "shapeName": "Nord-Ubangi",
+          "dhsName": "Nord-Ubangi",
+          "value": 8.3,
+          "medianYears": 3.9
+        },
+        {
+          "shapeName": "Sud-Ubangi",
+          "dhsName": "Sud-Ubangi",
+          "value": 6.5,
+          "medianYears": 3.5
+        },
+        {
+          "shapeName": "Tshuapa",
+          "dhsName": "Tshuapa",
+          "value": 7,
+          "medianYears": 4.2
+        },
+        {
+          "shapeName": "Lower Uele",
+          "dhsName": "Bas-Uele",
+          "value": 5.6,
+          "medianYears": 3.5
+        },
+        {
+          "shapeName": "Upper Uele",
+          "dhsName": "Haut-Uele",
+          "value": 7.9,
+          "medianYears": 4.3
+        },
+        {
+          "shapeName": "Ituri",
+          "dhsName": "Ituri",
+          "value": 6.9,
+          "medianYears": 2.7
+        },
+        {
+          "shapeName": "Tshopo",
+          "dhsName": "Tshopo",
+          "value": 15.4,
+          "medianYears": 5.5
+        },
+        {
+          "shapeName": "North Kivu",
+          "dhsName": "Nord-Kivu",
+          "value": 12.1,
+          "medianYears": 4.3
+        },
+        {
+          "shapeName": "Maniema",
+          "dhsName": "Maniema",
+          "value": 9.4,
+          "medianYears": 4.6
+        },
+        {
+          "shapeName": "South Kivu",
+          "dhsName": "Sud-Kivu",
+          "value": 14.7,
+          "medianYears": 4.7
+        },
+        {
+          "shapeName": "Haut-Katanga",
+          "dhsName": "Haut-Katanga",
+          "value": 18.9,
+          "medianYears": 5.6
+        },
+        {
+          "shapeName": "Haut-Lomami",
+          "dhsName": "Haut-Lomani",
+          "value": 9.3,
+          "medianYears": 4.2
+        },
+        {
+          "shapeName": "Lualaba",
+          "dhsName": "Lualaba",
+          "value": 9.9,
+          "medianYears": 3.8
+        },
+        {
+          "shapeName": "Tanganyika",
+          "dhsName": "Tanganyka",
+          "value": 5.8,
+          "medianYears": 2.4
+        },
+        {
+          "shapeName": "Kasai-Oriental",
+          "dhsName": "Kasai-Oriental (>= 2015)",
+          "value": 14.1,
+          "medianYears": 4.9
+        },
+        {
+          "shapeName": "Lomami",
+          "dhsName": "Lomani",
+          "value": 12.3,
+          "medianYears": 5
+        },
+        {
+          "shapeName": "Sankuru",
+          "dhsName": "Sankuru",
+          "value": 11,
+          "medianYears": 3.9
+        },
+        {
+          "shapeName": "Kasai",
+          "dhsName": "Kasai",
+          "value": 14.4,
+          "medianYears": 5.1
+        },
+        {
+          "shapeName": "Central Kasai",
+          "dhsName": "Kasai-Central",
+          "value": 11.3,
+          "medianYears": 4.6
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Lesotho": {
+      "country": "Lesotho",
+      "iso3": "LSO",
+      "dhsCountryCode": "LS",
+      "surveyYear": 2023,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/lso.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Butha-Buthe District",
+          "dhsName": "Butha-Buthe",
+          "value": 18.4,
+          "medianYears": 6.6
+        },
+        {
+          "shapeName": "Leribe District",
+          "dhsName": "Leribe",
+          "value": 17.2,
+          "medianYears": 6.6
+        },
+        {
+          "shapeName": "Berea District",
+          "dhsName": "Berea",
+          "value": 26.5,
+          "medianYears": 7.1
+        },
+        {
+          "shapeName": "Maseru District",
+          "dhsName": "Maseru",
+          "value": 27.9,
+          "medianYears": 7.3
+        },
+        {
+          "shapeName": "Mafeteng District",
+          "dhsName": "Mafeteng",
+          "value": 13.5,
+          "medianYears": 6.1
+        },
+        {
+          "shapeName": "Mohale's Hoek District",
+          "dhsName": "Mohale's Hoek",
+          "value": 10.6,
+          "medianYears": 5.7
+        },
+        {
+          "shapeName": "Quthing District",
+          "dhsName": "Quthing",
+          "value": 10.9,
+          "medianYears": 5.4
+        },
+        {
+          "shapeName": "Qacha's Nek District",
+          "dhsName": "Qasha's Nek",
+          "value": 12.8,
+          "medianYears": 5.4
+        },
+        {
+          "shapeName": "Mokhotlong District",
+          "dhsName": "Mokhotlong",
+          "value": 8.8,
+          "medianYears": 5.3
+        },
+        {
+          "shapeName": "Thaba-Tseka District",
+          "dhsName": "Thaba-Tseka",
+          "value": 5.3,
+          "medianYears": 4.3
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Mali": {
+      "country": "Mali",
+      "iso3": "MLI",
+      "dhsCountryCode": "ML",
+      "surveyYear": 2023,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/mli.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Kayes",
+          "dhsName": "Kayes",
+          "value": 1.7,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Koulikouro",
+          "dhsName": "Koulikoro",
+          "value": 4.5,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Sikasso",
+          "dhsName": "Sikasso",
+          "value": 2.2,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Segou",
+          "dhsName": "Ségou",
+          "value": 1.9,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Mopti",
+          "dhsName": "Mopti",
+          "value": 2,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Gao",
+          "dhsName": "Gao",
+          "value": 2.4,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Tombouctou",
+          "dhsName": "Tombouctou",
+          "value": 2.5,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Bamako",
+          "dhsName": "Bamako",
+          "value": 13.4,
+          "medianYears": 4.6
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": [
+        "Kidal"
+      ]
+    },
+    "Mozambique": {
+      "country": "Mozambique",
+      "iso3": "MOZ",
+      "dhsCountryCode": "MZ",
+      "surveyYear": 2022,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/moz.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Niassa",
+          "dhsName": "Niassa",
+          "value": 5.4,
+          "medianYears": 1.7
+        },
+        {
+          "shapeName": "Cabo Delgado",
+          "dhsName": "Cabo Delgado",
+          "value": 4.9,
+          "medianYears": 1.6
+        },
+        {
+          "shapeName": "Nampula",
+          "dhsName": "Nampula",
+          "value": 3.8,
+          "medianYears": 1.8
+        },
+        {
+          "shapeName": "Zambézia",
+          "dhsName": "Zambézia",
+          "value": 4.2,
+          "medianYears": 2
+        },
+        {
+          "shapeName": "Tete",
+          "dhsName": "Tete",
+          "value": 5,
+          "medianYears": 2.4
+        },
+        {
+          "shapeName": "Manica",
+          "dhsName": "Manica",
+          "value": 5.5,
+          "medianYears": 3.9
+        },
+        {
+          "shapeName": "Sofala",
+          "dhsName": "Sofala",
+          "value": 8.5,
+          "medianYears": 3.4
+        },
+        {
+          "shapeName": "Inhambane",
+          "dhsName": "Inhambane",
+          "value": 4.5,
+          "medianYears": 3.7
+        },
+        {
+          "shapeName": "Gaza",
+          "dhsName": "Gaza",
+          "value": 4.7,
+          "medianYears": 3.7
+        }
+      ],
+      "unmatchedDhsRegions": [
+        "Maputo Provincia",
+        "Maputo Cidade"
+      ],
+      "shapesWithoutData": [
+        "Maputo"
+      ]
+    },
+    "Burkina Faso": {
+      "country": "Burkina Faso",
+      "iso3": "BFA",
+      "dhsCountryCode": "BF",
+      "surveyYear": 2021,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/bfa.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Centre",
+          "dhsName": "Centre (including Ouagadougou)",
+          "value": 12.2,
+          "medianYears": 4.8
+        },
+        {
+          "shapeName": "Boucle du Mouhoun",
+          "dhsName": "Boucle de Mouhoun",
+          "value": 2.1,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Centre-Sud",
+          "dhsName": "Centre-Sud",
+          "value": 2.2,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Plateau Central",
+          "dhsName": "Plateau Central",
+          "value": 1.8,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Centre-Est",
+          "dhsName": "Centre-Est",
+          "value": 1.7,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Centre-Nord",
+          "dhsName": "Centre-Nord",
+          "value": 1.3,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Centre-Ouest",
+          "dhsName": "Centre-Ouest",
+          "value": 3.6,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Est",
+          "dhsName": "Est",
+          "value": 2.1,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Nord",
+          "dhsName": "Nord",
+          "value": 2,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Cascades",
+          "dhsName": "Cascades",
+          "value": 3.7,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Hauts-Bassins",
+          "dhsName": "Hauts Bassins",
+          "value": 5.2,
+          "medianYears": 1.3
+        },
+        {
+          "shapeName": "Sahel",
+          "dhsName": "Sahel",
+          "value": 1.8,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Sud-Ouest",
+          "dhsName": "Sud-Ouest",
+          "value": 1.7,
+          "medianYears": 0
+        }
+      ],
+      "unmatchedDhsRegions": [],
+      "shapesWithoutData": []
+    },
+    "Madagascar": {
+      "country": "Madagascar",
+      "iso3": "MDG",
+      "dhsCountryCode": "MD",
+      "surveyYear": 2021,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/mdg.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Vakinankaratra",
+          "dhsName": "Vakinankarata",
+          "value": 5.5,
+          "medianYears": 3.3
+        },
+        {
+          "shapeName": "Itasy",
+          "dhsName": "Itasy",
+          "value": 3.9,
+          "medianYears": 3
+        },
+        {
+          "shapeName": "Bongolava",
+          "dhsName": "Bongolava",
+          "value": 2.4,
+          "medianYears": 2.8
+        },
+        {
+          "shapeName": "Matsiatra Ambony",
+          "dhsName": "Haute Matsiatra",
+          "value": 5.2,
+          "medianYears": 3.1
+        },
+        {
+          "shapeName": "Amoron'i Mania",
+          "dhsName": "Anamoroni'i Mania",
+          "value": 4,
+          "medianYears": 2.8
+        },
+        {
+          "shapeName": "Vatovavy-Fitovinany",
+          "dhsName": "Vatovavy Fitovinany",
+          "value": 3.4,
+          "medianYears": 2
+        },
+        {
+          "shapeName": "Ihorombe",
+          "dhsName": "Ihorombe",
+          "value": 3.5,
+          "medianYears": 1
+        },
+        {
+          "shapeName": "Atsimo-Atsinanana",
+          "dhsName": "Atsimo Atsinanana",
+          "value": 2.1,
+          "medianYears": 0.6
+        },
+        {
+          "shapeName": "Atsinanana",
+          "dhsName": "Atsinanana",
+          "value": 8.8,
+          "medianYears": 2.8
+        },
+        {
+          "shapeName": "Analanjirofo",
+          "dhsName": "Analanjirofo",
+          "value": 4.9,
+          "medianYears": 3.5
+        },
+        {
+          "shapeName": "Alaotra-Mangoro",
+          "dhsName": "Alaotra Mangoro",
+          "value": 5.4,
+          "medianYears": 3.6
+        },
+        {
+          "shapeName": "Boeny",
+          "dhsName": "Boeny",
+          "value": 6.1,
+          "medianYears": 2.9
+        },
+        {
+          "shapeName": "Sofia",
+          "dhsName": "Sofia",
+          "value": 2.4,
+          "medianYears": 2.5
+        },
+        {
+          "shapeName": "Betsiboka",
+          "dhsName": "Betsiboka",
+          "value": 2.2,
+          "medianYears": 1.7
+        },
+        {
+          "shapeName": "Melaky",
+          "dhsName": "Melaky",
+          "value": 3.7,
+          "medianYears": 0.8
+        },
+        {
+          "shapeName": "Atsimo-Andrefana",
+          "dhsName": "Atsimo Andrefana",
+          "value": 4.4,
+          "medianYears": 0.8
+        },
+        {
+          "shapeName": "Androy",
+          "dhsName": "Androy",
+          "value": 1,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Anosy",
+          "dhsName": "Anosy",
+          "value": 2.1,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Menabe",
+          "dhsName": "Menabe",
+          "value": 1.7,
+          "medianYears": 0.8
+        },
+        {
+          "shapeName": "Diana",
+          "dhsName": "Diana",
+          "value": 7.4,
+          "medianYears": 3.8
+        },
+        {
+          "shapeName": "Sava",
+          "dhsName": "Sava",
+          "value": 3.5,
+          "medianYears": 3.4
+        }
+      ],
+      "unmatchedDhsRegions": [
+        "Antananarivo capital",
+        "Analamanga excluding capital"
+      ],
+      "shapesWithoutData": [
+        "Analamanga"
+      ]
+    },
+    "Mauritania": {
+      "country": "Mauritania",
+      "iso3": "MRT",
+      "dhsCountryCode": "MR",
+      "surveyYear": 2020,
+      "adminLevelRank": "1",
+      "geoJsonPath": "/data/adm1/mrt.geojson",
+      "source": "DHS Program (Demographic and Health Survey)",
+      "boundarySource": "geoBoundaries (CC BY 4.0)",
+      "regions": [
+        {
+          "shapeName": "Hodh ech Chargui",
+          "dhsName": "Hodh Echargui",
+          "value": 0.8,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Hodh el Gharbi",
+          "dhsName": "Hodh Gharbi",
+          "value": 1.5,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Assaba",
+          "dhsName": "Assaba",
+          "value": 1.9,
+          "medianYears": 0.1
+        },
+        {
+          "shapeName": "Gorgol",
+          "dhsName": "Gorgol",
+          "value": 1.2,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Brakna",
+          "dhsName": "Brakna",
+          "value": 1.7,
+          "medianYears": 0
+        },
+        {
+          "shapeName": "Trarza",
+          "dhsName": "Trarza",
+          "value": 3.1,
+          "medianYears": 1.4
+        },
+        {
+          "shapeName": "Adrar",
+          "dhsName": "Adrar",
+          "value": 4.5,
+          "medianYears": 3
+        },
+        {
+          "shapeName": "Dakhlet Nouadhibou",
+          "dhsName": "Dakhlet Nouadhibou",
+          "value": 10,
+          "medianYears": 5.1
+        },
+        {
+          "shapeName": "Tagant",
+          "dhsName": "Tagant",
+          "value": 2.8,
+          "medianYears": 1.8
+        },
+        {
+          "shapeName": "Guidimaka",
+          "dhsName": "Guidimagha",
+          "value": 0.9,
+          "medianYears": 0
+        }
+      ],
+      "unmatchedDhsRegions": [
+        "Tiris Zemour et Inchiri",
+        "Nouakchott Ouest",
+        "Nouakchott Nord",
+        "Nouakchott Sud"
+      ],
+      "shapesWithoutData": [
+        "Inchiri",
+        "Nouakchott",
+        "Tiris Zemmour"
+      ]
     }
   }
 }

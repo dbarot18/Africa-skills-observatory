@@ -20,6 +20,12 @@ export type AttainmentRegion = {
   /** The DHS region label this value came from, kept for provenance. */
   dhsName: string;
   value: number;
+  /**
+   * Median years of education completed (DHS ED_EDAT_B_MYR). Optional because a
+   * region can report an attainment rate without one — absent means the survey
+   * did not publish it, which is not the same as zero years of schooling.
+   */
+  medianYears?: number;
 };
 
 export type CountryAttainment = {

@@ -12,7 +12,13 @@
     "Ethiopia": "SNNPR was split into Sidama (2020), South West Ethiopia (2021), South Ethiopia and Central Ethiopia (2023). DHS 2024 reports all four; geoBoundaries gbOpen ADM1 for ETH is the 2016 vintage and still has a single SNNPR polygon. Collapsing four surveyed regions onto one shape would require inventing a combined value, so the four are left unmatched and SNNPR renders grey.",
     "Tanzania": "Songwe Region was created in 2016 by splitting Mbeya. The gbOpen ADM1 file is the 2015 vintage and has no Songwe polygon, so Songwe is left unmatched. 'Mbeya (since 2016)' is the post-split Mbeya and maps to the Mbeya shape, which still covers the pre-split extent — its value is therefore drawn over a slightly larger area than surveyed.",
     "South Africa": "'Nothern Cape' is a misspelling in the geoBoundaries source file, not a typo here. 'Northern Province' is the pre-2003 name for Limpopo; the DHS 2016 survey still uses it.",
-    "Senegal": "The '(2010)' suffix is DHS's boundary-vintage tag, not a different region: Kaffrine, Sedhiou and Kedougou are reported separately, so these three are the current post-2008-split regions and map 1:1."
+    "Senegal": "The '(2010)' suffix is DHS's boundary-vintage tag, not a different region: Kaffrine, Sedhiou and Kedougou are reported separately, so these three are the current post-2008-split regions and map 1:1.",
+    "Lesotho": "geoBoundaries suffixes every district with \" District\"; DHS does not. Qacha's Nek is also spelled \"Qasha's Nek\" by DHS. Without these ten aliases Lesotho joined ZERO regions.",
+    "Malawi": "DHS reports three regions (Northern/Central/Southern); geoBoundaries names them \"... Region\". Without these Malawi joined ZERO regions. Note this is a coarser admin level than the district-level ADM1 of most countries here.",
+    "Mauritania": "Three DHS regions (Nouakchott Ouest/Nord/Sud) cover ONE geoBoundaries polygon (Nouakchott), and one DHS region (Tiris Zemour et Inchiri) spans TWO polygons. Neither can be resolved without population weights DHS does not publish alongside these tables, so all four stay unmatched and render grey rather than being averaged.",
+    "Democratic Republic of the Congo": "geoBoundaries uses English and post-2015 names (Lower/Upper Uele, North/South Kivu, Kongo-Central, Central Kasai); DHS uses French and pre-2015 forms. Eleven aliases, all one-to-one.",
+    "Madagascar": "Antananarivo capital and Analamanga excluding capital are two DHS regions covering the single Analamanga polygon. Combining them needs population weights DHS does not publish here, so both stay unmatched and Analamanga renders grey.",
+    "Mozambique": "Maputo Provincia and Maputo Cidade are two DHS regions over one Maputo polygon — same weighting problem as Madagascar. Left unmatched."
   },
   "Nigeria": {
     "FCT Abuja": "Abuja Federal Capital Territory"
@@ -70,5 +76,52 @@
   "South Africa": {
     "Northern Cape": "Nothern Cape",
     "Northern Province": "Limpopo"
+  },
+  "Lesotho": {
+    "Butha-Buthe": "Butha-Buthe District",
+    "Leribe": "Leribe District",
+    "Berea": "Berea District",
+    "Maseru": "Maseru District",
+    "Mafeteng": "Mafeteng District",
+    "Mohale's Hoek": "Mohale's Hoek District",
+    "Quthing": "Quthing District",
+    "Mokhotlong": "Mokhotlong District",
+    "Thaba-Tseka": "Thaba-Tseka District",
+    "Qasha's Nek": "Qacha's Nek District"
+  },
+  "Malawi": {
+    "Northern": "Northern Region",
+    "Central": "Central Region",
+    "Southern": "Southern Region"
+  },
+  "Mauritania": {
+    "Hodh Echargui": "Hodh ech Chargui",
+    "Hodh Gharbi": "Hodh el Gharbi",
+    "Guidimagha": "Guidimaka"
+  },
+  "Democratic Republic of the Congo": {
+    "Bas-Congo": "Kongo-Central",
+    "Equateur (>= 2015)": "Équateur",
+    "Bas-Uele": "Lower Uele",
+    "Haut-Uele": "Upper Uele",
+    "Nord-Kivu": "North Kivu",
+    "Sud-Kivu": "South Kivu",
+    "Haut-Lomani": "Haut-Lomami",
+    "Tanganyka": "Tanganyika",
+    "Kasai-Oriental (>= 2015)": "Kasai-Oriental",
+    "Lomani": "Lomami",
+    "Kasai-Central": "Central Kasai"
+  },
+  "Madagascar": {
+    "Vakinankarata": "Vakinankaratra",
+    "Haute Matsiatra": "Matsiatra Ambony",
+    "Anamoroni'i Mania": "Amoron'i Mania"
+  },
+  "Burkina Faso": {
+    "Centre (including Ouagadougou)": "Centre",
+    "Boucle de Mouhoun": "Boucle du Mouhoun"
+  },
+  "Mali": {
+    "Koulikoro": "Koulikouro"
   }
 }
