@@ -20,9 +20,18 @@ name: Sync job postings
 
 on:
   schedule:
-    # Every 6 hours. GitHub queues scheduled runs under load, so treat the time
-    # as approximate — this is a data refresh, not a deadline.
-    - cron: "0 */6 * * *"
+    # Twice a month, on the 1st and 16th at 03:00 UTC — the closest cron gets to
+    # "every 15 days". Do NOT write "*/15" in the day field: that fires on the
+    # 1st, 16th AND 31st, so the 31st and the 1st land a day apart.
+    #
+    # Was every 6 hours (~120 runs/month). This repository is private, so Actions
+    # minutes are metered and that exhausted the allowance. Job boards list roles
+    # for weeks, so a fortnightly pull still catches most postings before they
+    # expire — though some short-lived listings will now be missed, which is the
+    # real cost of the change.
+    #
+    # GitHub queues scheduled runs under load, so treat the time as approximate.
+    - cron: "0 3 1,16 * *"
   # Lets you run it by hand from the Actions tab.
   workflow_dispatch:
   # Fired by POST /api/sync so the dashboard's "Sync jobs" button runs the same

@@ -2,7 +2,10 @@
 
 ## Scheduled sync — GitHub Actions (active on every host)
 
-`.github/workflows/sync.yml` runs `npm run sync` every 6 hours. It runs the sync
+`.github/workflows/sync.yml` runs `npm run sync` on the 1st and 16th of each
+month (03:00 UTC). It was every 6 hours; this repository is private, so Actions
+minutes are metered and that rate exhausted the allowance. Run it on demand any
+time from the Actions tab, or with the dashboard's Sync jobs button. It runs the sync
 **directly**, not by calling `/api/cron/sync` over HTTP, because the sync fans
 out to 13 sources and takes minutes — longer than any serverless request is
 allowed to live (Netlify ~10s, Vercel 60s on Pro). Triggering it over HTTP got
