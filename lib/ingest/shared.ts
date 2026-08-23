@@ -2,6 +2,17 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { extractSkillsFromText as escoExtract } from "@/lib/esco-extractor";
 import { parseSalaryToUsd } from "@/lib/salary";
+import { isTechnologySkill } from "@/lib/technology-skills";
+import taxonomy from "@/lib/esco-taxonomy.json";
+
+/** tier1 for a skill name, read from the taxonomy the extractor itself uses. */
+const TIER1_BY_SKILL = new Map(
+  (taxonomy.entries as { tier2: string; tier1: string }[]).map((e) => [
+    e.tier2.toLowerCase(),
+    e.tier1,
+  ]),
+);
+const taxonomyTier1 = (skill: string) => TIER1_BY_SKILL.get(skill.toLowerCase()) ?? null;
 
 /**
  * Upsert a Skill by its unique name, tolerant of concurrent creation.
@@ -156,6 +167,14 @@ export async function upsertIngestedJob(job: IngestJobInput) {
   const isNew = createdJob.createdAt.getTime() === createdJob.updatedAt.getTime();
 
   for (const skillName of new Set(job.skills)) {
+    // Technology only, at the point of storage. The platform reports a
+    // technology gap and filters non-technology skills out of every read, so
+    // storing them just accumulates rows nothing displays. Filtering here also
+    // stops a cleanup being undone by the next sync six hours later.
+    //
+    // tier1 comes from the taxonomy rather than the Skill row, because the row
+    // may not exist yet on first sighting.
+    if (!isTechnologySkill(skillName, taxonomyTier1(skillName))) continue;
     const skill = await upsertSkillByName(skillName);
     await prisma.jobSkill.upsert({
       where: { jobId_skillId: { jobId: createdJob.id, skillId: skill.id } },
