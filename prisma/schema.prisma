@@ -40,7 +40,17 @@ model Job {
   // columns, so "Sr. Software Engineer" and "Sr Software Engineer" at the same
   // company both survived — a normaliser existed but its result was discarded.
   // Stored rather than computed so the comparison stays indexable.
-  dedupKey     String?
+  // UNIQUE, not merely indexed. The findFirst checks in upsertIngestedJob are a
+  // fast path, not a guarantee: 13 sources run concurrently, so two can both
+  // read "not present" and both insert. Only the database can settle that race.
+  // Nullable, so a row without a computable key is exempt rather than colliding
+  // with every other keyless row — Postgres allows many NULLs in a unique index.
+  dedupKey     String?    @unique
+
+  /// Posting URL with fragment, query string and scheme removed. Aggregators
+  /// re-list one page under many tracking parameters, which an exact-URL match
+  /// cannot see; 304 such duplicates survived the first cleanup.
+  urlKey       String?    @unique
 
   // Supports the cross-source duplicate check in upsertIngestedJob, which runs
   // once per ingested posting. Without it that query is a sequential scan of the
@@ -49,14 +59,9 @@ model Job {
   // 538 buffers) and fell to an index scan (0.036 ms, 3 buffers), 44x faster,
   // and no longer degrades as the table grows.
   @@index([title, company, country])
-  // Supports the same-URL duplicate check in upsertIngestedJob, which also runs
-  // once per ingested posting. Not @unique: 174 duplicate rows already exist and
-  // a unique constraint would fail to create until they are cleaned up — and
-  // would then make ingest throw rather than skip.
+  // Raw url stays indexed but NOT unique — urlKey carries uniqueness, since the
+  // same page arrives under many tracking parameters.
   @@index([url])
-  // Same reasoning as the (title, company, country) index above: the normalised
-  // duplicate check runs once per ingested posting and must not scan the table.
-  @@index([dedupKey])
 }
 
 /**

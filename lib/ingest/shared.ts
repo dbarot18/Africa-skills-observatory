@@ -93,6 +93,27 @@ export type IngestJobInput = {
  * "ACME Ltd". That matters much more now the AI parser scrapes the same boards
  * the APIs already cover, where near-miss titles are the norm.
  */
+/**
+ * Normalised posting URL: fragment, query string and scheme removed, trailing
+ * slash dropped.
+ *
+ * Aggregators re-list one page under many tracking parameters
+ * (?utm_source=…, ?geoID=…), so comparing the raw URL treats the same posting as
+ * several. 304 such rows survived a cleanup that matched on the exact URL.
+ * Returns null when there is nothing usable, so the row is exempt from the
+ * unique index rather than colliding with every other keyless row.
+ */
+export function urlKey(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const k = url
+    .split("#")[0]
+    .split("?")[0]
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
+  return k || null;
+}
+
 export function dedupKey(title: string, company: string, country: string) {
   const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
   return `${n(title)}||${n(company)}||${n(country)}`;
@@ -113,56 +134,78 @@ export async function upsertIngestedJob(job: IngestJobInput) {
     if (sameUrl) return { isNew: false };
   }
 
-  // Cross-source duplicate check: if a known-company job with the same
-  // normalised title+company+country already exists under a different
-  // externalId, skip it. Matched on the normalised key so punctuation and case
-  // variants of one posting collapse together.
+  // Cross-source duplicate check. A posting already stored under a different
+  // externalId is skipped, matched either on the normalised
+  // title||company||country key — so punctuation and case variants collapse
+  // together — or on the normalised URL, which catches the same page re-listed
+  // under different tracking parameters.
+  //
+  // Unknown-company rows are included. Exempting them left 122 duplicates among
+  // 593 postings: not knowing the employer is no reason to store one twice.
   const key = dedupKey(job.title, job.company, job.country);
-  if (job.company !== "Unknown") {
-    const existing = await prisma.job.findFirst({
-      where: { dedupKey: key, NOT: { externalId: job.externalId } },
-      select: { id: true },
-    });
-    // Already stored from another source — treat as seen, not new
-    if (existing) return { isNew: false };
-  }
-
-  const createdJob = await prisma.job.upsert({
-    where: { externalId: job.externalId },
-    create: {
-      externalId: job.externalId,
-      title: job.title,
-      company: job.company,
-      country: job.country,
-      city: job.city,
-      salaryMinUsd: job.salaryMinUsd,
-      salaryMaxUsd: job.salaryMaxUsd,
-      currency: job.currency ?? "USD",
-      source: job.source,
-      url: job.url,
-      technologies: job.technologies,
-      postedAt: job.postedAt,
-      postedAtEstimated: job.postedAtEstimated ?? false,
-      dedupKey: key,
+  const uKey = urlKey(job.url);
+  const existing = await prisma.job.findFirst({
+    where: {
+      OR: [{ dedupKey: key }, ...(uKey ? [{ urlKey: uKey }] : [])],
+      NOT: { externalId: job.externalId },
     },
-    update: {
-      title: job.title,
-      company: job.company,
-      country: job.country,
-      city: job.city,
-      // Recomputed on update so a title correction keeps the key in step.
-      dedupKey: key,
-      // Coalesce to null (not undefined) so a re-parse that no longer finds a
-      // salary clears a previously stored one, letting parser fixes propagate.
-      salaryMinUsd: job.salaryMinUsd ?? null,
-      salaryMaxUsd: job.salaryMaxUsd ?? null,
-      url: job.url,
-      technologies: job.technologies,
-      postedAt: job.postedAt,
-      postedAtEstimated: job.postedAtEstimated ?? false,
-    },
-    select: { id: true, createdAt: true, updatedAt: true },
+    select: { id: true },
   });
+  // Already stored from another source — treat as seen, not new
+  if (existing) return { isNew: false };
+
+  // The findFirst above is a fast path, not a guarantee. Thirteen sources run
+  // concurrently (runTieredSync), so two can both read "not present" and both
+  // insert the same posting — the check cannot see a row that does not exist
+  // yet. The unique indexes on dedupKey and urlKey settle that race in the
+  // database, and P2002 here means the other writer won: treat it as seen, which
+  // is exactly what the pre-check would have done a moment later.
+  let createdJob;
+  try {
+    createdJob = await prisma.job.upsert({
+        where: { externalId: job.externalId },
+        create: {
+        externalId: job.externalId,
+        title: job.title,
+        company: job.company,
+        country: job.country,
+        city: job.city,
+        salaryMinUsd: job.salaryMinUsd,
+        salaryMaxUsd: job.salaryMaxUsd,
+        currency: job.currency ?? "USD",
+        source: job.source,
+        url: job.url,
+        technologies: job.technologies,
+        postedAt: job.postedAt,
+        postedAtEstimated: job.postedAtEstimated ?? false,
+        dedupKey: key,
+        urlKey: uKey,
+        },
+        update: {
+        title: job.title,
+        company: job.company,
+        country: job.country,
+        city: job.city,
+        // Recomputed on update so a title correction keeps the key in step.
+        dedupKey: key,
+        urlKey: uKey,
+        // Coalesce to null (not undefined) so a re-parse that no longer finds a
+        // salary clears a previously stored one, letting parser fixes propagate.
+        salaryMinUsd: job.salaryMinUsd ?? null,
+        salaryMaxUsd: job.salaryMaxUsd ?? null,
+        url: job.url,
+        technologies: job.technologies,
+        postedAt: job.postedAt,
+        postedAtEstimated: job.postedAtEstimated ?? false,
+        },
+      select: { id: true, createdAt: true, updatedAt: true },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return { isNew: false };
+    }
+    throw error;
+  }
 
   const isNew = createdJob.createdAt.getTime() === createdJob.updatedAt.getTime();
 
