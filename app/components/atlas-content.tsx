@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { geoGraticule, geoMercator, geoPath } from "d3-geo";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Layers, MapPin, X } from "lucide-react";
+import { ArrowLeft, Layers, MapPin, X } from "lucide-react";
 import type { DashboardData } from "@/lib/dashboard-data";
 import type { AtlasLayer } from "@/lib/atlas-layers";
 import type { AtlasIndicators, CountryProfile, ProfileSource } from "@/lib/country-profiles";
@@ -40,6 +40,41 @@ type GeoFeature = {
 
 /** geoBoundaries uses shapeName; a couple of older files carry name instead. */
 const regionName = (f: GeoFeature) => f.properties.shapeName ?? f.properties.name ?? "";
+
+/**
+ * Header for the drilled-in country view, carrying the only way back out.
+ *
+ * Clicking a country on the Africa map replaces the continent with this country's
+ * regions, and until this existed nothing on the page reversed that: the country
+ * lives in `?country=`, so the view had changed without any control offering to
+ * change it back. The browser Back button worked by accident of the URL, which is
+ * not an affordance anyone can see.
+ *
+ * `clear()` rather than local state, for the reason `useCountrySelection` gives:
+ * the selection is the URL, and every panel on the page has to move together.
+ * Mirrors the "Back to Africa" control in app/components/africa-choropleth-map.tsx
+ * so the same gesture looks the same in both maps.
+ */
+function RegionalViewHeader({ country, onBack }: { country: string; onBack: () => void }) {
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <div>
+        <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+          Regional view
+        </p>
+        <h3 className="text-sm font-semibold text-slate-900">{country}</h3>
+      </div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back to Africa
+      </button>
+    </div>
+  );
+}
 
 /** Sequential ramp, light to dark. One hue: these are magnitudes of one thing. */
 const RAMP = ["#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8"];
@@ -88,6 +123,9 @@ export function AtlasContent({
   const [activeLayer, setActiveLayer] = useState<string>("postings");
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  // Returns the page to the continent view. The country is the `?country=` param,
+  // so this resets every panel at once rather than just this map.
+  const { clear: backToAfrica } = useCountrySelection();
 
   useEffect(() => {
     // No synchronous setState here: with no boundary file the component returns
@@ -215,6 +253,9 @@ export function AtlasContent({
     // most of the value on this page — show it rather than an empty page.
     return (
       <div className="space-y-4">
+        {/* Especially needed here: with no map drawn, this branch would otherwise
+            offer nothing at all to click back out with. */}
+        <RegionalViewHeader country={country} onBack={backToAfrica} />
         <EmptyShell
           title={`No administrative boundaries built for ${country}`}
           body={`Nothing is drawn rather than showing ${country} as a single undifferentiated shape. Regional boundaries come from geoBoundaries and are cached per country at build time; the country profile below does not depend on them.`}
@@ -227,6 +268,8 @@ export function AtlasContent({
 
   return (
     <div className="space-y-4">
+      <RegionalViewHeader country={country} onBack={backToAfrica} />
+
       {/* ── Layer switcher ── */}
       <section className="dashboard-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

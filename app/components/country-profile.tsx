@@ -92,15 +92,7 @@ export function CountryProfileCard({
           foot={p.gdpPerCapitaWb === null ? "—" : `$${fmtInt(p.gdpPerCapitaWb)} nominal`}
         />
         <Stat label="Unemployment" value={fmtPct(p.unemploymentPct)} foot="of labour force" />
-        <Stat label="Below poverty line" value={fmtPct(p.belowPovertyPct)} foot="national rate" />
-        <Stat label="Life expectancy" value={p.lifeExpectancy === null ? "—" : `${p.lifeExpectancy} yrs`} foot="at birth" />
         <Stat label="Literacy rate" value={fmtPct(p.literacyPct, 0)} foot="adult population" />
-        <Stat
-          label="GDP growth (2021)"
-          value={fmtPct(p.gdpGrowth2021)}
-          foot={p.gdpGrowth === null ? "—" : `${p.gdpGrowth.toFixed(1)}% latest year`}
-        />
-        <Stat label="Fertility rate" value={fmtNum(p.fertilityRate)} foot="births per woman" />
       </div>
 
       {/* ── Population growth ── */}
