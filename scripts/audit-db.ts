@@ -47,34 +47,14 @@ import "dotenv/config";
 import pg from "pg";
 import { AFRICAN_COUNTRIES } from "@/lib/constants";
 import { MAX_ANNUAL_USD, MIN_ANNUAL_USD } from "@/lib/salary";
+import {
+  formatOutlier,
+  findSalaryOutliers,
+  OUTLIER_ERROR_MULTIPLE,
+  OUTLIER_WARN_MULTIPLE,
+} from "@/lib/salary-outliers";
 
 const JSON_OUTPUT = process.argv.includes("--json");
-
-/**
- * A country's own median is the only usable reference point: the disclosed
- * medians run from 3,100 (Nigeria) to 18,000 (South Africa), so a single
- * continental band would either clear every Nigerian error or condemn ordinary
- * South African pay. Invariant 6 makes the same point for curriculum units —
- * per-country scales are not comparable, and a cross-country ranking of them is
- * meaningless.
- *
- * The multiples are calibrated against the deployed corpus (390 disclosed
- * salaries, Aug 2026) and are a triage signal, not a verdict. At 15x the four
- * rows caught are a Nigerian student internship at 277,300, a Nigerian business
- * development associate at 195,000, a Nigerian operations manager at 84,500 and
- * a South African BD manager at 356,400 — none defensible. Between 8x and 15x
- * sit a Nigerian CEO at 31,200 and a senior BI analyst at 41,300, which are
- * improbable but not impossible, so that band warns instead of failing.
- */
-const OUTLIER_ERROR_MULTIPLE = 15;
-const OUTLIER_WARN_MULTIPLE = 8;
-
-/**
- * Below this many disclosed salaries a country's median is too unstable to
- * judge anything against — with three disclosed rows the median IS one of the
- * rows. Such countries are checked against the absolute bounds only.
- */
-const MIN_SAMPLE_FOR_OUTLIER_CHECK = 20;
 
 /**
  * The sync runs on the 1st and 16th, so ~16 days is the expected gap and two
@@ -246,33 +226,14 @@ async function audit() {
                   order by "salaryMinUsd" desc limit 10`,
   });
 
-  // Country-relative outliers. Median rather than mean, because the mean of a
-  // set containing a mis-parsed 356,400 is dragged by the very row being hunted.
-  const outliers = await rows<{
-    id: number;
-    country: string;
-    mn: number;
-    country_median: number;
-    multiple: number;
-    title: string;
-  }>(
-    `with med as (
-       select country,
-              percentile_disc(0.5) within group (order by "salaryMinUsd") m,
-              count("salaryMinUsd") n
-       from "Job" where "salaryMinUsd" is not null group by country
-     )
-     select j.id, j.country, j."salaryMinUsd"::int mn, med.m::int country_median,
-            round((j."salaryMinUsd" / med.m)::numeric, 1) multiple, left(j.title, 40) title
-     from "Job" j join med on med.country = j.country
-     where med.n >= $1 and med.m > 0 and j."salaryMinUsd" > med.m * $2
-     order by multiple desc`,
-    [MIN_SAMPLE_FOR_OUTLIER_CHECK, OUTLIER_WARN_MULTIPLE],
-  );
-  const fmt = (o: (typeof outliers)[number]) =>
-    `#${o.id}  ${o.country}  $${o.mn.toLocaleString()}  (${o.multiple}x median $${o.country_median.toLocaleString()})  ${o.title}`;
-  const hard = outliers.filter((o) => Number(o.multiple) >= OUTLIER_ERROR_MULTIPLE);
-  const soft = outliers.filter((o) => Number(o.multiple) < OUTLIER_ERROR_MULTIPLE);
+  // Country-relative outliers. The rule lives in lib/salary-outliers so this and
+  // scripts/clear-implausible-salaries.ts cannot disagree about which rows are
+  // implausible — an audit that fails on rows the cleanup will not touch reports
+  // a problem nobody can act on.
+  const outliers = await findSalaryOutliers(rows, OUTLIER_WARN_MULTIPLE);
+  const fmt = formatOutlier;
+  const hard = outliers.filter((o) => o.multiple >= OUTLIER_ERROR_MULTIPLE);
+  const soft = outliers.filter((o) => o.multiple < OUTLIER_ERROR_MULTIPLE);
   if (hard.length > 0) {
     report({
       level: "error",
