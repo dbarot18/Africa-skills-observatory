@@ -54,6 +54,10 @@ const regionName = (f: GeoFeature) => f.properties.shapeName ?? f.properties.nam
  * the selection is the URL, and every panel on the page has to move together.
  * Mirrors the "Back to Africa" control in app/components/africa-choropleth-map.tsx
  * so the same gesture looks the same in both maps.
+ *
+ * Sits inside the map card, at its top-right, rather than above the layer
+ * switcher: the map is the thing the click drilled into, so it is where a reader
+ * looks to get back out.
  */
 function RegionalViewHeader({ country, onBack }: { country: string; onBack: () => void }) {
   return (
@@ -268,8 +272,6 @@ export function AtlasContent({
 
   return (
     <div className="space-y-4">
-      <RegionalViewHeader country={country} onBack={backToAfrica} />
-
       {/* ── Layer switcher ── */}
       <section className="dashboard-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -318,6 +320,12 @@ export function AtlasContent({
       <div className="grid gap-4 lg:grid-cols-3">
         {/* ── Map ── */}
         <section className="dashboard-card p-4 lg:col-span-2">
+          {/* Above the loading/failed/loaded branches rather than inside one: the
+              way back has to be present while boundaries are still fetching and
+              when they fail, which are the states with nothing else to click. */}
+          <div className="mb-3">
+            <RegionalViewHeader country={country} onBack={backToAfrica} />
+          </div>
           {loading ? (
             <div className="flex h-96 items-center justify-center text-sm text-slate-400">
               Loading boundaries…
