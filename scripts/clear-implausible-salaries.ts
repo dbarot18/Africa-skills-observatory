@@ -43,6 +43,7 @@
  */
 import "dotenv/config";
 import pg from "pg";
+import { dbTargetBanner } from "@/lib/db-target";
 import { MAX_ANNUAL_USD, MIN_ANNUAL_USD } from "@/lib/salary";
 import {
   findSalaryOutliers,
@@ -66,6 +67,11 @@ const query = async <T>(sql: string, params: unknown[] = []): Promise<T[]> =>
 type BoundRow = { id: number; country: string; mn: number; title: string };
 
 async function run() {
+  // Before anything is listed, let alone written. This script deletes values
+  // that cannot be reconstructed, so which database it is pointed at is the
+  // single most important line of its output.
+  console.log(dbTargetBanner(connectionString));
+
   // Rule 1 — outside the parser's absolute bounds.
   const outOfBounds = await query<BoundRow>(
     `select id, country, "salaryMinUsd"::int mn, left(title, 40) title from "Job"

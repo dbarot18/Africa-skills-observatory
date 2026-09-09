@@ -46,6 +46,7 @@
 import "dotenv/config";
 import pg from "pg";
 import { AFRICAN_COUNTRIES } from "@/lib/constants";
+import { dbTargetBanner } from "@/lib/db-target";
 import { MAX_ANNUAL_USD, MIN_ANNUAL_USD } from "@/lib/salary";
 import {
   formatOutlier,
@@ -95,6 +96,11 @@ if (!connectionString) {
   process.exit(2);
 }
 const pool = new pg.Pool({ connectionString });
+
+// Named before any query runs. Which database this is cannot be inferred from
+// the findings, and reporting results without it is how a local run gets
+// described as a production one.
+if (!JSON_OUTPUT) console.log(dbTargetBanner(connectionString));
 
 /** First column of the first row, as a number. */
 async function scalar(sql: string, params: unknown[] = []): Promise<number> {
