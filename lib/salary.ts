@@ -14,6 +14,35 @@
 
 export type ParsedSalary = { min?: number; max?: number; currency?: string };
 
+/** Currencies conventionally quoted annually, and converted at ~1:1. */
+const MAJOR = ["USD", "EUR", "GBP"];
+
+/**
+ * Absolute ceiling for a stored annual USD salary. Above this the value is
+ * parsing noise rather than pay: measured on the deployed corpus, the median is
+ * 5,500 and the 90th percentile 30,000.
+ *
+ * Exported because `scripts/audit-db.ts` checks stored rows against exactly this
+ * bound. It used to be duplicated as a literal in the cleanup script, which
+ * meant tuning one silently left the other enforcing the old value.
+ */
+export const MAX_ANNUAL_USD = 400_000;
+
+/**
+ * Floor for a stored annual USD salary. Below this the match is a figure that
+ * happens to sit next to a currency token — a fee, an allowance, a stipend line
+ * — rather than annual pay.
+ */
+export const MIN_ANNUAL_USD = 1_500;
+
+/**
+ * Ceiling for a major-currency figure that had to be annualised from a monthly,
+ * weekly, daily or hourly amount. Tighter than the absolute cap because that
+ * multiplication is exactly where a mislabelled local-currency amount turns into
+ * a six-figure salary.
+ */
+const MAX_ANNUALISED_SUBANNUAL_MAJOR = 150_000;
+
 // Approximate USD value of one unit of each currency (mid-2026).
 const USD_PER: Record<string, number> = {
   USD: 1,
@@ -136,6 +165,28 @@ export function parseSalaryToUsd(
   const max = toUsd(Math.max(...amounts));
 
   // Reject implausible annual USD figures (parsing noise).
-  if (min < 1500 || min > 2_000_000) return {};
+  //
+  // The old ceiling was 2,000,000, which is not a bound at all for this corpus:
+  // the median stored salary is 5,500 and the 90th percentile 30,000, so every
+  // value above a few hundred thousand was parsing noise that survived. Six rows
+  // were sitting above 350,000, one at 1,716,000.
+  if (min < MIN_ANNUAL_USD || min > MAX_ANNUAL_USD) return {};
+
+  // A sub-annual figure in a MAJOR currency that annualises to a large number is
+  // the specific failure that produced those rows: "Salary: $43,900 per month"
+  // became 526,800. In this market a "$" beside a large monthly amount is
+  // almost always a local currency rendered with a generic dollar sign, or an
+  // amount that is not really monthly — not a genuine six-figure monthly wage.
+  //
+  // Only major currencies are affected, because they are the ones converted at
+  // (or near) a rate of 1: a local currency is already scaled down by its FX
+  // rate, so "KES 280,000 per month" correctly yields 25,200 and is untouched.
+  //
+  // The parser cannot tell a real figure from a mislabelled one, so it declines
+  // to guess: no salary is recorded, which the dashboard already renders as
+  // unknown rather than zero.
+  if (annualize > 1 && MAJOR.includes(code) && min > MAX_ANNUALISED_SUBANNUAL_MAJOR) {
+    return {};
+  }
   return { min, max: max >= min ? max : min, currency: "USD" };
 }

@@ -1,0 +1,70 @@
+# Data-integrity audit of the deployed database.
+#
+# The sync workflow writes 13 feeds into production Neon and exits 0 whatever it
+# wrote, so its green tick only ever meant "the process did not crash". This
+# workflow is what makes green mean "the data is sound": it runs
+# `scripts/audit-db.ts`, which SELECTs against the same database and exits 1 on
+# any error-level finding.
+#
+# It runs in three situations:
+#   * after every sync, via workflow_run — the moment new rows land is the moment
+#     to check them, and a failure here names the run that introduced them;
+#   * weekly, because some findings are not about a write at all (the sync
+#     silently stopping, postings ageing out) and would otherwise surface only on
+#     the next fortnightly sync;
+#   * on demand, so the database can be checked without triggering a 15-minute
+#     sync first.
+#
+# The audit issues no writes. A finding is reported and fails the run; deciding
+# what to do about it stays a human action through the targeted cleanup scripts.
+# Automated deletion against production on a schedule is a way to lose real data
+# to a rule that later turns out to be wrong.
+#
+# Required repository secret:
+#   DATABASE_URL — the production Postgres connection string (Neon), the same
+#   secret sync.yml uses. No source API keys are needed: nothing is fetched.
+name: Audit database
+
+on:
+  # `workflow_run` fires when the named workflow finishes, on the default branch.
+  # Chosen over adding a `needs:` job inside sync.yml so that a failing audit is
+  # its own red run rather than a red sync — the sync did its job; the data is
+  # what is in question.
+  workflow_run:
+    workflows: ["Sync job postings"]
+    types: [completed]
+  schedule:
+    # Mondays at 04:00 UTC. Deliberately offset from the sync's 03:00, so a
+    # weekly audit never races a sync that is still writing.
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+# Two audits of the same database at once would only duplicate the report, and
+# the later one is the one worth having.
+concurrency:
+  group: audit-db
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm install`, not `npm ci`, for the same reason as sync.yml:
+      # package-lock.json is generated on Windows and omits the wasm32-wasi
+      # transitive dependencies this Linux runner needs, so `npm ci` aborts with
+      # EUSAGE before anything runs. Dev dependencies are required — the audit
+      # runs through tsx.
+      - run: npm install --no-audit --no-fund
+
+      - name: Audit deployed data
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run audit

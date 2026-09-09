@@ -19,7 +19,8 @@
     "build:demographics": "node scripts/build-demographics.mjs",
     "build:attainment": "node scripts/build-education-attainment.mjs",
     "db:generate": "prisma generate",
-    "build:profiles": "node scripts/build-country-profiles.mjs"
+    "build:profiles": "node scripts/build-country-profiles.mjs",
+    "audit": "tsx scripts/audit-db.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
