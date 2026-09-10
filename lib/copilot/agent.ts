@@ -39,7 +39,7 @@ import {
 import {
   renderAnswer,
   retryInstruction,
-  verifyAnswer,
+  verifyAnswerSemantic,
   type CopilotAnswer,
   type Rendered,
   type VerificationIssue,
@@ -254,7 +254,7 @@ export async function answerQuestion(params: {
 
         if (toolUse.name === SUBMIT_TOOL_NAME) {
           const candidate = toolUse.input as unknown as CopilotAnswer;
-          const outcome = verifyAnswer(candidate, store.all());
+          const outcome = await verifyAnswerSemantic(candidate, store.all());
 
           if (outcome.ok) {
             submitted = candidate;
@@ -410,7 +410,7 @@ export async function answerQuestion(params: {
     };
   }
 
-  const finalOutcome = verifyAnswer(submitted, evidence);
+  const finalOutcome = await verifyAnswerSemantic(submitted, evidence);
   const caveats = (submitted.caveats ?? []).filter((c) => typeof c === "string" && c.trim());
 
   if (!finalOutcome.ok) {

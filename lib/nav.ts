@@ -7,6 +7,7 @@ import {
   DollarSign,
   LayoutDashboard,
   Sparkles,
+  Bot,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
@@ -15,6 +16,9 @@ export const NAV_ITEMS = [
   { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
   { href: "/parser", label: "AI Job Parser", icon: Sparkles },
+  // Bot, not Sparkles: the parser already owns Sparkles, and two identical icons
+  // in one sidebar reads as one feature listed twice.
+  { href: "/copilot", label: "AI Copilot", icon: Bot },
   { href: "/sources", label: "Data Sources", icon: BookOpen },
   { href: "/reports", label: "Reports", icon: Download },
   { href: "/alerts", label: "Alerts", icon: Bell },
@@ -44,6 +48,10 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/parser": {
     title: "AI Job Parser",
     subtitle: "Read job postings from any site — used where the official APIs return nothing",
+  },
+  "/copilot": {
+    title: "AI Copilot",
+    subtitle: "Ask this dataset a question — every figure is checked before it is shown",
   },
   "/sources": {
     title: "Data Sources",

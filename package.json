@@ -8,6 +8,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check": "tsx scripts/check-copilot.ts && tsx scripts/check-copilot-vector.ts && tsx scripts/check-model-client.ts && tsx scripts/check-agent-tools.ts",
+    "check:copilot": "tsx scripts/check-copilot.ts",
+    "check:vector": "tsx scripts/check-copilot-vector.ts",
+    "embed": "tsx scripts/embed-corpus.ts",
+    "embed:stats": "tsx scripts/embed-corpus.ts --stats",
+    "calibrate:scope": "tsx scripts/calibrate-scope.ts",
+    "calibrate:guards": "tsx scripts/calibrate-guards.ts",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
@@ -21,6 +28,7 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@sparticuz/chromium": "^143.0.4",

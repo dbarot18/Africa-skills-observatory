@@ -105,6 +105,53 @@ Category shares (Technical / Digital / Soft / Business) are **demand mix**, not 
 gap. They live in `demandMix` with `topCategoryShare`; the old `skillGap.overall`
 name is what made them read as a gap. Label them as demand wherever shown.
 
+## The vector layer — what it may and may not do
+
+The copilot has embeddings (`lib/vector/`, `lib/copilot/vector/`). One rule governs
+all of it:
+
+15. **VECTORS RETRIEVE; THEY NEVER COMPUTE.** Every figure still comes from a
+    governed analytics function and still passes `lib/copilot/verify.ts`. A
+    similarity search returns ranked EXAMPLES, and its result count is capped by a
+    limit and a similarity floor — so it is never a population, a total or a
+    measurement. `search_postings` returning 8 rows says nothing about how many such
+    postings exist.
+
+Consequences that will otherwise be rediscovered:
+
+- **Storage splits by lifecycle, not convenience.** Derived from repo source → the
+  committed snapshot (`lib/copilot/vector/snapshot.json`). Derived from database rows
+  → pgvector. The reason is not tidiness: the scope gate is safety-critical, and a
+  refusal path that stops working when Postgres is unreachable fails **open**, letting
+  through exactly the questions it exists to block. The snapshot needs no database, no
+  extension and no network.
+- **The snapshot stores a hash of its source files.** Editing `lib/syllabus-data.ts`
+  or `lib/data-sources.ts` without running `npm run embed` fails a check. A stale
+  index, like a stale prompt, is invisible at runtime.
+- **A model or dimension mismatch is a hard error, never a degradation.** Querying an
+  index built by one embedding model with a vector from another does not throw — it
+  returns confident, plausible, WRONG neighbours, and nothing downstream can catch
+  that. The model is recorded per row and per snapshot and checked before any search.
+- **Numbers inside scraped text are not evidence.** `get_jobs` and `search_postings`
+  return third-party job titles. `buildAllowSet` trusts their structured numeric
+  fields and ignores numbers found in their strings, because a posting titled "Top
+  50000 Jobs" would otherwise license the claim "50,000 postings".
+- **Entity resolution stays lexical** (`lib/copilot/resolve.ts`). The ESCO hash lookup
+  over 7,823 surface forms already resolves "ml" and "excel", and `Job` still has no
+  description column. Nearest-neighbour matching on a skill NAME is where a confident
+  wrong answer does most damage: "cloud" resolving to some arbitrary cloud-flavoured
+  skill is worse than "cloud" resolving to nothing. Vectors there run only to REFUSE.
+- **Scope-gate and guard thresholds are measurements, not preferences.** They come
+  from `npm run calibrate:scope` and `npm run calibrate:guards`, which print confusion
+  matrices and separation margins. Do not hand-tune them; change an anchor and
+  re-measure. The evaluation fixture (`scripts/scope-fixture.ts`) must stay disjoint
+  from the anchor corpus — a check enforces it, because scoring a nearest-neighbour
+  classifier on its own exemplars measures nothing.
+- **The scope gate degrades fail-safe, not fail-open.** With no embeddings it drops to
+  its keyword tier and reports `lexical-only`. It does not start refusing everything
+  it cannot classify, because that breaks "answer every question" worse than the leak
+  it would close — and the model's `cannot_answer` plus the verifier remain.
+
 ## Non-negotiable rules
 
 1. NEVER fabricate data. No supply data for a country means null + a coverage

@@ -8,6 +8,8 @@ import {
 import { answerQuestion, type TurnSummary } from "@/lib/copilot/agent";
 import { COUNTRIES } from "@/lib/dashboard-data";
 import { curateCandidates, detectInsightCandidates, loadInsightSnapshot } from "@/lib/copilot/detectors";
+import { classifyScope, inScopeSuggestions } from "@/lib/copilot/scope";
+import { IN_SCOPE_CATEGORIES } from "@/lib/copilot/vector/anchors";
 
 /**
  * Ask the dataset a question.
@@ -107,6 +109,55 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  const question = typeof body.question === "string" ? body.question.trim() : "";
+  if (!question) {
+    return NextResponse.json({ ok: false, message: "A question is required." }, { status: 400 });
+  }
+  if (question.length > MAX_QUESTION_CHARS) {
+    return NextResponse.json(
+      { ok: false, message: `Questions are limited to ${MAX_QUESTION_CHARS} characters.` },
+      { status: 400 },
+    );
+  }
+
+  // ---------------------------------------------------------------------
+  // The scope gate, BEFORE the cooldown and before any model call.
+  //
+  // Before the gate: refusing was a decision the model made, so "evaluate the
+  // integral of x squared" reached a small model that answered it happily, under
+  // this app's own "every figure is verified" banner. The output verifier could
+  // not help — there is no number in "the antiderivative is x³/3 + C" to check.
+  //
+  // Ahead of the cooldown deliberately: an out-of-scope question costs no tokens,
+  // so rate-limiting it would only punish the user for a refusal that was free.
+  // Returned 200, like `abstained` and `blocked` — the gate working is a correct
+  // outcome, not a server error.
+  // ---------------------------------------------------------------------
+  const scope = await classifyScope(question);
+  if (scope.verdict === "refuse") {
+    return NextResponse.json({
+      ok: true,
+      mode: "out-of-scope",
+      country,
+      question,
+      outOfScope: {
+        category: scope.category,
+        explanation: scope.explanation,
+        tier: scope.tier,
+        confidence: scope.confidence,
+        inScope: Object.entries(IN_SCOPE_CATEGORIES).map(([id, description]) => ({
+          id,
+          description,
+        })),
+        suggestions: inScopeSuggestions(country),
+      },
+      scopeGate: { mode: scope.mode, tier: scope.tier, neighbours: scope.neighbours },
+    });
+  }
+
+  // Checked only once the question is known to be in scope. The gate needs no
+  // model, so an unconfigured install should still refuse a maths question
+  // properly rather than reporting a configuration problem it does not have.
   if (!isModelConfigured()) {
     return NextResponse.json(
       {
@@ -116,17 +167,6 @@ export async function POST(request: NextRequest) {
           `${modelName()} is not configured, so questions cannot be answered.`,
       },
       { status: 503 },
-    );
-  }
-
-  const question = typeof body.question === "string" ? body.question.trim() : "";
-  if (!question) {
-    return NextResponse.json({ ok: false, message: "A question is required." }, { status: 400 });
-  }
-  if (question.length > MAX_QUESTION_CHARS) {
-    return NextResponse.json(
-      { ok: false, message: `Questions are limited to ${MAX_QUESTION_CHARS} characters.` },
-      { status: 400 },
     );
   }
 
@@ -196,6 +236,14 @@ export async function POST(request: NextRequest) {
         figuresShown: run.figures?.length ?? 0,
         issues: run.issues.length,
         blocked: run.mode === "blocked",
+      },
+      // Surfaced on success too, so "the semantic tier is off" is visible rather
+      // than being a silent difference in how strictly the question was screened.
+      scopeGate: {
+        mode: scope.mode,
+        tier: scope.tier,
+        category: scope.category,
+        degradedReason: scope.degradedReason ?? null,
       },
     });
   } catch (error) {
