@@ -93,7 +93,13 @@ export type VerificationIssue = {
     | "cross-country-supply"
     | "presence-only-gap"
     | "cross-level-ranking"
-    | "demand-mix-called-gap";
+    | "demand-mix-called-gap"
+    /** A comparison across curricula that names no country, so the rules above miss it. */
+    | "ambiguous-comparison"
+    /** A comparative or prescriptive judgement carrying no checkable figure. */
+    | "qualitative-overreach"
+    /** A quotation attributed to retrieved evidence that the evidence does not contain. */
+    | "unquoted-evidence";
   detail: string;
   /** The exact text that failed, so a retry can name it. */
   offending: string;
@@ -143,8 +149,33 @@ function formattedVariants(value: number): string[] {
   return [...out];
 }
 
+/**
+ * Tools whose results contain SCRAPED TEXT, and are therefore untrusted.
+ *
+ * This distinction closes a hole that predates the retrieval tools and that the
+ * README believes is already closed. `buildAllowSet` harvests numbers out of every
+ * string at every depth, and `get_jobs` returns job titles and company names taken
+ * verbatim off third-party job boards. So a posting genuinely titled
+ * "Top 50000 Jobs in Lagos" put "50000" into the allow-set, and the model could
+ * then assert "there are 50,000 postings" and pass verification — the numeric gate
+ * the README credits with stopping prompt injection was the thing carrying it.
+ *
+ * For these tools, numbers in STRUCTURED NUMERIC FIELDS are still trusted (a
+ * `salaryMinUsd` of 45000 is a real column, and `score: 0.82` is computed by us),
+ * but numbers found INSIDE string values are not. That keeps the drill-down useful
+ * without letting an attacker choose what the verifier will accept.
+ */
+const UNTRUSTED_TEXT_TOOLS = new Set(["get_jobs", "search_postings"]);
+
+type CollectMode = "trusted" | "untrusted-strings";
+
 /** Collect every number appearing anywhere in a tool result, at any depth. */
-function collectNumbers(value: unknown, into: Set<string>, depth = 0): void {
+function collectNumbers(
+  value: unknown,
+  into: Set<string>,
+  mode: CollectMode = "trusted",
+  depth = 0,
+): void {
   if (depth > 8 || value === null || value === undefined) return;
 
   if (typeof value === "number") {
@@ -154,6 +185,9 @@ function collectNumbers(value: unknown, into: Set<string>, depth = 0): void {
   }
 
   if (typeof value === "string") {
+    // The one line that closes the injection hole. A scraped title is attacker-
+    // controlled text; whatever digits it contains are not measurements.
+    if (mode === "untrusted-strings") return;
     // Numbers embedded in a tool's own note text are legitimate evidence too.
     for (const match of value.matchAll(/-?\d+(?:\.\d+)?/g)) {
       const parsed = Number(match[0]);
@@ -163,13 +197,13 @@ function collectNumbers(value: unknown, into: Set<string>, depth = 0): void {
   }
 
   if (Array.isArray(value)) {
-    for (const item of value) collectNumbers(item, into, depth + 1);
+    for (const item of value) collectNumbers(item, into, mode, depth + 1);
     return;
   }
 
   if (typeof value === "object") {
     for (const inner of Object.values(value as Record<string, unknown>)) {
-      collectNumbers(inner, into, depth + 1);
+      collectNumbers(inner, into, mode, depth + 1);
     }
   }
 }
@@ -177,10 +211,14 @@ function collectNumbers(value: unknown, into: Set<string>, depth = 0): void {
 export function buildAllowSet(results: StoredResult[]): Set<string> {
   const allowed = new Set<string>();
   for (const stored of results) {
+    const mode: CollectMode = UNTRUSTED_TEXT_TOOLS.has(stored.tool)
+      ? "untrusted-strings"
+      : "trusted";
+    collectNumbers(stored.result, allowed, mode);
     // Arguments count as evidence: a window of "30 days" the model itself passed
-    // is not a fabricated figure.
-    collectNumbers(stored.result, allowed);
-    collectNumbers(stored.args, allowed);
+    // is not a fabricated figure. Always trusted — these are the model's own
+    // arguments, validated by the tool schema, not third-party text.
+    collectNumbers(stored.args, allowed, "trusted");
   }
   // Deliberately NO blanket allowance for small integers. An earlier version
   // admitted 0-10 as "ordinals and list positions", which let the model write
@@ -189,6 +227,27 @@ export function buildAllowSet(results: StoredResult[]): Set<string> {
   // covered: a `limit: 3` the model passed is in `args`, and anything a tool
   // computed is in the result.
   return allowed;
+}
+
+/** Every string a retrieval tool returned, for the quotation-grounding check. */
+export function retrievedText(results: StoredResult[]): string {
+  const parts: string[] = [];
+  const walk = (value: unknown, depth = 0): void => {
+    if (depth > 8 || value === null || value === undefined) return;
+    if (typeof value === "string") {
+      parts.push(value);
+      return;
+    }
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item, depth + 1);
+      return;
+    }
+    if (typeof value === "object") {
+      for (const inner of Object.values(value as Record<string, unknown>)) walk(inner, depth + 1);
+    }
+  };
+  for (const stored of results) walk(stored.result);
+  return parts.join("\n");
 }
 
 /**
@@ -245,6 +304,18 @@ const SUPPLY_WORDS = /\b(supply\s*(?:share|pct|percentage)?|supplypct|gap\s*scor
 const COMPARISON_WORDS = /\b(more|less|higher|lower|greater|fewer|better|worse|than|versus|vs\.?|compared\s+with|compared\s+to|ahead\s+of|behind|outperforms?|leads?|ranks?|ranking|top|best|worst)\b/i;
 const COVERAGE_WORDS = /\b(coverage\s*(?:rate|pct)?|covers?|covered)\b/i;
 
+/**
+ * Ways of referring to a country without naming it.
+ *
+ * This is what closes the README's first weak point. The rules above key on
+ * literal country names, so "the first covers more than the second" makes exactly
+ * the forbidden comparison while matching none of them. The countries are still
+ * present — they are in the run's EVIDENCE, because a gap tool had to be called to
+ * produce the figures — so the fix is to notice the anaphora rather than the name.
+ */
+const ANAPHORIC_REFERENCE =
+  /\b(the\s+(first|second|third|latter|former|other|one)|it|they|both|the\s+two|each|that\s+country|this\s+country|these\s+countries|those\s+countries)\b/i;
+
 function checkStructural(answer: CopilotAnswer, results: StoredResult[]): VerificationIssue[] {
   const issues: VerificationIssue[] = [];
   const { countries, sawDemandMix } = gapContext(results);
@@ -295,16 +366,49 @@ function checkStructural(answer: CopilotAnswer, results: StoredResult[]): Verifi
     }
 
     // Rule 4: demand mix relabelled as a gap.
+    //
+    // The `!countries.length` condition this used to carry was a bug: it suppressed
+    // the whole rule whenever a curriculum tool had also been called in the same
+    // turn, which is precisely the turn where confusing demand mix with a gap is
+    // most likely and most damaging. What the rule actually needs is to not fire on
+    // a sentence that is legitimately about a curriculum gap, so it now requires
+    // the category vocabulary and the absence of any curriculum framing in THIS
+    // sentence, rather than in the whole run.
     if (
       sawDemandMix &&
       /\bgap\b/i.test(segment) &&
       /\b(technical|digital|soft|business)\b/i.test(segment) &&
-      !countries.length
+      !/\b(curricul|syllabus|taught|supply|programme|course)/i.test(segment) &&
+      named.length === 0
     ) {
       issues.push({
         kind: "demand-mix-called-gap",
         detail:
           "Describes category shares as a gap. Those shares are demand mix only — no supply enters them (CLAUDE.md, 'Removed — do not reintroduce').",
+        offending: segment,
+      });
+    }
+
+    // Weak point 1: a comparison across curricula that names no country.
+    //
+    // Only fires when the evidence actually holds two or more curriculum countries
+    // — otherwise "it covers more of the demand than the curriculum teaches" is a
+    // within-country statement and perfectly fine.
+    if (
+      countries.length >= 2 &&
+      named.length < 2 &&
+      ANAPHORIC_REFERENCE.test(segment) &&
+      COMPARISON_WORDS.test(segment) &&
+      (SUPPLY_WORDS.test(segment) || COVERAGE_WORDS.test(segment))
+    ) {
+      issues.push({
+        kind: "ambiguous-comparison",
+        detail:
+          `Compares curricula without naming which countries are being compared, and the evidence ` +
+          `covers ${countries.map((c) => c.country).join(" and ")}. Referring to them as "the first" ` +
+          `or "the other" does not make the comparison valid — their supply units and qualification ` +
+          `levels still differ (CLAUDE.md rules 6 and 12). Name each country and state its figure ` +
+          `with its unit, or drop the comparison.`,
         offending: segment,
       });
     }
@@ -414,6 +518,79 @@ export function verifyAnswer(answer: CopilotAnswer, results: StoredResult[]): Ve
   );
 
   return { ok: issues.length === 0, issues, verifiedFigures: [...verified], rendered };
+}
+
+/**
+ * `verifyAnswer` plus the two semantic guards.
+ *
+ * A separate async entry point rather than making `verifyAnswer` async, because the
+ * deterministic core must stay synchronously testable with no embedder — and
+ * because if the vector tier is unavailable this still returns the full lexical
+ * verdict rather than nothing. The guards can only ADD issues; they can never clear
+ * one the deterministic pass raised.
+ */
+export async function verifyAnswerSemantic(
+  answer: CopilotAnswer,
+  results: StoredResult[],
+  options: { embed?: (text: string) => Promise<number[]> } = {},
+): Promise<VerificationOutcome & { guardSkipped?: string }> {
+  const outcome = verifyAnswer(answer, results);
+  const { checkOverreach } = await import("@/lib/copilot/guards");
+
+  const issues = [...outcome.issues];
+  let guardSkipped: string | undefined;
+
+  const segments = [
+    { label: "summary", text: outcome.rendered.summary },
+    ...outcome.rendered.claims.map((text, index) => ({ label: `claim ${index + 1}`, text })),
+  ];
+
+  for (const { label, text } of segments) {
+    // Sentence by sentence: a claim that pairs a legitimate figure with an
+    // overreaching judgement should be caught on the judgement alone.
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      if (!sentence.trim()) continue;
+      const verdict = await checkOverreach(sentence, options);
+      if (verdict.overreach) {
+        issues.push({
+          kind: "qualitative-overreach",
+          detail:
+            `The ${label} asserts a comparative or prescriptive judgement ("${sentence.trim().slice(0, 120)}") ` +
+            `that no tool measured. It carries no figure, so there is nothing to check it against. ` +
+            `State the measured figures with their units and let the reader draw the conclusion, or ` +
+            `say explicitly that the data cannot support the comparison.`,
+          offending: sentence.trim(),
+        });
+        break; // One per segment is enough to trigger a repair.
+      }
+      if (verdict.skipped) guardSkipped = verdict.skipped;
+    }
+  }
+
+  // Quotation grounding: anything in quotes attributed to retrieved evidence must
+  // actually appear in it. Retrieval is the one place the model sees free text it
+  // could paraphrase into a quotation.
+  const corpus = retrievedText(results);
+  if (corpus.trim()) {
+    const normalise = (value: string) => value.toLowerCase().replace(/\s+/g, " ").trim();
+    const haystack = normalise(corpus);
+    for (const { label, text } of segments) {
+      for (const match of text.matchAll(/[“"]([^”"]{12,200})[”"]/g)) {
+        const quoted = normalise(match[1]);
+        if (!haystack.includes(quoted)) {
+          issues.push({
+            kind: "unquoted-evidence",
+            detail:
+              `The ${label} presents "${match[1].slice(0, 90)}" as a quotation, but that text does not ` +
+              `appear in any retrieved evidence. Quote source text verbatim or do not use quotation marks.`,
+            offending: match[1],
+          });
+        }
+      }
+    }
+  }
+
+  return { ...outcome, ok: issues.length === 0, issues, guardSkipped };
 }
 
 /** The retry message: name what failed so the model can fix precisely that. */

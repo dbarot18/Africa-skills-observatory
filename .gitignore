@@ -61,3 +61,7 @@ public/data/ESCO dataset - v1.2.1 - classification - en - csv/
 # `git add .` would have published to this public repo. They now read
 # NEON_DATABASE_URL from the environment and are tracked. Keep it that way — a
 # pasted Neon URL contains the database password.
+
+# Local embedding model weights (~90 MB), downloaded on first use by
+# lib/vector/embed.ts. Derived, not source.
+.cache/

@@ -35,6 +35,9 @@ model Job {
   updatedAt    DateTime   @updatedAt
   skills       JobSkill[]
 
+  /** Derived: the copilot's semantic-search vector. Absent until embed-corpus runs. */
+  embedding    JobEmbedding?
+
   // Normalised "title||company||country" (lowercased, punctuation stripped) used
   // by the cross-source duplicate check. The check used to compare the raw
   // columns, so "Sr. Software Engineer" and "Sr Software Engineer" at the same
@@ -92,6 +95,52 @@ model ParsedEndpoint {
   updatedAt   DateTime  @updatedAt
 
   @@index([fallbackFor])
+}
+
+/**
+ * One embedding per job posting, for the copilot's `search_postings` tool.
+ *
+ * A separate table rather than a column on Job for three reasons: a `vector`
+ * column is `Unsupported`, so putting it on Job would make every ordinary Job
+ * query carry a type Prisma cannot express; the embeddings are derived data that
+ * can be dropped and rebuilt without touching a source row; and the HNSW index
+ * belongs to this table's lifecycle, not Job's.
+ *
+ * `model` and `dim` are stored per row, not assumed. Querying vectors built by one
+ * embedding model with a vector from another does not fail — it returns confident,
+ * plausible, wrong neighbours, and no downstream check could catch that. So the
+ * model is recorded and `vectorStoreStatus()` refuses to search on a mismatch.
+ *
+ * Note what is NOT here: the scope anchors and the curriculum evidence. Those are
+ * derived from files under version control, so they live in a committed snapshot
+ * (`lib/copilot/vector/snapshot.json`) and keep working with no database at all —
+ * which matters because the refusal gate must never fail open.
+ */
+model JobEmbedding {
+  jobId Int  @id
+  job   Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  /** Which embedding model produced `embedding`, e.g. "Xenova/all-MiniLM-L6-v2". */
+  model String
+  dim   Int
+
+  /**
+   * Exactly the text that was embedded — title plus technology tags. Stored so a
+   * re-index can skip rows whose text has not changed, and so a retrieval hit can
+   * show what it actually matched on rather than a reconstruction of it.
+   */
+  text String
+
+  /**
+   * Written and read only through $queryRaw in lib/vector/store.ts; Prisma cannot
+   * type a pgvector column. Dimension is fixed in the migration, so changing
+   * EMBED_DIM requires a new one.
+   */
+  embedding Unsupported("vector(384)")
+
+  updatedAt DateTime @updatedAt
+
+  @@index([model])
 }
 
 model Skill {

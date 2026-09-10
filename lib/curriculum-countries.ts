@@ -50,3 +50,47 @@ export function curriculumCoverageList(): string {
 export function curriculumSupplyUnits(): string[] {
   return Array.from(new Set(curriculumCountries().map((c) => c.supplyUnit)));
 }
+
+/**
+ * Qualification level per curriculum country.
+ *
+ * Lives here rather than in a consumer because CLAUDE.md invariant 12 makes it
+ * "part of the comparison, not a footnote": the eight sources sit at three levels,
+ * and a coverage rate is only interpretable next to its level. It began as a
+ * private constant inside `lib/copilot/tools.ts`; it is now read by the copilot's
+ * curriculum tool, the retrieval corpus and the verifier's cross-level rule, and
+ * three copies of it would be three chances to disagree.
+ *
+ * Hand-written rather than derived because the level is a fact about the
+ * qualification that the curriculum record does not otherwise carry — but
+ * `qualificationLevelOf()` returns "unstated" rather than guessing, so adding a
+ * country to `COUNTRY_CURRICULA` degrades honestly instead of silently claiming a
+ * level.
+ */
+export const QUALIFICATION_LEVEL: Record<string, string> = {
+  Nigeria: "degree (B.Sc.)",
+  Ethiopia: "degree (BSc exit exam)",
+  Rwanda: "vocational / technician (TVET RQF Level 5)",
+  Kenya: "vocational / technician (KNQF Level 6)",
+  Senegal: "vocational / technician (BTS / C2i)",
+  "Ivory Coast": "vocational / technician (CQP / BT / BTS)",
+  Ghana: "SECONDARY school (senior high)",
+  "South Africa": "SECONDARY school (CAPS / NCS Grades R-12)",
+};
+
+export function qualificationLevelOf(country: string): string {
+  return QUALIFICATION_LEVEL[country] ?? "unstated";
+}
+
+/**
+ * The coarse band, for the cross-level ranking rule. Two countries at the same
+ * band are comparable on coverage; two at different bands are not (invariant 12).
+ */
+export function qualificationBand(country: string): "degree" | "vocational" | "secondary" | "unstated" {
+  const level = QUALIFICATION_LEVEL[country];
+  if (!level) return "unstated";
+  if (level.startsWith("degree")) return "degree";
+  if (level.startsWith("vocational")) return "vocational";
+  if (level.startsWith("SECONDARY")) return "secondary";
+  return "unstated";
+}

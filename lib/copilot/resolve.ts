@@ -7,13 +7,20 @@
  * cloud-flavoured skill would answer a question nobody asked, with real numbers,
  * and the verifier could not tell.
  *
- * Deliberately lexical, not embeddings. The answerable vocabulary is small and
- * already indexed: `lib/esco-taxonomy.json` ships a `lookup` map of ~7,800
- * lowercase surface forms onto ~1,160 canonical skill names, of which only a few
- * hundred have any postings. Adding pgvector would mean a Postgres extension, a
- * Neon config change, an embedding budget and a re-index step, to beat a hash
- * lookup that already resolves "ml" to Machine Learning and "excel" to Microsoft
- * Excel. Revisit if free-text job descriptions are ever ingested.
+ * RESOLUTION IS STILL LEXICAL, AND SHOULD STAY THAT WAY. The answerable vocabulary
+ * is small and already indexed: `lib/esco-taxonomy.json` ships a `lookup` map of
+ * ~7,800 lowercase surface forms onto ~1,160 canonical skill names, of which only a
+ * few hundred have any postings. A hash lookup already resolves "ml" to Machine
+ * Learning and "excel" to Microsoft Excel, and `Job` still has no description
+ * column, so the original precondition for revisiting this — "if free-text job
+ * descriptions are ever ingested" — remains unmet. Embeddings were added to this
+ * app for the scope gate and for retrieval over curriculum prose; they were
+ * deliberately NOT put here, because nearest-neighbour matching on a skill name is
+ * exactly where a confident wrong answer does most damage. "Cloud" resolving to
+ * some arbitrary cloud-flavoured skill is worse than "cloud" resolving to nothing.
+ *
+ * The one place a vector does run is `unmeasurableReason()` below, and it runs only
+ * to REFUSE, never to resolve — see `lib/copilot/guards.ts`.
  *
  * An unresolved phrase is returned as unresolved. It is never silently dropped
  * and never replaced with a guess (CLAUDE.md rule 1).
@@ -241,6 +248,49 @@ export function resolveCountry(query: string): ResolvedCountry | null {
  * taxonomy is a strong one. So: exact country names and aliases win first, then
  * strong skill matches, and only then ISO codes and loose matches.
  */
+/**
+ * The async form, which adds the semantic soft-skill guard.
+ *
+ * Split from `resolveEntities` rather than replacing it because the synchronous
+ * version is used in places where an await would be invasive, and because the
+ * lexical result must remain independently testable. This calls the sync version
+ * first and only asks the guard about phrases that resolved to a REAL SKILL —
+ * "stakeholder management" is the case that matters, and it resolves fine. There is
+ * no point embedding a phrase that already came back unresolved.
+ *
+ * A skill moved to `unmeasurable` is removed from `skills`, so no tool is called
+ * for it and no count is produced. Reporting "stakeholder management: 34 mentions"
+ * alongside a caveat would not be enough — the number would be quoted anyway.
+ */
+export async function resolveEntitiesSemantic(
+  phrases: string[],
+  options: { embed?: (text: string) => Promise<number[]> } = {},
+): Promise<ResolveOutcome & { guardSkipped?: string }> {
+  const lexical = resolveEntities(phrases);
+  const { checkUnmeasurable } = await import("@/lib/copilot/guards");
+
+  const keptSkills: ResolvedSkill[] = [];
+  const unmeasurable = [...lexical.unmeasurable];
+  let guardSkipped: string | undefined;
+
+  for (const skill of lexical.skills) {
+    // Test the user's phrase AND the canonical name: someone may type "team
+    // working" (guarded) and land on a canonical row that is itself innocuous.
+    const verdict = await checkUnmeasurable(skill.query, options);
+    const canonical =
+      verdict.unmeasurable ? verdict : await checkUnmeasurable(skill.skill, options);
+
+    if (canonical.unmeasurable) {
+      unmeasurable.push({ query: skill.query, reason: canonical.reason });
+      continue;
+    }
+    if (canonical.skipped) guardSkipped = canonical.skipped;
+    keptSkills.push(skill);
+  }
+
+  return { ...lexical, skills: keptSkills, unmeasurable, guardSkipped };
+}
+
 export function resolveEntities(phrases: string[]): ResolveOutcome {
   const skills: ResolvedSkill[] = [];
   const countries: ResolvedCountry[] = [];
