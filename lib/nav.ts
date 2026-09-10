@@ -51,7 +51,7 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   },
   "/copilot": {
     title: "AI Copilot",
-    subtitle: "Ask this dataset a question — every figure is checked before it is shown",
+    subtitle: "Explore jobs, skills, and curriculum gaps",
   },
   "/sources": {
     title: "Data Sources",

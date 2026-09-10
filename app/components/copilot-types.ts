@@ -54,6 +54,7 @@ export type ScopeGate = {
 };
 
 export type AnswerMode =
+  | "conversation"
   | "answered"
   | "repaired"
   | "abstained"

@@ -1,16 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
   AlertTriangle,
-  ChevronDown,
   Loader2,
   Send,
-  ShieldCheck,
+  ArrowUpRight,
+  RotateCcw,
   Sparkles,
 } from "lucide-react";
-import type { InsightCandidate } from "@/lib/copilot/detectors";
 import { CopilotMessage, CopilotProgress } from "@/app/components/copilot-message";
 import type { Answer, CopilotConfig, Turn } from "@/app/components/copilot-types";
 
@@ -21,12 +19,6 @@ import type { Answer, CopilotConfig, Turn } from "@/app/components/copilot-types
  * slide-over frame, and the page is this plus a wider column. Every mode, badge and
  * refusal state is therefore implemented exactly once.
  */
-
-const SEVERITY_STYLE: Record<InsightCandidate["severity"], string> = {
-  info: "border-slate-200 bg-slate-50",
-  notable: "border-blue-200 bg-blue-50/70",
-  caveat: "border-amber-200 bg-amber-50/70",
-};
 
 /** Starter prompts per page, so the suggestions match what is on screen. */
 const PAGE_PROMPTS: Record<string, string[]> = {
@@ -57,9 +49,7 @@ export function CopilotContent({
   autoFocus?: boolean;
 }) {
   const [config, setConfig] = useState<CopilotConfig | null>(null);
-  const [candidates, setCandidates] = useState<InsightCandidate[] | null>(null);
-  const [totalJobs, setTotalJobs] = useState<number | null>(null);
-  const [showInsights, setShowInsights] = useState(true);
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -78,30 +68,6 @@ export function CopilotContent({
       .catch(() => setConfig({ configured: false, model: "unknown", endpointHost: null }));
   }, [config]);
 
-  // Insights are pure analytics — no model needed — so they reload whenever the
-  // country filter changes underneath.
-  const loadInsights = useCallback(async () => {
-    setCandidates(null);
-    try {
-      const response = await fetch("/api/copilot", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action: "insights", country }),
-      });
-      const data = await response.json();
-      if (data.ok) {
-        setCandidates(data.candidates as InsightCandidate[]);
-        setTotalJobs(data.totalJobs as number);
-      } else setCandidates([]);
-    } catch {
-      setCandidates([]);
-    }
-  }, [country]);
-
-  useEffect(() => {
-    void loadInsights();
-  }, [loadInsights]);
-
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [turns, busy]);
@@ -116,6 +82,7 @@ export function CopilotContent({
       if (!asked || busy) return;
 
       setBusy(true);
+      setPendingQuestion(asked);
       setQuestion("");
       const controller = new AbortController();
       abortRef.current = controller;
@@ -163,6 +130,7 @@ export function CopilotContent({
       } finally {
         abortRef.current = null;
         setBusy(false);
+        setPendingQuestion(null);
       }
     },
     [busy, country, turns],
@@ -173,120 +141,70 @@ export function CopilotContent({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3">
-        <p className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-2 text-[11px] leading-relaxed text-emerald-900">
-          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-          <span>
-            Every figure comes from the same analytics functions that build these charts. The model
-            picks the question; it never writes SQL, does arithmetic, or writes to the database.
-            Questions outside this dataset are refused rather than answered.
-          </span>
-        </p>
-
-        {config && !config.configured && (
-          <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/80 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>
-              <span className="block font-medium">Chat unavailable — no model configured.</span>
-              {config.message ?? "Set an API key to ask questions."} The insights below are computed
-              from the database and are unaffected.
-            </span>
-          </p>
-        )}
-
-        {/* Deterministic insights — detected in code, never discovered by a model. */}
-        <section>
+      {turns.length > 0 && (
+        <div className="flex justify-end px-4 pt-2">
           <button
             type="button"
-            onClick={() => setShowInsights(!showInsights)}
-            className="flex w-full items-center gap-1.5 text-xs font-semibold text-slate-800"
-            aria-expanded={showInsights}
+            disabled={busy}
+            onClick={() => { setTurns([]); setOpenTrace(null); inputRef.current?.focus(); }}
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-40"
           >
-            <Sparkles className="h-3.5 w-3.5 text-blue-600" aria-hidden />
-            What stands out
-            <ChevronDown
-              className={`h-3 w-3 text-slate-400 transition ${showInsights ? "rotate-180" : ""}`}
-              aria-hidden
-            />
+            <RotateCcw className="h-3 w-3" aria-hidden /> New chat
           </button>
-
-          {showInsights && (
-            <div className="mt-2 space-y-1.5">
-              {candidates === null ? (
-                <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                  <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> Computing…
-                </p>
-              ) : candidates.length === 0 ? (
-                <p className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-600">
-                  Nothing crossed a reporting threshold for {country}. That is a real result — no
-                  finding has been manufactured to fill the space.
-                </p>
-              ) : (
-                <div className={compact ? "space-y-1.5" : "grid gap-1.5 sm:grid-cols-2"}>
-                  {candidates.map((candidate) => (
-                    <div
-                      key={candidate.id}
-                      className={`rounded-lg border px-2.5 py-2 text-[11px] leading-relaxed ${SEVERITY_STYLE[candidate.severity]}`}
-                    >
-                      <p className="text-slate-700">{candidate.fallbackSentence}</p>
-                      {candidate.figures.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          {candidate.figures.map((figure) => (
-                            <span
-                              key={figure.id}
-                              className="inline-flex items-baseline gap-1 rounded-full border border-slate-200 bg-white px-1.5 py-0.5 tabular-nums text-slate-700"
-                              title={`${figure.label} — ${figure.unit} · from ${figure.from}`}
-                            >
-                              <span className="font-medium">{figure.valueText}</span>
-                              <span className="text-slate-400">{figure.unit}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      <Link
-                        href={candidate.href}
-                        className="mt-1 inline-block font-medium text-blue-600 hover:underline"
-                      >
-                        See the page →
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              )}
+        </div>
+      )}
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+        {config && !config.configured && (
+          <p className="mb-4 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
+            Chat is unavailable. Configure an AI provider to get started.
+          </p>
+        )}
+        {turns.length === 0 && !busy && (
+          <div className="flex h-full min-h-64 flex-col justify-center py-8">
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+              <Sparkles className="h-5 w-5" aria-hidden />
             </div>
-          )}
-        </section>
-
-        {turns.length === 0 ? (
-          <div className="space-y-1.5 pt-1">
-            <p className="text-xs font-semibold text-slate-800">Ask about this data</p>
-            {prompts.map((prompt) => (
-              <button
-                key={prompt}
-                type="button"
-                onClick={() => void ask(prompt)}
-                disabled={!config?.configured || busy}
-                className={`block w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50 ${text}`}
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="space-y-3 pt-1">
-            {turns.map((turn, index) => (
-              <CopilotMessage
-                key={index}
-                turn={turn}
-                compact={compact}
-                traceOpen={openTrace === index}
-                onToggleTrace={() => setOpenTrace(openTrace === index ? null : index)}
-                onAsk={(next) => void ask(next)}
-              />
-            ))}
-            {busy && <CopilotProgress onStop={() => abortRef.current?.abort()} />}
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">What would you like to explore?</h2>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-500">
+              Ask about jobs, skills, or curriculum gaps across Africa.
+            </p>
+            <div className="mt-7 space-y-2">
+              {prompts.slice(0, compact ? 2 : 3).map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => void ask(prompt)}
+                  disabled={!config?.configured || busy}
+                  className="group flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-600 transition hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700 disabled:opacity-50"
+                >
+                  {prompt}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-600" aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         )}
+        <div className="space-y-6">
+          {turns.map((turn, index) => (
+            <CopilotMessage
+              key={index}
+              turn={turn}
+              compact={compact}
+              traceOpen={openTrace === index}
+              onToggleTrace={() => setOpenTrace(openTrace === index ? null : index)}
+              onAsk={(next) => void ask(next)}
+            />
+          ))}
+          {busy && (
+            <div className="space-y-4" role="status">
+              <div className="flex justify-end">
+                <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-blue-50 px-4 py-3 text-sm text-slate-800">{pendingQuestion}</p>
+              </div>
+              <CopilotProgress onStop={() => abortRef.current?.abort()} />
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="border-t border-slate-200 p-3">
@@ -296,13 +214,14 @@ export function CopilotContent({
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
                 void ask(question);
               }
             }}
-            rows={compact ? 2 : 3}
-            placeholder={`Ask about ${country}…  (Shift+Enter for a new line)`}
+            rows={2}
+            placeholder="Ask a question…"
             aria-label="Ask a question about the data"
             maxLength={500}
             disabled={!config?.configured || busy}
@@ -322,13 +241,7 @@ export function CopilotContent({
             )}
           </button>
         </div>
-        {config?.configured && (
-          <p className="mt-1.5 truncate text-[10px] text-slate-400">
-            {config.model}
-            {config.endpointHost ? ` · ${config.endpointHost}` : ""} · read-only ·{" "}
-            {totalJobs !== null ? `${totalJobs.toLocaleString()} postings in scope` : "scoped"}
-          </p>
-        )}
+        <p className="mt-2 text-center text-[11px] text-slate-400">Shift + Enter for a new line</p>
       </div>
     </div>
   );

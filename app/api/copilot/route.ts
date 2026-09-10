@@ -10,6 +10,7 @@ import { COUNTRIES } from "@/lib/dashboard-data";
 import { curateCandidates, detectInsightCandidates, loadInsightSnapshot } from "@/lib/copilot/detectors";
 import { classifyScope, inScopeSuggestions } from "@/lib/copilot/scope";
 import { IN_SCOPE_CATEGORIES } from "@/lib/copilot/vector/anchors";
+import { conversationalReply } from "@/lib/copilot/conversation";
 
 /**
  * Ask the dataset a question.
@@ -118,6 +119,21 @@ export async function POST(request: NextRequest) {
       { ok: false, message: `Questions are limited to ${MAX_QUESTION_CHARS} characters.` },
       { status: 400 },
     );
+  }
+
+  const reply = conversationalReply(question);
+  if (reply) {
+    return NextResponse.json({
+      ok: true,
+      mode: "conversation",
+      country,
+      question,
+      answer: { summary: reply, claims: [] },
+      figures: [],
+      caveats: [],
+      trace: [],
+      evidence: [],
+    });
   }
 
   // ---------------------------------------------------------------------

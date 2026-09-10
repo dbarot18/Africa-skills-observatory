@@ -160,7 +160,7 @@ export function CopilotPanel() {
               <Bot className="h-4 w-4 text-blue-600" aria-hidden />
               AI Copilot
             </p>
-            <p className="truncate text-[11px] text-slate-500">Scoped to {country}</p>
+            <p className="truncate text-[11px] text-slate-500">{country}</p>
           </div>
           <div className="flex items-center gap-0.5">
             <Link
@@ -182,7 +182,7 @@ export function CopilotPanel() {
           </div>
         </div>
 
-        {/* Mounted only while open, so an unopened panel costs no insight query. */}
+        {/* Mount the conversation when the panel opens. */}
         {open && <CopilotContent country={country} pathname={pathname} compact autoFocus />}
       </aside>
     </>
