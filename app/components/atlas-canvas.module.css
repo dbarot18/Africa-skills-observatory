@@ -1,0 +1,740 @@
+/*
+ * Spatial Atlas — "Dark Canvas" (Claude Design: spatial-atlas-b.html).
+ *
+ * The map is the page: every control is a hairline-bordered glass panel laid
+ * over it. Tokens follow the design's "Industry" system (steel-blue accent,
+ * Barlow / Barlow Condensed, square corners). Scoped to this module so the rest
+ * of the dashboard keeps its own look.
+ */
+
+.atlas {
+  --ink: #eaf1f8;
+  --ink-dim: #9db2c6;
+  --panel: rgba(19, 30, 41, 0.92);
+  --hair: rgba(148, 188, 227, 0.26);
+  --hover: rgba(148, 188, 227, 0.14);
+  --rowline: rgba(148, 188, 227, 0.12);
+  --chrome-a: rgba(15, 24, 33, 0.95);
+  --chrome-b: rgba(15, 24, 33, 0.72);
+  --tip-bg: #0f1821;
+  --onaccent: #0f1821;
+  --page: #1d2d3d;
+  --accent: #5980a6;
+  --accent-300: #b5d9fd;
+  --accent-400: #94bce3;
+  --accent-ink: #b5d9fd;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --heading: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  --body: var(--font-atlas-body), "Barlow", system-ui, sans-serif;
+  --leftw: 274px;
+  --detailw: 340px;
+  --barh: 40px;
+
+  position: relative;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+  /* Grows into whatever the shell gives it rather than carrying its own
+     viewport arithmetic. `calc(100vh - 12rem)` encoded the header and page
+     padding as a constant, so it left a dead strip below the canvas and had to
+     be re-derived every time either changed. As a flex child of a full-height
+     main, the remaining space is the browser's to work out. The min-height is a
+     floor for short windows, not a target: below it the page scrolls. */
+  flex: 1 1 auto;
+  /* The floor matters on the country view, where the tall profile card below
+     competes for the same flex space and would otherwise squeeze the map down
+     to a strip. Stated in viewport units, not as a header-aware `calc`, so it
+     stays true when the header changes: the map holds most of the screen and
+     the profile sits just below the fold, which is where a reader expects to
+     scroll for it. The px term is the floor for short windows. */
+  min-height: max(560px, 78dvh);
+  overflow: hidden;
+}
+
+.atlas[data-theme="light"] {
+  --ink: #1d1f20;
+  --ink-dim: #5d5d60;
+  --panel: rgba(245, 245, 248, 0.94);
+  --hair: rgba(29, 31, 32, 0.18);
+  --hover: rgba(89, 128, 166, 0.13);
+  --rowline: rgba(29, 31, 32, 0.09);
+  --chrome-a: rgba(242, 242, 243, 0.97);
+  --chrome-b: rgba(242, 242, 243, 0.8);
+  --tip-bg: #1d1f20;
+  --onaccent: #f5f5f8;
+  --page: #f2f2f3;
+  --accent-ink: #416180;
+  --shadow: 0 12px 32px rgba(43, 43, 45, 0.18);
+}
+
+.atlas button {
+  font: inherit;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.map svg:active {
+  cursor: grabbing;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.ttl {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+
+/* ── top bar: context + layer switcher + theme ── */
+.bar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: var(--barh);
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(var(--chrome-a), var(--chrome-b));
+  border-bottom: 1px solid var(--hair);
+}
+.context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-right: 1px solid var(--hair);
+  white-space: nowrap;
+}
+.contextName {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+}
+.chips {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+}
+.chip {
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  padding: 0 13px;
+  cursor: pointer;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--hair);
+}
+.chip:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.chipOn,
+.chipOn:hover {
+  background: var(--accent);
+  color: var(--onaccent);
+}
+.chip:focus-visible,
+.seg button:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: -2px;
+}
+.barEnd {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+.seg {
+  display: flex;
+  border: 1px solid var(--hair);
+}
+.seg button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-dim);
+}
+.seg button + button {
+  border-left: 1px solid var(--hair);
+}
+.seg button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--onaccent);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hair);
+}
+.back:hover {
+  background: var(--hover);
+}
+
+/* ── left column: layers + legend ── */
+.leftcol {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: var(--barh);
+  bottom: 0;
+  width: var(--leftw);
+  display: flex;
+  flex-direction: column;
+}
+.leftcol > section {
+  border-left: 0;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.drawer {
+  flex: 1 1 auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  border-top: 0;
+}
+.rows {
+  overflow: auto;
+  min-height: 0;
+}
+.lrow {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rowline);
+}
+.lrow:last-child {
+  border-bottom: 0;
+}
+.eye {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-dim);
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.eyeOn {
+  color: var(--accent-ink);
+}
+.lname {
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+}
+.lrowActive .lname {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+.lmeta {
+  grid-column: 2;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lnote {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  margin-top: 4px;
+}
+.opacity {
+  grid-column: 2;
+  width: 100%;
+  accent-color: var(--accent-400);
+  height: 14px;
+  margin-top: 4px;
+}
+
+.legend {
+  margin-top: -1px;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.legendBody {
+  padding: 12px;
+  overflow: auto;
+  min-height: 0;
+}
+.legendFoot {
+  padding: 7px 12px;
+  border-top: 1px solid var(--hair);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 54px;
+}
+.hist i {
+  flex: 1;
+  display: block;
+  min-height: 2px;
+}
+.histx {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.brk {
+  margin-top: 12px;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.brk > div {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 9px;
+  align-items: center;
+}
+.brk i {
+  height: 11px;
+  display: block;
+}
+.brk span:last-child {
+  color: var(--ink-dim);
+}
+.legendNote {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+
+/* ── right detail drawer ── */
+.detail {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: var(--barh);
+  bottom: 0;
+  width: var(--detailw);
+  display: flex;
+  flex-direction: column;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+.detailHd {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+.iso {
+  font-family: var(--heading);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.detailName {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--ink);
+}
+.xclose {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--hair);
+  color: var(--ink-dim);
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+.xclose:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.headline {
+  padding: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+.big {
+  font-family: var(--heading);
+  font-size: 46px;
+  line-height: 1;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.rank {
+  font-size: 12px;
+  color: var(--ink-dim);
+  margin-top: 6px;
+}
+.detailRows {
+  overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.drow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rowline);
+  font-size: 13px;
+  margin: 0;
+}
+.drow dt {
+  color: var(--ink-dim);
+}
+.drow dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.drow .sub {
+  grid-column: 1 / -1;
+  text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.dbar {
+  grid-column: 1 / -1;
+  height: 3px;
+  background: var(--rowline);
+  margin-top: 6px;
+}
+.dbar i {
+  display: block;
+  height: 100%;
+  background: var(--accent-400);
+}
+.detailNote {
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+.detailAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 14px 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--onaccent);
+  font-family: var(--heading);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.detailAction:hover {
+  background: var(--accent-400);
+  border-color: var(--accent-400);
+}
+
+/* ── bottom ranked strip ── */
+.strip {
+  position: absolute;
+  z-index: 10;
+  bottom: 0;
+  left: var(--leftw);
+  right: 0;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--hair);
+  background: linear-gradient(var(--chrome-b), var(--chrome-a));
+}
+.stripLbl {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  border-right: 1px solid var(--hair);
+  text-align: center;
+  line-height: 1.35;
+}
+.stripRows {
+  display: flex;
+  overflow-x: auto;
+}
+.sc {
+  min-width: 132px;
+  max-width: 170px;
+  text-align: left;
+  padding: 9px 12px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--hover);
+  cursor: pointer;
+  color: var(--ink);
+}
+.sc:hover,
+.scOn {
+  background: var(--hover);
+}
+.sc em {
+  font-style: normal;
+  font-family: var(--heading);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  display: block;
+}
+.sc b {
+  display: block;
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.sc span {
+  font-size: 12px;
+  color: var(--ink-dim);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── zoom + basemap, top-right (bottom-right is the copilot's) ── */
+.controls {
+  position: absolute;
+  z-index: 15;
+  right: 14px;
+  top: calc(var(--barh) + 14px);
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+}
+.detailOpen .controls {
+  right: calc(var(--detailw) + 14px);
+}
+.zbtn {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  font-family: var(--heading);
+  font-size: 16px;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+.zbtn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--onaccent);
+}
+.zbtn:focus-visible,
+.bm:focus-visible,
+.sc:focus-visible,
+.detailAction:focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: 2px;
+}
+.bmToggle {
+  margin-top: 6px;
+  font-family: var(--heading);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  cursor: pointer;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.bmToggle:hover {
+  background: var(--hover);
+}
+.bmList {
+  display: grid;
+  grid-template-columns: repeat(2, 78px);
+  gap: 6px;
+  padding: 7px;
+}
+.bm {
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--hair);
+  color: var(--ink-dim);
+}
+.bm i {
+  display: block;
+  height: 32px;
+}
+.bm span {
+  display: block;
+  font-family: var(--heading);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 0;
+  border-top: 1px solid var(--hair);
+}
+.bmOn {
+  border-color: var(--accent-300);
+  color: var(--ink);
+}
+
+.tip {
+  position: absolute;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--tip-bg);
+  color: #f5f5f8;
+  border: 1px solid var(--hair);
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tip b {
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.tip span {
+  color: #b5d9fd;
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+}
+
+/* ── below 1024px the panels leave the map and stack under it ── */
+@media (max-width: 1023px) {
+  .atlas {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .stage {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+  }
+  .strip {
+    left: 0;
+  }
+  .leftcol,
+  .detail {
+    position: static;
+    width: auto;
+    box-shadow: none;
+    backdrop-filter: none;
+    border-left: 0;
+    border-right: 0;
+  }
+  .drawer {
+    min-height: 0;
+  }
+  .detailOpen .controls {
+    right: 14px;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  .context {
+    flex: 1 0 100%;
+    min-height: var(--barh);
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .stage {
+    height: 540px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .detailOpen .strip {
+    display: none;
+  }
+}
