@@ -2,6 +2,24 @@
   command = "npm run build"
   publish = ".next"
 
+[build.environment]
+  # Netlify treats the VALUE of every configured env var as a secret and fails
+  # the build when it appears in the repo or the build output. AI_MODEL and
+  # AI_BASE_URL are not secrets: one is a model identifier, the other a public
+  # endpoint. Both are meant to be written down — .env.example documents which
+  # models work here and which do not, and that documentation is the point.
+  #
+  # The build failed on exactly that: AI_MODEL was set to "inkling-small" and
+  # .env.example names it while explaining that it 500s on any tool call. Left
+  # unlisted, the scanner makes naming a broken model in a comment a build
+  # error, which would push the next person to delete the warning rather than
+  # heed it.
+  #
+  # AI_API_KEY and DATABASE_URL are deliberately absent from this list. They are
+  # real credentials, and a scan hit on either is a genuine leak into build
+  # output — never something to silence by adding a key here.
+  SECRETS_SCAN_OMIT_KEYS = "AI_MODEL,AI_BASE_URL"
+
 # DATABASE_URL is now a real Postgres credential, so it is deliberately NOT
 # omitted from Netlify's secrets scanning. The previous omission existed only
 # because the value was a local SQLite path (file:./dev.db) matching a literal
