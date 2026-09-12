@@ -37,9 +37,9 @@ import { formatInt } from "@/app/components/charts/shared";
  */
 
 /** Validated against the light surface: lightness band, chroma floor, contrast >= 3:1. */
-const SERIES = "#3b82f6";
-const GRID = "#e2e8f0";
-const AXIS_TEXT = "#64748b";
+const SERIES = "var(--series)";
+const GRID = "var(--grid)";
+const AXIS_TEXT = "var(--ink-dim)";
 
 export type ChartHint = "bar-skills" | "bar-employers" | "bar-countries" | "line-trend";
 
@@ -182,8 +182,8 @@ export function CopilotChart({
                 dataKey="value"
                 stroke={SERIES}
                 strokeWidth={2}
-                dot={{ r: 4, fill: SERIES, stroke: "#ffffff", strokeWidth: 2 }}
-                activeDot={{ r: 5, fill: SERIES, stroke: "#ffffff", strokeWidth: 2 }}
+                dot={{ r: 4, fill: SERIES, stroke: "var(--map-stroke)", strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: SERIES, stroke: "var(--map-stroke)", strokeWidth: 2 }}
               />
             </LineChart>
           ) : (

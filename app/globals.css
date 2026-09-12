@@ -1,24 +1,300 @@
 @import "tailwindcss";
 
+/**
+ * Industry — the design system from the Claude Design project
+ * (_ds/industry-…/styles.css), applied to the whole dashboard.
+ *
+ * The look is "blueprint": a dark ground, hairline square boxes with no fill,
+ * registration corner ticks, Barlow for text and Barlow Condensed for headings
+ * and numerals. Nothing here changes what any page MEANS — only how it reads.
+ *
+ * Every page is written in Tailwind slate/blue utilities, so rather than
+ * rewriting ~40 components class by class, the palette itself is retargeted
+ * below: the slate scale is INVERTED (slate-900, previously near-black heading
+ * ink, becomes the near-white ink of the dark ground) and the blue scale is
+ * pointed at Industry's accent ramp. A component asking for "the strongest text
+ * colour" keeps getting the strongest text colour; only the resolved hex moves.
+ * That is what keeps contrast intact in a wholesale inversion — remapping by
+ * ROLE rather than by hue.
+ *
+ * Both themes ship. Every palette value below is a CSS VARIABLE that @theme
+ * points the utilities at, never a literal: `@theme inline` inlines whatever it
+ * is given, so a literal would bake one theme into `.text-slate-900` and the
+ * toggle could not move it. Only the variables are redefined per theme, which
+ * is why one `data-theme` attribute re-colours the entire dashboard.
+ */
+
 :root {
-  --sidebar: #0f172a;
-  --sidebar-hover: #1e293b;
-  --sidebar-active: #1d4ed8;
-  --surface: #f1f5f9;
-  --card: #ffffff;
-  --border: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --accent-blue: #3b82f6;
-  --accent-green: #10b981;
-  --accent-purple: #8b5cf6;
-  --accent-orange: #f59e0b;
-  --accent-red: #ef4444;
+  /* Industry tokens, verbatim from the design system's styles.css. */
+  --color-accent: #5980a6;
+  --color-accent-100: #eef6ff;
+  --color-accent-200: #d6ebff;
+  --color-accent-300: #b5d9fd;
+  --color-accent-400: #94bce3;
+  --color-accent-500: #749dc4;
+  --color-accent-600: #597ea3;
+  --color-accent-700: #416180;
+  --color-accent-800: #2c455d;
+  --color-accent-900: #1d2d3d;
+
+  --space-1: 3.4px;
+  --space-2: 6.8px;
+  --space-3: 10.2px;
+  --space-4: 13.6px;
+  --space-6: 20.4px;
+  --space-8: 27.2px;
+
+  /* Surfaces, from overview.html's dark block. */
+  --page: #1d2d3d;
+  --panel: #131e29;
+  --sb: #0b1219;
+  --ink: #eaf1f8;
+  --ink-dim: #9db2c6;
+  --hair: rgba(148, 188, 227, 0.26);
+  --rowline: rgba(148, 188, 227, 0.12);
+  --hover: rgba(148, 188, 227, 0.14);
+  --track: rgba(148, 188, 227, 0.16);
+  --onaccent: #0f1821;
+  --accent-ink: var(--color-accent-300);
+
+  /* Kept so any straggling reference resolves to the new ground rather than to
+     the old white card. */
+  --surface: var(--page);
+  --card: transparent;
+  --border: var(--hair);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-dim);
+
+  /* ── the themed palette ──
+     Dark values. Read these as ROLES, not as hues: -50 is the deepest surface
+     and -900 the strongest ink, and the light block below restates the same
+     roles with light-theme values. */
+  --c-slate-50: #16242f;
+  --c-slate-100: #1a2836;
+  --c-slate-200: rgba(148, 188, 227, 0.26);
+  --c-slate-300: rgba(148, 188, 227, 0.38);
+  --c-slate-400: #8fa6bb;
+  --c-slate-500: #9db2c6;
+  --c-slate-600: #b0c3d5;
+  --c-slate-700: #c8d8e6;
+  --c-slate-800: #dce7f1;
+  --c-slate-900: #eaf1f8;
+  --c-slate-950: #f4f8fc;
+
+  --c-blue-50: #1b2f42;
+  --c-blue-100: #22394d;
+  --c-blue-200: #2c455d;
+  --c-blue-300: #416180;
+  --c-blue-400: #94bce3;
+  --c-blue-500: #749dc4;
+  --c-blue-600: #94bce3;
+  --c-blue-700: #b5d9fd;
+  --c-blue-800: #d6ebff;
+  --c-blue-900: #eef6ff;
+
+  --c-white: #16242f;
+
+  --c-amber-50: #33280f;
+  --c-amber-100: #3d2f12;
+  --c-amber-200: #5c471b;
+  --c-amber-500: #d9a441;
+  --c-amber-600: #e0b35f;
+  --c-amber-700: #e9c88c;
+  --c-amber-900: #f3ddb4;
+  --c-emerald-50: #102d24;
+  --c-emerald-500: #4fb894;
+  --c-emerald-600: #63c7a5;
+  --c-emerald-700: #8ad8bd;
+  --c-emerald-800: #aee4d0;
+  --c-red-50: #35191b;
+  --c-red-200: #5c2a2e;
+  --c-red-500: #e0706f;
+  --c-red-700: #efa2a1;
+  --c-red-800: #f3b8b7;
+  --c-sky-50: #16303f;
+  --c-sky-200: #2c4f63;
+  --c-sky-500: #6fb3d6;
+  --c-sky-700: #a9d4ea;
+  --c-violet-50: #241d3d;
+  --c-violet-500: #9b8ad6;
+
+  /* Chart ink, so series and axes follow the theme like everything else.
+     --cat-1..4 are the categorical set: every other step of the one accent
+     ramp, which is how the design colours its mix bars. */
+  --series: #94bce3;
+  --series-2: #cfe4f7;
+  --cat-1: #cfe4f7;
+  --cat-2: #749dc4;
+  --cat-3: #416180;
+  --cat-4: #24394d;
+  --grid: rgba(148, 188, 227, 0.16);
+  --no-value: rgba(148, 188, 227, 0.13);
+  --map-stroke: #0f1821;
+  --map-stroke-hot: #eaf1f8;
+  /* Choropleth ramp ends, interpolated between in lib/regional-map-data.ts. */
+  --ramp-from: 36, 57, 77;
+  --ramp-to: 207, 228, 247;
+}
+
+/**
+ * Light theme — the design's own `html[data-theme="light"]` block. It is the
+ * SAME system on paper rather than a second design: the ramp keeps its
+ * direction (light ground, dark ink) and every role keeps its job.
+ */
+html[data-theme="light"] {
+  --page: #f2f2f3;
+  --panel: #f5f5f8;
+  --sb: #e9e9ea;
+  --ink: #1d1f20;
+  --ink-dim: #5d5d60;
+  --hair: rgba(29, 31, 32, 0.18);
+  --rowline: rgba(29, 31, 32, 0.09);
+  --hover: rgba(89, 128, 166, 0.13);
+  --track: rgba(29, 31, 32, 0.1);
+  --onaccent: #f5f5f8;
+  --accent-ink: var(--color-accent-700);
+
+  --c-slate-50: #f5f5f8;
+  --c-slate-100: #e7e7ea;
+  --c-slate-200: rgba(29, 31, 32, 0.18);
+  --c-slate-300: rgba(29, 31, 32, 0.3);
+  --c-slate-400: #7a7a7d;
+  --c-slate-500: #5d5d60;
+  --c-slate-600: #4a4a4c;
+  --c-slate-700: #37373a;
+  --c-slate-800: #2b2b2d;
+  --c-slate-900: #1d1f20;
+  --c-slate-950: #121314;
+
+  --c-blue-50: #eef6ff;
+  --c-blue-100: #d6ebff;
+  --c-blue-200: #b5d9fd;
+  --c-blue-300: #94bce3;
+  --c-blue-400: #749dc4;
+  --c-blue-500: #597ea3;
+  --c-blue-600: #597ea3;
+  --c-blue-700: #416180;
+  --c-blue-800: #2c455d;
+  --c-blue-900: #1d2d3d;
+
+  --c-white: #ffffff;
+
+  --c-amber-50: #fdf6e6;
+  --c-amber-100: #f9ebc9;
+  --c-amber-200: #f0d79a;
+  --c-amber-500: #b57f18;
+  --c-amber-600: #96690f;
+  --c-amber-700: #7a560c;
+  --c-amber-900: #4a3406;
+  --c-emerald-50: #e7f6f0;
+  --c-emerald-500: #1d8f6c;
+  --c-emerald-600: #17775a;
+  --c-emerald-700: #125e47;
+  --c-emerald-800: #0d4635;
+  --c-red-50: #fbecec;
+  --c-red-200: #f2c4c4;
+  --c-red-500: #bf3b3b;
+  --c-red-700: #8f2c2c;
+  --c-red-800: #6f2222;
+  --c-sky-50: #e8f2f9;
+  --c-sky-200: #bdd8ec;
+  --c-sky-500: #2f7ba8;
+  --c-sky-700: #23607f;
+  --c-violet-50: #efecf9;
+  --c-violet-500: #5f4fa3;
+
+  --series: #597ea3;
+  --series-2: #b5d9fd;
+  /* Same four ramp steps, ordered so the darkest sits against paper. */
+  --cat-1: #2c455d;
+  --cat-2: #597ea3;
+  --cat-3: #94bce3;
+  --cat-4: #d6ebff;
+  --grid: rgba(29, 31, 32, 0.12);
+  --no-value: #d4d4d7;
+  --map-stroke: #f2f2f3;
+  --map-stroke-hot: #1d1f20;
+  /* Reversed against the dark theme: on paper the LIGHT end is the low value,
+     so high values stay the ones that come forward. */
+  --ramp-from: 238, 246, 255;
+  --ramp-to: 44, 69, 93;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-atlas-body), "Barlow", system-ui, sans-serif;
+  --font-heading: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Slate, by role. Inverted under the dark theme (50 is the deepest surface,
+     900 the strongest ink) and the right way up under the light one, so
+     "text-slate-900" means "the most prominent text" in both. */
+  --color-slate-50: var(--c-slate-50);
+  --color-slate-100: var(--c-slate-100);
+  --color-slate-200: var(--c-slate-200);
+  --color-slate-300: var(--c-slate-300);
+  --color-slate-400: var(--c-slate-400);
+  --color-slate-500: var(--c-slate-500);
+  --color-slate-600: var(--c-slate-600);
+  --color-slate-700: var(--c-slate-700);
+  --color-slate-800: var(--c-slate-800);
+  --color-slate-900: var(--c-slate-900);
+  --color-slate-950: var(--c-slate-950);
+
+  /* Blue → Industry's accent ramp. */
+  --color-blue-50: var(--c-blue-50);
+  --color-blue-100: var(--c-blue-100);
+  --color-blue-200: var(--c-blue-200);
+  --color-blue-300: var(--c-blue-300);
+  --color-blue-400: var(--c-blue-400);
+  --color-blue-500: var(--c-blue-500);
+  --color-blue-600: var(--c-blue-600);
+  --color-blue-700: var(--c-blue-700);
+  --color-blue-800: var(--c-blue-800);
+  --color-blue-900: var(--c-blue-900);
+
+  /* White is a card fill and a button label in roughly equal measure here.
+     As a surface it must become the panel; the label case is handled by
+     `text-onaccent`, which the few affected buttons now use. */
+  --color-white: var(--c-white);
+  --color-onaccent: var(--onaccent);
+
+  /* Status hues keep their MEANING (amber = caveat, emerald = good, red/rose =
+     problem). On the dark ground the tints become deep washes and the mid tones
+     brighten; on the light one they are ordinary tints again. */
+  --color-amber-50: var(--c-amber-50);
+  --color-amber-100: var(--c-amber-100);
+  --color-amber-200: var(--c-amber-200);
+  --color-amber-500: var(--c-amber-500);
+  --color-amber-600: var(--c-amber-600);
+  --color-amber-700: var(--c-amber-700);
+  --color-amber-900: var(--c-amber-900);
+
+  --color-emerald-50: var(--c-emerald-50);
+  --color-emerald-500: var(--c-emerald-500);
+  --color-emerald-600: var(--c-emerald-600);
+  --color-emerald-700: var(--c-emerald-700);
+  --color-emerald-800: var(--c-emerald-800);
+
+  --color-red-50: var(--c-red-50);
+  --color-red-200: var(--c-red-200);
+  --color-red-500: var(--c-red-500);
+  --color-red-700: var(--c-red-700);
+  --color-red-800: var(--c-red-800);
+  --color-rose-50: var(--c-red-50);
+  --color-rose-400: var(--c-red-500);
+  --color-rose-500: var(--c-red-500);
+  --color-rose-600: var(--c-red-700);
+
+  --color-sky-50: var(--c-sky-50);
+  --color-sky-200: var(--c-sky-200);
+  --color-sky-500: var(--c-sky-500);
+  --color-sky-700: var(--c-sky-700);
+
+  --color-violet-50: var(--c-violet-50);
+  --color-violet-500: var(--c-violet-500);
+  --color-purple-500: var(--c-violet-500);
+  --color-orange-50: var(--c-amber-50);
+  --color-indigo-500: var(--c-blue-500);
 }
 
 * {
@@ -27,58 +303,168 @@
 
 body {
   margin: 0;
-  background: var(--surface);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-atlas-body), "Barlow", system-ui, sans-serif;
 }
 
+/* Condensed, tight and square — the design sets every heading this way, and it
+   is most of what makes the system read as drafting rather than as a SaaS app. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+/**
+ * The blueprint box. Every card in the design is a transparent hairline
+ * rectangle — no fill, no radius, no shadow — with registration ticks at its
+ * corners drawn OUTSIDE the border, which is why nothing here may clip.
+ */
 .dashboard-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--hair);
+  border-radius: 0;
+  box-shadow: none;
+}
+.dashboard-card::before,
+.dashboard-card::after,
+.dashboard-card > .corner {
+  pointer-events: none;
+}
+/* Ticks are drawn with two gradients rather than four elements, so no component
+   has to add corner markup to get the frame. */
+.dashboard-card::before,
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--tick), var(--tick)) 5px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 0 5px / 100% 1px no-repeat;
+  --tick: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.dashboard-card::before {
+  top: -6px;
+  left: -6px;
+}
+.dashboard-card::after {
+  bottom: -6px;
+  right: -6px;
 }
 
+/* Square everything: radius is the one thing the system never uses. */
+.dashboard-card,
+.dashboard-card button,
+.dashboard-card input,
+.dashboard-card select,
+.dashboard-card textarea {
+  border-radius: 0;
+}
+
+/**
+ * Radius is the one token the Industry system never spends: every frame,
+ * control and field is square. Applied here rather than by editing the
+ * `rounded-*` class on several hundred elements — and scoped to real controls
+ * and frames, so the small `rounded-full` dots used as legend swatches and
+ * avatars keep their shape.
+ */
+main button,
+main input,
+main select,
+main textarea,
+main article,
+main section,
+header button,
+header input,
+header select,
+aside button,
+.dashboard-card {
+  border-radius: 0;
+}
+
+/* Elevation is the other token the system does not spend: depth is carried by
+   the hairline frame, not by a shadow under it.
+
+   `:focus-visible` is excluded deliberately — Tailwind draws focus rings with
+   box-shadow, and blanket-removing shadows would silently delete the keyboard
+   focus indicator along with the decoration. */
+main *:not(:focus-visible),
+header *:not(:focus-visible),
+aside *:not(:focus-visible) {
+  box-shadow: none;
+}
+
+/* — sidebar — */
 .sidebar-link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #94a3b8;
-  transition: all 0.15s ease;
+  gap: 11px;
+  padding: 8px var(--space-4);
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-link:hover {
-  background: var(--sidebar-hover);
-  color: #e2e8f0;
+  background: var(--hover);
+  color: var(--ink);
 }
 
 .sidebar-link.active {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  background: var(--hover);
+  color: var(--ink);
+  border-left-color: var(--color-accent);
 }
 
 .country-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 8px var(--space-4);
+  border-radius: 0;
   font-size: 13px;
-  color: #94a3b8;
-  transition: all 0.15s ease;
+  color: var(--ink-dim);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .country-link:hover,
 .country-link.active {
-  background: var(--sidebar-hover);
-  color: #f1f5f9;
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* Section label: the small uppercase condensed kicker used above every box. */
+.ttl {
+  font-family: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Figures are read down a column and compared, so they are tabular everywhere. */
+.tabular,
+.dashboard-card .tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .recharts-cartesian-grid-horizontal line,
 .recharts-cartesian-grid-vertical line {
-  stroke: #f1f5f9;
+  stroke: var(--rowline);
+}
+.recharts-text {
+  fill: var(--ink-dim);
 }

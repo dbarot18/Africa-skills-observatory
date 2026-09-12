@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -18,7 +19,32 @@ export function formatCurrency(value: number) {
   }).format(value);
 }
 
-export const GAP_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"];
+/**
+ * Categorical series colour. The Industry design system runs one accent ramp
+ * rather than four unrelated hues, and the design's own mix bar takes every
+ * other step of it (ramp[6], [4], [2], [0]) so adjacent slices stay separable
+ * against the ground. Same four categories, same order — only the hues move.
+ *
+ * CSS variables rather than hexes: SVG paint attributes accept var(), so the
+ * charts re-colour with the theme toggle like the rest of the page. A hex here
+ * would be the one thing that stayed dark on a light background.
+ */
+export const GAP_COLORS = ["var(--cat-1)", "var(--cat-2)", "var(--cat-3)", "var(--cat-4)"];
+
+/** The accent, for single-series bars and lines. */
+export const SERIES_COLOR = "var(--series)";
+
+/** Square, hairline tooltip — the same surface as every other panel. */
+export const TOOLTIP_STYLE = {
+  borderRadius: 0,
+  border: "1px solid var(--hair)",
+  background: "var(--panel)",
+  color: "var(--ink)",
+  fontSize: 12,
+} as const;
+
+/** Axis tick ink — was slate-500 as a literal, which is now theme-dependent. */
+export const AXIS_TICK_FILL = "var(--ink-dim)";
 
 const MAP_POSITIONS: Record<string, { x: number; y: number }> = {
   Nigeria: { x: 42, y: 52 },
@@ -54,9 +80,11 @@ function SparklineTooltip({
   if (!active || !payload || payload.length === 0) return null;
   const point = payload[0].payload;
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-sm">
-      <p className="font-medium text-slate-700">{formatWeekRange(point.weekStart, point.weekEnd)}</p>
-      <p className="text-slate-500">{formatValue(point.value)}</p>
+    <div className="border border-[var(--hair)] bg-[var(--panel)] px-2.5 py-1.5 text-xs">
+      <p className="font-heading text-[13px] text-slate-900">
+        {formatWeekRange(point.weekStart, point.weekEnd)}
+      </p>
+      <p className="tabular text-[var(--accent-ink)]">{formatValue(point.value)}</p>
     </div>
   );
 }
@@ -70,12 +98,16 @@ export function Sparkline({
   color: string;
   formatValue?: (value: number) => string;
 }) {
+  // The gradient id used to be derived from the colour, which only worked while
+  // colours were hexes; `var(--series)` is not id-safe. useId also keeps two
+  // sparklines on one page from sharing a def.
+  const gradientId = `grad-${useId().replace(/:/g, "")}`;
   return (
     <div className="h-10 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
           <defs>
-            <linearGradient id={`grad-${color.replace("#", "")}`} x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={color} stopOpacity={0.35} />
               <stop offset="100%" stopColor={color} stopOpacity={0} />
             </linearGradient>
@@ -91,9 +123,9 @@ export function Sparkline({
             dataKey="value"
             stroke={color}
             strokeWidth={2}
-            fill={`url(#grad-${color.replace("#", "")})`}
+            fill={`url(#${gradientId})`}
             dot={false}
-            activeDot={{ r: 3, fill: color, stroke: "#fff", strokeWidth: 1.5 }}
+            activeDot={{ r: 3, fill: color, stroke: "var(--map-stroke)", strokeWidth: 1.5 }}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -111,7 +143,6 @@ export function KpiCard({
   invertTrend,
   icon: Icon,
   iconBg,
-  sparkColor,
   sparkData,
   sparkFormat,
   href,
@@ -134,40 +165,64 @@ export function KpiCard({
 }) {
   const hasTrend = trend !== undefined;
   const isPositive = invertTrend ? trend === "down" : trend === "up";
+  // The design's KPI is label → figure → delta → sparkline → note, with no
+  // coloured icon tile. `icon`/`iconBg` stay in the signature because a dozen
+  // call sites pass them and they still carry meaning (the gap card's grey
+  // means "no curriculum"); the glyph now sits dim beside the label, and the
+  // tile colour is dropped rather than restated as a filled block the system
+  // does not use.
   const card = (
     <article
-      className={`dashboard-card p-4 ${
-        href ? "transition hover:border-blue-200 hover:shadow-md" : ""
+      className={`dashboard-card flex h-full flex-col p-[var(--space-4)] ${
+        href ? "transition hover:bg-[var(--hover)]" : ""
       }`}
     >
-      <div className="flex items-start justify-between">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${iconBg}`}>
-          <Icon className="h-5 w-5 text-white" />
-        </div>
-        {hasTrend && (
-          change == null ? (
-            <span className="text-[11px] font-medium text-slate-400" title="Not enough prior-period data to compute change">
-              n/a
-            </span>
-          ) : (
-            <div
-              className={`flex items-center gap-1 text-xs font-semibold ${
-                isPositive ? "text-emerald-600" : "text-red-500"
+      <div className="flex items-center gap-2">
+        <Icon
+          className={`h-3.5 w-3.5 shrink-0 ${iconBg.startsWith("bg-slate") ? "text-slate-400" : "text-[var(--accent-ink)]"}`}
+          strokeWidth={1.5}
+        />
+        <span className="ttl">{title}</span>
+      </div>
+      <p className="tabular mt-1.5 font-heading text-[34px] leading-none font-semibold text-slate-900">
+        {value}
+      </p>
+      {hasTrend &&
+        (change == null ? (
+          <p
+            className="mt-2 text-[11px] text-slate-400"
+            title="Not enough prior-period data to compute change"
+          >
+            n/a
+          </p>
+        ) : (
+          <div className="mt-2 flex items-baseline gap-1.5 text-xs text-slate-500">
+            <b
+              className={`flex items-center gap-1 font-heading text-sm font-semibold ${
+                isPositive ? "text-[var(--accent-ink)]" : "text-slate-400"
               }`}
             >
-              {trend === "up" ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
+              {trend === "up" ? (
+                <TrendingUp className="h-3.5 w-3.5" />
+              ) : (
+                <TrendingDown className="h-3.5 w-3.5" />
+              )}
               {Math.abs(change)}%
-            </div>
-          )
-        )}
-      </div>
-      <p className="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
-      <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
-      <p className="mt-0.5 text-xs text-slate-400">{caption ?? changeLabel}</p>
+            </b>
+            <span>{changeLabel}</span>
+          </div>
+        ))}
       {sparkData && (
-        <div className="mt-3">
-          <Sparkline data={sparkData} color={sparkColor} formatValue={sparkFormat} />
+        <div className="mt-[var(--space-3)]">
+          {/* One accent for every sparkline. The per-card hues were decorative
+              — nothing distinguishes these series by colour — and four bright
+              hues is the one thing this system does not do. `sparkColor` is
+              kept in the signature for call sites but no longer sets the ink. */}
+          <Sparkline data={sparkData} color={SERIES_COLOR} formatValue={sparkFormat} />
         </div>
+      )}
+      {(caption ?? (!hasTrend && changeLabel)) && (
+        <p className="mt-2 text-xs text-slate-500">{caption ?? changeLabel}</p>
       )}
     </article>
   );
@@ -228,7 +283,9 @@ export function DataSourceBadge({ sources }: { sources: { source: string; _count
   if (sources.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    // The design's source strip: one bordered bar of divided cells, not a row
+    // of floating pills.
+    <div className="flex flex-wrap items-stretch border border-[var(--hair)]">
       {sources.map((s) => {
         const params = new URLSearchParams();
         const country = searchParams.get("country");
@@ -240,18 +297,19 @@ export function DataSourceBadge({ sources }: { sources: { source: string; _count
             key={s.source}
             href={`/jobs?${params.toString()}`}
             title={`View all ${s.source} job postings`}
-            className="group flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="group flex items-baseline gap-[7px] whitespace-nowrap border-l border-[var(--hair)] px-[var(--space-4)] py-[9px] text-[13px] text-slate-500 transition first:border-l-0 hover:bg-[var(--hover)] hover:text-slate-900"
           >
-            <span>
-              {s.source}: {formatInt(s._count.source)}
-            </span>
+            <span>{s.source}</span>
+            <b className="tabular font-heading text-[15px] font-semibold text-slate-900">
+              {formatInt(s._count.source)}
+            </b>
             <ChevronRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
           </Link>
         );
       })}
       <Link
         href="/sources#job-boards"
-        className="rounded-full border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:border-blue-200 hover:text-blue-700"
+        className="ml-auto flex items-center border-l border-[var(--hair)] px-[var(--space-4)] py-[9px] text-[13px] text-[var(--accent-ink)] transition hover:bg-[var(--hover)]"
       >
         All data sources →
       </Link>

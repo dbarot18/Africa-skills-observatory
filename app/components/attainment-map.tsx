@@ -26,7 +26,7 @@ const TIERS = [
 ];
 
 /** Grey. Used for "no survey value", never for zero. */
-const NO_DATA = "#e2e8f0";
+const NO_DATA = "var(--no-value)";
 
 function colorForValue(value: number) {
   return TIERS.find((t) => value >= t.min)?.color ?? NO_DATA;
@@ -139,7 +139,7 @@ function Choropleth({
               key={key}
               d={pathGen(feature) ?? ""}
               fill={value !== undefined ? colorForValue(value) : NO_DATA}
-              stroke={isHovered ? "#0f172a" : "#ffffff"}
+              stroke={isHovered ? "var(--map-stroke-hot)" : "var(--map-stroke)"}
               strokeWidth={isHovered ? 1.5 : 0.5}
               opacity={isHovered ? 1 : 0.9}
               className={onSelect ? "cursor-pointer transition-opacity duration-150" : "cursor-default transition-opacity duration-150"}
@@ -152,7 +152,7 @@ function Choropleth({
       </svg>
 
       {hoveredFeature && (
-        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-center text-xs text-white shadow-lg">
+        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
           <p className="font-semibold">{labelOf(hoveredFeature)}</p>
           <p>
             {hoveredValue !== undefined ? `${hoveredValue}% secondary+ education` : "No survey data"}

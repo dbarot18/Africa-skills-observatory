@@ -231,7 +231,7 @@ export function CopilotContent({
             type="button"
             onClick={() => void ask(question)}
             disabled={!config?.configured || busy || !question.trim()}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-onaccent transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
             aria-label="Send question"
           >
             {busy ? (

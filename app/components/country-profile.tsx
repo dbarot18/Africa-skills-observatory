@@ -263,8 +263,8 @@ function PopulationChart({ series }: { series: { year: number; value: number }[]
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" role="img" aria-label="Population over time">
       {ticks.map((t) => (
         <g key={t}>
-          <line x1={left} y1={base - t * (base - top)} x2={right} y2={base - t * (base - top)} stroke="#e2e8f0" />
-          <text x={left - 8} y={base - t * (base - top) + 3} textAnchor="end" fontSize="10.5" fill="#94a3b8">
+          <line x1={left} y1={base - t * (base - top)} x2={right} y2={base - t * (base - top)} stroke="var(--grid)" />
+          <text x={left - 8} y={base - t * (base - top) + 3} textAnchor="end" fontSize="10.5" fill="var(--ink-dim)">
             {t === 0 ? "0" : `${Math.round((max * t) / 1_000_000)}M`}
           </text>
         </g>
@@ -281,19 +281,19 @@ function PopulationChart({ series }: { series: { year: number; value: number }[]
             onMouseEnter={() => setHover(i)}
             onMouseLeave={() => setHover(null)}
           />
-          <circle cx={x(i)} cy={y(s.value)} r={4} fill="#2a78d6" stroke="#fff" strokeWidth={2} />
-          <text x={x(i)} y={base + 16} textAnchor="middle" fontSize="10.5" fill="#94a3b8">
+          <circle cx={x(i)} cy={y(s.value)} r={4} fill="var(--series)" stroke="var(--map-stroke)" strokeWidth={2} />
+          <text x={x(i)} y={base + 16} textAnchor="middle" fontSize="10.5" fill="var(--ink-dim)">
             {s.year}
           </text>
         </g>
       ))}
       {hover !== null && (
         <g transform={`translate(${Math.min(Math.max(x(hover) - 60, 4), W - 124)}, ${y(series[hover].value) - 46})`}>
-          <rect width={120} height={34} rx={6} fill="#0f172a" />
-          <text x={10} y={14} fontSize="11" fontWeight="600" fill="#fff">
+          <rect width={120} height={34} fill="var(--panel)" stroke="var(--hair)" />
+          <text x={10} y={14} fontSize="11" fontWeight="600" fill="var(--ink)">
             {series[hover].year}
           </text>
-          <text x={10} y={27} fontSize="11" fontWeight="600" fill="#fff">
+          <text x={10} y={27} fontSize="11" fontWeight="600" fill="var(--ink)">
             {new Intl.NumberFormat("en-US").format(series[hover].value)}
           </text>
         </g>

@@ -46,9 +46,9 @@ export function SalaryContent({ data }: { data: DashboardData }) {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.salariesByCountry} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
                   <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="country" width={100} tick={{ fontSize: 11, fill: "#64748b" }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={(value) => [formatCurrency(Number(value ?? 0)), "Avg Salary"]} contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                  <Bar dataKey="avgSalary" fill="#f59e0b" radius={[0, 4, 4, 0]} barSize={18} />
+                  <YAxis type="category" dataKey="country" width={100} tick={{ fontSize: 11, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
+                  <Tooltip formatter={(value) => [formatCurrency(Number(value ?? 0)), "Avg Salary"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />
+                  <Bar dataKey="avgSalary" fill="var(--series)" radius={[0, 4, 4, 0]} barSize={18} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -60,7 +60,7 @@ export function SalaryContent({ data }: { data: DashboardData }) {
           <div className="h-24">
             <Sparkline
               data={data.trends.salary}
-              color="#f59e0b"
+              color="var(--series)"
               formatValue={formatCurrency}
             />
           </div>

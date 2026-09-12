@@ -151,7 +151,7 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
                 type="button"
                 onClick={() => setMapView("map")}
                 className={`rounded-md px-2.5 py-1 font-medium transition ${
-                  mapView === "map" ? "bg-blue-600 text-white" : "text-slate-500"
+                  mapView === "map" ? "bg-blue-600 text-onaccent" : "text-slate-500"
                 }`}
               >
                 Map
@@ -160,7 +160,7 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
                 type="button"
                 onClick={() => setMapView("table")}
                 className={`rounded-md px-2.5 py-1 font-medium transition ${
-                  mapView === "table" ? "bg-blue-600 text-white" : "text-slate-500"
+                  mapView === "table" ? "bg-blue-600 text-onaccent" : "text-slate-500"
                 }`}
               >
                 Table
@@ -218,9 +218,9 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
                   <ResponsiveContainer width="100%" height={innerH}>
                     <BarChart data={displayed} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
                       <XAxis type="number" hide />
-                      <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11, fill: "#64748b" }} axisLine={false} tickLine={false} />
-                      <Tooltip formatter={(value) => [`${value ?? 0}%`, "Share of demand"]} contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                      <Bar dataKey="demandPct" fill="#3b82f6" radius={[0, 4, 4, 0]} barSize={14} />
+                      <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
+                      <Tooltip formatter={(value) => [`${value ?? 0}%`, "Share of demand"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />
+                      <Bar dataKey="demandPct" fill="var(--series)" radius={[0, 4, 4, 0]} barSize={14} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -317,9 +317,9 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.jobsByCity} layout="vertical" margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
                 <XAxis type="number" hide />
-                <YAxis type="category" dataKey="city" width={90} tick={{ fontSize: 10, fill: "#64748b" }} axisLine={false} tickLine={false} />
-                <Tooltip formatter={(value) => [formatInt(Number(value ?? 0)), "Jobs"]} contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }} />
-                <Bar dataKey="jobs" fill="#6366f1" radius={[0, 4, 4, 0]} barSize={12} />
+                <YAxis type="category" dataKey="city" width={90} tick={{ fontSize: 10, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(value) => [formatInt(Number(value ?? 0)), "Jobs"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />
+                <Bar dataKey="jobs" fill="var(--series)" radius={[0, 4, 4, 0]} barSize={12} />
               </BarChart>
             </ResponsiveContainer>
           </div>

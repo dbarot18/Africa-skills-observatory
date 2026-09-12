@@ -47,12 +47,15 @@ export function hasRegionalBoundaries(country: string) {
 
 /** Choropleth fill from regional job intensity (0–1). */
 export function colorForRegionalJobs(intensity: number) {
-  if (intensity <= 0) return "#f1f5f9";
+  if (intensity <= 0) return "rgba(148,188,227,.13)";
   const t = Math.max(0, Math.min(1, intensity));
-  // Warm scale: light amber → deep orange (readable on cream map bg).
-  const r = Math.round(254 - t * 80);
-  const g = Math.round(243 - t * 150);
-  const b = Math.round(199 - t * 160);
+  // The design system runs a single accent ramp, so the regional scale is the
+  // same one the country map uses rather than a second, warm scale: two ramps
+  // in one view read as two different measures. Dark end → light end, because
+  // the ground is dark and high values have to come forward.
+  const r = Math.round(36 + t * 171);
+  const g = Math.round(57 + t * 171);
+  const b = Math.round(77 + t * 170);
   return `rgb(${r},${g},${b})`;
 }
 

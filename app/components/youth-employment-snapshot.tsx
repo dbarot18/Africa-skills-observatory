@@ -92,7 +92,7 @@ export function YouthEmploymentSnapshotCard({
                 cy="50"
                 r="42"
                 fill="none"
-                stroke="#e2e8f0"
+                stroke="var(--grid)"
                 strokeWidth="8"
               />
               {hasNeet && (
@@ -101,7 +101,7 @@ export function YouthEmploymentSnapshotCard({
                   cy="50"
                   r="42"
                   fill="none"
-                  stroke="#2563eb"
+                  stroke="var(--series)"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={`${dash} ${circumference}`}

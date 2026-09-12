@@ -112,7 +112,7 @@ export function CopilotPanel() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition hover:bg-blue-700"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-medium text-onaccent shadow-lg transition hover:bg-blue-700"
           aria-label="Open the AI Copilot panel"
           title="Open the AI Copilot (⌘K)"
         >

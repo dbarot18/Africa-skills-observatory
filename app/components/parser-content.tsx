@@ -236,7 +236,7 @@ export function ParserContent({
             type="button"
             onClick={() => run("preview")}
             disabled={!configured || !url.trim() || busy !== null}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-onaccent transition hover:bg-blue-500 disabled:opacity-60"
           >
             {busy === "preview" ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -271,7 +271,7 @@ export function ParserContent({
               type="button"
               onClick={() => run("ingest")}
               disabled={busy !== null}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-onaccent transition hover:bg-emerald-500 disabled:opacity-60"
             >
               {busy === "ingest" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

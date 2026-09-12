@@ -26,12 +26,20 @@ type GeoFeature = {
 
 type CountryDatum = { country: string; jobs: number; flag?: string };
 
+/**
+ * Interpolated along the Industry accent ramp's dark end (#24394d) to its
+ * light end (#cfe4f7). On a dark ground the ramp has to run the other way
+ * round from the light-theme original — low values recede into the ground and
+ * high values come forward — while "no data" stays a flat grey that is on
+ * neither end of the ramp, so it can never be read as a low value.
+ */
+const NO_VALUE = "var(--no-value)";
 function colorForIntensity(intensity: number) {
-  if (intensity <= 0) return "#cbd5e1";
+  if (intensity <= 0) return NO_VALUE;
   const t = Math.max(0, Math.min(1, intensity));
-  const r = Math.round(191 - t * 120);
-  const g = Math.round(219 - t * 80);
-  const b = Math.round(254 - t * 40);
+  const r = Math.round(36 + t * 171);
+  const g = Math.round(57 + t * 171);
+  const b = Math.round(77 + t * 170);
   return `rgb(${r},${g},${b})`;
 }
 
@@ -199,7 +207,7 @@ export function AfricaChoroplethMap({
           <button
             type="button"
             onClick={goBackToAfrica}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="inline-flex shrink-0 items-center gap-1 border border-[var(--hair)] px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-[var(--hover)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Africa
@@ -249,7 +257,7 @@ export function AfricaChoroplethMap({
                   <path
                     d={regionLayout.path(feature) ?? ""}
                     fill={colorForRegionalJobs(intensity)}
-                    stroke={isHovered ? "#7c2d12" : jobs > 0 ? "#9a3412" : "#cbd5e1"}
+                    stroke={isHovered ? "var(--map-stroke-hot)" : "var(--map-stroke)"}
                     strokeWidth={isHovered ? 1.75 : 0.7}
                     className="cursor-pointer transition-all duration-150"
                     onMouseEnter={() => metric && setHoveredRegion(metric)}
@@ -290,7 +298,7 @@ export function AfricaChoroplethMap({
         </svg>
 
         {hoveredRegion && (
-          <div className="pointer-events-none absolute left-1/2 top-28 z-10 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-center text-xs text-white shadow-lg">
+          <div className="pointer-events-none absolute left-1/2 top-28 z-10 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
             <p className="font-semibold">{hoveredRegion.name}</p>
             <p>{formatInt(hoveredRegion.jobs)} job postings</p>
             <p className="text-[10px] text-slate-300">{hoveredRegion.jobsShare}% of national total</p>
@@ -364,8 +372,8 @@ export function AfricaChoroplethMap({
               <path
                 key={feature.id}
                 d={continentPath?.(feature) ?? ""}
-                fill={hasData ? colorForIntensity(intensity) : "#f1f5f9"}
-                stroke={isHovered ? "#1d4ed8" : hasData ? "#2563eb" : "#94a3b8"}
+                fill={hasData ? colorForIntensity(intensity) : NO_VALUE}
+                stroke={isHovered ? "var(--map-stroke-hot)" : "var(--map-stroke)"}
                 strokeWidth={isHovered ? 1.5 : 0.75}
                 className="cursor-pointer transition-all duration-150"
                 onMouseEnter={() => setHovered(countryName)}
@@ -378,7 +386,7 @@ export function AfricaChoroplethMap({
       </svg>
 
       {hovered && (
-        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-center text-xs text-white shadow-lg">
+        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
           <p className="font-semibold">{hovered}</p>
           <p>{formatInt(jobMap.get(hovered) ?? 0)} job postings</p>
           <p className="mt-0.5 text-[10px] text-slate-300">Click to open regional view</p>

@@ -42,7 +42,7 @@ function IndicatorCell({ item }: { item: WorkforceIndicator }) {
       <div
         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tone.icon}`}
       >
-        <Icon className="h-4 w-4 text-white" strokeWidth={2} />
+        <Icon className="h-4 w-4 text-onaccent" strokeWidth={2} />
       </div>
       <div className="min-w-0">
         <p className="text-[11px] leading-snug text-slate-500">{item.label}</p>

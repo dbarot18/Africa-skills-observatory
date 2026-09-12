@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import { Menu, X } from "lucide-react";
-import { Globe2 } from "lucide-react";
 import { NAV_ITEMS, PAGE_META } from "@/lib/nav";
 import { CountryFilter } from "@/app/components/country-filter";
 import { SyncButton } from "@/app/components/sync-button";
 import { CopilotPanel } from "@/app/components/copilot-panel";
+import { ThemeToggle } from "@/app/components/theme-toggle";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -42,29 +42,33 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           aria-label="Close menu"
-          className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
+          // Not a slate utility: the slate scale is inverted for the dark
+          // ground, so a scrim has to name the ink colour it dims with.
+          className="fixed inset-0 z-40 bg-[rgba(6,10,14,0.6)] lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
+      {/* The sidebar is the design's own: a flat darker ground, no logo tile, a
+          condensed wordmark, and an accent rule on the active item's left edge
+          rather than a filled pill. */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-56 flex-col bg-[var(--sidebar)] text-white transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[232px] flex-col border-r border-[var(--hair)] bg-[var(--sb)] transition-transform duration-200 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-slate-700/50 px-5 py-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500">
-              <Globe2 className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <p className="text-sm font-bold leading-tight">Skills Observatory</p>
-              <p className="text-[10px] text-slate-400">Africa Workforce Insights</p>
-            </div>
+        <div className="flex items-center justify-between border-b border-[var(--hair)] p-[var(--space-4)]">
+          <div className="flex flex-col gap-[3px] leading-[1.1]">
+            <span className="font-heading text-[17px] font-bold text-slate-900">
+              Skills Observatory
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              Africa Workforce Insights
+            </span>
           </div>
           <button
             type="button"
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-700 hover:text-white lg:hidden"
+            className="p-1 text-slate-500 hover:bg-[var(--hover)] hover:text-slate-900 lg:hidden"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
           >
@@ -72,7 +76,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+        <nav className="flex-1 overflow-y-auto py-[var(--space-3)]">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             const href = qs ? `${item.href}?${qs}` : item.href;
@@ -83,50 +87,69 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 className={`sidebar-link ${active ? "active" : ""}`}
                 onClick={() => setMobileOpen(false)}
               >
-                <item.icon className="h-4 w-4 shrink-0" />
+                <item.icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="border-t border-slate-700/50 p-4 text-[11px] text-slate-400">
+        <div className="border-t border-[var(--hair)] p-[var(--space-4)] text-[12px] text-slate-500">
           <p>Country filter is in the top header and applies to every page.</p>
-          <Link href="/sources" className="mt-2 inline-block text-blue-400 hover:text-blue-300">
+          <Link
+            href="/sources"
+            className="mt-2 inline-block text-[var(--accent-ink)] hover:underline"
+          >
             Verify data sources →
           </Link>
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1 lg:ml-56">
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 px-4 py-4 backdrop-blur-sm sm:px-6 lg:px-8 lg:py-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-3">
-              <button
-                type="button"
-                className="mt-0.5 rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open navigation"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-              <div className="min-w-0">
-                <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{meta.title}</h1>
-                <p className="mt-0.5 text-sm text-slate-500">{meta.subtitle}</p>
-              </div>
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:ml-[232px]">
+        {/* The design's header is one flat 56px rule — no card, no blur, no
+            shadow — with the page name set as a condensed wordmark and its
+            subtitle running alongside it rather than beneath. */}
+        <header className="sticky top-0 z-20 border-b border-[var(--hair)] bg-[var(--page)] px-4 py-3 sm:px-[var(--space-6)]">
+          <div className="flex flex-wrap items-center gap-[var(--space-4)]">
+            <button
+              type="button"
+              className="border border-[var(--hair)] p-2 text-slate-600 hover:bg-[var(--hover)] lg:hidden"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-[9px] gap-y-0.5">
+              <h1 className="font-heading text-[19px] font-bold text-slate-900">{meta.title}</h1>
+              <p className="min-w-0 text-[13px] text-slate-500">{meta.subtitle}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <ThemeToggle />
               <CountryFilter />
               <SyncButton />
             </div>
           </div>
           {selectedCountry !== "All Countries" && (
-            <p className="mt-2 text-xs text-blue-600">
+            <p className="mt-1.5 text-xs text-[var(--accent-ink)]">
               Showing data for <strong>{selectedCountry}</strong> only
             </p>
           )}
         </header>
-        <main className="space-y-5 p-4 sm:p-6">{children}</main>
+        {/* The Spatial Atlas is a full-bleed canvas: it carries its own chrome,
+            legend and dark ground, so the page padding that suits card layouts
+            framed it in a light margin with a dead strip beneath — the canvas
+            stopped short of the viewport and the page did not scroll to fill it.
+            That route gets the whole area under the header instead, and the
+            canvas grows into it as a flex child rather than guessing a height
+            from `calc(100vh - …)`, which has to be re-guessed whenever the
+            header changes. Every other page keeps the card padding. */}
+        <main
+          className={
+            pathname === "/atlas" ? "flex min-h-0 flex-1 flex-col" : "space-y-5 p-4 sm:p-6"
+          }
+        >
+          {children}
+        </main>
       </div>
 
       {/* Docked beside every page: questions are usually about whatever chart is

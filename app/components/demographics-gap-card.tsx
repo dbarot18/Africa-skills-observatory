@@ -27,8 +27,8 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-const AGE_COLORS = ["#93c5fd", "#3b82f6", "#1e3a8a"];
-const URBAN_COLORS = ["#0ea5e9", "#64748b"];
+const AGE_COLORS = ["var(--cat-1)", "var(--cat-2)", "var(--cat-3)"];
+const URBAN_COLORS = ["var(--series)", "var(--cat-3)"];
 const WOMEN = "#f43f5e";
 const MEN = "#0ea5e9";
 
@@ -102,7 +102,7 @@ function PopulationSplit({ snapshot }: { snapshot: DemographicsSnapshot }) {
                 const count = (item?.payload as { count?: string } | undefined)?.count;
                 return [`${value ?? 0}%${count ? ` · ${count}` : ""}`, String(name)];
               }}
-              contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }}
+              contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
             />
           </PieChart>
         </ResponsiveContainer>
@@ -179,7 +179,7 @@ function GenderCompareChart({ gaps }: { gaps: DemographicGap[] }) {
             <XAxis
               type="number"
               domain={[0, 100]}
-              tick={{ fontSize: 11, fill: "#94a3b8" }}
+              tick={{ fontSize: 11, fill: "var(--ink-dim)" }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => `${v}%`}
@@ -188,13 +188,13 @@ function GenderCompareChart({ gaps }: { gaps: DemographicGap[] }) {
               type="category"
               dataKey="name"
               width={88}
-              tick={{ fontSize: 12, fill: "#475569" }}
+              tick={{ fontSize: 12, fill: "var(--ink-dim)" }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
-              cursor={{ fill: "#f8fafc" }}
-              contentStyle={{ borderRadius: 10, border: "1px solid #e2e8f0", fontSize: 12 }}
+              cursor={{ fill: "var(--hover)" }}
+              contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
               formatter={(value, name) => [
                 `${value ?? 0}%`,
                 name === "women" ? "Women" : "Men",
@@ -319,14 +319,14 @@ export function DemographicsGapCard({
                   <BarChart data={ageData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <XAxis
                       dataKey="name"
-                      tick={{ fontSize: 12, fill: "#64748b" }}
+                      tick={{ fontSize: 12, fill: "var(--ink-dim)" }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis hide />
                     <Tooltip
                       formatter={(v) => [`${v ?? 0}%`, "Share of population"]}
-                      contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                      contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                     />
                     <Bar dataKey="value" radius={[8, 8, 0, 0]} barSize={48}>
                       {ageData.map((_, i) => (
@@ -376,15 +376,15 @@ export function DemographicsGapCard({
                       type="category"
                       dataKey="name"
                       width={120}
-                      tick={{ fontSize: 12, fill: "#64748b" }}
+                      tick={{ fontSize: 12, fill: "var(--ink-dim)" }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <Tooltip
                       formatter={(v) => [`${v ?? 0}%`, "Rate"]}
-                      contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                      contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                     />
-                    <Bar dataKey="value" fill="#3b82f6" radius={[0, 8, 8, 0]} barSize={18} />
+                    <Bar dataKey="value" fill="var(--series)" radius={[0, 8, 8, 0]} barSize={18} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -410,7 +410,7 @@ export function DemographicsGapCard({
                     </Pie>
                     <Tooltip
                       formatter={(v) => [`${v ?? 0}%`, "Share"]}
-                      contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                      contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                     />
                   </PieChart>
                 </ResponsiveContainer>

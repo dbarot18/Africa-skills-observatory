@@ -176,10 +176,10 @@ export function EmployersContent({ data }: { data: DashboardData }) {
                   width={150}
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 11, fill: "#64748b" }}
+                  tick={{ fontSize: 11, fill: "var(--ink-dim)" }}
                 />
                 <Tooltip
-                  cursor={{ fill: "#f1f5f9" }}
+                  cursor={{ fill: "var(--hover)" }}
                   contentStyle={{
                     borderRadius: 8,
                     border: "1px solid #e2e8f0",
@@ -201,7 +201,7 @@ export function EmployersContent({ data }: { data: DashboardData }) {
                   {chartData.map((row) => (
                     // One hue, shaded by rank: the bars are one series, and
                     // categorical colours would imply a distinction that is not there.
-                    <Cell key={row.fullName} fill="#3b82f6" />
+                    <Cell key={row.fullName} fill="var(--series)" />
                   ))}
                 </Bar>
               </BarChart>

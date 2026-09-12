@@ -147,7 +147,7 @@ function SkillsInDemandTable({ skills }: { skills: SkillRow[] }) {
             key={t}
             onClick={() => setTier1Filter(t)}
             className={`rounded-full px-3 py-0.5 text-xs font-medium transition ${
-              tier1Filter === t ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              tier1Filter === t ? "bg-blue-600 text-onaccent" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             {capitalize(t)}
@@ -172,7 +172,7 @@ function SkillsInDemandTable({ skills }: { skills: SkillRow[] }) {
                 <td className="py-2 text-right tabular-nums text-slate-600">{s.mentions}</td>
                 <td className="py-2">
                   <div className="flex items-center gap-2">
-                    <MiniBar pct={s.demandPct * 5} color="#3b82f6" />
+                    <MiniBar pct={s.demandPct * 5} color="var(--series)" />
                     <span className="tabular-nums text-xs text-slate-600">{s.demandPct}%</span>
                   </div>
                 </td>
@@ -422,7 +422,7 @@ export function GapsContent({ data }: { data: DashboardData }) {
               <span className="text-xs text-slate-500 font-medium uppercase tracking-wide">Curriculum Coverage</span>
               <span className="text-4xl font-bold text-emerald-600">{sg.coverageRate}%</span>
               <div className="relative h-3 w-full overflow-hidden rounded-full bg-slate-100">
-                <div className="h-full rounded-full" style={{ width: `${sg.coverageRate}%`, background: "#10b981" }} />
+                <div className="h-full rounded-full" style={{ width: `${sg.coverageRate}%`, background: "var(--series)" }} />
               </div>
               <p className="text-xs text-slate-500">of demanded skill mentions are covered by the curriculum</p>
               {/* Invariant 11: the headline rate is scope-sensitive, so the
@@ -491,7 +491,7 @@ export function GapsContent({ data }: { data: DashboardData }) {
                     <YAxis type="category" dataKey="skill" tick={{ fontSize: 11 }} width={110} />
                     <Tooltip
                       formatter={(v) => [`${v}%`, "Demand"]}
-                      contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                      contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                     />
                     <Bar dataKey="demandPct" name="Demand" fill="#f43f5e" radius={[0, 4, 4, 0]} />
                   </BarChart>
@@ -520,10 +520,10 @@ export function GapsContent({ data }: { data: DashboardData }) {
                     <YAxis type="category" dataKey="skill" tick={{ fontSize: 11 }} width={110} />
                     <Tooltip
                       formatter={(v, name) => [`${v}%`, name === "supplyPct" ? "Supply (curriculum)" : "Demand"]}
-                      contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                      contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                     />
-                    <Bar dataKey="demandPct" name="demandPct" fill="#3b82f6" radius={[0, 4, 4, 0]} />
-                    <Bar dataKey="supplyPct" name="supplyPct" fill="#10b981" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="demandPct" name="demandPct" fill="var(--series)" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="supplyPct" name="supplyPct" fill="var(--series-2)" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -621,7 +621,7 @@ export function GapsContent({ data }: { data: DashboardData }) {
                 </Pie>
                 <Tooltip
                   formatter={(value) => [`${value ?? 0}%`, "Share of demand"]}
-                  contentStyle={{ borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 12 }}
+                  contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }}
                 />
               </PieChart>
             </ResponsiveContainer>
