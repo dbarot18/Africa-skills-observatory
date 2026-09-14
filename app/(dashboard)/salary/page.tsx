@@ -1,4 +1,5 @@
-import { COUNTRIES, getDashboardData } from "@/lib/dashboard-data";
+import { COUNTRIES } from "@/lib/dashboard-data";
+import { getCachedDashboardData } from "@/lib/dashboard-cache";
 import { SalaryContent } from "@/app/components/salary-content";
 
 export default async function SalaryPage({
@@ -10,6 +11,6 @@ export default async function SalaryPage({
   const country = COUNTRIES.includes(params.country as (typeof COUNTRIES)[number])
     ? (params.country as (typeof COUNTRIES)[number])
     : "All Countries";
-  const data = await getDashboardData(country);
+  const data = await getCachedDashboardData(country);
   return <SalaryContent data={data} />;
 }

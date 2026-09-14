@@ -1,4 +1,5 @@
-import { COUNTRIES, getDashboardData } from "@/lib/dashboard-data";
+import { COUNTRIES } from "@/lib/dashboard-data";
+import { getCachedDashboardData } from "@/lib/dashboard-cache";
 import { OverviewContent } from "@/app/components/overview-content";
 
 export default async function OverviewPage({
@@ -11,6 +12,6 @@ export default async function OverviewPage({
   const country = (COUNTRIES as readonly string[]).includes(requested)
     ? (requested as (typeof COUNTRIES)[number])
     : "All Countries";
-  const data = await getDashboardData(country);
+  const data = await getCachedDashboardData(country);
   return <OverviewContent data={data} country={country} />;
 }

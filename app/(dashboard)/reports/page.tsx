@@ -1,4 +1,5 @@
-import { COUNTRIES, getDashboardData } from "@/lib/dashboard-data";
+import { COUNTRIES } from "@/lib/dashboard-data";
+import { getCachedDashboardData } from "@/lib/dashboard-cache";
 import { ReportsContent } from "@/app/components/reports-content";
 import { prisma } from "@/lib/prisma";
 
@@ -22,7 +23,7 @@ export default async function ReportsPage({
     ? (params.country as (typeof COUNTRIES)[number])
     : "All Countries";
   const [data, syncHistory] = await Promise.all([
-    getDashboardData(country),
+    getCachedDashboardData(country),
     prisma.syncRun.findMany({ orderBy: { ranAt: "desc" }, take: 30 }),
   ]);
   return (

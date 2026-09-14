@@ -1,4 +1,5 @@
-import { COUNTRIES, getDashboardData } from "@/lib/dashboard-data";
+import { COUNTRIES } from "@/lib/dashboard-data";
+import { getCachedDashboardData } from "@/lib/dashboard-cache";
 import { COUNTRY_FLAGS } from "@/lib/constants";
 import { AtlasContent } from "@/app/components/atlas-content";
 import { atlasIndicators, getCountryProfile, PROFILE_SOURCE } from "@/lib/country-profiles";
@@ -12,7 +13,7 @@ export default async function AtlasPage({
   const country = COUNTRIES.includes(params.country as (typeof COUNTRIES)[number])
     ? (params.country as (typeof COUNTRIES)[number])
     : "All Countries";
-  const data = await getDashboardData(country);
+  const data = await getCachedDashboardData(country);
   // key={country} remounts on a country change, which clears the selected
   // region without a setState effect that would flash the previous selection.
   return (
