@@ -143,9 +143,16 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             canvas grows into it as a flex child rather than guessing a height
             from `calc(100vh - …)`, which has to be re-guessed whenever the
             header changes. Every other page keeps the card padding. */}
+        {/* `flex-1` on both branches so main always fills the column below the
+            header. The atlas needs it so its canvas can grow into the space;
+            every other route needs it so a short page — a loading state, an
+            empty state — can centre against the real content area rather than
+            against its own height. */}
         <main
           className={
-            pathname === "/atlas" ? "flex min-h-0 flex-1 flex-col" : "space-y-5 p-4 sm:p-6"
+            pathname === "/atlas"
+              ? "flex min-h-0 flex-1 flex-col"
+              : "flex-1 space-y-5 p-4 sm:p-6"
           }
         >
           {children}

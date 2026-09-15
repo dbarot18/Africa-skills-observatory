@@ -23,8 +23,13 @@ import { Loader2 } from "lucide-react";
  */
 export default function Loading() {
   return (
+    // `h-full`, not a `vh` fraction. Centring inside `60vh` put the spinner at
+    // roughly a third of the way down rather than the middle, because that box
+    // starts below the header and ends well short of the viewport. The shell
+    // gives `main` `flex-1`, so its height is the real content area and this
+    // centres against exactly that.
     <div
-      className="flex min-h-[60vh] flex-col items-center justify-center gap-3"
+      className="flex h-full min-h-[24rem] flex-col items-center justify-center gap-3"
       aria-busy="true"
       aria-live="polite"
     >
