@@ -9,6 +9,7 @@ import { CountryFilter } from "@/app/components/country-filter";
 import { SyncButton } from "@/app/components/sync-button";
 import { CopilotPanel } from "@/app/components/copilot-panel";
 import { ThemeToggle } from "@/app/components/theme-toggle";
+import { BrandMark } from "@/app/components/brand-mark";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -58,13 +59,16 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-[var(--hair)] p-[var(--space-4)]">
-          <div className="flex flex-col gap-[3px] leading-[1.1]">
-            <span className="font-heading text-[17px] font-bold text-slate-900">
-              Skills Observatory
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.16em] text-slate-500">
-              Africa Workforce Insights
-            </span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandMark className="h-9 w-9 shrink-0" />
+            <div className="flex min-w-0 flex-col gap-[3px] leading-[1.1]">
+              <span className="font-heading text-[17px] font-bold text-slate-900">
+                Skills Observatory
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                Africa Workforce Insights
+              </span>
+            </div>
           </div>
           <button
             type="button"
