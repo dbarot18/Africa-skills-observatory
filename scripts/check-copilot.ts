@@ -92,7 +92,6 @@ async function main() {
   const detectors = await import("@/lib/copilot/detectors");
   const { ResultStore, previewResult } = await import("@/lib/copilot/result-store");
   const { buildSemanticLayer } = await import("@/lib/copilot/semantics");
-  const { AFRICAN_COUNTRIES } = await import("@/lib/constants");
   const { curriculumCountries } = await import("@/lib/curriculum-countries");
   const google = await import("@/lib/agent/model/providers/google");
 

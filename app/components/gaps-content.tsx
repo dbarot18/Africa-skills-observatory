@@ -96,97 +96,6 @@ function SortTh({
   );
 }
 
-// ── progress bar ─────────────────────────────────────────────────────────────
-
-function MiniBar({ pct, color }: { pct: number; color: string }) {
-  return (
-    <div className="relative h-2 w-24 overflow-hidden rounded-full bg-slate-100">
-      <div
-        className="h-full rounded-full transition-all"
-        style={{ width: `${Math.min(100, Math.abs(pct))}%`, background: color }}
-      />
-    </div>
-  );
-}
-
-// ── View A: Skills in Demand ──────────────────────────────────────────────────
-
-type SkillRow = { name: string; tier1: string; mentions: number; demandPct: number };
-type DemandSortKey = "mentions" | "demandPct" | "skill" | "tier1";
-
-function SkillsInDemandTable({ skills }: { skills: SkillRow[] }) {
-  const [sort, setSort] = useState<DemandSortKey>("mentions");
-  const [asc, setAsc] = useState(false);
-  const [tier1Filter, setTier1Filter] = useState("All");
-
-  const tiers = ["All", ...Array.from(new Set(skills.map((s) => s.tier1))).sort()];
-
-  const filtered = tier1Filter === "All" ? skills : skills.filter((s) => s.tier1 === tier1Filter);
-
-  const sorted = [...filtered].sort((a, b) => {
-    let diff = 0;
-    if (sort === "mentions") diff = a.mentions - b.mentions;
-    else if (sort === "demandPct") diff = a.demandPct - b.demandPct;
-    else if (sort === "skill") diff = a.name.localeCompare(b.name);
-    else if (sort === "tier1") diff = a.tier1.localeCompare(b.tier1);
-    return asc ? diff : -diff;
-  });
-
-  function handleSort(key: string) {
-    const k = key as DemandSortKey;
-    if (sort === k) setAsc((v) => !v);
-    else { setSort(k); setAsc(false); }
-  }
-
-  return (
-    <div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-slate-500">Filter by category:</span>
-        {tiers.map((t) => (
-          <button
-            key={t}
-            onClick={() => setTier1Filter(t)}
-            className={`rounded-full px-3 py-0.5 text-xs font-medium transition ${
-              tier1Filter === t ? "bg-blue-600 text-onaccent" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
-          >
-            {capitalize(t)}
-          </button>
-        ))}
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-slate-100">
-              <SortTh col="skill" label="Skill" sort={sort} asc={asc} onSort={handleSort} align="left" />
-              <SortTh col="tier1" label="Category" sort={sort} asc={asc} onSort={handleSort} align="left" />
-              <th className="pb-2 text-right text-xs font-medium text-slate-500">Jobs Mentioning</th>
-              <SortTh col="demandPct" label="Demand %" sort={sort} asc={asc} onSort={handleSort} />
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((s) => (
-              <tr key={s.name} className="border-b border-slate-50 hover:bg-slate-50/60">
-                <td className="py-2 font-medium text-slate-800">{s.name}</td>
-                <td className="py-2 text-xs text-slate-500">{capitalize(s.tier1)}</td>
-                <td className="py-2 text-right tabular-nums text-slate-600">{s.mentions}</td>
-                <td className="py-2">
-                  <div className="flex items-center gap-2">
-                    <MiniBar pct={s.demandPct * 5} color="var(--series)" />
-                    <span className="tabular-nums text-xs text-slate-600">{s.demandPct}%</span>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {sorted.length === 0 && (
-          <p className="py-6 text-center text-sm text-slate-400">No skills match this filter.</p>
-        )}
-      </div>
-    </div>
-  );
-}
 
 // ── View B: Curriculum Gap table ──────────────────────────────────────────────
 
@@ -300,16 +209,6 @@ export function GapsContent({ data }: { data: DashboardData }) {
   return (
     <div className="space-y-6">
 
-      {/* ── View A: Skills in Demand ── */}
-      {/* <section className="dashboard-card p-5">
-        <div className="mb-4">
-          <h2 className="text-base font-semibold text-slate-900">Skills in Demand</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            {data.topSkills.length} unique skills extracted from {data.meta.totalJobs.toLocaleString()} job postings
-          </p>
-        </div>
-        <SkillsInDemandTable skills={data.topSkills} />
-      </section> */}
 
       {/* ── View B: Curriculum Gap — rendered only where a curriculum source
              exists (COUNTRY_CURRICULA). Never name the countries in copy here;

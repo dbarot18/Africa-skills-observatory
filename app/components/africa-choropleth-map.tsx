@@ -72,7 +72,13 @@ export function AfricaChoroplethMap({
 
   const regionsMeta = selected ? getCountryRegionsMeta(selected) : null;
   const drillDown = selected !== null;
-  const regions: RegionalMetric[] = regionalJobs?.regions ?? [];
+  // Memoised because `?? []` builds a NEW array every render, and this value is
+  // a dependency of the region-layout memo below — so without this the memo was
+  // recomputed on every render and memoised nothing.
+  const regions: RegionalMetric[] = useMemo(
+    () => regionalJobs?.regions ?? [],
+    [regionalJobs],
+  );
   const showRegionLabels = regions.length <= REGION_LABEL_LIMIT;
 
   function goBackToAfrica() {
@@ -89,7 +95,12 @@ export function AfricaChoroplethMap({
 
   const geoJsonPath = regionalJobs?.geoJsonPath ?? regionsMeta?.geoJsonPath;
 
-  const regionGeo = geoJsonPath ? (loadedRegionGeo[geoJsonPath] ?? []) : [];
+  // Same reason as `regions` above: a fresh [] each render defeated the memo
+  // that depends on it.
+  const regionGeo = useMemo(
+    () => (geoJsonPath ? (loadedRegionGeo[geoJsonPath] ?? []) : []),
+    [geoJsonPath, loadedRegionGeo],
+  );
   const regionsLoading = Boolean(geoJsonPath) && loadedRegionGeo[geoJsonPath!] === undefined;
 
   useEffect(() => {

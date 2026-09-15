@@ -187,7 +187,6 @@ export async function answerQuestion(params: {
   let iterations = 0;
   let emptyResponses = 0;
   let repairsUsed = 0;
-  let issues: VerificationIssue[] = [];
 
   try {
     while (iterations < MAX_ITERATIONS && !submitted && !abstention) {
@@ -258,7 +257,6 @@ export async function answerQuestion(params: {
 
           if (outcome.ok) {
             submitted = candidate;
-            issues = [];
             results.push({
               type: "tool_result",
               tool_use_id: toolUse.id,
@@ -267,8 +265,6 @@ export async function answerQuestion(params: {
             terminal = true;
             continue;
           }
-
-          issues = outcome.issues;
 
           // Exactly one repair. A second failure means the model cannot ground
           // this answer, and asking again just burns budget.

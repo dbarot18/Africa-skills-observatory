@@ -18,7 +18,7 @@ import "dotenv/config";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
-import { resolveConfig, type Config } from "@/lib/agent/model/config";
+import { resolveConfig } from "@/lib/agent/model/config";
 import type { CallParams, Message, ToolSchema } from "@/lib/agent/model/types";
 
 const AI_VARS = [

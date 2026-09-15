@@ -58,8 +58,14 @@ function matrix(rows: Scored[], lowSignal: number, margin: number) {
 
   for (const row of rows) {
     const got = decide(row, lowSignal, margin);
-    if (row.expect === "allow") got === "allow" ? truePositive++ : falseRefuse++;
-    else got === "refuse" ? trueRefuse++ : falseAccept++;
+    if (row.expect === "allow") {
+      if (got === "allow") truePositive++;
+      else falseRefuse++;
+    } else if (got === "refuse") {
+      trueRefuse++;
+    } else {
+      falseAccept++;
+    }
   }
 
   const inTotal = truePositive + falseRefuse;
