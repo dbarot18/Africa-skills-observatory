@@ -1,0 +1,275 @@
+import { config as loadEnv } from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Pool } from 'pg';
+import { createModelClient, resolveModelConfig } from './src/model/client';
+import { researchCompany } from './src/agent/loop';
+import { pool } from './src/queue';
+import { checkNotes } from './src/agent/notes';
+import { checkAllRegistries, type RegistryCheck } from './src/registry-check';
+import { HostRateLimit } from './src/browser/stealth';
+import { browserExecutable } from './src/browser';
+import { employerInventory, type Employer } from './src/employers';
+import { migrate } from './src/db/migrate';
+import { closePool } from './src/db/pool';
+import { saveOutcome, startRun, finishRun, syncInventory, researchedIds, clearEmptyFailures } from './src/db/repository';
+import { saveLead } from './src/crm/leads';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+loadEnv({ path: path.join(root, '..', '.env'), quiet: true });
+loadEnv({ path: path.join(root, '.env'), override: true, quiet: true });
+
+const args = process.argv.slice(2);
+const command = args.shift() ?? 'help';
+const flag = (name: string): string | undefined => {
+  const index = args.indexOf(name);
+  return index < 0 ? undefined : args[index + 1];
+};
+const has = (name: string) => args.includes(name);
+const number = (name: string, fallback: number, max: number): number => {
+  const raw = flag(name);
+  if (raw === undefined) return fallback;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`${name} must be an integer between 1 and ${max}`);
+  return value;
+};
+
+/** Job rows are read with a read-only transaction: this process never writes to Job. */
+async function readJobs(limit: number): Promise<Record<string, unknown>[]> {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new Error('DATABASE_URL is missing');
+  const pool = new Pool({ connectionString, max: 1, connectionTimeoutMillis: 10_000,
+    options: '-c default_transaction_read_only=on -c statement_timeout=30000' });
+  try {
+    const result = await pool.query(
+      `SELECT "externalId", title, company, country, city, url, source, "postedAt",
+              "postedAtEstimated", "salaryMinUsd", "salaryMaxUsd"
+       FROM "Job" ORDER BY id DESC LIMIT $1`, [limit]);
+    return result.rows.map(row => ({ ...row, postedAt: row.postedAt instanceof Date ? row.postedAt.toISOString() : null }));
+  } finally { await pool.end(); }
+}
+
+async function inventory(): Promise<ReturnType<typeof employerInventory>> {
+  return employerInventory(await readJobs(number('--scan', 100_000, 200_000)));
+}
+
+/**
+ * Companies to research this run.
+ *
+ * Already-researched companies are skipped unless --refresh, so "research 1,000"
+ * means a thousand NEW companies rather than re-spending on ones that already
+ * have a result. An explicit --company always wins, so a single company can be
+ * re-run deliberately.
+ */
+function pick(all: Employer[], done: Set<string>): Employer[] {
+  const id = flag('--company');
+  const name = flag('--name');
+  const country = flag('--country');
+  let rows = all.filter(employer => !employer.identityNote);
+  if (id) return rows.filter(employer => employer.id === id).slice(0, 1);
+  if (name) rows = rows.filter(employer => employer.company.toLowerCase().includes(name.toLowerCase()));
+  if (country) rows = rows.filter(employer => employer.country === country);
+  if (!has('--refresh')) rows = rows.filter(employer => !done.has(employer.id));
+  return rows.slice(0, number('--limit', 1, 5000));
+}
+
+async function main() {
+  if (command === 'doctor') {
+    let model = 'not configured', modelError: string | undefined;
+    try { const resolved = resolveModelConfig(); model = `${resolved.model} @ ${resolved.baseUrl}`; }
+    catch (error) { modelError = error instanceof Error ? error.message : 'unavailable'; }
+    const chrome = await browserExecutable();
+    console.log(JSON.stringify({
+      model, modelError,
+      browser: chrome ?? 'NOT FOUND — run: npx puppeteer browsers install chrome',
+      database: process.env.DATABASE_URL ? 'configured' : 'missing',
+      writesToJobTable: false,
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'migrate') { await migrate(console.error); await closePool(); return; }
+
+  if (command === 'sync') {
+    await migrate(() => {});
+    const result = await inventory();
+    const written = await syncInventory(result.employers);
+    console.log(JSON.stringify({
+      scanned: result.rows, companies: result.employers.length, written,
+      missingEmployer: result.missingEmployer,
+      note: 'Every identified company is registered as not_researched. Researching one only updates its row.',
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'check-registries') {
+    await migrate(() => {});
+    const only = flag('--country');
+    const width = 26;
+    console.error('Driving each official register against a real company from that country.\n');
+    const results = await checkAllRegistries(number('--concurrency', 3, 8), result => {
+      const mark = result.outcome === 'searchable' ? (result.namesCompany ? 'MATCH' : 'OK   ')
+        : result.outcome === 'blocked' ? 'BLOCK'
+        : result.outcome === 'no_search_box' ? 'NOBOX' : 'DOWN ';
+      console.error(`${mark} ${result.country.padEnd(width)} ${result.host.padEnd(28)} ${result.company.slice(0, 28).padEnd(28)} ${result.detail}`);
+    }, only);
+
+    const by = (outcome: RegistryCheck['outcome']) => results.filter(r => r.outcome === outcome);
+    console.log(JSON.stringify({
+      checked: results.length,
+      searchable: by('searchable').map(r => r.country),
+      matchedTheTestCompany: results.filter(r => r.namesCompany).map(r => r.country),
+      noSearchBox: by('no_search_box').map(r => r.country),
+      blocked: by('blocked').map(r => r.country),
+      unreachable: by('unreachable').map(r => r.country),
+      note: 'searchable = a search was driven and the register returned a page naming the company. Anything else is a real finding about that register, not a retryable error.',
+      results,
+    }, null, 2));
+    await closePool();
+    return;
+  }
+
+  if (command === 'inventory') {
+    const result = await inventory();
+    const byCountry = new Map<string, number>();
+    for (const employer of result.employers) byCountry.set(employer.country, (byCountry.get(employer.country) ?? 0) + 1);
+    console.log(JSON.stringify({
+      rows: result.rows, companies: result.employers.length,
+      missingEmployer: result.missingEmployer, invalidRows: result.invalidRows,
+      countries: Object.fromEntries([...byCountry].sort((a, b) => b[1] - a[1])),
+      sample: result.employers.slice(0, 10).map(e => ({ id: e.id, company: e.company, country: e.country, jobs: e.jobs })),
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'research') {
+    if (has('--visible')) process.env.VERIFY_BROWSER_HEADLESS = 'false';
+    const complete = createModelClient();
+    const persist = !has('--no-save');
+    if (persist) await migrate(() => {});
+    if (persist) {
+      const cleared = await clearEmptyFailures();
+      if (cleared) console.error(`[run] ${cleared} earlier failure(s) stored nothing and are eligible again`);
+    }
+    const done = persist ? await researchedIds() : new Set<string>();
+    const targets = pick((await inventory()).employers, done);
+    if (!targets.length) throw new Error(has('--refresh')
+      ? 'No company matched those filters.'
+      : 'No unresearched company matched. Add --refresh to re-research ones that already have a result.');
+    const concurrency = number('--concurrency', 4, 16);
+    const checked = checkNotes(flag('--notes'));
+    if (!checked.ok) throw new Error(checked.reason);
+    const notes = checked.notes;
+    if (notes) console.error(`[run] operator notes attached (${notes.length} chars)`);
+    const runId = persist ? await startRun(complete.config.model, concurrency, notes || undefined) : '';
+    console.error(`[run] model ${complete.config.model} · ${targets.length} company(ies) · ${concurrency} at a time${persist ? ` · run ${runId}` : ' · not saved'}`);
+
+    // A cancel from the UI arrives as SIGTERM. Abort the in-flight loop so the
+    // browser closes cleanly and whatever was already saved stays saved.
+    const cancel = new AbortController();
+    let cancelled = false;
+    for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+      process.on(signal, () => {
+        if (cancelled) return;
+        cancelled = true;
+        console.error('[run] cancel requested; finishing the current page and closing the browser');
+        cancel.abort();
+      });
+    }
+
+    let saved = 0;
+    // One shared limiter, so N concurrent workers still space their requests to
+    // any single host instead of arriving together.
+    const rateLimit = new HostRateLimit();
+
+    /**
+     * Stop the run if the model gateway itself goes down.
+     *
+     * Over a full inventory this loop makes tens of thousands of calls across
+     * many hours. Without this, an outage would march through every remaining
+     * company marking each one failed — burning the queue to record nothing but
+     * our own downtime. Consecutive gateway failures trip it; any success
+     * resets it, so ordinary one-off errors are absorbed by the client's retries.
+     */
+    const GATEWAY_FAILURE_LIMIT = Number(process.env.RESEARCH_GATEWAY_FAILURE_LIMIT ?? 5);
+    let consecutiveGatewayFailures = 0;
+    let gatewayDown = false;
+    const looksLikeGatewayFailure = (outcome: { status: string; message: string; pages: unknown[] }) =>
+      outcome.status === 'failed' && outcome.pages.length === 0 &&
+      /model (?:gateway|request)|exhausted its retries|fetch failed|ECONN|ETIMEDOUT/i.test(outcome.message);
+
+    await pool(targets, concurrency, async employer => {
+      const name = `${employer.company} (${employer.country})`;
+      console.error(`[company] ${name} · ${employer.jobs} postings · ${employer.id}`);
+      const started = Date.now();
+      const outcome = await researchCompany(employer.representative, {
+        complete,
+        signal: cancel.signal,
+        rateLimit,
+        notes,
+        maxSteps: number('--steps', 14, 40),
+        // Interleaved workers make an unprefixed trace unreadable.
+        onTrace: event => console.error(`  ${employer.company.slice(0, 18).padEnd(18)} ${event.actor.padEnd(6)} ${event.event}${event.url ? ' → ' + event.url.slice(0, 90) : ''}`),
+      });
+      if (looksLikeGatewayFailure(outcome)) {
+        consecutiveGatewayFailures++;
+        if (consecutiveGatewayFailures >= GATEWAY_FAILURE_LIMIT && !gatewayDown) {
+          gatewayDown = true;
+          console.error(`[run] stopping: ${consecutiveGatewayFailures} consecutive model-gateway failures. `
+            + `Last error: ${outcome.message}. Nothing already saved is affected; re-run to continue.`);
+          cancel.abort();
+        }
+      } else if (outcome.status !== 'failed') {
+        consecutiveGatewayFailures = 0;
+      }
+
+      // A cancelled company that captured nothing is not a result. Writing it as
+      // 'failed' would block it from ever being researched again.
+      const emptyCancel = cancel.signal.aborted && outcome.status === 'failed' && !outcome.pages.length;
+      if (persist && !emptyCancel) {
+        await saveOutcome(employer, outcome, runId, complete.config.model);
+        await saveLead(employer, outcome);
+        saved++;
+      }
+      console.log(JSON.stringify({
+        company: employer.company, country: employer.country, id: employer.id, saved: persist,
+        status: outcome.status, message: outcome.message,
+        seconds: Math.round((Date.now() - started) / 1000),
+        pages: outcome.pages.map(page => ({ ref: page.ref, kind: page.kind, barrier: page.barrier,
+          url: page.observation.url, bytes: page.image.length })),
+        facts: outcome.profile.facts,
+        risks: outcome.profile.riskSignals,
+        limitations: outcome.profile.limitations,
+      }, null, 2));
+    }, () => cancel.signal.aborted);
+
+    if (persist) await finishRun(runId, saved);
+    if (gatewayDown) {
+      console.error('[run] the model gateway was unreachable; companies not reached stay eligible.');
+      process.exitCode = 75;
+    } else if (cancelled) process.exitCode = 130;
+    return;
+  }
+
+  console.log([
+    'Company research — local',
+    '',
+    '  doctor                        check model, browser and database configuration',
+    '  migrate                       create or update the research schema',
+    '  sync                          register every company from the job database',
+    '  check-registries              drive every official register against a real company',
+    '  inventory                     list hiring companies found in the job database',
+    '  research --name "Acme"        research matching companies',
+    '  research --company <id>       research one company by inventory id',
+    '',
+    'Flags: --country <name> --name <text> --limit <n> --concurrency <n> --steps <n>',
+    '       --visible --refresh --notes "<hint about where to look>"',
+  ].join('\n'));
+}
+
+main()
+  .catch(error => {
+    console.error(error instanceof Error ? error.message.replace(/(?:sk-|tml-)[\w-]+/g, '[redacted]') : 'Run failed');
+    process.exitCode = 1;
+  })
+  .finally(() => closePool().catch(() => {}));

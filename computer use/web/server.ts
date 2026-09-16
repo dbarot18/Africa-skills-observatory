@@ -1,0 +1,276 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { spawn, type ChildProcess } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { config as loadEnv } from 'dotenv';
+import { pool, closePool } from '../src/db/pool';
+import { migrate } from '../src/db/migrate';
+import { closeOrphanedRuns } from '../src/db/repository';
+import { checkNotes } from '../src/agent/notes';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..');
+loadEnv({ path: path.join(root, '..', '.env'), quiet: true });
+loadEnv({ path: path.join(root, '.env'), override: true, quiet: true });
+
+const port = Number(process.env.RESEARCH_PORT ?? 3001);
+const redact = (text: string) => text.replace(/(?:sk-|tml-)[\w-]+/g, '[redacted]');
+
+let active: ChildProcess | undefined;
+const runLog: string[] = [];
+
+const ASSETS: Record<string, string> = {
+  '/': 'index.html', '/index.html': 'index.html',
+  '/app.js': 'app.js', '/styles.css': 'styles.css',
+};
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
+};
+
+async function overview() {
+  const [companies, leads, evidence, runs] = await Promise.all([
+    pool().query(`SELECT research_state, count(*)::int AS n FROM research.company GROUP BY 1`),
+    pool().query(`SELECT stage, status, count(*)::int AS n FROM research.lead GROUP BY 1,2`),
+    pool().query(`SELECT kind, count(*)::int AS n FROM research.observation GROUP BY 1`),
+    pool().query(`SELECT id, started_at, finished_at, model, companies FROM research.run ORDER BY started_at DESC LIMIT 5`),
+  ]);
+  const tags = await pool().query(`SELECT verification_tag, count(*)::int AS n FROM research.crm_record GROUP BY 1`);
+  // Total candidate companies in the job database — the denominator research is
+  // measured against. Placeholder employer names cannot identify a company and
+  // are excluded here exactly as employerInventory() excludes them.
+  const inventory = await pool().query(`
+    SELECT count(*)::int AS companies, sum(postings)::int AS postings FROM (
+      SELECT lower(regexp_replace(company, '[^a-zA-Z0-9]+', ' ', 'g')) AS name, country, count(*) AS postings
+      FROM "Job"
+      WHERE company !~* '^(unknown|n/?a|confidential|not specified|anonymous employer|confidential company)$'
+      GROUP BY 1, 2) grouped`);
+  const screenshots = await pool().query(`SELECT count(*)::int AS n, COALESCE(sum(byte_size),0)::bigint AS bytes FROM research.screenshot`);
+  // How long a company actually took, measured from its own action trace rather
+  // than guessed. Falls back to a conservative default until there is history.
+  const pace = await pool().query<{ seconds: number | null }>(`
+    SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds)::float AS seconds FROM (
+      SELECT EXTRACT(EPOCH FROM max(at) - min(at)) AS seconds
+      FROM research.agent_action WHERE company_id IS NOT NULL
+      GROUP BY company_id, run_id HAVING count(*) > 2) per_company`);
+  return {
+    states: Object.fromEntries(companies.rows.map(r => [r.research_state, r.n])),
+    tags: Object.fromEntries(tags.rows.map(r => [r.verification_tag, r.n])),
+    evidence: Object.fromEntries(evidence.rows.map(r => [r.kind, r.n])),
+    leads: leads.rows,
+    screenshots: { count: screenshots.rows[0].n, bytes: Number(screenshots.rows[0].bytes) },
+    inventory: { companies: inventory.rows[0].companies ?? 0, postings: inventory.rows[0].postings ?? 0 },
+    secondsPerCompany: Math.round(pace.rows[0]?.seconds ?? 90),
+    measuredPace: pace.rows[0]?.seconds != null,
+    runs: runs.rows,
+    active: Boolean(active),
+    log: runLog.slice(-80).join(''),
+  };
+}
+
+async function companies(country: string | null, tag: string | null, query: string | null) {
+  const result = await pool().query(
+    `SELECT company_id, company_name, country, posting_count, verification_tag, research_state,
+            evidence_count, website, lead_stage, lead_status, lead_score, researched_at
+     FROM research.crm_record
+     WHERE ($1::text IS NULL OR country = $1)
+       AND ($2::text IS NULL OR verification_tag = $2)
+       AND ($3::text IS NULL OR company_name ILIKE '%' || $3 || '%')
+     ORDER BY country, company_name`,
+    [country, tag, query]);
+  return result.rows;
+}
+
+async function company(id: string) {
+  const [record, facts, obs, risks, contacts, trace] = await Promise.all([
+    pool().query(`SELECT * FROM research.crm_record WHERE company_id = $1`, [id]),
+    pool().query(`SELECT field, value, quote, observation_id FROM research.fact WHERE company_id = $1 ORDER BY field`, [id]),
+    pool().query(`SELECT id, url, website_name, website_domain, kind, access_barrier, retrieved_at, screenshot_id,
+                         left(page_text, 20000) AS page_text, length(page_text) AS text_length
+                  FROM research.observation WHERE company_id = $1 ORDER BY retrieved_at`, [id]),
+    pool().query(`SELECT kind, quote, observation_id FROM research.risk_signal WHERE company_id = $1`, [id]),
+    pool().query(`SELECT c.kind, c.value, c.quote, c.observation_id FROM research.lead_contact c
+                  JOIN research.lead l ON l.id = c.lead_id WHERE l.company_id = $1`, [id]),
+    pool().query(`SELECT at, actor, event, url, action FROM research.agent_action WHERE company_id = $1 ORDER BY at LIMIT 200`, [id]),
+  ]);
+  if (!record.rows.length) return null;
+  return { record: record.rows[0], facts: facts.rows, observations: obs.rows, risks: risks.rows, contacts: contacts.rows, trace: trace.rows };
+}
+
+const CSV_COLUMNS = ['sl_no','company_name','legal_name','address','location','state_region','country','postal_code',
+  'phone','email','website','linkedin_url','contact_page','industry','description','registration_id',
+  'employee_count','company_size_band','revenue','founded_year','company_type','business_model',
+  'parent_company','technologies','funding_total','last_funding','certifications','operating_status','posting_count',
+  'job_sources','government_verified','verification_tag','evidence_count','government_evidence_count',
+  'evidence_urls','evidence_screenshot_ids','primary_evidence_quote',
+  'risk_signals','researched_at','model','scam_free'];
+
+function csv(rows: Record<string, unknown>[]): string {
+  const escape = (value: unknown) => {
+    if (value === null || value === undefined) return '';
+    const text = String(value);
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  return [CSV_COLUMNS.join(','), ...rows.map(row => CSV_COLUMNS.map(c => escape(row[c])).join(','))].join('\n');
+}
+
+const server = createServer(async (request, response) => {
+  const send = (status: number, body: string | Buffer, type = 'application/json', extra: Record<string, string> = {}) => {
+    response.writeHead(status, {
+      'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
+      // Google Fonts is allowed for the serif/mono display faces. If it is
+      // unreachable the stacks fall back to Georgia and a system mono, so the
+      // interface stays correct offline.
+      'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+      ...extra,
+    });
+    response.end(body);
+  };
+  try {
+    const url = new URL(request.url ?? '/', `http://localhost:${port}`);
+    // Bind to loopback and reject any Host that is not loopback: this UI exposes
+    // unreviewed research data and must not be reachable from the network.
+    if (![`localhost:${port}`, `127.0.0.1:${port}`].includes(request.headers.host ?? '')) return send(403, '{}');
+
+    if (request.method === 'GET' && ASSETS[url.pathname]) {
+      const file = ASSETS[url.pathname];
+      return send(200, await readFile(path.join(here, file)), TYPES[path.extname(file)]);
+    }
+    // Branding assets. The filename charset is restricted and there is no path
+    // separator, so this cannot escape web/assets.
+    if (request.method === 'GET' && /^\/assets\/[A-Za-z0-9._-]+$/.test(url.pathname)) {
+      const name = url.pathname.slice('/assets/'.length);
+      const type = TYPES[path.extname(name)];
+      if (!type || name.includes('..')) return send(404, '{}');
+      try {
+        return send(200, await readFile(path.join(here, 'assets', name)), type,
+          { 'cache-control': 'private, max-age=600' });
+      } catch { return send(404, '{}'); }
+    }
+    if (request.method === 'GET' && url.pathname === '/api/overview') return send(200, JSON.stringify(await overview()));
+    if (request.method === 'GET' && url.pathname === '/api/companies') {
+      return send(200, JSON.stringify(await companies(
+        url.searchParams.get('country'), url.searchParams.get('tag'), url.searchParams.get('q'))));
+    }
+    if (request.method === 'GET' && url.pathname.startsWith('/api/company/')) {
+      const id = url.pathname.slice('/api/company/'.length);
+      if (!/^[a-f0-9]{24}$/.test(id)) return send(400, '{}');
+      const found = await company(id);
+      return found ? send(200, JSON.stringify(found)) : send(404, '{}');
+    }
+    if (request.method === 'GET' && url.pathname === '/api/registries') {
+      // Coverage is a property of the registers, not of a run, so it is served
+      // from the verified constants rather than from research output.
+      const { REGISTRIES, UNVERIFIED } = await import('../src/agent/registries');
+      return send(200, JSON.stringify({
+        working: REGISTRIES.filter(r => r.status === 'open'),
+        blocked: REGISTRIES.filter(r => r.status === 'protected'),
+        missing: Object.entries(UNVERIFIED)
+          .map(([country, reason]) => ({ country, reason }))
+          .sort((a, b) => a.country.localeCompare(b.country)),
+      }));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/duplicates') {
+      // Company identity is normalized name + country, so "absa" and "Absa
+      // Group" are two identities and each would be researched and billed
+      // separately. These are CANDIDATES for a human to judge, never an
+      // automatic merge: "Standard Bank" and "Standard Bank Group" may well be
+      // different legal entities, and merging them would destroy provenance.
+      const rows = await pool().query(`
+        WITH norm AS (
+          SELECT id, company_name, country, posting_count, research_state,
+                 regexp_replace(lower(company_name), '[^a-z0-9]+', ' ', 'g') AS n
+          FROM research.company
+        ), stripped AS (
+          SELECT *, btrim(regexp_replace(n,
+            '\\y(group|holdings?|limited|ltd|plc|inc|llc|company|co|international|africa|kenya|nigeria|ghana|sa|pty)\\y',
+            '', 'g')) AS core
+          FROM norm
+        )
+        SELECT a.country, a.core,
+               json_agg(json_build_object('id', a.id, 'name', a.company_name,
+                 'postings', a.posting_count, 'state', a.research_state)
+                 ORDER BY a.company_name) AS members
+        FROM stripped a
+        WHERE length(a.core) >= 4
+        GROUP BY a.country, a.core
+        HAVING count(*) > 1
+        ORDER BY count(*) DESC, a.country
+        LIMIT 300`);
+      return send(200, JSON.stringify(rows.rows));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/crm') {
+      const rows = await pool().query(`SELECT * FROM research.crm_record ORDER BY country, company_name`);
+      return send(200, JSON.stringify(rows.rows));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/crm.csv') {
+      const rows = await pool().query(`SELECT * FROM research.crm_record ORDER BY country, company_name`);
+      return send(200, csv(rows.rows), 'text/csv; charset=utf-8',
+        { 'content-disposition': 'attachment; filename="company-crm.csv"' });
+    }
+    if (request.method === 'GET' && url.pathname.startsWith('/api/screenshot/')) {
+      const id = url.pathname.slice('/api/screenshot/'.length);
+      if (!/^[0-9a-f-]{36}$/.test(id)) return send(400, '{}');
+      const row = await pool().query<{ bytes: Buffer; sha256: string; content_type: string }>(
+        'SELECT bytes, sha256, content_type FROM research.screenshot WHERE id = $1', [id]);
+      if (!row.rows.length) return send(404, '{}');
+      const shot = row.rows[0];
+      if (request.headers['if-none-match'] === `"${shot.sha256}"`) { response.writeHead(304); return response.end(); }
+      return send(200, shot.bytes, shot.content_type, { etag: `"${shot.sha256}"`, 'cache-control': 'private, max-age=3600' });
+    }
+    if (request.method === 'POST' && url.pathname === '/api/run/cancel') {
+      if (request.headers.origin !== `http://${request.headers.host}`) return send(403, '{}');
+      if (!active) return send(409, '{"error":"No run is in progress"}');
+      // SIGTERM lets the child close its browser and finish the company it is on;
+      // SIGKILL after a grace period so a wedged browser cannot block forever.
+      const child = active;
+      child.kill('SIGTERM');
+      runLog.push('\n[cancel] stopping the run…\n');
+      setTimeout(() => { if (!child.killed) child.kill('SIGKILL'); }, 10_000);
+      return send(202, '{"cancelling":true}');
+    }
+    if (request.method === 'POST' && url.pathname === '/api/run') {
+      if (request.headers.origin !== `http://${request.headers.host}`) return send(403, '{}');
+      if (active) return send(409, '{"error":"A run is already in progress"}');
+      const country = url.searchParams.get('country');
+      // Capped at the full inventory, not an arbitrary 50: with a worker pool a
+      // large batch is a time question, which the UI states up front, not a
+      // correctness question.
+      const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? 1) || 1, 1), 5000);
+      const concurrency = Math.min(Math.max(Number(url.searchParams.get('concurrency') ?? 4) || 4, 1), 16);
+      // Rejected notes fail the run rather than being silently dropped, so the
+      // operator knows their guidance was not applied.
+      const checked = checkNotes(url.searchParams.get('notes'));
+      if (!checked.ok) return send(400, JSON.stringify({ error: checked.reason }));
+
+      runLog.length = 0;
+      const argv = [ '--import', 'tsx', path.join(root, 'run.ts'), 'research',
+        '--limit', String(limit), '--concurrency', String(concurrency), '--steps', '12' ];
+      if (country && country !== 'all') argv.push('--country', country);
+      if (checked.notes) argv.push('--notes', checked.notes);
+      // Without this the child launches Chrome headless and nothing appears on
+      // screen, which reads as "the run did not start".
+      if (url.searchParams.get('visible') === '1') argv.push('--visible');
+      active = spawn(process.execPath, argv, { cwd: path.dirname(root), env: process.env, stdio: ['ignore', 'pipe', 'pipe'] });
+      for (const stream of [active.stdout, active.stderr]) stream?.on('data', data => runLog.push(redact(String(data))));
+      active.on('close', () => { active = undefined; });
+      active.on('error', () => { active = undefined; });
+      return send(202, '{"started":true}');
+    }
+    send(404, '{}');
+  } catch (error) {
+    send(500, JSON.stringify({ error: redact(error instanceof Error ? error.message : 'Request failed') }));
+  }
+});
+
+async function start() {
+  await migrate(console.error);
+  // Only runs whose process is actually gone: a run started from the CLI keeps
+  // going across a UI restart and must not be marked finished underneath it.
+  const orphaned = await closeOrphanedRuns();
+  if (orphaned) console.error(`[db] closed ${orphaned} orphaned run(s)`);
+  server.listen(port, '127.0.0.1', () => console.log(`Company research UI: http://localhost:${port}`));
+}
+process.on('SIGINT', () => { server.close(); void closePool().finally(() => process.exit(0)); });
+void start().catch(error => { console.error(error instanceof Error ? error.message : error); process.exit(1); });
