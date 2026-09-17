@@ -67,10 +67,22 @@ USER_DATA="$(printf '#!/usr/bin/env bash\nexport %s\n%s\n' \
 
 # An empty or truncated user-data is the failure this guards against, so it is
 # checked rather than assumed.
-if [ "$(printf '%s' "$USER_DATA" | wc -c)" -lt 500 ]; then
+USER_DATA_BYTES="$(printf '%s' "$USER_DATA" | wc -c | tr -d ' ')"
+if [ "$USER_DATA_BYTES" -lt 500 ]; then
   echo "REFUSING: user-data came out suspiciously short. Check aws/user-data.sh." >&2
   exit 1
 fi
+
+# EC2 rejects user-data above 16 KB. The error is not obvious at the call site,
+# and the previous design — inlining db-backup.sh here — reached 14.4 KB, so
+# this is a live constraint rather than a theoretical one. db-backup.sh is now
+# extracted from the image at boot instead.
+if [ "$USER_DATA_BYTES" -gt 15000 ]; then
+  echo "REFUSING: user-data is ${USER_DATA_BYTES} bytes; EC2's limit is 16384." >&2
+  echo "Move something out of user-data.sh and into the image." >&2
+  exit 1
+fi
+echo "user-data: ${USER_DATA_BYTES} bytes"
 
 echo "Launching $ROLE ($TYPE)…"
 

@@ -70,38 +70,23 @@ read_env() {
 }
 put_secret RESEARCH_API_KEY "$(read_env RESEARCH_API_KEY "$REPO_ROOT/.env")"
 
-# DATABASE_URL is deliberately NOT copied from the local .env.
+# DATABASE_URL is NOT stored, and is no longer needed.
 #
-# The repository root's .env points at a developer Postgres on localhost:5433.
-# An instance storing that would boot, fail every query, and report an empty
-# database rather than an error — the worst kind of failure, because it looks
-# like "no data" instead of "wrong data source". The production Neon string
-# lives only in the GitHub Actions secret used by .github/workflows/sync.yml,
-# so it has to be supplied deliberately, once.
-LOCAL_DB="$(read_env DATABASE_URL "$REPO_ROOT/../.env")"
-case "$LOCAL_DB" in
-  *localhost*|*127.0.0.1*)
-    echo "  skip DATABASE_URL (local .env points at localhost — not usable from EC2)" ;;
-  "") echo "  skip DATABASE_URL (not found locally)" ;;
-  *)  put_secret DATABASE_URL "$LOCAL_DB" ;;
-esac
-
-if ! aws_ ssm get-parameter --name "/$PROJECT/DATABASE_URL" >/dev/null 2>&1; then
-  echo
-  echo "  ACTION REQUIRED — the production database string is not stored yet."
-  echo "  Get it from Neon or from the repo's GitHub Actions secret, then run:"
-  echo
-  echo "    aws ssm put-parameter --name /$PROJECT/DATABASE_URL --type SecureString \\"
-  echo "      --profile $PROFILE --region $REGION --overwrite --value '<neon connection string>'"
-  echo
-  echo "  Prefix the command with a space so it stays out of your shell history."
-  echo
-fi
-
-# The UI password is generated here rather than chosen, and stored only in SSM.
-if ! aws_ ssm get-parameter --name "/$PROJECT/RESEARCH_UI_PASSWORD" >/dev/null 2>&1; then
-  put_secret RESEARCH_UI_PASSWORD "$(openssl rand -base64 24)"
-  echo "  (generated — read it with: aws ssm get-parameter --name /$PROJECT/RESEARCH_UI_PASSWORD --with-decryption --profile $PROFILE --query Parameter.Value --output text)"
+# Research output goes to a Postgres container on the instance, dumped to S3 —
+# see db-backup.sh. user-data builds its own connection string for that
+# container with a freshly generated password, so nothing here has to hold one.
+#
+# The employer list, the other thing that used to require the production
+# database, ships in the image as data/employers.seed.json (run.ts export-seed).
+#
+# If you later point this at production Neon instead, put the string here:
+#   aws ssm put-parameter --name /PROJECT/DATABASE_URL --type SecureString ...
+# and change user-data.sh to read it. Do NOT copy the repository root's .env
+# value — it points at a developer Postgres on localhost:5433, and an instance
+# using that would boot, fail every query, and look like an empty database
+# rather than a misconfiguration.
+if aws_ ssm get-parameter --name "/$PROJECT/DATABASE_URL" >/dev/null 2>&1; then
+  echo "  note: /$PROJECT/DATABASE_URL exists but is UNUSED by the current design."
 fi
 
 # ── 2. ECR repository ────────────────────────────────────────────────────────
@@ -123,6 +108,60 @@ aws_ ecr put-lifecycle-policy --repository-name "$PROJECT" --lifecycle-policy-te
 }' >/dev/null
 ECR_URI="${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/${PROJECT}"
 echo "ECR: $ECR_URI"
+
+# ── 2b. S3 bucket for database dumps ─────────────────────────────────────────
+#
+# Research output lives in Postgres ON the instance, and a self-terminating spot
+# instance destroys its volume. S3 is where the data actually survives.
+BUCKET="${PROJECT}-${ACCOUNT_ID}"
+if ! aws_ s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; then
+  # us-east-1 is the one region that rejects a LocationConstraint.
+  if [ "$REGION" = "us-east-1" ]; then
+    aws_ s3api create-bucket --bucket "$BUCKET" >/dev/null
+  else
+    aws_ s3api create-bucket --bucket "$BUCKET" \
+      --create-bucket-configuration "LocationConstraint=$REGION" >/dev/null
+  fi
+  echo "S3 bucket created: $BUCKET"
+fi
+
+# This bucket holds unreviewed research about named real companies, including
+# risk_flagged findings. It must never be public, and "never" is enforced at the
+# account-of-record level rather than left to a policy nobody re-reads.
+aws_ s3api put-public-access-block --bucket "$BUCKET" \
+  --public-access-block-configuration \
+  "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+aws_ s3api put-bucket-encryption --bucket "$BUCKET" \
+  --server-side-encryption-configuration \
+  '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":true}]}'
+
+# Versioning, because the failure this guards against is a CORRUPT dump
+# overwriting a good one — which a plain overwrite makes unrecoverable.
+aws_ s3api put-bucket-versioning --bucket "$BUCKET" \
+  --versioning-configuration Status=Enabled
+
+# A 10-hour backfill writes a checkpoint every 20 minutes, so intermediates
+# accumulate fast. Checkpoints are disposable once a run finishes; finals are
+# the actual dataset and are kept. Old versions expire so versioning cannot
+# quietly become the thing that grows the bill.
+aws_ s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-configuration '{
+  "Rules": [
+    {
+      "ID": "expire-checkpoints",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "checkpoints/" },
+      "Expiration": { "Days": 7 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    },
+    {
+      "ID": "expire-old-versions",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 }
+    }
+  ]
+}' >/dev/null
+echo "S3: s3://$BUCKET (private, encrypted, versioned)"
 
 # ── 3. Instance role ─────────────────────────────────────────────────────────
 ROLE="${PROJECT}-instance"
@@ -165,6 +204,29 @@ aws_ iam put-role-policy --role-name "$ROLE" --policy-name "read-own-secrets" \
         \"Action\": \"kms:Decrypt\",
         \"Resource\": \"*\",
         \"Condition\": { \"StringEquals\": { \"kms:ViaService\": \"ssm.${REGION}.amazonaws.com\" } }
+      }
+    ]
+  }"
+
+# Read and write its own dumps, and nothing else in the account.
+#
+# No s3:DeleteObject: the instance can add dumps and read them back, but cannot
+# destroy them. A bug in a backup script that deletes its own history is a
+# well-worn way to lose data, and nothing on the instance has any reason to
+# remove a dump — the lifecycle rules handle expiry.
+aws_ iam put-role-policy --role-name "$ROLE" --policy-name "dump-to-s3" \
+  --policy-document "{
+    \"Version\": \"2012-10-17\",
+    \"Statement\": [
+      {
+        \"Effect\": \"Allow\",
+        \"Action\": [\"s3:PutObject\", \"s3:GetObject\", \"s3:AbortMultipartUpload\"],
+        \"Resource\": \"arn:aws:s3:::${BUCKET}/*\"
+      },
+      {
+        \"Effect\": \"Allow\",
+        \"Action\": [\"s3:ListBucket\", \"s3:GetBucketLocation\"],
+        \"Resource\": \"arn:aws:s3:::${BUCKET}\"
       }
     ]
   }"

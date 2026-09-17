@@ -259,7 +259,54 @@ Three ways to close it, roughly in order of effort:
    option here with a standing monthly bill, and for a dataset this size that is
    hard to justify.
 
-Until one is chosen, a backfill on EC2 has nowhere durable to write, so it is
-**local runs only**. The seed is genuinely useful regardless: it removes the job
-database from the critical path for input, which is what made the whole thing
-undeployable before.
+**RESOLVED: option 2 is implemented** — see "Where the data actually lives"
+below. Options 1 and 3 remain available if this ever outgrows a single instance;
+switching to Neon is one SSM parameter plus a change to the `DATABASE_URL` line
+in `user-data.sh`.
+
+## Where the data actually lives
+
+Research output goes to a **Postgres container on the instance**, dumped to
+**S3**. No managed database and no standing monthly bill — but the volume dies
+with the instance, so nothing is safe until it has been dumped.
+
+```
+  ev-backfill ─┐
+               ├─► ev-postgres (container, ev-net, loopback only)
+  ev-ui      ──┘         │
+                         └──► s3://employer-verification-126679582787
+                                checkpoints/<instance>/…   every 20 min, expire 7d
+                                final/…                    kept
+```
+
+Three dump triggers, because a spot instance gives about **two minutes'** notice:
+
+| Trigger | Why |
+|---|---|
+| Every 20 minutes | Bounds worst-case loss to 20 minutes |
+| Spot interruption notice | `db-backup.sh watch` polls `/spot/instance-action` every 5 s |
+| Backfill exit, any code | `terminate-when-done.sh` dumps **before** deciding whether to shut down |
+
+That last ordering is the important one: a shutdown that skipped the dump would
+destroy the whole run. If the final dump **fails**, the instance deliberately
+stays up rather than terminating — a few cents an hour is far cheaper than
+silent total data loss.
+
+On boot the newest object across both prefixes is restored, so a reclaim is a
+restart and not a redo: `researchedIds()` then skips everything already done.
+
+The bucket is private, encrypted, versioned, with old versions expiring at 30
+days. The instance can write and read dumps but **cannot delete** them — a
+backup script that can destroy its own history is a well-worn way to lose data.
+
+**Verified end to end**, not assumed: seeded 2,835 companies into a fresh
+Postgres with no `Job` table, dumped to S3, dropped the schema, restored — 2,835
+back with zero errors.
+
+### Recovering a dump by hand
+
+```bash
+aws s3 ls s3://employer-verification-126679582787/ --recursive --profile asu-ev
+aws s3 cp s3://employer-verification-126679582787/final/<name>.dump . --profile asu-ev
+pg_restore -d "$DATABASE_URL" --clean --if-exists --no-owner --no-acl <name>.dump
+```
