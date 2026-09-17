@@ -142,7 +142,8 @@ export const TOOLS: ToolSchema[] = [
               + "About page shows its global headquarters, which is a different place in a different "
               + "country; submitting it as 'address' asserts a local presence that was never evidenced. "
               + "If the only address you can quote is abroad, omit 'address' and record the fact in "
-              + "limitations instead.",
+              + "limitations instead. The same holds for 'phone': give the number that rings in this "
+              + "company's own country, not a global +1 or +44 support line.",
             items: {
               type: 'object',
               properties: {

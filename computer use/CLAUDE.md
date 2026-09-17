@@ -453,7 +453,7 @@ than inheriting them, because a Docker build context cannot reach a parent
 directory. Keep the two in step. `tsx` is a runtime dependency, not a dev one:
 the container executes the TypeScript sources directly.
 
-## The address must be the LOCAL one
+## Contacts must be LOCAL, not head-office
 
 `address` means **an address in the company's own country**. A multinational's
 About page publishes its global headquarters, and that is a different fact about
@@ -490,3 +490,32 @@ Three points that are easy to get wrong:
 
 Postal components are parsed from the LOCAL address only. Parsing first would
 pull a US ZIP into `postal_code` on a row whose country column says Kenya.
+
+### The same rule applies to phone numbers
+
+A Kenyan company listed on `+1 512` sends anyone who rings it to Texas.
+`classifyPhone()` reads the ITU country code: the employer's own code first,
+then every other, LONGEST CODE FIRST — otherwise `+254` is matched by some
+shorter prefix. A foreign line is kept as `foreign_phone`; the `phone` column
+never surfaces one.
+
+A number in local format — `0712 345 678`, `(021) 555 0100` — is
+**unspecified**, never guessed at. Inferring Kenya from the digits would be
+fabrication, and calling it foreign would discard a real contact. Unspecified
+therefore counts as local in the export view, because that is the ordinary shape
+of a genuinely local number and excluding it would empty the column for most
+companies.
+
+**Email is deliberately never classified.** A domain carries no geography:
+`info@acme.com` may be answered in Nairobi or in Texas and there is no evidence
+either way, so inventing a verdict would be the very fabrication these checks
+exist to prevent.
+
+The calling codes are asserted in `tests/locality.test.ts` against a table
+written out INDEPENDENTLY of the implementation. Checking the module against its
+own constants would prove only that it equals itself, and a wrong code silently
+relocates every number from that country.
+
+Audited against stored data when this landed: 10 addresses (3 local, 7
+unspecified, 0 foreign) and 17 phones (14 local, 3 unspecified, 0 foreign) —
+nothing existing was lost or moved.

@@ -135,3 +135,118 @@ export function placeAddress(address: string | null, employerCountry: string): {
     ? { local: null, headquarters: address, verdict }
     : { local: address, headquarters: null, verdict };
 }
+
+/* ── phone numbers ───────────────────────────────────────────────────────── */
+
+/**
+ * ITU country calling codes.
+ *
+ * The same failure as the address, in a field that looks even more innocent: a
+ * multinational's contact page lists a US support line, the model quotes it
+ * correctly, and the row claims a Kenyan company is reachable on +1 512. Anyone
+ * who rings it reaches a call centre in Texas.
+ *
+ * Every African code below is an ITU assignment, not a guess. An unlisted
+ * country simply yields 'unspecified', which keeps the number without claiming
+ * it is local — the safe direction.
+ */
+const AFRICAN_DIALLING: Record<string, string> = {
+  Algeria: '213', Angola: '244', Benin: '229', Botswana: '267', 'Burkina Faso': '226',
+  Burundi: '257', 'Cabo Verde': '238', Cameroon: '237', 'Central African Republic': '236',
+  Chad: '235', Comoros: '269', 'Democratic Republic of the Congo': '243',
+  'Republic of the Congo': '242', 'Ivory Coast': '225', Djibouti: '253', Egypt: '20',
+  'Equatorial Guinea': '240', Eritrea: '291', Eswatini: '268', Ethiopia: '251',
+  Gabon: '241', Gambia: '220', Ghana: '233', Guinea: '224', 'Guinea-Bissau': '245',
+  Kenya: '254', Lesotho: '266', Liberia: '231', Libya: '218', Madagascar: '261',
+  Malawi: '265', Mali: '223', Mauritania: '222', Mauritius: '230', Morocco: '212',
+  Mozambique: '258', Namibia: '264', Niger: '227', Nigeria: '234', Rwanda: '250',
+  'Sao Tome and Principe': '239', Senegal: '221', Seychelles: '248', 'Sierra Leone': '232',
+  Somalia: '252', 'South Africa': '27', 'South Sudan': '211', Sudan: '249',
+  Tanzania: '255', Togo: '228', Tunisia: '216', Uganda: '256', Zambia: '260',
+  Zimbabwe: '263',
+};
+
+/** Where a foreign support line actually rings. Not exhaustive by design. */
+const FOREIGN_DIALLING: Record<string, string> = {
+  'United States or Canada': '1', 'United Kingdom': '44', Netherlands: '31',
+  Germany: '49', France: '33', Spain: '34', Italy: '39', Portugal: '351',
+  Ireland: '353', Belgium: '32', Switzerland: '41', Sweden: '46', Norway: '47',
+  Denmark: '45', Finland: '358', Poland: '48', Austria: '43', Luxembourg: '352',
+  'Czech Republic': '420', Romania: '40', Greece: '30', Hungary: '36', Ukraine: '380',
+  India: '91', China: '86', Japan: '81', 'South Korea': '82', Singapore: '65',
+  Malaysia: '60', Indonesia: '62', Philippines: '63', Vietnam: '84', Thailand: '66',
+  Pakistan: '92', Bangladesh: '880', 'Sri Lanka': '94',
+  'United Arab Emirates': '971', 'Saudi Arabia': '966', Qatar: '974', Kuwait: '965',
+  Bahrain: '973', Oman: '968', Israel: '972', Turkey: '90',
+  Australia: '61', 'New Zealand': '64', Russia: '7',
+  Brazil: '55', Mexico: '52', Argentina: '54', Chile: '56',
+};
+
+/**
+ * Longest code first.
+ *
+ * Without this, "+2547…" matches nothing sensible and "+212…" (Morocco) could
+ * be read as a shorter code. Sorting by length means the most specific
+ * assignment always wins.
+ */
+const ALL_DIALLING: [string, string][] =
+  [...Object.entries(AFRICAN_DIALLING), ...Object.entries(FOREIGN_DIALLING)]
+    .sort((a, b) => b[1].length - a[1].length);
+
+export function classifyPhone(phone: string | null, employerCountry: string): AddressVerdict {
+  if (!phone || !phone.trim()) {
+    return { locality: 'unspecified', namedCountry: null, reason: 'No phone number was found.' };
+  }
+
+  // Only a number written in international form can be placed at all. A local
+  // format — "0712 345 678", "(021) 555 0100" — carries no country, and
+  // guessing one from the digits would be fabrication.
+  const normalised = phone.replace(/[^\d+]/g, '');
+  const international = /^(\+|00)/.test(normalised);
+  if (!international) {
+    return {
+      locality: 'unspecified', namedCountry: null,
+      reason: 'The number is in local format and names no country code, so where it rings is unestablished.',
+    };
+  }
+  const digits = normalised.replace(/^(\+|00)/, '');
+  const own = AFRICAN_DIALLING[employerCountry];
+
+  // The employer's own code is checked first, exactly as with addresses.
+  if (own && digits.startsWith(own)) {
+    return { locality: 'local', namedCountry: employerCountry, reason: `+${own} is ${employerCountry}.` };
+  }
+  for (const [country, code] of ALL_DIALLING) {
+    if (country === employerCountry) continue;
+    if (digits.startsWith(code)) {
+      return {
+        locality: 'foreign', namedCountry: country,
+        reason: `+${code} rings in ${country}, not ${employerCountry}. It is a head-office or support line, `
+          + `not a local contact.`,
+      };
+    }
+  }
+  return {
+    locality: 'unspecified', namedCountry: null,
+    reason: 'The country code was not recognised, so where it rings is unestablished.',
+  };
+}
+
+/**
+ * Where a contact value belongs, for any kind.
+ *
+ * Email is deliberately NOT classified: a domain says nothing about geography.
+ * `info@acme.com` may be answered in Nairobi or in Texas, and there is no
+ * evidence either way — inventing a verdict would be exactly the fabrication
+ * these checks exist to prevent.
+ */
+export function classifyContact(kind: string, value: string, employerCountry: string): AddressVerdict {
+  if (kind === 'phone') return classifyPhone(value, employerCountry);
+  // `location` is a place name and is judged the same way as an address: it
+  // counts as foreign only when it actually names another country.
+  if (kind === 'address' || kind === 'location') return classifyAddress(value, employerCountry);
+  return {
+    locality: 'unspecified', namedCountry: null,
+    reason: `A ${kind} carries no reliable geography.`,
+  };
+}

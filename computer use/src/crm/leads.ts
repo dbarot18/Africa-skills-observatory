@@ -1,7 +1,7 @@
 import type { PoolClient } from 'pg';
 import { businessContacts } from '../contacts';
 import { withTransaction } from '../db/pool';
-import { placeAddress } from '../address-locality';
+import { placeAddress, classifyContact, classifyPhone } from '../locality';
 import type { Employer } from '../employers';
 import type { ResearchOutcome } from '../agent/loop';
 import type { CompanyFact } from '../company-profile';
@@ -121,10 +121,15 @@ export async function saveLead(employer: Employer, outcome: ResearchOutcome): Pr
     await client.query('DELETE FROM research.lead_contact WHERE lead_id = $1', [leadId]);
     for (const fact of facts) {
       if (!['email', 'phone', 'address', 'location', 'contact_page', 'linkedin_url'].includes(fact.field)) continue;
+      // Every contact carries where it was evidenced to reach. A foreign head
+      // office line is kept — it is real, and discarding it would lose
+      // evidence — but it is labelled, so nothing downstream can read it as a
+      // local contact.
+      const locality = classifyContact(fact.field, fact.value, employer.country).locality;
       await client.query(
-        `INSERT INTO research.lead_contact (lead_id, kind, value, observation_id, quote)
-         VALUES ($1,$2,$3,$4,$5) ON CONFLICT (lead_id, kind, value) DO NOTHING`,
-        [leadId, fact.field, fact.value, fact.observationId, fact.quote]);
+        `INSERT INTO research.lead_contact (lead_id, kind, value, observation_id, quote, locality)
+         VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (lead_id, kind, value) DO NOTHING`,
+        [leadId, fact.field, fact.value, fact.observationId, fact.quote, locality]);
     }
     await client.query(
       `INSERT INTO research.lead_activity (lead_id, actor, type, note) VALUES ($1,$2,$3,$4)`,
