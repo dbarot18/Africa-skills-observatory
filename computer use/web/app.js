@@ -189,6 +189,14 @@ async function loadMachine() {
     ? 'Watch opens a live view of one visible browser. It is capped at a single company — a headed browser costs about twice the time and memory of a headless one.'
     : (data.watchReason ?? '');
 
+  // Two links, doing different jobs: "watch" shows the browser working right
+  // now, "console" reaches the machine itself even when this page cannot.
+  const links = $('machine-links');
+  links.replaceChildren(...[
+    watchable ? link(new URL(watchUrl, location.href).href, 'Open the live browser view →') : null,
+    data.consoleUrl ? link(data.consoleUrl, 'This instance in the AWS console →') : null,
+  ].filter(Boolean));
+
   $('machine-note').textContent = onEc2
     ? 'This instance is billed while it is running. A backfill started here powers the machine off when the queue empties.'
     : 'Nothing here is billed. Runs use this machine’s own Chrome.';

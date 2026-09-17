@@ -20,6 +20,8 @@ export type Machine = {
   /** Where to watch Chrome, or null when no display is configured. */
   watchUrl: string | null;
   watchReason?: string;
+  /** This instance in the EC2 console — for stopping it, or reading its metrics. */
+  consoleUrl?: string;
   inContainer: boolean;
   /** Seconds this process has been up. Not instance uptime; this is what matters for a run. */
   uptimeSeconds: number;
@@ -97,8 +99,17 @@ export async function machine(): Promise<Machine> {
   // that is the only thing protecting this data.
   const watchUrl = virtualDisplay() ? '/watch/vnc.html?autoconnect=1&resize=scale' : null;
 
+  // A direct link to the machine in the AWS console. The operator needs a way
+  // to reach the instance that does not depend on this server still answering:
+  // if the container has wedged, the UI is exactly what cannot be trusted to
+  // tell you about it, and this link still works.
+  const consoleUrl = base.instanceId
+    ? `https://${base.region}.console.aws.amazon.com/ec2/home?region=${base.region}#InstanceDetails:instanceId=${base.instanceId}`
+    : undefined;
+
   return {
     ...base,
+    consoleUrl,
     watchUrl,
     watchReason: watchUrl ? undefined : (headed.reason ?? 'No virtual display configured on this host.'),
     uptimeSeconds: Math.round(process.uptime()),

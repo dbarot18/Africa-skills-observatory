@@ -304,3 +304,7 @@ textarea:focus { border-width: 3px; outline: none; }
   .machine { grid-template-columns: 1fr; gap: 2px 0; }
   .machine dd { margin-bottom: 10px; }
 }
+
+/* Links in the machine panel: stacked, monospaced to match the values above. */
+.machine-links { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.machine-links a { font-family: var(--mono); font-size: 12px; }

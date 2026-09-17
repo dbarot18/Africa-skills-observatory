@@ -1,4 +1,4 @@
-import { createServer } from 'node:http';
+import { createServer, request as httpRequest } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
@@ -62,6 +62,58 @@ function sameOrigin(request: { headers: Record<string, string | string[] | undef
 
 let active: ChildProcess | undefined;
 const runLog: string[] = [];
+
+/**
+ * Where noVNC listens, inside this container.
+ *
+ * It is reached ONLY through this server, and deliberately so. websockify has
+ * no authentication of its own, so exposing 6080 directly — through the tunnel,
+ * a security-group rule, or a second published port — would put an
+ * unauthenticated remote desktop of a machine holding unreviewed research on
+ * the internet. Proxying it here means the same basic auth guards the live
+ * browser view as guards everything else.
+ */
+const VNC_PORT = Number(process.env.RESEARCH_VNC_PORT ?? 6080);
+
+/**
+ * Proxy /watch/* to noVNC.
+ *
+ * `watchUrl` has always pointed at /watch/, on the assumption that something in
+ * front would route it. Nothing does: there is no nginx, and the tunnel
+ * forwards a single port. The Watch button therefore opened a 404 — the run
+ * started and the browser really was driving, but the operator saw nothing,
+ * which reads as "Watch is broken".
+ */
+function proxyToVnc(
+  request: import('node:http').IncomingMessage,
+  response: import('node:http').ServerResponse,
+  pathname: string,
+): void {
+  const upstream = httpRequest(
+    {
+      host: '127.0.0.1', port: VNC_PORT,
+      // websockify serves noVNC at its root, so the /watch prefix is ours and
+      // must come off before the request is forwarded.
+      path: pathname.replace(/^\/watch/, '') || '/',
+      method: request.method,
+      headers: { ...request.headers, host: `127.0.0.1:${VNC_PORT}` },
+    },
+    upstreamResponse => {
+      // Upstream headers are passed through verbatim. This server's normal CSP
+      // forbids inline styles and scripts, and noVNC uses both; applying it to
+      // a proxied page would render a blank screen with only console errors to
+      // explain it.
+      response.writeHead(upstreamResponse.statusCode ?? 502, upstreamResponse.headers);
+      upstreamResponse.pipe(response);
+    });
+  upstream.on('error', () => {
+    if (!response.headersSent) {
+      response.writeHead(502, { 'content-type': 'application/json' });
+    }
+    response.end(JSON.stringify({ error: 'The live browser view is not running on this host.' }));
+  });
+  request.pipe(upstream);
+}
 
 const ASSETS: Record<string, string> = {
   '/': 'index.html', '/index.html': 'index.html',
@@ -223,6 +275,12 @@ const server = createServer(async (request, response) => {
       return send(403, '{}');
     }
 
+    // The live browser view. Placed after the auth gate above, so noVNC —
+    // which has no authentication of its own — inherits this server's.
+    if (url.pathname === '/watch' || url.pathname.startsWith('/watch/')) {
+      return proxyToVnc(request, response, url.pathname);
+    }
+
     if (request.method === 'GET' && ASSETS[url.pathname]) {
       const file = ASSETS[url.pathname];
       return send(200, await readFile(path.join(here, file)), TYPES[path.extname(file)]);
@@ -378,6 +436,46 @@ const server = createServer(async (request, response) => {
   } catch (error) {
     send(500, JSON.stringify({ error: redact(error instanceof Error ? error.message : 'Request failed') }));
   }
+});
+
+/**
+ * noVNC's actual video stream is a WebSocket, which the HTTP proxy above does
+ * not carry — without this the page loads and then sits at "Connecting…"
+ * forever, which looks like a broken display rather than a missing route.
+ *
+ * Browsers cannot set headers on a WebSocket handshake, but they DO replay
+ * cached HTTP Basic credentials for the same origin, so the same check applies
+ * here as everywhere else. A socket that fails it is destroyed rather than
+ * silently downgraded.
+ */
+server.on('upgrade', (request, socket, head) => {
+  const path = request.url ?? '/';
+  if (!path.startsWith('/watch')) return socket.destroy();
+  if (credentials && !isAuthorised(request, credentials)) {
+    socket.end('HTTP/1.1 401 Unauthorized\r\n'
+      + 'WWW-Authenticate: Basic realm="Employer Verification"\r\n\r\n');
+    return;
+  }
+
+  const upstream = httpRequest({
+    host: '127.0.0.1', port: VNC_PORT,
+    path: path.replace(/^\/watch/, '') || '/',
+    method: request.method,
+    headers: { ...request.headers, host: `127.0.0.1:${VNC_PORT}` },
+  });
+  upstream.on('upgrade', (upstreamResponse, upstreamSocket, upstreamHead) => {
+    const lines = Object.entries(upstreamResponse.headers)
+      .map(([key, value]) => `${key}: ${value}`).join('\r\n');
+    socket.write(`HTTP/1.1 101 Switching Protocols\r\n${lines}\r\n\r\n`);
+    if (upstreamHead?.length) socket.unshift(upstreamHead);
+    upstreamSocket.pipe(socket);
+    socket.pipe(upstreamSocket);
+    upstreamSocket.on('error', () => socket.destroy());
+    socket.on('error', () => upstreamSocket.destroy());
+  });
+  upstream.on('error', () => socket.destroy());
+  if (head?.length) upstream.write(head);
+  upstream.end();
 });
 
 async function start() {
