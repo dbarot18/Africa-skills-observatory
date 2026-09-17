@@ -231,7 +231,8 @@ async function company(id: string) {
   return { record: record.rows[0], facts: facts.rows, observations: obs.rows, risks: risks.rows, contacts: contacts.rows, trace: trace.rows };
 }
 
-const CSV_COLUMNS = ['sl_no','company_name','legal_name','address','location','state_region','country','postal_code',
+const CSV_COLUMNS = ['sl_no','company_name','legal_name','address','headquarters_address','address_locality',
+  'location','state_region','country','postal_code',
   'phone','email','website','linkedin_url','contact_page','industry','description','registration_id',
   'employee_count','company_size_band','revenue','founded_year','company_type','business_model',
   'parent_company','technologies','funding_total','last_funding','certifications','operating_status','posting_count',

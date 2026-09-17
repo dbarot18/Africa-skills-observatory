@@ -137,7 +137,12 @@ export const TOOLS: ToolSchema[] = [
               + "always shows a band such as '1,001-5,000 employees'), founded_year, revenue, company_type, "
               + "business_model, parent_company, technologies, funding_total, last_funding, certifications. "
               + "These are the fields a buyer asks for, and leaving them out when the page states them "
-              + "wastes the capture. Never estimate one.",
+              + "wastes the capture. Never estimate one. "
+              + "The 'address' field must be an address in THIS COMPANY'S OWN COUNTRY. A multinational's "
+              + "About page shows its global headquarters, which is a different place in a different "
+              + "country; submitting it as 'address' asserts a local presence that was never evidenced. "
+              + "If the only address you can quote is abroad, omit 'address' and record the fact in "
+              + "limitations instead.",
             items: {
               type: 'object',
               properties: {

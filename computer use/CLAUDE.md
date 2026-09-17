@@ -452,3 +452,41 @@ works and the browser visits untrusted sites.
 than inheriting them, because a Docker build context cannot reach a parent
 directory. Keep the two in step. `tsx` is a runtime dependency, not a dev one:
 the container executes the TypeScript sources directly.
+
+## The address must be the LOCAL one
+
+`address` means **an address in the company's own country**. A multinational's
+About page publishes its global headquarters, and that is a different fact about
+a different place.
+
+This slipped through every existing rule. The model read
+"Weena 690, Rotterdam, Netherlands" off the site of a company hiring in Algeria,
+quoted it correctly, and the grounding gate passed it — the quote *was* on the
+page. The row then said `country = Algeria` with a Dutch address.
+
+That is worse than an empty field. A missing address is visibly missing; a
+foreign headquarters in an African address column is a confident, plausible,
+WRONG value, and anyone filtering for companies with a presence in Algeria gets
+one whose Algerian presence was never established.
+
+`src/address-locality.ts` classifies deterministically **after** the model
+answers, exactly as the grounding gate does:
+
+- **local** — names the country being researched → stored as `address`
+- **foreign** — names a different country → stored as `headquarters_address`,
+  and `address` stays NULL
+- **unspecified** — names no country → kept as `address`, but `address_locality`
+  records that locality was never established
+
+Three points that are easy to get wrong:
+
+- The employer's own country is checked **first**, so "Nairobi, Kenya (a
+  subsidiary of Acme Inc, USA)" is local, not foreign.
+- A US state-plus-ZIP tail is treated as foreign even with no country named,
+  because American addresses usually omit it and no African postal format
+  collides with that shape.
+- Country names match as **whole words**: otherwise "Chad" matches "Chadwick"
+  and "Mali" matches "Malindi", relocating a company on a substring.
+
+Postal components are parsed from the LOCAL address only. Parsing first would
+pull a US ZIP into `postal_code` on a row whose country column says Kenya.

@@ -1,6 +1,7 @@
 import type { PoolClient } from 'pg';
 import { businessContacts } from '../contacts';
 import { withTransaction } from '../db/pool';
+import { placeAddress } from '../address-locality';
 import type { Employer } from '../employers';
 import type { ResearchOutcome } from '../agent/loop';
 import type { CompanyFact } from '../company-profile';
@@ -64,7 +65,11 @@ export async function saveLead(employer: Employer, outcome: ResearchOutcome): Pr
   // a web presence is not a finding against the company.
   const contactless = !risky && profile.facts.length === 0;
   const addressFact = first(facts, 'address');
-  const parts = parseAddress(addressFact?.value ?? null);
+  // Separate a local address from a foreign headquarters BEFORE parsing postal
+  // components out of it. Parsing first would happily pull a US ZIP into
+  // postal_code on a row whose country column says Kenya.
+  const placed = placeAddress(addressFact?.value ?? null, employer.country);
+  const parts = parseAddress(placed.local);
   const score = risky ? 0 : scoreLead(facts, employer.jobs);
   const qualification = risky
     ? null
@@ -81,14 +86,18 @@ export async function saveLead(employer: Employer, outcome: ResearchOutcome): Pr
     const result = await client.query<{ id: number }>(
       `INSERT INTO research.lead
          (company_id, company_name, country, stage, status, score, qualification, disqualified_reason,
-          industry, website, linkedin_url, address, location, state_region, postal_code, address_observation_id)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+          industry, website, linkedin_url, address, headquarters_address, address_locality,
+          location, state_region, postal_code, address_observation_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
        ON CONFLICT (company_id) DO UPDATE SET
          stage = CASE WHEN research.lead.stage = 'new' THEN EXCLUDED.stage ELSE research.lead.stage END,
          status = EXCLUDED.status, score = EXCLUDED.score,
          qualification = EXCLUDED.qualification, disqualified_reason = EXCLUDED.disqualified_reason,
          industry = EXCLUDED.industry, website = EXCLUDED.website, linkedin_url = EXCLUDED.linkedin_url,
-         address = EXCLUDED.address, location = EXCLUDED.location,
+         address = EXCLUDED.address,
+         headquarters_address = EXCLUDED.headquarters_address,
+         address_locality = EXCLUDED.address_locality,
+         location = EXCLUDED.location,
          state_region = EXCLUDED.state_region, postal_code = EXCLUDED.postal_code,
          address_observation_id = EXCLUDED.address_observation_id,
          updated_at = now()
@@ -102,7 +111,9 @@ export async function saveLead(employer: Employer, outcome: ResearchOutcome): Pr
        first(facts, 'industry')?.value ?? null,
        first(facts, 'official_website')?.value ?? null,
        first(facts, 'linkedin_url')?.value ?? null,
-       parts.address, first(facts, 'location')?.value ?? null,
+       parts.address, placed.headquarters,
+       addressFact ? placed.verdict.locality : null,
+       first(facts, 'location')?.value ?? null,
        parts.state_region, parts.postal_code,
        addressFact?.observationId ?? null]);
     const leadId = result.rows[0].id;
