@@ -80,15 +80,32 @@ async function overview() {
     pool().query(`SELECT id, started_at, finished_at, model, companies FROM research.run ORDER BY started_at DESC LIMIT 5`),
   ]);
   const tags = await pool().query(`SELECT verification_tag, count(*)::int AS n FROM research.crm_record GROUP BY 1`);
-  // Total candidate companies in the job database — the denominator research is
-  // measured against. Placeholder employer names cannot identify a company and
-  // are excluded here exactly as employerInventory() excludes them.
-  const inventory = await pool().query(`
-    SELECT count(*)::int AS companies, sum(postings)::int AS postings FROM (
-      SELECT lower(regexp_replace(company, '[^a-zA-Z0-9]+', ' ', 'g')) AS name, country, count(*) AS postings
-      FROM "Job"
-      WHERE company !~* '^(unknown|n/?a|confidential|not specified|anonymous employer|confidential company)$'
-      GROUP BY 1, 2) grouped`);
+  // Total candidate companies — the denominator research is measured against.
+  //
+  // `Job` is the source of truth where it exists, but it lives only in the
+  // production database and in a developer's local Postgres. A deployed
+  // instance runs against its own Postgres, which holds research.* and no Job
+  // table at all, and querying it there threw `relation "Job" does not exist`
+  // — a 500 that took down the ENTIRE overview, not just this number.
+  //
+  // So the presence of the table is checked rather than assumed, and the
+  // fallback counts the registered companies instead. Both are real
+  // measurements; `source` says which one, because "2,835 companies" means
+  // something different depending on the answer.
+  const hasJobTable = (await pool().query<{ present: boolean }>(
+    `SELECT to_regclass('public."Job"') IS NOT NULL AS present`)).rows[0].present;
+  const inventory = hasJobTable
+    ? await pool().query(`
+        SELECT count(*)::int AS companies, sum(postings)::int AS postings FROM (
+          SELECT lower(regexp_replace(company, '[^a-zA-Z0-9]+', ' ', 'g')) AS name, country, count(*) AS postings
+          FROM "Job"
+          WHERE company !~* '^(unknown|n/?a|confidential|not specified|anonymous employer|confidential company)$'
+          GROUP BY 1, 2) grouped`)
+    // Placeholder employer names were already excluded when the seed was built,
+    // so no second filter is needed here.
+    : await pool().query(`
+        SELECT count(*)::int AS companies, COALESCE(sum(posting_count), 0)::int AS postings
+        FROM research.company`);
   const screenshots = await pool().query(`SELECT count(*)::int AS n, COALESCE(sum(byte_size),0)::bigint AS bytes FROM research.screenshot`);
   // How long a company actually took, measured from its own action trace rather
   // than guessed. Falls back to a conservative default until there is history.
@@ -103,7 +120,13 @@ async function overview() {
     evidence: Object.fromEntries(evidence.rows.map(r => [r.kind, r.n])),
     leads: leads.rows,
     screenshots: { count: screenshots.rows[0].n, bytes: Number(screenshots.rows[0].bytes) },
-    inventory: { companies: inventory.rows[0].companies ?? 0, postings: inventory.rows[0].postings ?? 0 },
+    inventory: {
+      companies: inventory.rows[0].companies ?? 0,
+      postings: inventory.rows[0].postings ?? 0,
+      // 'job_table' is the live posting database; 'seed' is the frozen employer
+      // list this instance was shipped with. The figures are not interchangeable.
+      source: hasJobTable ? 'job_table' : 'seed',
+    },
     secondsPerCompany: Math.round(pace.rows[0]?.seconds ?? 90),
     measuredPace: pace.rows[0]?.seconds != null,
     runs: runs.rows,
