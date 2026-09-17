@@ -93,6 +93,9 @@ async function loadOverview() {
   // Cancel stays visible at all times and is simply inert when idle, so it is
   // never mistaken for a missing feature.
   for (const id of ['run-headed', 'run-headless']) $(id).disabled = live;
+  // Watch has a second reason to stay disabled — no display on this host — so
+  // a finished run must not re-enable a button that was never usable.
+  $('run-watch').disabled = live || !watchUrl;
   $('run-cancel').disabled = !live;
   if (live) $('run-state').textContent = 'A run is in progress.';
   if (data.log) $('run-log').textContent = data.log;
@@ -137,6 +140,59 @@ function updateEstimate() {
 $('run-limit').onchange = updateEstimate;
 $('run-concurrency').onchange = updateEstimate;
 $('run-country').onchange = updateEstimate;
+
+/* ── which machine is doing the work ────────────────────────────────────── */
+// Whether a visible browser can be shown at all. Held here so the Watch button
+// can be disabled with a reason rather than silently doing nothing.
+let watchUrl = null;
+
+function describeUptime(seconds) {
+  if (!Number.isFinite(seconds)) return '—';
+  return seconds < 90 ? `${Math.round(seconds)} s` : duration(seconds);
+}
+
+async function loadMachine() {
+  let data;
+  try { data = await (await fetch('/api/machine')).json(); } catch { return; }
+
+  watchUrl = data.watchUrl ?? null;
+  const onEc2 = data.where === 'ec2';
+  $('machine-title').textContent = onEc2
+    ? `EC2 · ${data.instanceType ?? 'unknown type'}`
+    : 'This computer';
+
+  // Spot is worth calling out: it can be reclaimed mid-run. That is safe here
+  // (finished companies are committed and never re-researched) but the operator
+  // should not be surprised by a run that stops on its own.
+  const facts = onEc2
+    ? [
+        ['Instance', data.instanceId],
+        ['Type', data.instanceType],
+        ['Region', data.region],
+        ['Purchase', data.lifecycle === 'spot' ? 'spot — can be reclaimed mid-run' : (data.lifecycle ?? 'on-demand')],
+        ['Host', data.publicHostname],
+        ['Server uptime', describeUptime(data.uptimeSeconds)],
+      ]
+    : [
+        ['Host', data.inContainer ? 'local container' : 'local machine'],
+        ['Server uptime', describeUptime(data.uptimeSeconds)],
+      ];
+
+  $('machine-facts').replaceChildren(...facts.flatMap(([term, value]) => {
+    if (value == null || value === '') return [];
+    return [el('dt', term), el('dd', String(value), 'mono')];
+  }));
+
+  const watchable = Boolean(watchUrl);
+  $('run-watch').disabled = !watchable;
+  $('watch-note').textContent = watchable
+    ? 'Watch opens a live view of one visible browser. It is capped at a single company — a headed browser costs about twice the time and memory of a headless one.'
+    : (data.watchReason ?? '');
+
+  $('machine-note').textContent = onEc2
+    ? 'This instance is billed while it is running. A backfill started here powers the machine off when the queue empties.'
+    : 'Nothing here is billed. Runs use this machine’s own Chrome.';
+}
 
 /* ── government register coverage ───────────────────────────────────────── */
 async function loadRegistries() {
@@ -405,24 +461,40 @@ async function loadDataset() {
 }
 
 /* ── run ────────────────────────────────────────────────────────────────── */
-async function startRun(visible) {
-  for (const id of ['run-headed', 'run-headless']) $(id).disabled = true;
+async function startRun(visible, watch = false) {
+  for (const id of ['run-headed', 'run-headless', 'run-watch']) $(id).disabled = true;
   const params = new URLSearchParams({
-    country: $('run-country').value, limit: $('run-limit').value,
-    concurrency: $('run-concurrency').value, visible: visible ? '1' : '0',
+    country: $('run-country').value,
+    // Watch mode is one company by design: the point is to see what the model
+    // does, and sixteen visible browsers on a rented instance is neither
+    // watchable nor affordable.
+    limit: watch ? '1' : $('run-limit').value,
+    concurrency: watch ? '1' : $('run-concurrency').value,
+    visible: visible ? '1' : '0',
+    watch: watch ? '1' : '0',
     notes: $('run-notes').value.trim(),
   });
   const response = await fetch(`/api/run?${params}`, { method: 'POST' });
   const body = await response.json().catch(() => ({}));
   // A rejected note must be shown in full: silently dropping guidance would let
   // someone believe the run followed instructions it never received.
-  $('run-state').textContent = response.ok
-    ? (visible ? 'Run started — a browser window should open.' : 'Run started headless; watch the log.')
-    : (body.error ?? 'Could not start a run.');
+  if (!response.ok) {
+    $('run-state').textContent = body.error ?? 'Could not start a run.';
+  } else if (watch) {
+    $('run-state').textContent = 'Watching one company. The live view opens in a new tab.';
+    // Opened after the run starts, so the display has a browser on it to show
+    // rather than an empty grey desktop.
+    if (watchUrl) window.open(watchUrl, '_blank', 'noopener');
+  } else {
+    $('run-state').textContent = visible
+      ? 'Run started — a browser window should open.'
+      : 'Run started headless; watch the log.';
+  }
   loadOverview();
 }
 $('run-headed').onclick = () => startRun(true);
 $('run-headless').onclick = () => startRun(false);
+$('run-watch').onclick = () => startRun(true, true);
 $('run-cancel').onclick = async () => {
   $('run-cancel').disabled = true;
   const response = await fetch('/api/run/cancel', { method: 'POST' });
@@ -440,8 +512,13 @@ $('run-notes').oninput = () => {
 for (const control of ['filter-country', 'filter-tag']) $(control).onchange = loadCompanies;
 $('filter-q').oninput = () => { clearTimeout(window.__q); window.__q = setTimeout(loadCompanies, 250); };
 
+loadMachine();
 loadOverview();
 loadCompanies();
 loadDuplicates();
 loadRegistries();
 setInterval(loadOverview, 4000);
+// The machine identity never changes for the life of the server process, so
+// this only refreshes uptime. A slow cadence keeps the instance-metadata probe
+// off the hot path.
+setInterval(loadMachine, 60000);

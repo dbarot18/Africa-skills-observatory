@@ -244,6 +244,13 @@
   <section class="view" id="view-run" hidden>
     <div class="cols">
       <div class="stack">
+        <div class="panel" id="machine-panel">
+          <div class="label">Where this runs</div>
+          <h2 class="section-title mt-xs" id="machine-title">Checking…</h2>
+          <dl class="machine" id="machine-facts"></dl>
+          <p class="muted mt-sm" id="machine-note"></p>
+        </div>
+
         <div class="panel">
           <div class="label">Configure</div>
           <h2 class="section-title mt-xs">Start a run</h2>
@@ -274,6 +281,7 @@
               <option value="4" selected>4 at a time</option>
               <option value="8">8 at a time</option>
               <option value="12">12 at a time</option>
+              <option value="16">16 at a time (server)</option>
             </select>
           </div>
           <div class="estimate" id="estimate">
@@ -282,11 +290,13 @@
             <span class="muted" id="estimate-basis"></span>
           </div>
           <div class="row mt-md">
-            <button class="primary" id="run-headed">Run with browser →</button>
-            <button class="outline" id="run-headless">Run headless</button>
+            <button class="primary" id="run-headless">Run headless →</button>
+            <button class="outline" id="run-headed">Run with browser</button>
+            <button class="outline" id="run-watch">Watch one company</button>
             <button class="outline" id="run-cancel" disabled>Cancel run</button>
           </div>
           <p class="muted mt-sm" id="run-state"></p>
+          <p class="muted" id="watch-note"></p>
         </div>
 
         <div class="panel">

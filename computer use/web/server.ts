@@ -8,14 +8,57 @@ import { pool, closePool } from '../src/db/pool';
 import { migrate } from '../src/db/migrate';
 import { closeOrphanedRuns } from '../src/db/repository';
 import { checkNotes } from '../src/agent/notes';
+import { resolveCredentials, isAuthorised, challengeHeaders, isLoopback, type Credentials } from './auth';
+import { machine } from './machine';
+import { headedIsPossible, virtualDisplay } from '../src/browser/display';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 loadEnv({ path: path.join(root, '..', '.env'), quiet: true });
 loadEnv({ path: path.join(root, '.env'), override: true, quiet: true });
 
-const port = Number(process.env.RESEARCH_PORT ?? 3001);
+// PORT is what every container platform injects; RESEARCH_PORT stays as the
+// local override so an existing habit keeps working.
+const port = Number(process.env.PORT ?? process.env.RESEARCH_PORT ?? 3001);
+// Loopback by default, so nothing about running this locally changes. A server
+// sets RESEARCH_BIND=0.0.0.0, which is exactly the condition that makes
+// credentials mandatory.
+const bindHost = process.env.RESEARCH_BIND ?? '127.0.0.1';
+// Throws when the server would otherwise be exposed without credentials. This
+// runs at module load so the process dies before the port is ever opened — the
+// refusal is worthless if it happens after the socket is listening.
+let credentials: Credentials | null = null;
+try {
+  credentials = resolveCredentials(bindHost);
+} catch (error) {
+  // A stack trace buries the one sentence the operator needs to act on.
+  console.error(`\n${error instanceof Error ? error.message : 'Invalid credential configuration'}\n`);
+  process.exit(1);
+}
+// Only honour X-Forwarded-* when something in front is known to set them.
+// Trusting them unconditionally would let any client forge its own scheme.
+const trustProxy = process.env.TRUST_PROXY === '1';
 const redact = (text: string) => text.replace(/(?:sk-|tml-)[\w-]+/g, '[redacted]');
+
+/**
+ * CSRF guard for state-changing requests.
+ *
+ * The original check compared Origin against `http://${host}` literally, which
+ * is correct on a laptop and wrong the moment nginx terminates TLS in front:
+ * the browser then sends `https://…` and every run request would 403. The
+ * scheme is taken from X-Forwarded-Proto only when a proxy is trusted, so an
+ * untrusted client cannot nominate its own.
+ */
+function sameOrigin(request: { headers: Record<string, string | string[] | undefined> }): boolean {
+  const host = request.headers.host;
+  if (typeof host !== 'string') return false;
+  const origin = request.headers.origin;
+  if (typeof origin !== 'string') return false;
+  const forwarded = request.headers['x-forwarded-proto'];
+  const scheme = trustProxy && typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : null;
+  const allowed = scheme ? [`${scheme}://${host}`] : [`http://${host}`, `https://${host}`];
+  return allowed.includes(origin);
+}
 
 let active: ChildProcess | undefined;
 const runLog: string[] = [];
@@ -129,9 +172,33 @@ const server = createServer(async (request, response) => {
   };
   try {
     const url = new URL(request.url ?? '/', `http://localhost:${port}`);
-    // Bind to loopback and reject any Host that is not loopback: this UI exposes
-    // unreviewed research data and must not be reachable from the network.
-    if (![`localhost:${port}`, `127.0.0.1:${port}`].includes(request.headers.host ?? '')) return send(403, '{}');
+
+    // A load balancer or platform health check arrives with no credentials and
+    // often an unexpected Host, so it is answered before either gate. It
+    // reveals only whether the database is reachable.
+    if (request.method === 'GET' && url.pathname === '/healthz') {
+      try {
+        await pool().query('SELECT 1');
+        return send(200, JSON.stringify({ ok: true, database: 'reachable' }));
+      } catch {
+        return send(503, JSON.stringify({ ok: false, database: 'unreachable' }));
+      }
+    }
+
+    if (credentials) {
+      if (!isAuthorised(request, credentials)) return send(401, '{"error":"Authentication required"}',
+        'application/json', challengeHeaders());
+    } else if (!isLoopback(bindHost)) {
+      // Unreachable: resolveCredentials() throws at startup in this case. Kept
+      // as a belt-and-braces refusal so a future refactor cannot quietly turn
+      // the fail-closed rule into a fail-open one.
+      return send(500, '{"error":"Misconfigured: no credentials on a network-reachable server"}');
+    } else if (![`localhost:${port}`, `127.0.0.1:${port}`, `[::1]:${port}`].includes(request.headers.host ?? '')) {
+      // Loopback-only mode keeps the original Host check: without credentials
+      // this is the only thing preventing a DNS-rebinding client from reading
+      // the data through a browser on this machine.
+      return send(403, '{}');
+    }
 
     if (request.method === 'GET' && ASSETS[url.pathname]) {
       const file = ASSETS[url.pathname];
@@ -158,6 +225,9 @@ const server = createServer(async (request, response) => {
       if (!/^[a-f0-9]{24}$/.test(id)) return send(400, '{}');
       const found = await company(id);
       return found ? send(200, JSON.stringify(found)) : send(404, '{}');
+    }
+    if (request.method === 'GET' && url.pathname === '/api/machine') {
+      return send(200, JSON.stringify(await machine()));
     }
     if (request.method === 'GET' && url.pathname === '/api/registries') {
       // Coverage is a property of the registers, not of a run, so it is served
@@ -220,7 +290,7 @@ const server = createServer(async (request, response) => {
       return send(200, shot.bytes, shot.content_type, { etag: `"${shot.sha256}"`, 'cache-control': 'private, max-age=3600' });
     }
     if (request.method === 'POST' && url.pathname === '/api/run/cancel') {
-      if (request.headers.origin !== `http://${request.headers.host}`) return send(403, '{}');
+      if (!sameOrigin(request)) return send(403, '{}');
       if (!active) return send(409, '{"error":"No run is in progress"}');
       // SIGTERM lets the child close its browser and finish the company it is on;
       // SIGKILL after a grace period so a wedged browser cannot block forever.
@@ -231,14 +301,29 @@ const server = createServer(async (request, response) => {
       return send(202, '{"cancelling":true}');
     }
     if (request.method === 'POST' && url.pathname === '/api/run') {
-      if (request.headers.origin !== `http://${request.headers.host}`) return send(403, '{}');
+      if (!sameOrigin(request)) return send(403, '{}');
       if (active) return send(409, '{"error":"A run is already in progress"}');
       const country = url.searchParams.get('country');
       // Capped at the full inventory, not an arbitrary 50: with a worker pool a
       // large batch is a time question, which the UI states up front, not a
       // correctness question.
       const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? 1) || 1, 1), 5000);
-      const concurrency = Math.min(Math.max(Number(url.searchParams.get('concurrency') ?? 4) || 4, 1), 16);
+      let concurrency = Math.min(Math.max(Number(url.searchParams.get('concurrency') ?? 4) || 4, 1), 16);
+
+      // Watch mode: a visible run the operator can see through noVNC.
+      //
+      // Forced to ONE lane. Headed Chrome costs roughly double the wall clock
+      // and double the memory of headless, so sixteen visible lanes would both
+      // thrash the instance and make the screen useless to watch. Capping it
+      // here rather than trusting the UI means a hand-built request cannot
+      // start sixteen visible browsers on a rented machine.
+      const watch = url.searchParams.get('watch') === '1';
+      const visible = watch || url.searchParams.get('visible') === '1';
+      if (watch) concurrency = 1;
+      if (visible) {
+        const headed = headedIsPossible();
+        if (!headed.ok) return send(409, JSON.stringify({ error: headed.reason }));
+      }
       // Rejected notes fail the run rather than being silently dropped, so the
       // operator knows their guidance was not applied.
       const checked = checkNotes(url.searchParams.get('notes'));
@@ -251,12 +336,20 @@ const server = createServer(async (request, response) => {
       if (checked.notes) argv.push('--notes', checked.notes);
       // Without this the child launches Chrome headless and nothing appears on
       // screen, which reads as "the run did not start".
-      if (url.searchParams.get('visible') === '1') argv.push('--visible');
-      active = spawn(process.execPath, argv, { cwd: path.dirname(root), env: process.env, stdio: ['ignore', 'pipe', 'pipe'] });
+      if (visible) argv.push('--visible');
+      // DISPLAY is given to the CHILD only, never set on this process: the UI
+      // server may also be running a headless backfill, and a stray DISPLAY
+      // would silently make those browsers headed too.
+      const display = visible ? virtualDisplay() : null;
+      active = spawn(process.execPath, argv, {
+        cwd: path.dirname(root),
+        env: display ? { ...process.env, DISPLAY: display } : process.env,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
       for (const stream of [active.stdout, active.stderr]) stream?.on('data', data => runLog.push(redact(String(data))));
       active.on('close', () => { active = undefined; });
       active.on('error', () => { active = undefined; });
-      return send(202, '{"started":true}');
+      return send(202, JSON.stringify({ started: true, watch, concurrency }));
     }
     send(404, '{}');
   } catch (error) {
@@ -270,7 +363,13 @@ async function start() {
   // going across a UI restart and must not be marked finished underneath it.
   const orphaned = await closeOrphanedRuns();
   if (orphaned) console.error(`[db] closed ${orphaned} orphaned run(s)`);
-  server.listen(port, '127.0.0.1', () => console.log(`Company research UI: http://localhost:${port}`));
+  server.listen(port, bindHost, () => {
+    const shown = isLoopback(bindHost) ? `http://localhost:${port}` : `${bindHost}:${port}`;
+    console.log(`Employer Verification UI: ${shown}`);
+    console.log(`  auth: ${credentials ? 'basic (required)' : 'none — loopback only'}`
+      + ` · proxy headers: ${trustProxy ? 'trusted' : 'ignored'}`
+      + ` · display: ${virtualDisplay() ?? 'none (headless only)'}`);
+  });
 }
 process.on('SIGINT', () => { server.close(); void closePool().finally(() => process.exit(0)); });
 void start().catch(error => { console.error(error instanceof Error ? error.message : error); process.exit(1); });

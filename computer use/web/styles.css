@@ -283,3 +283,24 @@ textarea:focus { border-width: 3px; outline: none; }
   .cols { grid-template-columns: 1fr; }
   .metrics { border-right: 1px solid var(--fg); }
 }
+
+/* ── machine panel (Run view) ─────────────────────────────────────────────
+   A definition list rather than a table: these are labelled single values,
+   and a two-column grid keeps the values aligned without table markup. */
+.machine {
+  display: grid; grid-template-columns: minmax(9rem, auto) 1fr;
+  gap: 6px 18px; margin: 14px 0 0;
+}
+.machine dt {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: .18em; color: var(--muted-fg); align-self: baseline;
+}
+.machine dd {
+  margin: 0; word-break: break-all; align-self: baseline;
+}
+/* Below the two-column breakpoint the grid would squeeze the value to a few
+   characters, and these are instance IDs and hostnames. Stack instead. */
+@media (max-width: 640px) {
+  .machine { grid-template-columns: 1fr; gap: 2px 0; }
+  .machine dd { margin-bottom: 10px; }
+}

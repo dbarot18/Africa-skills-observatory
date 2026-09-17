@@ -362,13 +362,93 @@ finding about the company rather than an excuse about our access.
   burns the step budget before returning unresolved. Correct, but wasteful.
 - Runs are not resumable: a crash mid-run loses in-flight companies. Chosen
   deliberately; revisit if runs get long.
-- Packaging and deployment are unresolved. This folder is listed in
-  `.git/info/exclude`, so it is untracked — it cannot ship until that changes.
-- The UI server has **no authentication**. It binds loopback and rejects any
-  non-loopback `Host`, which is the only thing keeping unreviewed research
-  private. Putting it on a network needs auth first.
 - A run started from the CLI cannot be cancelled from the UI: the UI only holds a
   handle to the child it spawned itself.
 - The page's CSP forbids inline styles, so a `style=""` attribute is silently
   dropped. Every one-off offset must be a real class (see the spacing utilities
   in `styles.css`).
+
+## Deployment — AWS only
+
+Full runbook in `DEPLOY.md`. Account **126679582787**, profile **`asu-ev`**,
+us-east-1. The machine's `default` profile is a *different* account, so every
+script refuses to run unless the caller's account matches.
+
+**AWS is compute only.** Inference stays on the ASU gateway (`qwen38-27b` at
+`openai.rc.asu.edu`). No Bedrock, no AWS-hosted model. `doctor` on the instance
+must still name the ASU endpoint.
+
+### Three decisions that are easy to undo by accident
+
+**No inbound ports.** Access is an SSM Session Manager tunnel (`aws/tunnel.sh`),
+which dials *out* from the instance. The security group has zero inbound rules.
+Publishing 443 behind nginx basic auth would put unreviewed allegations about
+named companies on the open internet behind one shared password; the tunnel
+removes that surface and authenticates with the same IAM identity as everything
+else. The app's own basic auth stays as defence in depth.
+
+**ARM64 everywhere.** `c7g.2xlarge` (backfill) and `t4g.small` (UI) are both
+Graviton, so one image serves both, it builds natively on Apple Silicon, and it
+is cheaper per vCPU-hour. `push-image.sh` passes `--platform linux/arm64`
+explicitly — the default on an x86 machine would produce an image the instance
+cannot run, and that failure surfaces only as "exec format error" inside
+cloud-init logs.
+
+**Budgets are a backstop, not a kill switch.** AWS Budgets refreshes ~3x/day, so
+an action can fire 8–12 hours late. What actually bounds the bill is the
+backfill powering the machine off when the queue empties (paired with
+`InstanceInitiatedShutdownBehavior: terminate`), the idle alarm, the spot max
+price, and having no NAT Gateway — a NAT alone is ~$32/month and is the usual
+way a "free tier" account starts billing.
+
+The two budgets invert `CostTypes.IncludeCredit` deliberately:
+`true` tracks what you actually owe after credits (the card alarm), `false`
+tracks gross usage (credit burn). Swapping them makes both meaningless.
+
+### The UI fails closed
+
+Binding anything but loopback makes `RESEARCH_UI_USER`/`RESEARCH_UI_PASSWORD`
+mandatory and the password at least 16 characters; the server exits before the
+port opens. Loopback with no credentials keeps the old `Host` check, so local
+development is unchanged. `web/auth.ts` hashes before `timingSafeEqual` because
+that function throws on differing lengths, and guarding it with a length check
+reintroduces the leak it exists to close.
+
+### Secrets
+
+SSM Parameter Store `SecureString` (free; Secrets Manager is $0.40/secret/mo),
+read at boot by an instance role scoped to `/employer-verification/*`. Never in
+the image, never in user-data — user-data is readable through the metadata
+service by every process on the box — and written to a mode-600 env file rather
+than a `docker run` command line, which `ps` would expose.
+
+`DATABASE_URL` is deliberately NOT copied from the local `.env`: it points at a
+developer Postgres on `localhost:5433`, and an instance using it would boot,
+fail every query, and read as an empty database rather than a misconfiguration.
+
+### The virtual display
+
+`docker-entrypoint.sh` starts Xvfb, openbox, x11vnc and noVNC **only** when
+`RESEARCH_DISPLAY` is set, so a headless backfill pays nothing for it. Xvfb gets
+`-nolisten tcp` but must NOT get `-nolisten unix`: that disables the only
+transport Chrome and x11vnc have left, and the display comes up with nothing
+able to attach. x11vnc binds loopback and has no password of its own — the
+tunnel is the boundary.
+
+Watch mode is capped at one company server-side, not just in the UI: headed
+Chrome costs roughly double the time and memory, and sixteen visible lanes
+would be neither watchable nor affordable.
+
+### Container specifics
+
+`--shm-size=1g` at run time, or Chrome renders fine and then kills tabs several
+minutes in — which at 16 lanes reads as random mid-run crashes rather than a
+configuration problem. `containerLaunchArgs()` detects a small `/dev/shm` and
+falls back to `--disable-dev-shm-usage` with a warning. `--no-sandbox` is added
+**only** in a container, never on the operator's machine, where the sandbox
+works and the browser visits untrusted sites.
+
+`computer use/package.json` duplicates the root's dependency versions rather
+than inheriting them, because a Docker build context cannot reach a parent
+directory. Keep the two in step. `tsx` is a runtime dependency, not a dev one:
+the container executes the TypeScript sources directly.

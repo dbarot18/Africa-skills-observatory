@@ -20,7 +20,7 @@ loadEnv({ path: path.join(root, '..', '.env'), quiet: true });
 loadEnv({ path: path.join(root, '.env'), override: true, quiet: true });
 
 const args = process.argv.slice(2);
-const command = args.shift() ?? 'help';
+let command = args.shift() ?? 'help';
 const flag = (name: string): string | undefined => {
   const index = args.indexOf(name);
   return index < 0 ? undefined : args[index + 1];
@@ -33,6 +33,52 @@ const number = (name: string, fallback: number, max: number): number => {
   if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`${name} must be an integer between 1 and ${max}`);
   return value;
 };
+
+/**
+ * `backfill` is `research` over the entire remaining inventory, with the
+ * defaults an unattended server needs rather than the cautious ones an
+ * interactive laptop wants.
+ *
+ * It exists so the instance has ONE command to run with no arguments, and so a
+ * spot reclaim is a plain restart: already-researched companies are skipped by
+ * `researchedIds()`, so the same command resumes where it stopped instead of
+ * redoing work.
+ */
+const backfill = command === 'backfill';
+if (backfill) {
+  command = 'research';
+  if (!args.includes('--limit')) args.push('--limit', '5000');
+  if (!args.includes('--concurrency')) args.push('--concurrency', process.env.RESEARCH_CONCURRENCY ?? '8');
+  if (!args.includes('--steps')) args.push('--steps', '12');
+}
+
+/**
+ * Power the machine off when the queue is empty.
+ *
+ * This is the guardrail that actually bounds the bill. AWS Budgets refreshes
+ * about three times a day, so it cannot stop a forgotten instance in any useful
+ * window; the instance ending itself can. Paired with
+ * InstanceInitiatedShutdownBehavior=terminate in the launch template, a clean
+ * finish deletes the instance and its volume.
+ *
+ * Opt-in, never inferred: it must not fire on a laptop, and it must not fire
+ * when the run ended badly, because a failed run is exactly when someone needs
+ * to log in and look at it.
+ */
+async function shutdownIfRequested(exitCode: number): Promise<void> {
+  if (process.env.RESEARCH_SHUTDOWN_WHEN_DONE !== '1') return;
+  if (process.platform !== 'linux') {
+    console.error('[run] RESEARCH_SHUTDOWN_WHEN_DONE ignored: not Linux.');
+    return;
+  }
+  if (exitCode !== 0) {
+    console.error(`[run] not shutting down: the run exited ${exitCode}. Investigate, then terminate manually.`);
+    return;
+  }
+  console.error('[run] backfill complete; powering off (the launch template terminates on shutdown).');
+  const { spawn } = await import('node:child_process');
+  spawn('sudo', ['-n', 'shutdown', '-h', 'now'], { detached: true, stdio: 'ignore' }).unref();
+}
 
 /** Job rows are read with a read-only transaction: this process never writes to Job. */
 async function readJobs(limit: number): Promise<Record<string, unknown>[]> {
@@ -248,6 +294,7 @@ async function main() {
       console.error('[run] the model gateway was unreachable; companies not reached stay eligible.');
       process.exitCode = 75;
     } else if (cancelled) process.exitCode = 130;
+    if (backfill) await shutdownIfRequested(Number(process.exitCode ?? 0));
     return;
   }
 
@@ -261,6 +308,8 @@ async function main() {
     '  inventory                     list hiring companies found in the job database',
     '  research --name "Acme"        research matching companies',
     '  research --company <id>       research one company by inventory id',
+    '  backfill                      research every remaining company, unattended',
+    '                                (server defaults; RESEARCH_SHUTDOWN_WHEN_DONE=1 powers off when clean)',
     '',
     'Flags: --country <name> --name <text> --limit <n> --concurrency <n> --steps <n>',
     '       --visible --refresh --notes "<hint about where to look>"',

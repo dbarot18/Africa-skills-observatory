@@ -1,0 +1,24 @@
+# Credentials must never enter an image layer: layers are cached, shipped and
+# trivially extractable, so a secret baked in is a secret published.
+.env
+.env.*
+!.env.example
+
+# Puppeteer's downloaded Chrome (~346 MB). The image installs Debian's
+# chromium instead, so shipping this would be dead weight twice over.
+.cache/
+
+# Research output: ~37 MB of screenshots from the earlier filesystem-backed
+# design. The live store is Postgres.
+data/
+
+node_modules/
+*.log
+.DS_Store
+
+# Not needed at runtime.
+tests/
+web/legacy/
+CLAUDE.md
+README.md
+DEPLOY.md

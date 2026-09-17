@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import puppeteer, { type Browser, type Page, type KeyInput, type HTTPRequest, type ElementHandle } from 'puppeteer';
 import { applyStealth, settle, jitter, CursorMarker, LAUNCH_ARGS, HostRateLimit } from './browser/stealth';
+import { containerLaunchArgs, virtualDisplay } from './browser/display';
 import { isPublicAddress, observation } from './network';
 import { isGovernmentDomain } from './agent/registries';
 import { publicUrl } from './validation';
@@ -113,10 +114,16 @@ export async function createBrowser(allowedHosts: string[], options: BrowserOpti
 
   let browser: Browser | undefined;
   try {
+    // A headed Chrome on a server has to be told which X display to draw on.
+    // Puppeteer inherits the parent's env, and the UI server deliberately does
+    // NOT set DISPLAY globally — a headless backfill in the same process must
+    // not pick one up — so it is passed per launch instead.
+    const display = !headless ? virtualDisplay() : null;
     browser = await puppeteer.launch({
       executablePath, headless,
       defaultViewport: { width: 1280, height: 800, deviceScaleFactor: 1 },
-      args: [...LAUNCH_ARGS, ...(headless ? [] : ['--start-maximized'])],
+      args: [...LAUNCH_ARGS, ...containerLaunchArgs(), ...(headless ? [] : ['--start-maximized'])],
+      ...(display ? { env: { ...process.env, DISPLAY: display } } : {}),
     });
     const context = await browser.createBrowserContext();
     const page: Page = await context.newPage();
