@@ -280,12 +280,18 @@ SUBNET_ID="$(aws_ ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" \
 
 # ── 5. Launch template ───────────────────────────────────────────────────────
 #
-# Graviton. Debian's chromium has a proper arm64 build, the image is built
-# natively on Apple Silicon, and it is cheaper per vCPU-hour than x86.
+# The AMI architecture MUST match both the instance type and the image built by
+# push-image.sh. All three are the same knob, and getting them out of step fails
+# only at boot: a mismatched AMI refuses the instance type outright, while a
+# mismatched container image starts and dies with "exec format error".
+#
+#   ARCH=arm64   Graviton: t4g.*, c7g.*         (PLATFORM=linux/arm64)
+#   ARCH=amd64   Intel:    m7i-flex.*, t3.*     (PLATFORM=linux/amd64)
+ARCH="${ARCH:-arm64}"
 AMI_ID="$(aws_ ssm get-parameter \
-  --name /aws/service/canonical/ubuntu/server/24.04/stable/current/arm64/hvm/ebs-gp3/ami-id \
+  --name "/aws/service/canonical/ubuntu/server/24.04/stable/current/${ARCH}/hvm/ebs-gp3/ami-id" \
   --query Parameter.Value --output text)"
-echo "AMI (Ubuntu 24.04 arm64): $AMI_ID"
+echo "AMI (Ubuntu 24.04 ${ARCH}): $AMI_ID"
 
 USER_DATA_B64="$(base64 < "$REPO_ROOT/aws/user-data.sh" | tr -d '\n')"
 

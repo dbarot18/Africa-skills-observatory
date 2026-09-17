@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { isIP } from 'node:net';
-import { AFRICAN_COUNTRIES } from '../../lib/constants';
+import { AFRICAN_COUNTRIES } from './countries';
 import type { Duplicate, Job } from './types';
 
 export function normalizedName(value: string): string {

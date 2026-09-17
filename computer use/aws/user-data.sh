@@ -34,7 +34,11 @@ apt-get install -y --no-install-recommends docker.io unzip curl
 # The AWS CLI is not preinstalled on Ubuntu's image. Everything below this
 # point may use `aws`; nothing above it may.
 if ! command -v aws >/dev/null; then
-  curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o /tmp/awscliv2.zip
+  # Derived from the kernel rather than hardcoded: this same script runs on
+  # Graviton (aarch64) and on Intel (x86_64), and the wrong archive installs a
+  # binary that cannot execute.
+  CLI_ARCH="$(uname -m)"
+  curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-${CLI_ARCH}.zip" -o /tmp/awscliv2.zip
   unzip -q /tmp/awscliv2.zip -d /tmp
   /tmp/aws/install
   export PATH="/usr/local/bin:$PATH"
@@ -122,7 +126,9 @@ RESEARCH_UI_PASSWORD=$(secret RESEARCH_UI_PASSWORD)
 RESEARCH_BIND=0.0.0.0
 PORT=3001
 RESEARCH_DISPLAY=:99
-RESEARCH_CONCURRENCY=${RESEARCH_CONCURRENCY:-16}
+# 6 lanes fits 8 GB. More lanes on this instance means the OOM killer
+# reaping Chrome mid-navigation, which reads as random failures.
+RESEARCH_CONCURRENCY=${RESEARCH_CONCURRENCY:-6}
 EOF
 chmod 600 /etc/employer-verification.env
 
@@ -139,6 +145,41 @@ docker run -d --name ev-ui --restart unless-stopped \
   -p 127.0.0.1:3001:3001 \
   -p 127.0.0.1:6080:6080 \
   "${ECR}:latest"
+
+# ── Public URL via Cloudflare Tunnel ─────────────────────────────────────────
+#
+# Opt-in. When PUBLIC_TUNNEL=1, cloudflared dials OUT to Cloudflare and gets a
+# public HTTPS hostname, so the security group still has zero inbound rules and
+# nothing is listening on a public interface. That is the only reason this is
+# acceptable at all.
+#
+# What it DOES change: the UI becomes reachable by anyone with the URL, and the
+# only thing between them and unreviewed findings about named real companies is
+# the basic-auth password. The server refuses to start without one, and the
+# password is 24 random bytes from SSM, but it is a single shared secret on the
+# open internet. Leave this off unless a person actually needs to reach it.
+#
+# A quick tunnel's hostname is random and changes on every restart. A stable
+# name needs a Cloudflare account and a domain.
+if [ "${PUBLIC_TUNNEL:-0}" = "1" ]; then
+  TUNNEL_ARCH="$(dpkg --print-architecture)"
+  curl -fsSL "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${TUNNEL_ARCH}" \
+    -o /usr/local/bin/cloudflared
+  chmod 755 /usr/local/bin/cloudflared
+
+  # The URL is only ever printed to cloudflared's own log, so it is captured to
+  # a known path for `aws ssm send-command` to read back.
+  nohup /usr/local/bin/cloudflared tunnel --no-autoupdate \
+    --url http://127.0.0.1:3001 > /var/log/cloudflared.log 2>&1 &
+
+  for _ in $(seq 1 60); do
+    PUBLIC_URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /var/log/cloudflared.log 2>/dev/null | head -1)"
+    [ -n "$PUBLIC_URL" ] && break
+    sleep 2
+  done
+  echo "${PUBLIC_URL:-unavailable}" > /var/log/public-url.txt
+  logger -t employer-verification "public URL: ${PUBLIC_URL:-unavailable}"
+fi
 
 # The backfill, when this instance was launched for one. It is a SEPARATE
 # container so a crash in the long run cannot take the UI down with it, and so

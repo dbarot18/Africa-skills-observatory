@@ -33,21 +33,30 @@ fi
 
 case "$ROLE" in
   backfill)
-    # 8 vCPU / 16 GB. Measured at 148 s median per company and 16 lanes, the
-    # full ~4,000-company inventory is roughly 10 hours.
-    TYPE="c7g.2xlarge"
-    # An explicit maximum. Spot normally settles near $0.10/h for this type and
-    # on-demand is ~$0.29; capping at $0.15 means a price spike interrupts the
-    # instance instead of quietly billing three times the expected rate.
-    MARKET='--instance-market-options {"MarketType":"spot","SpotOptions":{"MaxPrice":"0.15","SpotInstanceType":"one-time"}}'
-    USERDATA_EXTRA="RUN_BACKFILL=1"
+    # m7i-flex.large: 2 vCPU / 8 GB, and the largest FREE-TIER-ELIGIBLE type
+    # available. The account is on the AWS Free Plan, which refuses any other
+    # instance type outright ("not eligible for Free Tier") — that refusal is
+    # the guardrail that keeps spend off the credit card, so it is worked
+    # within rather than around.
+    #
+    # RAM is the binding constraint, not CPU: the pipeline is gateway-bound at
+    # 148 s median per company, so lanes matter far more than clock speed, and
+    # each Chrome lane needs roughly 0.5-1 GB. 8 GB supports about 6 lanes,
+    # which puts the ~2,835-company inventory at roughly 19 hours.
+    TYPE="${BACKFILL_TYPE:-m7i-flex.large}"
+    # On demand, not spot. Free-tier hours apply to on-demand usage; a spot
+    # request is billed separately and would leave the free allowance unused.
+    MARKET=""
+    USERDATA_EXTRA="RUN_BACKFILL=1 PUBLIC_TUNNEL=${PUBLIC_TUNNEL:-0}"
     ;;
   ui)
-    # 2 vCPU / 2 GB, on-demand because it must not vanish mid-session.
-    # ~$12/month. Two lanes is all this size will hold with Chrome running.
-    TYPE="t4g.small"
+    # Same free-tier type as the backfill, for two reasons: 8 GB is what lets
+    # runs started from the UI use more than a couple of lanes, and keeping one
+    # architecture means one image. t4g.small would be arm64 and would need a
+    # second build that then drifts.
+    TYPE="${UI_TYPE:-m7i-flex.large}"
     MARKET=""
-    USERDATA_EXTRA="RUN_BACKFILL=0"
+    USERDATA_EXTRA="RUN_BACKFILL=0 PUBLIC_TUNNEL=${PUBLIC_TUNNEL:-0}"
     ;;
   *) echo "Usage: $0 backfill|ui" >&2; exit 1 ;;
 esac
