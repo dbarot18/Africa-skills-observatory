@@ -123,7 +123,27 @@ it the anomaly alerts go nowhere.
 ./aws/provision.sh
 ```
 
-**3. The production database string.** Not copied automatically: the local
+**3a. Or skip the production database for now — ship a seed.**
+
+The employer list is the only thing a run needs from `Job`, and `Job` is not in
+the repository and cannot be. `export-seed` freezes that list to a ~2 MB file
+that ships inside the image, so a machine with no access to the job database can
+still work the full inventory:
+
+```bash
+node --import tsx run.ts export-seed
+```
+
+The run then reads `data/employers.seed.json` — automatically when no
+`DATABASE_URL` is present, or explicitly with `--seed` / `RESEARCH_SEED_FILE`.
+A live `Job` table always wins where one exists, so a stale snapshot can never
+silently shadow real data, and every run prints the seed's age.
+
+It is a **snapshot**: postings keep arriving, so re-export rather than letting
+one drift. Research output still needs somewhere to go — see "Interconnection,
+still open" at the end of this file.
+
+**3b. The production database string.** Not copied automatically: the local
 `.env` points at a developer Postgres on `localhost:5433`, and an instance
 using that would boot, fail every query, and look like an empty database rather
 than a misconfiguration. Take it from Neon or the repo's GitHub Actions secret.
@@ -217,3 +237,29 @@ aws ec2 describe-addresses --profile asu-ev --query 'Addresses[?AssociationId==n
 - The image is 2.14 GB, mostly Chromium and fonts. ECR keeps the last 3.
 - A run started from the CLI cannot be cancelled from the UI: the UI only holds
   a handle to the child it spawned itself.
+
+## Interconnection, still open
+
+The seed solves **input**: a machine with no `Job` table can still know which
+2,835 companies to work. It does not solve **output**. Research writes
+observations, facts, screenshots and CRM records to a Postgres `research.*`
+schema, and that still needs a real home.
+
+Three ways to close it, roughly in order of effort:
+
+1. **Point at Neon** (what the plan assumed). Put the production connection
+   string in SSM as in step 3b. `Job` becomes live again, the seed becomes
+   unnecessary, and results land beside the main app's data in their own schema.
+   One value, no new infrastructure.
+2. **Postgres on the instance, dumped to S3 before shutdown.** No external
+   database and no ongoing cost, but a self-terminating spot instance destroys
+   its volume, so the dump step is not optional — miss it and ten hours of
+   research is gone.
+3. **RDS or Aurora Serverless.** Durable and independent, but it is the only
+   option here with a standing monthly bill, and for a dataset this size that is
+   hard to justify.
+
+Until one is chosen, a backfill on EC2 has nowhere durable to write, so it is
+**local runs only**. The seed is genuinely useful regardless: it removes the job
+database from the critical path for input, which is what made the whole thing
+undeployable before.

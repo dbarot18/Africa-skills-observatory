@@ -1,5 +1,7 @@
 import { config as loadEnv } from 'dotenv';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Pool } from 'pg';
 import { createModelClient, resolveModelConfig } from './src/model/client';
@@ -95,7 +97,49 @@ async function readJobs(limit: number): Promise<Record<string, unknown>[]> {
   } finally { await pool.end(); }
 }
 
+/**
+ * A frozen copy of the employer inventory, so a run needs no `Job` table.
+ *
+ * `Job` lives only in the production Neon database and in a developer's local
+ * Postgres — it is not in the repository and cannot be. That makes the employer
+ * list the one thing standing between a fresh machine and a usable run. Exporting
+ * it once turns a live dependency into a file that can be shipped with the
+ * image, which is what lets the pipeline run somewhere that has never seen the
+ * job database.
+ *
+ * It is a SNAPSHOT, and named like one. Postings keep arriving, so a seed goes
+ * stale; re-export rather than letting one drift for months. The generation
+ * timestamp is recorded so staleness is visible rather than guessed at.
+ */
+type Seed = { generatedAt: string; sourceRows: number; employers: Employer[] };
+
+const SEED_DEFAULT = path.join(root, 'data', 'employers.seed.json');
+
+/** Where a seed should be read from, or null to read the live `Job` table. */
+function seedPath(): string | null {
+  const explicit = flag('--seed') ?? process.env.RESEARCH_SEED_FILE;
+  if (explicit) return explicit;
+  // Falling back to a seed only when there is no database at all keeps the
+  // live table authoritative wherever one exists; a stale snapshot must never
+  // silently shadow real data.
+  if (!process.env.DATABASE_URL && existsSync(SEED_DEFAULT)) return SEED_DEFAULT;
+  return null;
+}
+
 async function inventory(): Promise<ReturnType<typeof employerInventory>> {
+  const seed = seedPath();
+  if (seed) {
+    const parsed = JSON.parse(await readFile(seed, 'utf8')) as Seed;
+    if (!Array.isArray(parsed.employers) || !parsed.employers.length) {
+      throw new Error(`Seed file ${seed} contains no employers`);
+    }
+    const age = Math.round((Date.now() - Date.parse(parsed.generatedAt)) / 86_400_000);
+    console.error(`[seed] ${parsed.employers.length} employers from ${seed}`
+      + ` (captured ${parsed.generatedAt.slice(0, 10)}${Number.isFinite(age) ? `, ${age} day(s) ago` : ''})`);
+    // employerInventory() has already run over these; re-deriving would need the
+    // postings, which is exactly what the seed exists to avoid carrying.
+    return { rows: parsed.sourceRows, missingEmployer: 0, invalidRows: 0, employers: parsed.employers };
+  }
   return employerInventory(await readJobs(number('--scan', 100_000, 200_000)));
 }
 
@@ -135,6 +179,31 @@ async function main() {
   }
 
   if (command === 'migrate') { await migrate(console.error); await closePool(); return; }
+
+  if (command === 'export-seed') {
+    // Deliberately reads the LIVE table, never another seed: exporting a seed
+    // from a seed would launder a stale snapshot into a fresh-looking one.
+    if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required to export a seed — it reads the Job table');
+    const result = employerInventory(await readJobs(number('--scan', 100_000, 200_000)));
+    const out = flag('--out') ?? SEED_DEFAULT;
+    const seed: Seed = {
+      generatedAt: new Date().toISOString(),
+      sourceRows: result.rows,
+      employers: result.employers,
+    };
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out, JSON.stringify(seed, null, 1));
+    const bytes = (await stat(out)).size;
+    console.log(JSON.stringify({
+      wrote: out,
+      employers: result.employers.length,
+      fromPostings: result.rows,
+      megabytes: Number((bytes / 1e6).toFixed(2)),
+      countries: new Set(result.employers.map(e => e.country)).size,
+      note: 'A snapshot. Re-export when postings have moved on; runs print its age.',
+    }, null, 2));
+    return;
+  }
 
   if (command === 'sync') {
     await migrate(() => {});
@@ -304,6 +373,8 @@ async function main() {
     '  doctor                        check model, browser and database configuration',
     '  migrate                       create or update the research schema',
     '  sync                          register every company from the job database',
+    '  export-seed [--out <path>]    freeze the employer list to a file, so a machine',
+    '                                with no Job table can still run (a SNAPSHOT)',
     '  check-registries              drive every official register against a real company',
     '  inventory                     list hiring companies found in the job database',
     '  research --name "Acme"        research matching companies',

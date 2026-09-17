@@ -11,6 +11,10 @@
 # Research output: ~37 MB of screenshots from the earlier filesystem-backed
 # design. The live store is Postgres.
 data/
+# ...except the employer seed. It is the frozen employer list that lets a
+# machine with no access to the Job table still run, so it has to ship.
+# ~2 MB of company names and countries; no postings, no personal data.
+!data/employers.seed.json
 
 node_modules/
 *.log
