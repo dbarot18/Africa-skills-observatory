@@ -88,7 +88,7 @@ async function probe() {
   return cached;
 }
 
-export async function machine(): Promise<Machine> {
+export async function machine(watchToken: string): Promise<Machine> {
   const base = await probe();
   const headed = headedIsPossible();
 
@@ -97,7 +97,18 @@ export async function machine(): Promise<Machine> {
   // host:port built from metadata. Pointing it at the instance's public
   // hostname on port 6080 would expose noVNC directly, bypassing the auth
   // that is the only thing protecting this data.
-  const watchUrl = virtualDisplay() ? '/watch/vnc.html?autoconnect=1&resize=scale' : null;
+  //
+  // The token is NOT belt-and-braces; the WebSocket cannot be authenticated
+  // any other way. A browser will not attach basic-auth credentials to a
+  // WebSocket handshake and the JS API cannot set headers, so the upgrade
+  // arrives anonymous and the page reports "Failed to connect to server" while
+  // every HTTP request beside it succeeds. noVNC's `path` parameter is what
+  // carries it, and the token only ever reaches a caller who already
+  // authenticated to reach this endpoint.
+  const wsPath = encodeURIComponent(`watch/websockify?token=${watchToken}`);
+  const watchUrl = virtualDisplay()
+    ? `/watch/vnc.html?autoconnect=1&resize=scale&path=${wsPath}`
+    : null;
 
   // A direct link to the machine in the AWS console. The operator needs a way
   // to reach the instance that does not depend on this server still answering:

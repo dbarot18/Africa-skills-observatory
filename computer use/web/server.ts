@@ -1,4 +1,5 @@
 import { createServer, request as httpRequest } from 'node:http';
+import { randomBytes, timingSafeEqual as tse } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
@@ -74,6 +75,20 @@ const runLog: string[] = [];
  * browser view as guards everything else.
  */
 const VNC_PORT = Number(process.env.RESEARCH_VNC_PORT ?? 6080);
+
+/**
+ * Authenticates the noVNC WebSocket, which basic auth cannot reach.
+ *
+ * Regenerated on every restart and never persisted: it grants a view of a
+ * screen, so a short life is a feature. It is handed out only by /api/machine,
+ * which is itself behind the password.
+ */
+const watchToken = randomBytes(24).toString('hex');
+const tokenMatches = (given: string | null): boolean => {
+  if (!given) return false;
+  const a = Buffer.from(given), b = Buffer.from(watchToken);
+  return a.length === b.length && tse(a, b);
+};
 
 /**
  * Proxy /watch/* to noVNC.
@@ -308,7 +323,7 @@ const server = createServer(async (request, response) => {
       return found ? send(200, JSON.stringify(found)) : send(404, '{}');
     }
     if (request.method === 'GET' && url.pathname === '/api/machine') {
-      return send(200, JSON.stringify(await machine()));
+      return send(200, JSON.stringify(await machine(watchToken)));
     }
     if (request.method === 'GET' && url.pathname === '/api/registries') {
       // Coverage is a property of the registers, not of a run, so it is served
@@ -423,7 +438,19 @@ const server = createServer(async (request, response) => {
       // would silently make those browsers headed too.
       const display = visible ? virtualDisplay() : null;
       active = spawn(process.execPath, argv, {
-        cwd: path.dirname(root),
+        // `root`, NOT its parent.
+        //
+        // The child is launched with `node --import tsx`, and Node resolves
+        // `tsx` from the working directory upwards. On a laptop root is
+        // "computer use" and its parent is the repository root, which happens
+        // to hold node_modules — so the parent worked by accident. In the
+        // container root is /app and the parent is /, which has no
+        // node_modules at all, so every run spawned from the UI died instantly
+        // with "Cannot find package 'tsx' imported from /".
+        //
+        // root is correct in both: /app has node_modules directly, and from
+        // "computer use" Node walks up to the repository root's.
+        cwd: root,
         env: display ? { ...process.env, DISPLAY: display } : process.env,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
@@ -451,9 +478,13 @@ const server = createServer(async (request, response) => {
 server.on('upgrade', (request, socket, head) => {
   const path = request.url ?? '/';
   if (!path.startsWith('/watch')) return socket.destroy();
-  if (credentials && !isAuthorised(request, credentials)) {
-    socket.end('HTTP/1.1 401 Unauthorized\r\n'
-      + 'WWW-Authenticate: Basic realm="Employer Verification"\r\n\r\n');
+  // Either proves the caller is already inside: the token because only an
+  // authenticated /api/machine call yields it, or real credentials on the rare
+  // client that does send them.
+  const token = new URL(path, 'http://localhost').searchParams.get('token');
+  const allowed = tokenMatches(token) || (credentials ? isAuthorised(request, credentials) : true);
+  if (!allowed) {
+    socket.end('HTTP/1.1 401 Unauthorized\r\n\r\n');
     return;
   }
 
