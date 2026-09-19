@@ -234,11 +234,19 @@ WATCH
   chmod +x /usr/local/bin/terminate-when-done.sh
   nohup /usr/local/bin/terminate-when-done.sh >/dev/null 2>&1 &
 
-  # Checkpoints every 20 minutes, plus an immediate dump the moment a spot
-  # interruption notice appears. Without this, a reclaim two minutes from now
-  # loses everything since boot.
-  DUMP_BUCKET="$BUCKET" AWS_REGION="$REGION" \
-    nohup /usr/local/bin/db-backup.sh watch >/var/log/employer-verification-backup.log 2>&1 &
 fi
+
+# ── Checkpoints, for EVERY role ──────────────────────────────────────────────
+#
+# This used to live inside the RUN_BACKFILL block, on the assumption that only
+# a backfill produces data worth saving. That was wrong, and it cost real work:
+# a `ui` instance left running for two days researched 2,826 companies - 4 GB,
+# 20,417 screenshots - with no checkpoint process running at all. Everything
+# depended on somebody remembering to dump by hand before the instance died.
+#
+# Any instance with a database attached can accumulate data, so any instance
+# gets the watcher. It costs one sleeping shell and an hourly pg_dump.
+DUMP_BUCKET="$BUCKET" AWS_REGION="$REGION" CHECKPOINT_MINUTES="${CHECKPOINT_MINUTES:-60}" \
+  nohup /usr/local/bin/db-backup.sh watch >/var/log/employer-verification-backup.log 2>&1 &
 
 logger -t employer-verification "boot complete"
