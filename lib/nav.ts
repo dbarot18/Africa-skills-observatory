@@ -7,6 +7,7 @@ import {
   DollarSign,
   LayoutDashboard,
   Layers,
+  LineChart,
   Sparkles,
   Bot,
 } from "lucide-react";
@@ -17,6 +18,7 @@ export const NAV_ITEMS = [
   { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
   { href: "/atlas", label: "Spatial Atlas", icon: Layers },
+  { href: "/insights", label: "Insights", icon: LineChart },
   { href: "/parser", label: "AI Job Parser", icon: Sparkles },
   // Bot, not Sparkles: the parser already owns Sparkles, and two identical icons
   // in one sidebar reads as one feature listed twice.
@@ -46,6 +48,10 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/atlas": {
     title: "Spatial Atlas",
     subtitle: "GIS layers mapped against job-posting demand",
+  },
+  "/insights": {
+    title: "Insights",
+    subtitle: "Countries compared across the Africa GeoPortal indicators",
   },
   "/gaps": {
     title: "Skill Gap",

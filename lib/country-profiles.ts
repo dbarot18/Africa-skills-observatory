@@ -76,6 +76,18 @@ export function getCountryProfile(country: string): CountryProfile | null {
   return store.profiles[country] ?? null;
 }
 
+/**
+ * Every profile, keyed by country name.
+ *
+ * SERVER ONLY, like `atlasIndicators()` and for the same reason: this is the
+ * whole 92 KB layer, and importing it into a client component would ship all of
+ * it to the browser. The Insights page reads it on the server and passes down
+ * only the fields it plots.
+ */
+export function allCountryProfiles(): Record<string, CountryProfile> {
+  return store.profiles;
+}
+
 /** The handful of fields the Africa-wide choropleth shades countries by. */
 export type AtlasIndicators = {
   gdpPerCapitaPpp: number | null;
