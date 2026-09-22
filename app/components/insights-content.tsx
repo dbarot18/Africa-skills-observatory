@@ -15,6 +15,7 @@ import {
   ZAxis,
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
+import { useCountrySelection } from "@/lib/use-country-selection";
 import { formatInt } from "@/app/components/charts/shared";
 import {
   INDICATORS,
@@ -100,6 +101,10 @@ function Coverage({ shown, total, extra }: { shown: number; total: number; extra
 
 export function InsightsContent({ data }: { data: InsightsData }) {
   const total = data.rows.length;
+  // The same `?country=` the rest of the dashboard reads, so the header filter
+  // moves this page with every other panel rather than being ignored here.
+  const { selected } = useCountrySelection();
+  const selectedRow = selected ? data.rows.find((r) => r.country === selected) ?? null : null;
 
   // ── Ranked bar ──
   const [rankBy, setRankBy] = useState<IndicatorId>("unemploymentPct");
@@ -178,6 +183,46 @@ export function InsightsContent({ data }: { data: InsightsData }) {
         </p>
       </section>
 
+      {/* ── Selected country ── */}
+      {selectedRow && (
+        <section className="dashboard-card p-5">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-heading text-sm font-bold text-slate-900">
+              {selectedRow.country}
+            </h2>
+            <p className="text-xs text-slate-500">
+              {formatInt(selectedRow.postings)} postings collected ·{" "}
+              {selectedRow.postingsSharePct.toFixed(1)}% of the corpus
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-4">
+            {INDICATORS.map((i) => {
+              const v = selectedRow.values[i.id];
+              return (
+                <div key={i.id} className="bg-[var(--page)] px-3 py-2.5 ring-1 ring-[var(--hair)]">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                    {i.label}
+                  </p>
+                  <p className="mt-0.5 font-heading text-base font-bold text-slate-900">
+                    {fmt(i, v)}
+                  </p>
+                  {/* "—" is an unpublished value, not a zero. Saying which it is
+                      beats leaving the reader to guess (rule 5). */}
+                  <p className="text-[10px] text-slate-500">
+                    {v === null || v === undefined ? "not published for this country" : i.unit}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] text-slate-500">
+            The charts below still draw all 54 countries, with {selectedRow.country} picked out in
+            the accent colour. A comparison chart holding one point compares nothing — the value on
+            its own is in the grid above.
+          </p>
+        </section>
+      )}
+
       {/* ── 1 · Ranked by country ── */}
       <section className="dashboard-card p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -186,33 +231,42 @@ export function InsightsContent({ data }: { data: InsightsData }) {
           </h2>
           <IndicatorPicker label="Show" value={rankBy} onChange={setRankBy} />
         </div>
-        <div className="h-[560px] overflow-y-auto">
-          <div style={{ height: Math.max(360, ranked.length * 22) }}>
+        {/* Vertical columns, scrolled sideways rather than squeezed. 46 country
+            names cannot share a horizontal axis at readable size, so each column
+            is given a fixed width and the chart overflows — the alternative is
+            recharts dropping most of the labels. */}
+        <div className="overflow-x-auto">
+          <div style={{ width: Math.max(640, ranked.length * 34), height: 400 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={ranked}
-                layout="vertical"
-                margin={{ top: 0, right: 28, left: 0, bottom: 0 }}
-              >
-                <XAxis type="number" tick={AXIS} axisLine={false} tickLine={false} />
-                <YAxis
+              <BarChart data={ranked} margin={{ top: 8, right: 8, left: 0, bottom: 72 }}>
+                <XAxis
                   type="category"
                   dataKey="country"
-                  width={124}
-                  tick={AXIS}
+                  tick={{ ...AXIS, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  /* Recharts thins category labels when it judges them crowded,
-                     which here dropped every other country and left bars with no
-                     name against them. The chart is scrollable and sized from the
-                     row count, so there is room for all of them. */
                   interval={0}
+                  angle={-60}
+                  textAnchor="end"
+                  height={72}
                 />
+                <YAxis type="number" tick={AXIS} axisLine={false} tickLine={false} width={56} />
                 <Tooltip
                   contentStyle={TOOLTIP}
+                  cursor={{ fill: "var(--hover)" }}
                   formatter={(v) => [`${fmt(rankMeta, v as number)} ${rankMeta.unit}`, rankMeta.label]}
                 />
-                <Bar dataKey="value" fill="var(--series)" barSize={12} />
+                <Bar dataKey="value" barSize={18}>
+                  {ranked.map((d) => (
+                    <Cell
+                      key={d.country}
+                      fill={
+                        selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"
+                      }
+                      fillOpacity={selected && d.country !== selected ? 0.25 : 1}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -262,7 +316,8 @@ export function InsightsContent({ data }: { data: InsightsData }) {
                 tickLine={false}
                 width={64}
               />
-              <ZAxis type="number" dataKey="postings" range={[40, 40]} />
+              {/* Fixed radius: the dot says WHICH country, never how big it is. */}
+              <ZAxis range={[150, 150]} />
               <Tooltip
                 contentStyle={TOOLTIP}
                 cursor={{ stroke: "var(--hair)" }}
@@ -289,7 +344,15 @@ export function InsightsContent({ data }: { data: InsightsData }) {
                   );
                 }}
               />
-              <Scatter data={pairs} fill="var(--series)" />
+              <Scatter data={pairs}>
+                {pairs.map((d) => (
+                  <Cell
+                    key={d.country}
+                    fill={selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"}
+                    fillOpacity={selected && d.country !== selected ? 0.25 : 0.95}
+                  />
+                ))}
+              </Scatter>
             </ScatterChart>
           </ResponsiveContainer>
         </div>
@@ -364,9 +427,20 @@ export function InsightsContent({ data }: { data: InsightsData }) {
                   );
                 }}
               />
+              <ZAxis range={[150, 150]} />
               <Scatter data={demandVsNeed}>
                 {demandVsNeed.map((d) => (
-                  <Cell key={d.country} fill={d.postings === 0 ? "var(--hair)" : "var(--series)"} />
+                  <Cell
+                    key={d.country}
+                    fill={
+                      selected && d.country === selected
+                        ? "var(--accent-ink)"
+                        : d.postings === 0
+                          ? "var(--hair)"
+                          : "var(--series)"
+                    }
+                    fillOpacity={selected && d.country !== selected ? 0.25 : 0.95}
+                  />
                 ))}
               </Scatter>
             </ScatterChart>
