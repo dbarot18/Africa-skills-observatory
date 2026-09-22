@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { PROFILE_SOURCE, allCountryProfiles } from "@/lib/country-profiles";
 import { INDICATORS, type IndicatorId } from "@/lib/insights-indicators";
+import youthIlo from "@/lib/data/youth-employment-ilo.json";
 
 /**
  * Cross-country data for the Insights page.
@@ -44,12 +45,48 @@ export type InsightsRow = {
   values: Partial<Record<IndicatorId, number | null>>;
 };
 
+/**
+ * ILOSTAT youth indicators, kept in their OWN block rather than merged into the
+ * indicator registry.
+ *
+ * They are a different source with a different methodology, so they must not
+ * share a pair of axes with the Esri layer — "unemployment" there and "youth
+ * unemployment" here are not two points on one scale (rule 4). Holding them
+ * apart in the type is what stops them being mixed by accident later.
+ */
+export type IloRow = {
+  country: string;
+  /** Not in employment, education or training — the closest thing to "needs work". */
+  neetPct: number | null;
+  youthUnemploymentPct: number | null;
+  labourForceParticipationPct: number | null;
+  informalEmploymentPct: number | null;
+  youthPopulationThousands: number | null;
+};
+
+/** One country's technology-skill demand split across ESCO tier-1 groups. */
+export type SkillMixRow = {
+  country: string;
+  /** Total skill mentions behind the shares. */
+  mentions: number;
+  /** Group label -> percentage of this country's mentions. Sums to 100. */
+  shares: Record<string, number>;
+};
+
 export type InsightsData = {
   rows: InsightsRow[];
   totalPostings: number;
   source: typeof PROFILE_SOURCE;
   /** Countries carrying a value for each indicator, for the coverage note. */
   coverage: Record<IndicatorId, number>;
+  ilo: IloRow[];
+  iloSource: string;
+  iloAgeGroup: string;
+  skillMix: SkillMixRow[];
+  /** Group labels in continent-wide order, so every country's bar stacks alike. */
+  skillGroups: string[];
+  /** Countries below this many mentions are left out of the mix chart. */
+  skillMixMinMentions: number;
 };
 
 /**
@@ -90,7 +127,81 @@ async function buildInsightsData(): Promise<InsightsData> {
     };
   });
 
-  return { rows, totalPostings, source: PROFILE_SOURCE, coverage };
+  // ── ILOSTAT youth block ──
+  const iloBundle = youthIlo as unknown as {
+    source: string;
+    ageGroup: string;
+    countries: Record<string, Partial<IloRow>>;
+  };
+  const ilo: IloRow[] = Object.entries(iloBundle.countries).map(([country, r]) => ({
+    country,
+    neetPct: r.neetPct ?? null,
+    youthUnemploymentPct: r.youthUnemploymentPct ?? null,
+    labourForceParticipationPct: r.labourForceParticipationPct ?? null,
+    informalEmploymentPct: r.informalEmploymentPct ?? null,
+    youthPopulationThousands: r.youthPopulationThousands ?? null,
+  }));
+
+  // ── Skill composition ──
+  //
+  // Grouped by the taxonomy's own tier-1, then collapsed to the largest groups
+  // continent-wide with the rest as "Other". ESCO publishes 20-odd ICT groups and
+  // a 20-segment stacked bar is unreadable; collapsing by TOTAL size rather than
+  // per country keeps every bar stacked in the same order, which is what makes
+  // two countries comparable at a glance.
+  const mix = await prisma.jobSkill.findMany({
+    select: { job: { select: { country: true } }, skill: { select: { tier1: true } } },
+  });
+
+  const countryTotals = new Map<string, number>();
+  const groupTotals = new Map<string, number>();
+  const perCountry = new Map<string, Map<string, number>>();
+  for (const row of mix) {
+    const country = row.job.country;
+    const group = row.skill.tier1 ?? "Unclassified";
+    countryTotals.set(country, (countryTotals.get(country) ?? 0) + 1);
+    groupTotals.set(group, (groupTotals.get(group) ?? 0) + 1);
+    const byGroup = perCountry.get(country) ?? new Map<string, number>();
+    byGroup.set(group, (byGroup.get(group) ?? 0) + 1);
+    perCountry.set(country, byGroup);
+  }
+
+  const TOP_GROUPS = 7;
+  const OTHER = "Other";
+  const topGroups = [...groupTotals.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, TOP_GROUPS)
+    .map(([g]) => g);
+  const skillGroups = [...topGroups, OTHER];
+
+  // Below this the shares are noise: one posting moves a share by tens of points.
+  const skillMixMinMentions = 20;
+  const skillMix: SkillMixRow[] = [...perCountry.entries()]
+    .filter(([, byGroup]) => [...byGroup.values()].reduce((a, b) => a + b, 0) >= skillMixMinMentions)
+    .map(([country, byGroup]) => {
+      const mentions = countryTotals.get(country) ?? 0;
+      const shares: Record<string, number> = Object.fromEntries(skillGroups.map((g) => [g, 0]));
+      for (const [group, n] of byGroup) {
+        const key = topGroups.includes(group) ? group : OTHER;
+        shares[key] += (n / mentions) * 100;
+      }
+      for (const k of Object.keys(shares)) shares[k] = Number(shares[k].toFixed(1));
+      return { country, mentions, shares };
+    })
+    .sort((a, b) => b.mentions - a.mentions);
+
+  return {
+    rows,
+    totalPostings,
+    source: PROFILE_SOURCE,
+    coverage,
+    ilo,
+    iloSource: iloBundle.source,
+    iloAgeGroup: iloBundle.ageGroup,
+    skillMix,
+    skillGroups,
+    skillMixMinMentions,
+  };
 }
 
 /**

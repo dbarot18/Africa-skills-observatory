@@ -16,6 +16,8 @@ import {
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
 import { useCountrySelection } from "@/lib/use-country-selection";
+import { AXIS, TOOLTIP } from "@/app/components/insights-shared";
+import { IloPanel, SkillMixPanel } from "@/app/components/insights-panels";
 import { formatInt } from "@/app/components/charts/shared";
 import {
   INDICATORS,
@@ -36,15 +38,6 @@ import type { InsightsData, InsightsRow } from "@/lib/insights-data";
  * has no unemployment", which is the null-vs-zero confusion rule 5 exists to
  * stop, and at this scale it would also drag every trend line toward the origin.
  */
-
-const AXIS = { fontSize: 11, fill: "var(--ink-dim)" } as const;
-const TOOLTIP = {
-  borderRadius: 0,
-  border: "1px solid var(--hair)",
-  background: "var(--panel)",
-  color: "var(--ink)",
-  fontSize: 12,
-} as const;
 
 function fmt(meta: IndicatorMeta, v: number | null | undefined): string {
   if (v === null || v === undefined) return "—";
@@ -105,16 +98,6 @@ export function InsightsContent({ data }: { data: InsightsData }) {
   // moves this page with every other panel rather than being ignored here.
   const { selected } = useCountrySelection();
   const selectedRow = selected ? data.rows.find((r) => r.country === selected) ?? null : null;
-
-  // ── Ranked bar ──
-  const [rankBy, setRankBy] = useState<IndicatorId>("unemploymentPct");
-  const rankMeta = metaFor(rankBy);
-  const ranked = useMemo(() => {
-    return data.rows
-      .filter((r) => r.values[rankBy] !== null && r.values[rankBy] !== undefined)
-      .map((r) => ({ country: r.country, value: r.values[rankBy] as number }))
-      .sort((a, b) => b.value - a.value);
-  }, [data.rows, rankBy]);
 
   // ── Scatter: any indicator against any other ──
   const [xId, setXId] = useState<IndicatorId>("unemploymentPct");
@@ -223,56 +206,11 @@ export function InsightsContent({ data }: { data: InsightsData }) {
         </section>
       )}
 
-      {/* ── 1 · Ranked by country ── */}
-      <section className="dashboard-card p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-heading text-sm font-bold text-slate-900">
-            Countries ranked by one indicator
-          </h2>
-          <IndicatorPicker label="Show" value={rankBy} onChange={setRankBy} />
-        </div>
-        {/* Vertical columns, scrolled sideways rather than squeezed. 46 country
-            names cannot share a horizontal axis at readable size, so each column
-            is given a fixed width and the chart overflows — the alternative is
-            recharts dropping most of the labels. */}
-        <div className="overflow-x-auto">
-          <div style={{ width: Math.max(640, ranked.length * 34), height: 400 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={ranked} margin={{ top: 8, right: 8, left: 0, bottom: 72 }}>
-                <XAxis
-                  type="category"
-                  dataKey="country"
-                  tick={{ ...AXIS, fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  interval={0}
-                  angle={-60}
-                  textAnchor="end"
-                  height={72}
-                />
-                <YAxis type="number" tick={AXIS} axisLine={false} tickLine={false} width={56} />
-                <Tooltip
-                  contentStyle={TOOLTIP}
-                  cursor={{ fill: "var(--hover)" }}
-                  formatter={(v) => [`${fmt(rankMeta, v as number)} ${rankMeta.unit}`, rankMeta.label]}
-                />
-                <Bar dataKey="value" barSize={18}>
-                  {ranked.map((d) => (
-                    <Cell
-                      key={d.country}
-                      fill={
-                        selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"
-                      }
-                      fillOpacity={selected && d.country !== selected ? 0.25 : 1}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-        <Coverage shown={ranked.length} total={total} />
-      </section>
+      {/* ── 1 · Two ranked charts, side by side ── */}
+      <div className="grid gap-5 xl:grid-cols-2">
+        <RankedChart data={data} initial="unemploymentPct" selected={selected} />
+        <RankedChart data={data} initial="belowPovertyPct" selected={selected} />
+      </div>
 
       {/* ── 2 · Indicator against indicator ── */}
       <section className="dashboard-card p-5">
@@ -362,6 +300,12 @@ export function InsightsContent({ data }: { data: InsightsData }) {
           extra="A country needs a value for BOTH indicators to appear."
         />
       </section>
+
+      {/* ── ILOSTAT youth panel ── */}
+      <IloPanel data={data} selected={selected} />
+
+      {/* ── Skill composition ── */}
+      <SkillMixPanel data={data} selected={selected} />
 
       {/* ── 3 · Demand vs need ── */}
       <section className="dashboard-card p-5">
@@ -457,3 +401,81 @@ export function InsightsContent({ data }: { data: InsightsData }) {
 }
 
 export type { InsightsRow };
+
+/**
+ * One ranked column chart. Rendered twice side by side so two indicators can be
+ * read against each other without switching a picker back and forth — the
+ * comparison people actually want is between indicators, and a single chart
+ * makes that a memory exercise.
+ *
+ * Each instance owns its own indicator state, so the pair is independent.
+ */
+function RankedChart({
+  data,
+  initial,
+  selected,
+}: {
+  data: InsightsData;
+  initial: IndicatorId;
+  selected: string | null;
+}) {
+  const [id, setId] = useState<IndicatorId>(initial);
+  const meta = metaFor(id);
+  const ranked = useMemo(
+    () =>
+      data.rows
+        .filter((r) => r.values[id] !== null && r.values[id] !== undefined)
+        .map((r) => ({ country: r.country, value: r.values[id] as number }))
+        .sort((a, b) => b.value - a.value),
+    [data.rows, id],
+  );
+
+  return (
+    <section className="dashboard-card p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-heading text-sm font-bold text-slate-900">Countries ranked</h2>
+        <IndicatorPicker label="Show" value={id} onChange={setId} />
+      </div>
+      {/* Half the previous height: two of these share the row, and the ranking
+          is read from the order far more than from the bar heights. */}
+      <div className="overflow-x-auto">
+        <div style={{ width: Math.max(420, ranked.length * 26), height: 280 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={ranked} margin={{ top: 4, right: 8, left: 0, bottom: 64 }}>
+              <XAxis
+                type="category"
+                dataKey="country"
+                tick={{ ...AXIS, fontSize: 9 }}
+                axisLine={false}
+                tickLine={false}
+                interval={0}
+                angle={-60}
+                textAnchor="end"
+                height={64}
+              />
+              <YAxis type="number" tick={AXIS} axisLine={false} tickLine={false} width={48} />
+              <Tooltip
+                contentStyle={TOOLTIP}
+                cursor={{ fill: "var(--hover)" }}
+                formatter={(v) => [`${fmt(meta, v as number)} ${meta.unit}`, meta.label]}
+              />
+              <Bar dataKey="value" barSize={14}>
+                {ranked.map((d) => (
+                  <Cell
+                    key={d.country}
+                    fill={selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"}
+                    fillOpacity={selected && d.country !== selected ? 0.25 : 1}
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+      <p className="mt-2 text-[11px] text-slate-500">
+        {meta.label} — {meta.unit}. {ranked.length} of {data.rows.length} countries carry a value;
+        the rest publish none and are omitted rather than drawn as zero.
+      </p>
+    </section>
+  );
+}
