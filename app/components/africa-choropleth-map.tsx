@@ -218,7 +218,7 @@ export function AfricaChoroplethMap({
           <button
             type="button"
             onClick={goBackToAfrica}
-            className="inline-flex shrink-0 items-center gap-1 border border-[var(--hair)] px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-[var(--hover)]"
+            className="inline-flex shrink-0 items-center gap-1 border border-(--hair) px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-(--hover)"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Africa
@@ -309,7 +309,7 @@ export function AfricaChoroplethMap({
         </svg>
 
         {hoveredRegion && (
-          <div className="pointer-events-none absolute left-1/2 top-28 z-10 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
+          <div className="pointer-events-none absolute left-1/2 top-28 z-10 -translate-x-1/2 border border-(--hair) bg-(--panel) px-3 py-2 text-center text-xs text-slate-900">
             <p className="font-semibold">{hoveredRegion.name}</p>
             <p>{formatInt(hoveredRegion.jobs)} job postings</p>
             <p className="text-[10px] text-slate-300">{hoveredRegion.jobsShare}% of national total</p>
@@ -397,7 +397,7 @@ export function AfricaChoroplethMap({
       </svg>
 
       {hovered && (
-        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
+        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-(--hair) bg-(--panel) px-3 py-2 text-center text-xs text-slate-900">
           <p className="font-semibold">{hovered}</p>
           <p>{formatInt(jobMap.get(hovered) ?? 0)} job postings</p>
           <p className="mt-0.5 text-[10px] text-slate-300">Click to open regional view</p>

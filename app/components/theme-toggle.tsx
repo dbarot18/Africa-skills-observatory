@@ -25,10 +25,10 @@ export function ThemeToggle() {
        * that injected attribute, on these buttons, and hides no state of ours.
        */
       suppressHydrationWarning
-      className={`flex items-center gap-1.5 whitespace-nowrap border-l border-[var(--hair)] px-2.5 py-[5px] font-heading text-[13px] tracking-[0.04em] transition first:border-l-0 ${
+      className={`flex items-center gap-1.5 whitespace-nowrap border-l border-(--hair) px-2.5 py-[5px] font-heading text-[13px] tracking-[0.04em] transition first:border-l-0 ${
         theme === value
           ? "bg-blue-600 text-onaccent"
-          : "text-slate-500 hover:bg-[var(--hover)] hover:text-slate-900"
+          : "text-slate-500 hover:bg-(--hover) hover:text-slate-900"
       }`}
     >
       <Icon className="h-[15px] w-[15px]" strokeWidth={1.5} />
@@ -37,7 +37,7 @@ export function ThemeToggle() {
   );
 
   return (
-    <div className="flex border border-[var(--hair)]" role="group" aria-label="Theme">
+    <div className="flex border border-(--hair)" role="group" aria-label="Theme">
       {segment("dark", "Dark", Moon)}
       {segment("light", "Light", Sun)}
     </div>

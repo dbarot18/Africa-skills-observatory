@@ -10,6 +10,7 @@ import { SyncButton } from "@/app/components/sync-button";
 import { CopilotPanel } from "@/app/components/copilot-panel";
 import { ThemeToggle } from "@/app/components/theme-toggle";
 import { BrandMark } from "@/app/components/brand-mark";
+import { SiteFooter } from "@/app/components/site-footer";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -39,6 +40,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
+      {/* First focusable thing on the page, ahead of 11 sidebar links that
+          otherwise stand between a keyboard user and the content on every
+          route. */}
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       {mobileOpen && (
         <button
           type="button"
@@ -54,14 +62,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           condensed wordmark, and an accent rule on the active item's left edge
           rather than a filled pill. */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[232px] flex-col border-r border-[var(--hair)] bg-[var(--sb)] transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-58 flex-col border-r border-(--hair) bg-(--sb) transition-transform duration-200 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[var(--hair)] p-[var(--space-4)]">
+        <div className="flex items-center justify-between border-b border-(--hair) p-(--space-4)">
           <div className="flex min-w-0 items-center gap-2.5">
             <BrandMark className="h-9 w-9 shrink-0" />
-            <div className="flex min-w-0 flex-col gap-[3px] leading-[1.1]">
+            <div className="flex min-w-0 flex-col gap-0.75 leading-[1.1]">
               <span className="font-heading text-[17px] font-bold text-slate-900">
                 Skills Observatory
               </span>
@@ -72,7 +80,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
           <button
             type="button"
-            className="p-1 text-slate-500 hover:bg-[var(--hover)] hover:text-slate-900 lg:hidden"
+            className="p-1 text-slate-500 hover:bg-(--hover) hover:text-slate-900 lg:hidden"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
           >
@@ -80,7 +88,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-[var(--space-3)]">
+        <nav className="flex-1 overflow-y-auto py-(--space-3)">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             const href = qs ? `${item.href}?${qs}` : item.href;
@@ -91,39 +99,39 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 className={`sidebar-link ${active ? "active" : ""}`}
                 onClick={() => setMobileOpen(false)}
               >
-                <item.icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
+                <item.icon className="h-4.5 w-4.5 shrink-0" strokeWidth={1.5} />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="border-t border-[var(--hair)] p-[var(--space-4)] text-[12px] text-slate-500">
+        <div className="border-t border-(--hair) p-(--space-4) text-[12px] text-slate-500">
           <p>Country filter is in the top header and applies to every page.</p>
           <Link
             href="/sources"
-            className="mt-2 inline-block text-[var(--accent-ink)] hover:underline"
+            className="mt-2 inline-block text-(--accent-ink) hover:underline"
           >
             Verify data sources →
           </Link>
         </div>
       </aside>
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:ml-[232px]">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:ml-58">
         {/* The design's header is one flat 56px rule — no card, no blur, no
             shadow — with the page name set as a condensed wordmark and its
             subtitle running alongside it rather than beneath. */}
-        <header className="sticky top-0 z-20 border-b border-[var(--hair)] bg-[var(--page)] px-4 py-3 sm:px-[var(--space-6)]">
-          <div className="flex flex-wrap items-center gap-[var(--space-4)]">
+        <header className="sticky top-0 z-20 border-b border-(--hair) bg-(--page) px-4 py-3 sm:px-(--space-6)">
+          <div className="flex flex-wrap items-center gap-(--space-4)">
             <button
               type="button"
-              className="border border-[var(--hair)] p-2 text-slate-600 hover:bg-[var(--hover)] lg:hidden"
+              className="border border-(--hair) p-2 text-slate-600 hover:bg-(--hover) lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex min-w-0 flex-wrap items-baseline gap-x-[9px] gap-y-0.5">
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.25 gap-y-0.5">
               <h1 className="font-heading text-[19px] font-bold text-slate-900">{meta.title}</h1>
               <p className="min-w-0 text-[13px] text-slate-500">{meta.subtitle}</p>
             </div>
@@ -134,7 +142,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           {selectedCountry !== "All Countries" && (
-            <p className="mt-1.5 text-xs text-[var(--accent-ink)]">
+            <p className="mt-1.5 text-xs text-(--accent-ink)">
               Showing data for <strong>{selectedCountry}</strong> only
             </p>
           )}
@@ -153,6 +161,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             empty state — can centre against the real content area rather than
             against its own height. */}
         <main
+          id="main-content"
+          tabIndex={-1}
           className={
             pathname === "/atlas"
               ? "flex min-h-0 flex-1 flex-col"
@@ -161,6 +171,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         >
           {children}
         </main>
+        <SiteFooter />
       </div>
 
       {/* Docked beside every page: questions are usually about whatever chart is

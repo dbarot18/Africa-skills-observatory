@@ -34,7 +34,7 @@ export default function Loading() {
       aria-live="polite"
     >
       <Loader2
-        className="h-7 w-7 animate-spin text-[var(--accent-ink)]"
+        className="h-7 w-7 animate-spin text-(--accent-ink)"
         strokeWidth={1.5}
         aria-hidden
       />

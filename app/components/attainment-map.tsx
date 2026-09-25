@@ -152,7 +152,7 @@ function Choropleth({
       </svg>
 
       {hoveredFeature && (
-        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-[var(--hair)] bg-[var(--panel)] px-3 py-2 text-center text-xs text-slate-900">
+        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 border border-(--hair) bg-(--panel) px-3 py-2 text-center text-xs text-slate-900">
           <p className="font-semibold">{labelOf(hoveredFeature)}</p>
           <p>
             {hoveredValue !== undefined ? `${hoveredValue}% secondary+ education` : "No survey data"}

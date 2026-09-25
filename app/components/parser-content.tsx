@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -201,10 +202,26 @@ export function ParserContent({
         <p className="mt-1 text-sm text-slate-500">
           Paste a job board listing page or a job API URL. Nothing is saved until you review it.
         </p>
+        {/*
+          Two things a reader cannot infer from a URL box: the page is fetched by
+          our server (so the target site sees our request, not theirs), and its
+          text is passed to a third-party model. The second sentence is a use
+          condition rather than a disclosure — it is the same restriction the
+          terms carry, put where the action is taken.
+        */}
+        <p className="mt-2 text-xs text-slate-500">
+          The page is fetched by our server and its text sent to a third-party AI
+          provider to be read. Use this only on public pages whose terms and{" "}
+          <code>robots.txt</code> permit automated access — never on private or
+          login-protected pages.{" "}
+          <Link href="/terms" className="underline hover:text-slate-900">
+            Terms
+          </Link>
+        </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <div className="relative min-w-64 flex-1">
-            <Link2 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Link2 aria-hidden="true" className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="url"
               value={url}
@@ -239,9 +256,9 @@ export function ParserContent({
             className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-onaccent transition hover:bg-blue-500 disabled:opacity-60"
           >
             {busy === "preview" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
             ) : (
-              <Search className="h-4 w-4" />
+              <Search aria-hidden="true" className="h-4 w-4" />
             )}
             Parse
           </button>
@@ -255,7 +272,7 @@ export function ParserContent({
 
         {result && !result.ok && (
           <div className="mt-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
-            <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <XCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               {result.message}
               {result.error ? ` — ${result.error}` : ""}
@@ -274,9 +291,9 @@ export function ParserContent({
               className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-onaccent transition hover:bg-emerald-500 disabled:opacity-60"
             >
               {busy === "ingest" ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
               ) : (
-                <Database className="h-4 w-4" />
+                <Database aria-hidden="true" className="h-4 w-4" />
               )}
               Ingest {result.accepted?.length} posting(s)
             </button>
@@ -304,9 +321,9 @@ export function ParserContent({
             }`}
           >
             {ingested.ok ? (
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <CheckCircle2 aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             ) : (
-              <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <XCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             )}
             <span>{ingested.message}</span>
           </div>

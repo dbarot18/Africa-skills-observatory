@@ -85,8 +85,12 @@ export function YouthEmploymentSnapshotCard({
         </div>
 
         <div className="flex flex-col items-center px-1 py-2">
-          <div className="relative h-[108px] w-[108px]">
-            <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
+          <div className="relative h-27 w-27">
+            {/* Decorative, not unlabelled: the percentage this ring encodes is
+                rendered as real text in the overlay directly below it, so giving
+                the ring its own accessible name would announce the same figure
+                twice. */}
+            <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
               <circle
                 cx="50"
                 cy="50"
@@ -122,7 +126,7 @@ export function YouthEmploymentSnapshotCard({
               </span>
             </div>
           </div>
-          <p className="mt-1 max-w-[9rem] text-center text-[10px] leading-snug text-slate-400">
+          <p className="mt-1 max-w-36 text-center text-[10px] leading-snug text-slate-400">
             Not in employment, education, or training
           </p>
         </div>

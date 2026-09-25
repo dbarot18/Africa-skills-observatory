@@ -122,6 +122,10 @@
      --cat-1..4 are the categorical set: every other step of the one accent
      ramp, which is how the design colours its mix bars. */
   --series: #94bce3;
+  /* The same hue as --series, as raw channels, so a heatmap cell can set its
+     own alpha with rgb(var(--series-rgb) / a). A hex cannot carry alpha in
+     plain CSS and color-mix() is not needed for something this simple. */
+  --series-rgb: 148 188 227;
   --series-2: #cfe4f7;
   --cat-1: #cfe4f7;
   --cat-2: #749dc4;
@@ -172,7 +176,13 @@ html[data-theme="light"] {
   --c-blue-300: #94bce3;
   --c-blue-400: #749dc4;
   --c-blue-500: #597ea3;
-  --c-blue-600: #597ea3;
+  /* Darker than blue-500 rather than equal to it, because this step carries
+     TEXT on the light theme and the old #597ea3 did not clear 4.5:1 anywhere it
+     was used: 3.91 on the panel as `text-blue-600`, and 3.91 again as the label
+     on a `bg-blue-600` button. #46688a clears it on every ground the app puts it
+     on (4.80 on the sidebar, 5.35 on the panel) while staying a visible step
+     lighter than blue-700, so the ramp keeps its shape. */
+  --c-blue-600: #46688a;
   --c-blue-700: #416180;
   --c-blue-800: #2c455d;
   --c-blue-900: #1d2d3d;
@@ -182,7 +192,11 @@ html[data-theme="light"] {
   --c-amber-50: #fdf6e6;
   --c-amber-100: #f9ebc9;
   --c-amber-200: #f0d79a;
-  --c-amber-500: #b57f18;
+  /* `text-amber-500` is the mid gap-score colour in gaps-content.tsx, so this
+     step is read as text. #b57f18 measured 3.21:1 on the panel; #8a6010 is
+     5.13:1, and also lifts the `bg-amber-500` icon tiles, whose onaccent label
+     sat at the same failing ratio. */
+  --c-amber-500: #8a6010;
   --c-amber-600: #96690f;
   --c-amber-700: #7a560c;
   --c-amber-900: #4a3406;
@@ -204,6 +218,7 @@ html[data-theme="light"] {
   --c-violet-500: #5f4fa3;
 
   --series: #597ea3;
+  --series-rgb: 89 126 163;
   --series-2: #b5d9fd;
   /* Same four ramp steps, ordered so the darkest sits against paper. */
   --cat-1: #2c455d;
@@ -467,4 +482,501 @@ aside *:not(:focus-visible) {
 }
 .recharts-text {
   fill: var(--ink-dim);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Accessibility
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Skip link. The sidebar puts 11 navigation links before the page content, so
+   a keyboard or screen-reader user otherwise tabs through the whole nav on
+   every single route before reaching anything. Visually hidden until focused,
+   which is the one case where hiding a control is correct. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px var(--space-4);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--color-accent);
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+/* Recharts draws its focus outline inside the SVG, where the box-shadow reset
+   above cannot reach it, but interactive legend and tooltip nodes are ordinary
+   DOM. A visible, consistent focus ring everywhere beats Tailwind's per-element
+   rings going missing on the elements nobody styled. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Touching segments of one sequential ramp cannot all clear 3:1 against the
+   ground AND against each other — that is arithmetic, not an oversight: the
+   ramp's whole job is to be evenly spaced in lightness. Measured, adjacent
+   steps sit at 1.6–2.3:1 in both themes.
+
+   So the boundary is carried by a stroke in the surface colour rather than by
+   the fills alone. A segment is then delimited by an edge that is always
+   visible, which is what a reader actually needs to tell two stacked bands
+   apart, and the ramp keeps its meaning as a ramp. Colour is never the only
+   channel either — every chart here carries a legend and a tooltip. */
+.recharts-layer .recharts-bar-rectangle path,
+.recharts-pie-sector path {
+  stroke: var(--panel);
+  stroke-width: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Legal pages
+   ───────────────────────────────────────────────────────────────────────── */
+
+.legal-prose {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.legal-prose h1 {
+  font-family: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-4);
+}
+
+.legal-prose h2 {
+  font-family: var(--font-atlas-heading), "Barlow Condensed", system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hair);
+}
+
+.legal-prose h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+
+.legal-prose p,
+.legal-prose ul {
+  margin-bottom: var(--space-4);
+}
+
+.legal-prose .lead {
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+
+.legal-prose li {
+  margin-bottom: var(--space-2);
+}
+
+.legal-prose a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-prose a:hover {
+  color: var(--ink);
+}
+
+.legal-prose code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.87em;
+  background: var(--hover);
+  padding: 1px 5px;
+}
+
+.legal-prose strong {
+  font-weight: 600;
+}
+
+/* The cookie table is the one piece of tabular content here, and it is narrow
+   enough to read on a phone only if it may scroll on its own rather than
+   forcing the whole page sideways. */
+.legal-table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.legal-prose th,
+.legal-prose td {
+  border: 1px solid var(--hair);
+  padding: var(--space-2) var(--space-3);
+  vertical-align: top;
+}
+
+.legal-prose thead th {
+  background: var(--hover);
+  font-weight: 600;
+}
+
+.legal-prose tbody th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Legal · editorial layout
+   ─────────────────────────────────────────────────────────────────────────
+   The privacy page outgrew a single prose column: its "short version" is four
+   parallel claims, its recipients are three labelled parties, and a reader who
+   arrives from the footer usually wants one named section rather than the whole
+   document. So that page alone gets a hero, a summary grid, a sticky contents
+   rail and card-set sections — the structure of the Claude Design file, drawn
+   entirely in Industry tokens so it still answers the theme toggle and still
+   sits next to the dashboard without looking borrowed.
+
+   The contents rail is anchors and `position: sticky`, with no scroll-spy. The
+   active-section highlight in the design needs a scroll listener, and this
+   route group deliberately ships no client JavaScript (see the layout's note) —
+   a moving underline is not worth making the privacy page the one page that
+   hydrates. Terms and cookies keep the plain .legal-prose column. */
+
+.legal-prose {
+  max-width: 72ch;
+}
+
+.legal-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.legal-hero {
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--hair);
+}
+
+.legal-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 6vw, 50px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: var(--space-3) 0 0;
+  color: var(--ink);
+}
+
+.legal-hero .lead {
+  max-width: 60ch;
+  margin: var(--space-4) 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Section label, shared by the summary band and the contents rail. */
+.legal-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin: 0;
+}
+
+/* The 1px gap plus a hairline ground is what draws the grid's inner rules, so
+   the cards need no borders of their own and none of them double up. */
+.legal-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1px;
+  margin: var(--space-4) 0 0;
+  background: var(--hair);
+  border: 1px solid var(--hair);
+}
+
+.legal-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--panel);
+}
+
+.legal-summary-card h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-summary-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+/* Two states only, and they mean different things: "no" is a flat denial the
+   reader can stop thinking about, "caution" is a thing that does happen and
+   wants reading. Nothing here is a success tick — there is nothing to pass. */
+.legal-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.legal-chip-no {
+  border: 1px solid var(--hair);
+  color: var(--ink-dim);
+}
+
+.legal-chip-caution {
+  border: 1px solid var(--c-amber-500);
+  color: var(--c-amber-600);
+  font-weight: 700;
+}
+
+.legal-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(24px, 5vw, 64px);
+  padding-top: var(--space-8);
+}
+
+.legal-toc {
+  flex: 0 0 200px;
+}
+
+.legal-toc nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3);
+  border-left: 1px solid var(--hair);
+}
+
+.legal-toc a {
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 13.5px;
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.legal-toc a:hover,
+.legal-toc a:focus-visible {
+  border-left-color: var(--accent-ink);
+  color: var(--ink);
+}
+
+/* Sticky only once the rail is genuinely beside the text; below the wrap point
+   it is a short list at the top of the page and pinning it would cover the
+   reading column on a phone. */
+@media (min-width: 900px) {
+  .legal-toc {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
+
+.legal-body {
+  flex: 1 1 480px;
+  min-width: 0;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--ink);
+}
+
+.legal-body section {
+  scroll-margin-top: var(--space-8);
+}
+
+.legal-body h2 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.legal-body h3 {
+  margin: var(--space-6) 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-body p {
+  margin: var(--space-3) 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+.legal-body a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-body a:hover {
+  color: var(--ink);
+}
+
+/* Term/description rows. They are a <dl> because that is what they are; the
+   grid only puts the term in its own column, and collapses to stacked rows
+   before the description gets too narrow to read. */
+.legal-defs {
+  margin: var(--space-4) 0 0;
+  border: 1px solid var(--hair);
+  background: var(--panel);
+}
+
+.legal-defs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--rowline);
+}
+
+.legal-defs > div:last-child {
+  border-bottom: 0;
+}
+
+.legal-defs dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-defs dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+.legal-recipients {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+}
+
+.legal-recipients > div {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--hair);
+  background: var(--panel);
+}
+
+.legal-recipient-kind {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.legal-recipient-kind-onuse {
+  color: var(--c-amber-600);
+}
+
+.legal-recipients dt strong {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal-recipients dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.legal-callout {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  border: 1px solid var(--c-amber-500);
+  background: var(--c-amber-50);
+}
+
+.legal-callout p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.legal-trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--hair);
+}
+
+.legal-trio h2 {
+  font-size: 20px;
+}
+
+/* The contact block inverts because it is the one section that asks the reader
+   to DO something — every right described above is exercised through it. */
+.legal-contact {
+  padding: var(--space-6);
+  background: var(--sb);
+  border: 1px solid var(--hair);
+}
+
+.legal-contact p {
+  max-width: 52ch;
+  color: var(--ink);
+}
+
+.legal-updated {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
 }

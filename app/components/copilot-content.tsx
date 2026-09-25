@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -241,7 +242,23 @@ export function CopilotContent({
             )}
           </button>
         </div>
-        <p className="mt-2 text-center text-[11px] text-slate-400">Shift + Enter for a new line</p>
+        {/*
+          Shown BEFORE the question is sent, not in a policy page nobody opens.
+          What you type here leaves this site for a third-party model provider,
+          and that is the one disclosure a reader cannot reasonably infer from
+          the interface — the rest of the dashboard never sends anything
+          anywhere. Both the docked panel and the full page render this, because
+          both render CopilotContent.
+        */}
+        <p className="mt-2 text-center text-[11px] text-slate-500">
+          Questions are sent to a third-party AI provider to generate an answer,
+          and are not stored by this site. Please do not enter personal or
+          confidential information.{" "}
+          <Link href="/privacy" className="underline hover:text-slate-900">
+            Privacy
+          </Link>
+        </p>
+        <p className="mt-1 text-center text-[11px] text-slate-400">Shift + Enter for a new line</p>
       </div>
     </div>
   );
