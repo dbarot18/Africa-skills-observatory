@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { PROFILE_SOURCE, allCountryProfiles } from "@/lib/country-profiles";
 import { INDICATORS, type IndicatorId } from "@/lib/insights-indicators";
 import youthIlo from "@/lib/data/youth-employment-ilo.json";
+import { OTHER_GROUP } from "@/app/components/insights-shared";
 
 /**
  * Cross-country data for the Insights page.
@@ -167,7 +168,7 @@ async function buildInsightsData(): Promise<InsightsData> {
   }
 
   const TOP_GROUPS = 7;
-  const OTHER = "Other";
+  const OTHER = OTHER_GROUP;
   const topGroups = [...groupTotals.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, TOP_GROUPS)

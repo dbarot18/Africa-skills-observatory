@@ -19,31 +19,42 @@ export const TOOLTIP = {
 } as const;
 
 /**
- * Stack colours for the skill-mix chart, light to dark in one hue family.
+ * The label for the collapsed remainder in the skill-mix grid.
  *
- * Deliberately not a categorical rainbow: the groups are slices of one total,
- * and a rainbow implies they are unrelated series. The last entry is slate, for
- * the "Other" bucket, so the collapsed remainder reads as residual rather than
- * as another named group.
+ * Lives here rather than in lib/insights-data.ts because the heatmap needs it
+ * and that module imports Prisma — a value import of it from a client component
+ * pulls `pg` into the browser bundle and fails the build, which is the same trap
+ * lib/insights-indicators.ts was split out to avoid. This file holds no server
+ * dependency, so both sides can share the constant instead of spelling the
+ * string twice and letting the two drift.
  */
-export const MIX_COLOURS = [
-  "#dbeafe",
-  "#bfdbfe",
-  "#93c5fd",
-  "#60a5fa",
-  "#3b82f6",
-  "#2563eb",
-  "#1d4ed8",
-  "#475569",
-];
+export const OTHER_GROUP = "Other";
+
+/**
+ * The skill-mix stack palette was REMOVED, not misplaced.
+ *
+ * It was eight slots of one blue ramp used to encode eight unrelated ESCO
+ * groups — a sequential ramp doing a categorical job. Its worst adjacent pair
+ * measured ΔE 5.6 in normal vision, far under the 15 floor, so the palest three
+ * were indistinguishable to every reader regardless of colour vision.
+ *
+ * The panel it served now draws a heatmap on a single sequential hue
+ * (`--series-rgb`), which is the job that ramp was always shaped for. If a
+ * categorical palette is needed here again, it has to be built from distinct
+ * HUES and validated before use; re-deriving steps from one hue will fail the
+ * same way.
+ */
+
 
 /**
  * Shorten an ESCO tier-1 name for a legend.
  *
  * Only collapses wording that is redundant in context ("software and
  * applications development" → "software development"); it never renames a group
- * into something the taxonomy does not say, because the legend is the only place
- * a reader learns what a colour means.
+ * into something the taxonomy does not say, because this short form is the only
+ * place a reader learns what a column holds. The heatmap keeps the group's FULL
+ * ESCO name on the column header's tooltip and in every cell's, so the
+ * abbreviation is a convenience rather than the only label.
  */
 export function shortGroup(g: string): string {
   return g

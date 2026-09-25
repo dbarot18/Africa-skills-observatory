@@ -381,7 +381,7 @@ export function GapsContent({ data }: { data: DashboardData }) {
               </p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
+                  <BarChart accessibilityLayer
                     data={sg.gapSkills.slice(0, 10)}
                     layout="vertical"
                     margin={{ left: 8, right: 32, top: 4, bottom: 4 }}
@@ -410,7 +410,7 @@ export function GapsContent({ data }: { data: DashboardData }) {
               </p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
+                  <BarChart accessibilityLayer
                     data={sg.coveredSkills.slice(0, 10)}
                     layout="vertical"
                     margin={{ left: 8, right: 32, top: 4, bottom: 4 }}

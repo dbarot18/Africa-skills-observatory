@@ -15,7 +15,7 @@ import {
   ZAxis,
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
-import { AXIS, MIX_COLOURS, TOOLTIP, shortGroup } from "@/app/components/insights-shared";
+import { AXIS, OTHER_GROUP, TOOLTIP, shortGroup } from "@/app/components/insights-shared";
 import type { InsightsData } from "@/lib/insights-data";
 
 /** The four ILO youth measures worth ranking, in the order they are offered. */
@@ -100,7 +100,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
           <select
             value={metric}
             onChange={(e) => setMetric(e.target.value as IloMetricId)}
-            className="border border-[var(--hair)] bg-[var(--panel)] px-2 py-1 text-xs text-slate-900"
+            className="border border-(--hair) bg-(--panel) px-2 py-1 text-xs text-slate-900"
           >
             {ILO_METRICS.map((m) => (
               <option key={m.id} value={m.id}>
@@ -117,7 +117,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
           <div className="overflow-x-auto">
             <div style={{ width: Math.max(420, ranked.length * 26), height: 280 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={ranked} margin={{ top: 4, right: 8, left: 0, bottom: 64 }}>
+                <BarChart accessibilityLayer data={ranked} margin={{ top: 4, right: 8, left: 0, bottom: 64 }}>
                   <XAxis
                     type="category"
                     dataKey="country"
@@ -162,7 +162,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
           </p>
           <div style={{ height: 280 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 8, right: 16, bottom: 30, left: 0 }}>
+              <ScatterChart accessibilityLayer margin={{ top: 8, right: 16, bottom: 30, left: 0 }}>
                 <CartesianGrid stroke="var(--hair)" strokeDasharray="2 4" />
                 <XAxis
                   type="number"
@@ -219,7 +219,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
         </div>
       </div>
 
-      <p className="mt-3 border-l-2 border-[var(--hair)] pl-3 text-[11px] text-slate-500">
+      <p className="mt-3 border-l-2 border-(--hair) pl-3 text-[11px] text-slate-500">
         Source: {data.iloSource}. Ages {data.iloAgeGroup}.
       </p>
     </section>
@@ -229,13 +229,55 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
 /**
  * What KIND of technology work each market advertises.
  *
- * Shares, not counts. The corpus holds roughly 14,000 South African postings and
- * a few hundred Ugandan ones, so counts would only redraw the sampling bias; a
+ * Shares, not counts. The corpus holds thousands of South African postings and a
+ * few hundred Ugandan ones, so counts would only redraw the sampling bias; a
  * share says what the postings we DO have are made of, which is a question the
  * sample can answer. It still cannot speak for a country whose sample is tiny,
  * so anything under `skillMixMinMentions` is left out and the threshold is said
  * out loud.
+ *
+ * ## Why a heatmap and not the 100% stacked bar this replaces
+ *
+ * Two failures, one of them measured.
+ *
+ * The palette was a SEQUENTIAL ramp (seven steps of one blue) doing a
+ * CATEGORICAL job — encoding eight unrelated ESCO groups. Its worst adjacent
+ * pair scored ΔE 5.6 in NORMAL vision, well under the 15 floor, so the first
+ * three legend swatches were indistinguishable to everyone, before considering
+ * colour blindness at all.
+ *
+ * The deeper problem is structural to 100% stacked bars: only the bottom series
+ * sits on a common baseline. Comparing "cloud and infrastructure" between two
+ * countries meant eyeballing two rectangles floating at different heights — and
+ * that comparison is the entire point of the panel.
+ *
+ * A grid of 21 countries × 8 groups is a matrix, so it is drawn as one. Colour
+ * becomes a single sequential hue (which is what those blues always were), every
+ * cell carries its own number so colour is never the only channel, countries are
+ * rows so long names read horizontally instead of at -60°, and any column can be
+ * sorted to rank markets by that one kind of work.
+ *
+ * ## The scale is global, not per column
+ *
+ * One scale across the whole matrix, so a cell's darkness means the same thing
+ * everywhere. Normalising each column to its own max would make a 4% electronics
+ * share as dark as a 41% software share and manufacture an emphasis the data
+ * does not have. The honest cost is that genuinely small columns look uniformly
+ * pale — which is true, and the printed numbers carry the precision.
+ *
+ * Fill alpha caps at MAX_ALPHA rather than reaching full strength: measured
+ * against the dark theme's panel, the cell ink holds 4.72:1 at 0.50 and fails
+ * below 4.5:1 by 0.60. The cap is what lets every cell keep one constant ink
+ * instead of flipping to a light ink partway up the ramp.
  */
+
+/** Ceiling on cell fill, set by the dark theme's text contrast. See above. */
+const MAX_ALPHA = 0.5;
+/** Floor, so a present-but-small share is still visibly a cell rather than blank. */
+const MIN_ALPHA = 0.04;
+
+type SortKey = "country" | "mentions" | string;
+
 export function SkillMixPanel({
   data,
   selected,
@@ -243,86 +285,195 @@ export function SkillMixPanel({
   data: InsightsData;
   selected: string | null;
 }) {
-  const rows = useMemo(
+  const [sortKey, setSortKey] = useState<SortKey>("mentions");
+  const [ascending, setAscending] = useState(false);
+
+  /**
+   * The largest share among the MEASURED groups, which anchors the colour scale.
+   *
+   * Derived rather than fixed at 100: no country puts 100% of its mentions in
+   * one group, so a 0-100 scale would render the whole grid in the palest tenth
+   * of the ramp and waste the entire range.
+   *
+   * "Other" is excluded from the anchor, and that exclusion is the difference
+   * between a grid that reads and one that does not. It is a residual — whatever
+   * fell outside the seven largest groups — so it runs much hotter than any real
+   * category: Angola's is 65%, against about 40% for the largest genuine share in
+   * the matrix. Anchoring on it pushed every measured cell into the bottom third
+   * of the ramp and the whole grid rendered nearly flat. Other cells still take a
+   * colour, clipped at the top of the scale, so the column stays readable without
+   * setting the scale for columns it is not comparable to.
+   */
+  const maxShare = useMemo(
     () =>
-      data.skillMix.map((r) => ({ country: r.country, mentions: r.mentions, ...r.shares })),
-    [data.skillMix],
+      data.skillMix.reduce(
+        (max, row) =>
+          data.skillGroups
+            .filter((g) => g !== OTHER_GROUP)
+            .reduce((m, g) => Math.max(m, row.shares[g] ?? 0), max),
+        0,
+      ),
+    [data.skillMix, data.skillGroups],
   );
+
+  const rows = useMemo(() => {
+    const sorted = [...data.skillMix];
+    sorted.sort((a, b) => {
+      if (sortKey === "country") return a.country.localeCompare(b.country);
+      const av = sortKey === "mentions" ? a.mentions : a.shares[sortKey] ?? 0;
+      const bv = sortKey === "mentions" ? b.mentions : b.shares[sortKey] ?? 0;
+      // Ties break on sample size, so the ordering is stable and the country
+      // whose figure rests on more postings comes first.
+      return bv - av || b.mentions - a.mentions;
+    });
+    return ascending ? sorted.reverse() : sorted;
+  }, [data.skillMix, sortKey, ascending]);
+
+  function toggleSort(key: SortKey) {
+    if (key === sortKey) {
+      setAscending((value) => !value);
+      return;
+    }
+    setSortKey(key);
+    // Country reads naturally A-Z; every numeric column reads largest first.
+    setAscending(key === "country");
+  }
+
+  function ariaSort(key: SortKey) {
+    if (key !== sortKey) return "none" as const;
+    return ascending ? ("ascending" as const) : ("descending" as const);
+  }
 
   return (
     <section className="dashboard-card p-5">
       <h2 className="flex items-center gap-1 font-heading text-sm font-bold text-slate-900">
         What kind of technology work each market advertises
         <InfoTip label="About this chart" align="left">
-          Each bar is one country&apos;s skill mentions split across the taxonomy&apos;s own tier-1
+          Each row is one country&apos;s skill mentions split across the taxonomy&apos;s own tier-1
           groups, as a percentage of that country&apos;s own total. Shares rather than counts,
           because the corpus is a scraped sample and counts would just redraw which boards we cover.
           Skills come from posting titles and technology tags only — there is no description column
-          — so this is the mix of what employers NAME, not the mix of what the jobs require.
+          — so this is the mix of what employers NAME, not the mix of what the jobs require. Colour
+          runs on one scale across the whole grid, so a shade means the same share in every column.
         </InfoTip>
       </h2>
       <p className="mb-3 text-xs text-slate-500">
-        Share of each country&apos;s technology-skill mentions, largest sample first
+        Share of each country&apos;s technology-skill mentions. Select a column heading to rank
+        markets by that kind of work.
       </p>
 
-      <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
-        {data.skillGroups.map((g, i) => (
-          <span key={g} className="flex items-center gap-1.5">
+      <div className="mb-3 flex items-center gap-2 text-[11px] text-slate-500">
+        <span>0%</span>
+        <span className="flex" aria-hidden="true">
+          {[0, 0.25, 0.5, 0.75, 1].map((t) => (
             <span
-              className="inline-block h-2.5 w-2.5"
-              style={{ backgroundColor: MIX_COLOURS[i % MIX_COLOURS.length] }}
+              key={t}
+              className="inline-block h-2.5 w-7"
+              style={{ background: `rgb(var(--series-rgb) / ${MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * t})` }}
             />
-            {shortGroup(g)}
-          </span>
-        ))}
+          ))}
+        </span>
+        <span>{maxShare.toFixed(0)}% or more of a country&apos;s mentions</span>
       </div>
 
       <div className="overflow-x-auto">
-        <div style={{ width: Math.max(560, rows.length * 34), height: 360 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={rows} margin={{ top: 4, right: 8, left: 0, bottom: 74 }}>
-              <XAxis
-                type="category"
-                dataKey="country"
-                tick={{ ...AXIS, fontSize: 9 }}
-                axisLine={false}
-                tickLine={false}
-                interval={0}
-                angle={-60}
-                textAnchor="end"
-                height={74}
-              />
-              {/* tickFormatter, not `unit`: recharts appends the unit outside its
-                  width calculation, so "100" + "%" overflowed a 44px gutter and
-                  the labels collided into "l0002%". */}
-              <YAxis
-                type="number"
-                domain={[0, 100]}
-                ticks={[0, 25, 50, 75, 100]}
-                tickFormatter={(v) => `${v}%`}
-                tick={AXIS}
-                axisLine={false}
-                tickLine={false}
-                width={52}
-              />
-              <Tooltip
-                contentStyle={TOOLTIP}
-                cursor={{ fill: "var(--hover)" }}
-                formatter={(v, n) => [`${v}%`, shortGroup(String(n))]}
-              />
-              {data.skillGroups.map((g, i) => (
-                <Bar
-                  key={g}
-                  dataKey={g}
-                  stackId="mix"
-                  fill={MIX_COLOURS[i % MIX_COLOURS.length]}
-                  fillOpacity={selected ? 0.9 : 1}
-                />
+        <table className="w-full min-w-195 border-collapse text-[11px]">
+          <caption className="sr-only">
+            Share of each country&apos;s technology-skill mentions by skill group. Countries are
+            rows, skill groups are columns, and each cell gives the percentage.
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+                aria-sort={ariaSort("country")}
+                className="sticky left-0 z-10 bg-(--panel) p-0 text-left"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleSort("country")}
+                  className="w-full px-2 py-1.5 text-left font-semibold text-slate-600 hover:text-slate-900"
+                >
+                  Country
+                </button>
+              </th>
+              <th scope="col" aria-sort={ariaSort("mentions")} className="p-0 text-right">
+                <button
+                  type="button"
+                  onClick={() => toggleSort("mentions")}
+                  className="w-full px-2 py-1.5 text-right font-semibold text-slate-600 hover:text-slate-900"
+                  title="Skill mentions behind this row. A bigger sample makes the shares steadier."
+                >
+                  Mentions
+                </button>
+              </th>
+              {data.skillGroups.map((group) => (
+                <th
+                  key={group}
+                  scope="col"
+                  aria-sort={ariaSort(group)}
+                  className="p-0 align-bottom"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleSort(group)}
+                    className="w-full px-1.5 py-1.5 text-center font-semibold leading-tight text-slate-600 hover:text-slate-900"
+                    title={group}
+                  >
+                    {shortGroup(group)}
+                  </button>
+                </th>
               ))}
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const isSelected = selected === row.country;
+              return (
+                <tr
+                  key={row.country}
+                  style={{ outline: isSelected ? "1px solid var(--color-accent)" : undefined }}
+                >
+                  <th
+                    scope="row"
+                    className={`sticky left-0 z-10 whitespace-nowrap border-t border-(--rowline) bg-(--panel) px-2 py-1.5 text-left font-normal ${
+                      isSelected ? "font-semibold text-slate-900" : "text-slate-700"
+                    }`}
+                  >
+                    {row.country}
+                  </th>
+                  <td className="border-t border-(--rowline) px-2 py-1.5 text-right tabular-nums text-slate-500">
+                    {row.mentions.toLocaleString()}
+                  </td>
+                  {data.skillGroups.map((group) => {
+                    const share = row.shares[group] ?? 0;
+                    const t = maxShare > 0 ? Math.min(share / maxShare, 1) : 0;
+                    return (
+                      <td
+                        key={group}
+                        className={`border-t border-(--rowline) px-1.5 py-1.5 text-center tabular-nums text-slate-900 ${
+                          // A rule down the left of Other, because it is a
+                          // residual and not the eighth member of the series —
+                          // its value is "none of the above", which is not
+                          // comparable to the measured columns beside it.
+                          group === OTHER_GROUP ? "border-l border-l-(--hair)" : ""
+                        }`}
+                        style={{
+                          background: `rgb(var(--series-rgb) / ${MIN_ALPHA + (MAX_ALPHA - MIN_ALPHA) * t})`,
+                        }}
+                        title={`${row.country} — ${group}: ${share.toFixed(1)}% of ${row.mentions.toLocaleString()} skill mentions`}
+                      >
+                        {share.toFixed(1)}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
+
       <p className="mt-2 text-[11px] text-slate-500">
         {rows.length} countries have at least {data.skillMixMinMentions} skill mentions and are
         shown. Below that a single posting moves a share by tens of points, so those countries are

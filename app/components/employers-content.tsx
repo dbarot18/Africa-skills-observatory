@@ -164,7 +164,7 @@ export function EmployersContent({ data }: { data: DashboardData }) {
         ) : (
           <div className="mt-4 h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart
+              <BarChart accessibilityLayer
                 data={chartData}
                 layout="vertical"
                 margin={{ top: 4, right: 40, bottom: 4, left: 8 }}

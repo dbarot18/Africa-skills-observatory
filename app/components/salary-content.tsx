@@ -44,7 +44,7 @@ export function SalaryContent({ data }: { data: DashboardData }) {
           ) : (
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data.salariesByCountry} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
+                <BarChart accessibilityLayer data={data.salariesByCountry} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
                   <XAxis type="number" hide />
                   <YAxis type="category" dataKey="country" width={100} tick={{ fontSize: 11, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(value) => [formatCurrency(Number(value ?? 0)), "Avg Salary"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />

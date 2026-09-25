@@ -159,7 +159,7 @@ export function CopilotChart({
       <div style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           {isLine ? (
-            <LineChart data={series.rows} margin={{ top: 4, right: 8, bottom: 2, left: -18 }}>
+            <LineChart accessibilityLayer data={series.rows} margin={{ top: 4, right: 8, bottom: 2, left: -18 }}>
               <CartesianGrid stroke={GRID} strokeWidth={1} vertical={false} />
               <XAxis
                 dataKey="label"
@@ -187,7 +187,7 @@ export function CopilotChart({
               />
             </LineChart>
           ) : (
-            <BarChart
+            <BarChart accessibilityLayer
               data={series.rows}
               layout="vertical"
               margin={{ top: 2, right: 30, bottom: 14, left: 2 }}

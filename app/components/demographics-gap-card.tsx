@@ -169,7 +169,7 @@ function GenderCompareChart({ gaps }: { gaps: DemographicGap[] }) {
 
       <div className="h-72 w-full sm:h-80">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart
+          <BarChart accessibilityLayer
             data={data}
             layout="vertical"
             margin={{ top: 4, right: 48, left: 4, bottom: 4 }}
@@ -316,7 +316,7 @@ export function DemographicsGapCard({
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <div className="h-60">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={ageData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <BarChart accessibilityLayer data={ageData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                     <XAxis
                       dataKey="name"
                       tick={{ fontSize: 12, fill: "var(--ink-dim)" }}
@@ -366,7 +366,7 @@ export function DemographicsGapCard({
                 </p>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
+                  <BarChart accessibilityLayer
                     data={educationData}
                     layout="vertical"
                     margin={{ left: 4, right: 24, top: 4, bottom: 4 }}

@@ -80,11 +80,11 @@ function SparklineTooltip({
   if (!active || !payload || payload.length === 0) return null;
   const point = payload[0].payload;
   return (
-    <div className="border border-[var(--hair)] bg-[var(--panel)] px-2.5 py-1.5 text-xs">
+    <div className="border border-(--hair) bg-(--panel) px-2.5 py-1.5 text-xs">
       <p className="font-heading text-[13px] text-slate-900">
         {formatWeekRange(point.weekStart, point.weekEnd)}
       </p>
-      <p className="tabular text-[var(--accent-ink)]">{formatValue(point.value)}</p>
+      <p className="tabular text-(--accent-ink)">{formatValue(point.value)}</p>
     </div>
   );
 }
@@ -105,7 +105,7 @@ export function Sparkline({
   return (
     <div className="h-10 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
+        <AreaChart accessibilityLayer data={data} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={color} stopOpacity={0.35} />
@@ -173,13 +173,13 @@ export function KpiCard({
   // does not use.
   const card = (
     <article
-      className={`dashboard-card flex h-full flex-col p-[var(--space-4)] ${
-        href ? "transition hover:bg-[var(--hover)]" : ""
+      className={`dashboard-card flex h-full flex-col p-(--space-4) ${
+        href ? "transition hover:bg-(--hover)" : ""
       }`}
     >
       <div className="flex items-center gap-2">
         <Icon
-          className={`h-3.5 w-3.5 shrink-0 ${iconBg.startsWith("bg-slate") ? "text-slate-400" : "text-[var(--accent-ink)]"}`}
+          className={`h-3.5 w-3.5 shrink-0 ${iconBg.startsWith("bg-slate") ? "text-slate-400" : "text-(--accent-ink)"}`}
           strokeWidth={1.5}
         />
         <span className="ttl">{title}</span>
@@ -199,7 +199,7 @@ export function KpiCard({
           <div className="mt-2 flex items-baseline gap-1.5 text-xs text-slate-500">
             <b
               className={`flex items-center gap-1 font-heading text-sm font-semibold ${
-                isPositive ? "text-[var(--accent-ink)]" : "text-slate-400"
+                isPositive ? "text-(--accent-ink)" : "text-slate-400"
               }`}
             >
               {trend === "up" ? (
@@ -213,7 +213,7 @@ export function KpiCard({
           </div>
         ))}
       {sparkData && (
-        <div className="mt-[var(--space-3)]">
+        <div className="mt-(--space-3)">
           {/* One accent for every sparkline. The per-card hues were decorative
               — nothing distinguishes these series by colour — and four bright
               hues is the one thing this system does not do. `sparkColor` is
@@ -285,7 +285,7 @@ export function DataSourceBadge({ sources }: { sources: { source: string; _count
   return (
     // The design's source strip: one bordered bar of divided cells, not a row
     // of floating pills.
-    <div className="flex flex-wrap items-stretch border border-[var(--hair)]">
+    <div className="flex flex-wrap items-stretch border border-(--hair)">
       {sources.map((s) => {
         const params = new URLSearchParams();
         const country = searchParams.get("country");
@@ -297,7 +297,7 @@ export function DataSourceBadge({ sources }: { sources: { source: string; _count
             key={s.source}
             href={`/jobs?${params.toString()}`}
             title={`View all ${s.source} job postings`}
-            className="group flex items-baseline gap-[7px] whitespace-nowrap border-l border-[var(--hair)] px-[var(--space-4)] py-[9px] text-[13px] text-slate-500 transition first:border-l-0 hover:bg-[var(--hover)] hover:text-slate-900"
+            className="group flex items-baseline gap-[7px] whitespace-nowrap border-l border-(--hair) px-(--space-4) py-[9px] text-[13px] text-slate-500 transition first:border-l-0 hover:bg-(--hover) hover:text-slate-900"
           >
             <span>{s.source}</span>
             <b className="tabular font-heading text-[15px] font-semibold text-slate-900">
@@ -309,7 +309,7 @@ export function DataSourceBadge({ sources }: { sources: { source: string; _count
       })}
       <Link
         href="/sources#job-boards"
-        className="ml-auto flex items-center border-l border-[var(--hair)] px-[var(--space-4)] py-[9px] text-[13px] text-[var(--accent-ink)] transition hover:bg-[var(--hover)]"
+        className="ml-auto flex items-center border-l border-(--hair) px-(--space-4) py-[9px] text-[13px] text-(--accent-ink) transition hover:bg-(--hover)"
       >
         All data sources →
       </Link>

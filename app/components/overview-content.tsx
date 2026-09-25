@@ -216,7 +216,7 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
               <div className="h-118 overflow-y-auto">
                 <div style={{ height: innerH }}>
                   <ResponsiveContainer width="100%" height={innerH}>
-                    <BarChart data={displayed} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
+                    <BarChart accessibilityLayer data={displayed} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
                       <XAxis type="number" hide />
                       <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 11, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
                       <Tooltip formatter={(value) => [`${value ?? 0}%`, "Share of demand"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />
@@ -315,7 +315,7 @@ export function OverviewContent({ data, country }: { data: DashboardData; countr
           <h2 className="mb-4 text-sm font-semibold text-slate-900">Remote Jobs by City (Top 10)</h2>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.jobsByCity} layout="vertical" margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
+              <BarChart accessibilityLayer data={data.jobsByCity} layout="vertical" margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
                 <XAxis type="number" hide />
                 <YAxis type="category" dataKey="city" width={90} tick={{ fontSize: 10, fill: "var(--ink-dim)" }} axisLine={false} tickLine={false} />
                 <Tooltip formatter={(value) => [formatInt(Number(value ?? 0)), "Jobs"]} contentStyle={{ borderRadius: 0, border: "1px solid var(--hair)", background: "var(--panel)", color: "var(--ink)", fontSize: 12 }} />

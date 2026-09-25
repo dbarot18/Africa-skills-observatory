@@ -40,6 +40,23 @@ export type IndicatorMeta = {
   unit: string;
   /** Short grouping for the picker. */
   group: "Labour & poverty" | "Education" | "Economy" | "Population" | "Health";
+  /**
+   * Which end of this indicator means MORE need for work, or null where the
+   * question does not apply.
+   *
+   * A scatter never had to answer this — it plots a value and lets the reader
+   * judge. Anything that RANKS countries by need does, and gets it silently
+   * backwards otherwise: high unemployment means more need, but high literacy
+   * means less, so ranking both descending would place the best-educated
+   * countries at the top of a "needs work" list.
+   *
+   * `null` is the third state and it is load-bearing (rule 5). Population,
+   * density, urban share, migration, birth and fertility rates describe the
+   * SHAPE of a population rather than its welfare — a big country is not a needy
+   * one — so they have no defensible direction and must not be given a guessed
+   * one. Panels that rank by need drop them rather than inventing a polarity.
+   */
+  needDirection: "higher" | "lower" | null;
 };
 
 /**
@@ -49,25 +66,25 @@ export type IndicatorMeta = {
  * indicators that matter harder to find.
  */
 export const INDICATORS: IndicatorMeta[] = [
-  { id: "unemploymentPct", label: "Unemployment", unit: "% of labour force", group: "Labour & poverty" },
-  { id: "belowPovertyPct", label: "Below poverty line", unit: "% of population", group: "Labour & poverty" },
-  { id: "literacyPct", label: "Literacy", unit: "% of adults", group: "Education" },
-  { id: "literacyMalePct", label: "Literacy — male", unit: "% of adult men", group: "Education" },
-  { id: "literacyFemalePct", label: "Literacy — female", unit: "% of adult women", group: "Education" },
-  { id: "gdpPerCapitaPpp", label: "GDP per capita (PPP)", unit: "US$", group: "Economy" },
-  { id: "gdpPerCapitaWb", label: "GDP per capita (nominal)", unit: "US$", group: "Economy" },
-  { id: "gdpGrowth2021", label: "GDP growth (2021)", unit: "%", group: "Economy" },
-  { id: "gdpTotalUsdM", label: "Total GDP", unit: "US$ million", group: "Economy" },
-  { id: "population", label: "Population", unit: "people", group: "Population" },
-  { id: "growthRate", label: "Population growth", unit: "% per year", group: "Population" },
-  { id: "urbanPct", label: "Urban population", unit: "% of population", group: "Population" },
-  { id: "densitySqMi", label: "Population density", unit: "people / mi²", group: "Population" },
-  { id: "lifeExpectancy", label: "Life expectancy", unit: "years at birth", group: "Health" },
-  { id: "infantMortality", label: "Infant mortality", unit: "per 1,000 live births", group: "Health" },
-  { id: "maternalMortality", label: "Maternal mortality", unit: "per 100,000 births", group: "Health" },
-  { id: "physiciansPer1000", label: "Physicians", unit: "per 1,000 people", group: "Health" },
-  { id: "birthRate", label: "Birth rate", unit: "per 1,000", group: "Health" },
-  { id: "deathRate", label: "Death rate", unit: "per 1,000", group: "Health" },
-  { id: "fertilityRate", label: "Fertility rate", unit: "births per woman", group: "Health" },
-  { id: "netMigration", label: "Net migration", unit: "per 1,000", group: "Population" },
+  { id: "unemploymentPct", label: "Unemployment", unit: "% of labour force", group: "Labour & poverty", needDirection: "higher" },
+  { id: "belowPovertyPct", label: "Below poverty line", unit: "% of population", group: "Labour & poverty", needDirection: "higher" },
+  { id: "literacyPct", label: "Literacy", unit: "% of adults", group: "Education", needDirection: "lower" },
+  { id: "literacyMalePct", label: "Literacy — male", unit: "% of adult men", group: "Education", needDirection: "lower" },
+  { id: "literacyFemalePct", label: "Literacy — female", unit: "% of adult women", group: "Education", needDirection: "lower" },
+  { id: "gdpPerCapitaPpp", label: "GDP per capita (PPP)", unit: "US$", group: "Economy", needDirection: "lower" },
+  { id: "gdpPerCapitaWb", label: "GDP per capita (nominal)", unit: "US$", group: "Economy", needDirection: "lower" },
+  { id: "gdpGrowth2021", label: "GDP growth (2021)", unit: "%", group: "Economy", needDirection: "lower" },
+  { id: "gdpTotalUsdM", label: "Total GDP", unit: "US$ million", group: "Economy", needDirection: null },
+  { id: "population", label: "Population", unit: "people", group: "Population", needDirection: null },
+  { id: "growthRate", label: "Population growth", unit: "% per year", group: "Population", needDirection: null },
+  { id: "urbanPct", label: "Urban population", unit: "% of population", group: "Population", needDirection: null },
+  { id: "densitySqMi", label: "Population density", unit: "people / mi²", group: "Population", needDirection: null },
+  { id: "lifeExpectancy", label: "Life expectancy", unit: "years at birth", group: "Health", needDirection: "lower" },
+  { id: "infantMortality", label: "Infant mortality", unit: "per 1,000 live births", group: "Health", needDirection: "higher" },
+  { id: "maternalMortality", label: "Maternal mortality", unit: "per 100,000 births", group: "Health", needDirection: "higher" },
+  { id: "physiciansPer1000", label: "Physicians", unit: "per 1,000 people", group: "Health", needDirection: "lower" },
+  { id: "birthRate", label: "Birth rate", unit: "per 1,000", group: "Health", needDirection: null },
+  { id: "deathRate", label: "Death rate", unit: "per 1,000", group: "Health", needDirection: "higher" },
+  { id: "fertilityRate", label: "Fertility rate", unit: "births per woman", group: "Health", needDirection: null },
+  { id: "netMigration", label: "Net migration", unit: "per 1,000", group: "Population", needDirection: null },
 ];

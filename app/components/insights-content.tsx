@@ -53,19 +53,29 @@ function IndicatorPicker({
   label,
   value,
   onChange,
+  only,
 }: {
   label: string;
   value: IndicatorId;
   onChange: (id: IndicatorId) => void;
+  /**
+   * Narrows the offered set. The demand-vs-need panel passes one, because an
+   * indicator with no need direction cannot be ranked by need and offering it
+   * would produce a list of countries ranked as needy for being populous.
+   * Filtering the picker refuses the question at the control rather than
+   * rendering an empty panel after the fact.
+   */
+  only?: (indicator: IndicatorMeta) => boolean;
 }) {
-  const groups = Array.from(new Set(INDICATORS.map((i) => i.group)));
+  const offered = only ? INDICATORS.filter(only) : INDICATORS;
+  const groups = Array.from(new Set(offered.map((i) => i.group)));
   return (
     <label className="flex items-center gap-2 text-xs text-slate-500">
       {label}
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as IndicatorId)}
-        className="border border-[var(--hair)] bg-[var(--panel)] px-2 py-1 text-xs text-slate-900"
+        className="border border-(--hair) bg-(--panel) px-2 py-1 text-xs text-slate-900"
       >
         {groups.map((g) => (
           <optgroup key={g} label={g}>
@@ -122,18 +132,9 @@ export function InsightsContent({ data }: { data: InsightsData }) {
   }, [data.rows, xId, yId]);
 
   // ── Demand vs need ──
+  // Only the selection lives here; the ranking and its shaping belong to
+  // DemandVsNeedPanel, which is the sole reader of them.
   const [needId, setNeedId] = useState<IndicatorId>("unemploymentPct");
-  const needMeta = metaFor(needId);
-  const demandVsNeed = useMemo(() => {
-    return data.rows
-      .filter((r) => r.values[needId] !== null && r.values[needId] !== undefined)
-      .map((r) => ({
-        country: r.country,
-        x: r.values[needId] as number,
-        y: r.postingsSharePct,
-        postings: r.postings,
-      }));
-  }, [data.rows, needId]);
 
   return (
     <div className="space-y-5">
@@ -152,12 +153,12 @@ export function InsightsContent({ data }: { data: InsightsData }) {
             href={data.source.itemUrl}
             target="_blank"
             rel="noreferrer"
-            className="shrink-0 text-xs text-[var(--accent-ink)] hover:underline"
+            className="shrink-0 text-xs text-(--accent-ink) hover:underline"
           >
             View the layer →
           </a>
         </div>
-        <p className="mt-3 border-l-2 border-[var(--hair)] pl-3 text-xs leading-relaxed text-slate-500">
+        <p className="mt-3 border-l-2 border-(--hair) pl-3 text-xs leading-relaxed text-slate-500">
           {data.source.caveat}
           {" "}
           <strong className="text-slate-600">
@@ -182,7 +183,7 @@ export function InsightsContent({ data }: { data: InsightsData }) {
             {INDICATORS.map((i) => {
               const v = selectedRow.values[i.id];
               return (
-                <div key={i.id} className="bg-[var(--page)] px-3 py-2.5 ring-1 ring-[var(--hair)]">
+                <div key={i.id} className="bg-(--page) px-3 py-2.5 ring-1 ring-(--hair)">
                   <p className="text-[10px] uppercase tracking-[0.12em] text-slate-500">
                     {i.label}
                   </p>
@@ -232,9 +233,9 @@ export function InsightsContent({ data }: { data: InsightsData }) {
         <p className="mb-3 text-xs text-slate-500">
           {xMeta.label} ({xMeta.unit}) against {yMeta.label} ({yMeta.unit})
         </p>
-        <div className="h-[420px]">
+        <div className="h-105">
           <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
+            <ScatterChart accessibilityLayer margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
               <CartesianGrid stroke="var(--hair)" strokeDasharray="2 4" />
               <XAxis
                 type="number"
@@ -308,95 +309,267 @@ export function InsightsContent({ data }: { data: InsightsData }) {
       <SkillMixPanel data={data} selected={selected} />
 
       {/* ── 3 · Demand vs need ── */}
-      <section className="dashboard-card p-5">
-        <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-1 font-heading text-sm font-bold text-slate-900">
-            Where we observe hiring vs where the need is
-            <InfoTip label="About this chart" align="left">
-              The vertical axis is each country&apos;s SHARE of the postings this platform has
-              collected — a sample from 13 job boards, not a count of vacancies. South Africa sits
-              high partly because our sources cover it best. It is plotted as a share, and never
-              divided into the indicator beside it, because a scraped count over a national
-              percentage has no unit anyone can name.
-            </InfoTip>
-          </h2>
-          <IndicatorPicker label="Need" value={needId} onChange={setNeedId} />
-        </div>
-        <p className="mb-3 text-xs text-slate-500">
-          {needMeta.label} ({needMeta.unit}) against share of all {formatInt(data.totalPostings)}{" "}
-          postings collected
-        </p>
-        <div className="h-[420px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
-              <CartesianGrid stroke="var(--hair)" strokeDasharray="2 4" />
-              <XAxis
-                type="number"
-                dataKey="x"
-                tick={AXIS}
-                axisLine={false}
-                tickLine={false}
-                label={{ value: `${needMeta.label} — ${needMeta.unit}`, position: "insideBottom", offset: -16, style: AXIS }}
-              />
-              <YAxis
-                type="number"
-                dataKey="y"
-                tick={AXIS}
-                axisLine={false}
-                tickLine={false}
-                width={64}
-                label={{ value: "% of postings", angle: -90, position: "insideLeft", style: AXIS }}
-              />
-              <Tooltip
-                contentStyle={TOOLTIP}
-                cursor={{ stroke: "var(--hair)" }}
-                content={({ active, payload }) => {
-                  if (!active || !payload?.length) return null;
-                  const p = payload[0].payload as {
-                    country: string;
-                    x: number;
-                    y: number;
-                    postings: number;
-                  };
-                  return (
-                    <div style={{ ...TOOLTIP, padding: "8px 10px" }}>
-                      <div className="font-semibold">{p.country}</div>
-                      <div>
-                        {needMeta.label}: {fmt(needMeta, p.x)} {needMeta.unit}
-                      </div>
-                      <div>
-                        Postings: {formatInt(p.postings)} ({p.y.toFixed(1)}% of corpus)
-                      </div>
-                    </div>
-                  );
-                }}
-              />
-              <ZAxis range={[150, 150]} />
-              <Scatter data={demandVsNeed}>
-                {demandVsNeed.map((d) => (
-                  <Cell
-                    key={d.country}
-                    fill={
-                      selected && d.country === selected
-                        ? "var(--accent-ink)"
-                        : d.postings === 0
-                          ? "var(--hair)"
-                          : "var(--series)"
-                    }
-                    fillOpacity={selected && d.country !== selected ? 0.25 : 0.95}
-                  />
-                ))}
-              </Scatter>
-            </ScatterChart>
-          </ResponsiveContainer>
-        </div>
-        <Coverage
-          shown={demandVsNeed.length}
-          total={total}
-          extra="Grey dots are countries with a measured indicator and zero postings collected — zero is a real count here, unlike a missing indicator."
-        />
-      </section>
+      <DemandVsNeedPanel
+        data={data}
+        total={total}
+        selected={selected}
+        needId={needId}
+        setNeedId={setNeedId}
+      />
     </div>
+  );
+}
+
+/**
+ * Competition ranking: equal values share a rank, and the next value skips.
+ *
+ * Ties are not a formality here. Most African countries have zero postings in
+ * this corpus, and zero is a real measurement rather than a missing one — but
+ * there is nothing inside a set of zeroes to order, so ranking them 31st, 32nd,
+ * 33rd would invent a precision the data does not have. They come back sharing
+ * one rank, and the panel draws them as one tied block.
+ */
+function rankBy<T>(items: T[], value: (item: T) => number, descending: boolean) {
+  const sorted = [...items].sort((a, b) =>
+    descending ? value(b) - value(a) : value(a) - value(b),
+  );
+  const ranks = new Map<T, number>();
+  sorted.forEach((item, index) => {
+    if (index > 0 && value(item) === value(sorted[index - 1])) {
+      ranks.set(item, ranks.get(sorted[index - 1]) as number);
+      return;
+    }
+    ranks.set(item, index + 1);
+  });
+  return ranks;
+}
+
+/**
+ * Where we observe hiring, against where the need is.
+ *
+ * ## Why two ranks and not two values
+ *
+ * The two quantities are not on one scale and never can be. Our y is a share of
+ * a SCRAPED SAMPLE — South Africa is 62% of the corpus because our thirteen
+ * sources cover it best, not because it holds 62% of African vacancies. The need
+ * indicator beside it is a national statistic. Plotting them on shared axes was
+ * already handled carefully, but it left the chart unreadable for a different
+ * reason: that 62% compressed forty-odd countries onto the zero line, where no
+ * two of them could be told apart.
+ *
+ * Ranks survive the mismatch. "We observe the 4th-most hiring here" and "this is
+ * the 9th-neediest market" are both ordinal, both honest about a sample, and the
+ * distance between the two dots is the only thing the panel claims: a market
+ * where the need ranks far above what we observe. It is a statement about OUR
+ * COVERAGE as much as about the country, which is the honest reading and is said
+ * in the note.
+ *
+ * ## Direction, not magnitude
+ *
+ * Ranking by need requires knowing which end of an indicator IS need, so the
+ * registry now declares it. Indicators that describe the shape of a population
+ * rather than its welfare — total population, density, urban share, migration,
+ * birth and fertility rates — carry `needDirection: null` and are withheld from
+ * this panel's picker entirely. Offering them would force a guess at polarity
+ * and rank countries as needy for being large, which is not a finding.
+ */
+function DemandVsNeedPanel({
+  data,
+  total,
+  selected,
+  needId,
+  setNeedId,
+}: {
+  data: InsightsData;
+  total: number;
+  selected: string | null;
+  needId: IndicatorId;
+  setNeedId: (id: IndicatorId) => void;
+}) {
+  const needMeta = metaFor(needId);
+
+  const rows = useMemo(() => {
+    const present = data.rows.filter(
+      (r) => r.values[needId] !== null && r.values[needId] !== undefined,
+    );
+    if (needMeta.needDirection === null) return [];
+
+    // "higher" means a bigger number is more need, so rank descending.
+    const needRanks = rankBy(
+      present,
+      (r) => r.values[needId] as number,
+      needMeta.needDirection === "higher",
+    );
+    const coverageRanks = rankBy(present, (r) => r.postingsSharePct, true);
+
+    return present
+      .map((r) => {
+        const needRank = needRanks.get(r) as number;
+        const coverageRank = coverageRanks.get(r) as number;
+        return {
+          country: r.country,
+          needRank,
+          coverageRank,
+          // Positive: the need ranks higher than our coverage of it.
+          gap: coverageRank - needRank,
+          value: r.values[needId] as number,
+          postings: r.postings,
+          postingsSharePct: r.postingsSharePct,
+        };
+      })
+      .sort((a, b) => b.gap - a.gap || a.needRank - b.needRank);
+  }, [data.rows, needId, needMeta.needDirection]);
+
+  const count = rows.length;
+  /** Rank 1 sits at the left of the track, the worst rank at the right. */
+  const position = (rank: number) => (count > 1 ? ((rank - 1) / (count - 1)) * 100 : 0);
+
+  return (
+    <section className="dashboard-card p-5">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-1 font-heading text-sm font-bold text-slate-900">
+          Where we observe hiring vs where the need is
+          <InfoTip label="About this chart" align="left">
+            Two ranks per country, not two values. Our coverage rank comes from each
+            country&apos;s SHARE of the postings this platform has collected — a sample from 13 job
+            boards, not a count of vacancies — so South Africa ranks first partly because our
+            sources cover it best. The need rank comes from the chosen indicator, ranked in the
+            direction that means more need. The two are never divided into each other, because a
+            scraped share over a national percentage has no unit anyone can name; only the
+            DISTANCE between the two ranks is read, and it says as much about our coverage as
+            about the country.
+          </InfoTip>
+        </h2>
+        <IndicatorPicker
+          label="Need"
+          value={needId}
+          onChange={setNeedId}
+          only={(i) => i.needDirection !== null}
+        />
+      </div>
+      <p className="mb-3 text-xs text-slate-500">
+        Need ranked by {needMeta.label.toLowerCase()} ({needMeta.unit},{" "}
+        {needMeta.needDirection === "higher" ? "higher" : "lower"} means more need), against rank by
+        share of all {formatInt(data.totalPostings)} postings collected. Widest gaps first.
+      </p>
+
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+        <span className="flex items-center gap-1.5">
+          <span
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ background: "var(--series)" }}
+          />
+          Need rank
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span
+            className="inline-block h-2.5 w-2.5 rounded-full border-2"
+            style={{ borderColor: "var(--series)" }}
+          />
+          Our coverage rank
+        </span>
+        <span>Rank 1 at the left. A long line means high need where we observe little hiring.</span>
+      </div>
+
+      <div className="max-h-115 overflow-y-auto">
+        <table className="w-full border-collapse text-[11px]">
+          <caption className="sr-only">
+            Countries ranked by need against our posting coverage, widest mismatch first. Each row
+            gives the need rank, the coverage rank and the gap between them.
+          </caption>
+          <thead className="sticky top-0 bg-(--panel)">
+            <tr className="text-slate-600">
+              <th scope="col" className="px-2 py-1.5 text-left font-semibold">
+                Country
+              </th>
+              <th scope="col" className="w-1/2 px-2 py-1.5 text-left font-semibold">
+                Need rank vs coverage rank
+              </th>
+              <th scope="col" className="px-2 py-1.5 text-right font-semibold">
+                Need
+              </th>
+              <th scope="col" className="px-2 py-1.5 text-right font-semibold">
+                Coverage
+              </th>
+              <th scope="col" className="px-2 py-1.5 text-right font-semibold">
+                Gap
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const isSelected = selected === row.country;
+              const from = Math.min(position(row.needRank), position(row.coverageRank));
+              const to = Math.max(position(row.needRank), position(row.coverageRank));
+              const dim = selected && !isSelected ? 0.35 : 1;
+              return (
+                <tr
+                  key={row.country}
+                  className="border-t border-(--rowline)"
+                  style={{ outline: isSelected ? "1px solid var(--color-accent)" : undefined }}
+                >
+                  <th
+                    scope="row"
+                    className={`whitespace-nowrap px-2 py-1.5 text-left font-normal ${
+                      isSelected ? "font-semibold text-slate-900" : "text-slate-700"
+                    }`}
+                  >
+                    {row.country}
+                  </th>
+                  <td className="px-2 py-1.5">
+                    {/* Decorative: every figure it encodes is in the three
+                        numeric columns beside it, so announcing it again would
+                        only add noise. */}
+                    <div className="relative h-3.5" aria-hidden="true" style={{ opacity: dim }}>
+                      <span
+                        className="absolute top-1/2 h-px -translate-y-1/2"
+                        style={{
+                          left: `${from}%`,
+                          width: `${to - from}%`,
+                          background: "var(--series)",
+                        }}
+                      />
+                      <span
+                        className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-(--series) bg-(--panel)"
+                        style={{ left: `${position(row.coverageRank)}%` }}
+                      />
+                      <span
+                        className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                        style={{
+                          left: `${position(row.needRank)}%`,
+                          background: "var(--series)",
+                        }}
+                      />
+                    </div>
+                  </td>
+                  <td
+                    className="px-2 py-1.5 text-right tabular-nums text-slate-700"
+                    title={`${needMeta.label}: ${fmt(needMeta, row.value)} ${needMeta.unit}`}
+                  >
+                    {row.needRank}
+                  </td>
+                  <td
+                    className="px-2 py-1.5 text-right tabular-nums text-slate-700"
+                    title={`${formatInt(row.postings)} postings — ${row.postingsSharePct.toFixed(1)}% of the corpus`}
+                  >
+                    {row.coverageRank}
+                  </td>
+                  <td className="px-2 py-1.5 text-right tabular-nums text-slate-500">
+                    {row.gap > 0 ? `+${row.gap}` : row.gap}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <Coverage
+        shown={count}
+        total={total}
+        extra="Countries with zero postings collected share one coverage rank — zero is a real count, but a set of zeroes holds nothing to order, so they are drawn tied rather than sequenced."
+      />
+    </section>
   );
 }
 
@@ -441,7 +614,7 @@ function RankedChart({
       <div className="overflow-x-auto">
         <div style={{ width: Math.max(420, ranked.length * 26), height: 280 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={ranked} margin={{ top: 4, right: 8, left: 0, bottom: 64 }}>
+            <BarChart accessibilityLayer data={ranked} margin={{ top: 4, right: 8, left: 0, bottom: 64 }}>
               <XAxis
                 type="category"
                 dataKey="country"
