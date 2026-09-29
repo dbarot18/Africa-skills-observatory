@@ -1,0 +1,22 @@
+# Credentials. RESEARCH_API_KEY lives here; it must never reach the remote.
+.env
+.env.*
+!.env.example
+
+# Puppeteer's downloaded Chrome (~346 MB). Derived, not source:
+#   npx puppeteer browsers install chrome
+.cache/
+
+# Research output: screenshots, run reports and JSONL exports from the earlier
+# filesystem-backed design. The current store is the Postgres `research` schema,
+# so none of this is needed to run the code, and it is ~37 MB of captures of
+# third-party websites.
+data/*
+# ...except the employer seed. It is the frozen employer list that lets a
+# machine with no access to the Job table still run, so it has to ship.
+# ~2 MB of company names and countries; no postings, no personal data.
+!data/employers.seed.json
+
+node_modules/
+*.log
+.DS_Store

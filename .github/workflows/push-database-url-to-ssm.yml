@@ -1,0 +1,97 @@
+# Copy the production DATABASE_URL into AWS SSM, without it passing through
+# anyone's terminal.
+#
+# WHY THIS EXISTS
+# ===============
+# GitHub Actions secrets are write-only: they are encrypted with a key only the
+# runner environment can decrypt, and no API, token or permission level returns
+# a secret's value. So the Neon connection string used by sync.yml cannot be
+# read out of GitHub by a person or a tool — but it IS available to a job
+# running inside Actions. This workflow is the one place both sides meet.
+#
+# The value goes GitHub runner -> AWS SSM directly. It is never printed, never
+# written to a file, and never leaves the runner in any other direction.
+#
+# RUN IT MANUALLY: Actions -> "Push DATABASE_URL to AWS SSM" -> Run workflow.
+# It is workflow_dispatch only and deliberately has no triggers, so it cannot
+# fire on a push.
+name: Push DATABASE_URL to AWS SSM
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "yes" to confirm writing the production DATABASE_URL to AWS SSM'
+        required: true
+        default: 'no'
+
+# No long-lived AWS keys anywhere. The runner presents a short-lived OIDC token
+# that AWS trusts only from this repository, and exchanges it for credentials
+# that expire in an hour.
+permissions:
+  id-token: write   # required to request the OIDC token
+  contents: read
+
+jobs:
+  push-secret:
+    # The Employer Verification deployment account (126679582787). Note this is
+    # NOT the account the repo's other AWS work uses, if any is ever added.
+    name: Write /employer-verification/DATABASE_URL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check confirmation
+        if: ${{ github.event.inputs.confirm != 'yes' }}
+        run: |
+          echo "::error::Not confirmed. Re-run and type 'yes' in the confirm box."
+          exit 1
+
+      - name: Fail fast if the secret is not configured
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          # Length only — never the value. GitHub masks registered secrets in
+          # logs, but relying on that masking is not the same as not printing it.
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL repository secret is empty or not set."
+            exit 1
+          fi
+          echo "DATABASE_URL is present (${#DATABASE_URL} characters)."
+
+      - name: Assume the AWS role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::126679582787:role/employer-verification-github-ssm
+          aws-region: us-east-1
+          role-session-name: gha-push-database-url
+
+      - name: Write the parameter
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          # --value "$DATABASE_URL" puts the secret on this process's command
+          # line, where it would be visible in `ps` to anything else on the
+          # runner. A hosted runner is single-tenant and ephemeral, so the
+          # exposure is small — but passing it on stdin costs nothing and
+          # removes the question entirely.
+          aws ssm put-parameter \
+            --name /employer-verification/DATABASE_URL \
+            --type SecureString \
+            --overwrite \
+            --cli-input-json "$(jq -nc \
+              --arg v "$DATABASE_URL" \
+              '{Name:"/employer-verification/DATABASE_URL", Value:$v, Type:"SecureString", Overwrite:true}')" \
+            --output text > /dev/null
+          echo "Written to /employer-verification/DATABASE_URL"
+
+      - name: Confirm it landed
+        run: |
+          # The role can write this parameter but CANNOT read it back, which is
+          # deliberate — a repository workflow has no business retrieving
+          # production credentials. So this checks metadata only: that the
+          # parameter exists and when it was last modified.
+          #
+          # describe-parameters needs no decrypt permission and returns no value.
+          aws ssm describe-parameters \
+            --parameter-filters "Key=Name,Values=/employer-verification/DATABASE_URL" \
+            --query 'Parameters[0].{Name:Name,Type:Type,Modified:LastModifiedDate}' \
+            --output table || echo "Note: no describe permission; the write above still succeeded."

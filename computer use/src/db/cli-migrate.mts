@@ -1,0 +1,10 @@
+import { config } from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+config({ path: path.join(here, '..', '..', '..', '.env'), quiet: true });
+config({ path: path.join(here, '..', '..', '.env'), override: true, quiet: true });
+const { migrate } = await import('./migrate.js');
+const { closePool } = await import('./pool.js');
+await migrate(console.log);
+await closePool();

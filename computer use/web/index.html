@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employer Verification · Africa Skills Observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap masthead">
+    <div>
+      <div class="label">Africa Skills Observatory</div>
+      <h1 class="wordmark">Employer <em>Verification</em></h1>
+      <p class="deck">Evidence-backed profiles of the companies hiring across Africa — each fact
+        quoted from a page the browser actually captured.</p>
+    </div>
+    <div class="grow"></div>
+    <img class="crest" src="/assets/asu-wpcarey.png"
+         alt="Arizona State University W. P. Carey School of Business">
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <button data-view="overview" aria-current="true">Overview</button>
+    <button data-view="companies">Companies</button>
+    <button data-view="dataset">Dataset</button>
+    <button data-view="run">Run</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ── Overview ─────────────────────────────────────────────────── -->
+  <section class="view" id="view-overview">
+    <div class="metrics" id="metrics"></div>
+
+    <hr class="rule">
+
+    <div class="cols">
+      <div class="panel">
+        <div class="label">One row per company</div>
+        <h2 class="section-title mt-xs">Companies by verification state</h2>
+        <p class="muted">How much evidence was captured — never whether a company is safe.
+          A company is <strong>blocked</strong> only when <em>every</em> page it reached refused the browser.
+          That is <em>unknown</em>, not <em>absent</em>.</p>
+        <div class="legend" id="tag-breakdown"></div>
+      </div>
+
+      <div class="panel">
+        <div class="label">One row per captured page</div>
+        <h2 class="section-title mt-xs">Pages the browser captured</h2>
+        <p class="muted">These count <strong>pages, not companies</strong>. A single company usually
+          contributes several. Company pages can support a fact; search captures only record where a link
+          was found; blocked pages are CAPTCHAs, login walls or blank renders and are never shown as proof.</p>
+        <div class="legend" id="evidence-breakdown"></div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="panel">
+      <div class="label" id="registry-kicker">Government registers</div>
+      <h2 class="section-title mt-xs">Where cross-referencing is possible</h2>
+      <p class="muted">The strongest evidence is a company's entry in its own government's register, because
+        the state wrote it and the company did not. That is only possible where a country publishes a
+        <strong>public company search</strong>. Most African registers do not — each entry below was opened in a
+        real browser and its form fields inspected, so these are findings about the register, not gaps in
+        the research.</p>
+      <div class="legend" id="registry-working"></div>
+      <div id="registry-blocked" class="stack mt-sm"></div>
+      <details>
+        <summary>Countries with no public register lookup</summary>
+        <div id="registry-missing" class="dupes"></div>
+      </details>
+    </div>
+
+    <hr class="rule">
+
+    <div class="panel" id="dupe-panel" hidden>
+      <div class="label">Data quality &mdash; needs a human</div>
+      <h2 class="section-title mt-xs">Possible duplicate employers</h2>
+      <p class="muted">A company's identity is its name within one country, so these are researched and
+        counted <strong>separately</strong>. They are candidates for you to judge, never merged automatically:
+        &ldquo;Standard Bank&rdquo; and &ldquo;Standard Bank Group&rdquo; may genuinely be different legal
+        entities, and merging them would destroy the provenance of each one's evidence.</p>
+      <div id="dupe-list" class="dupes"></div>
+    </div>
+
+    <hr class="rule">
+
+    <h2 class="section-title">How a company is researched</h2>
+    <p class="lede muted mb-lg">The model decides every search and every link. Everything after it answers is
+      deterministic — which is why a confident wrong answer cannot become a stored fact.</p>
+
+    <div class="cols">
+      <div class="panel">
+        <div class="flow">
+          <div class="step">
+            <div class="n">1</div>
+            <div>
+              <h3>Pick an employer</h3>
+              <p>Companies come from the job postings already in the Africa Skills Observatory
+                database — grouped by name and country. A company is researched once, then never again.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <div>
+              <h3>Search</h3>
+              <p>The browser opens Bing or DuckDuckGo for the company name and country.
+                Google is blocked outright.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <div>
+              <h3>Follow only links it saw</h3>
+              <p>The model opens the company's own site, local directories and public LinkedIn company
+                pages. A domain it did not observe on a page cannot be visited at all, so it cannot
+                invent one.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <div>
+              <h3>Check the government register</h3>
+              <p>Each country's official companies register is pre-approved, so the browser may open it
+                directly — registers are search forms that search engines do not index per company, so
+                there is no link to follow. Every register host was verified to respond before being
+                listed; countries whose register could not be reached are recorded as gaps rather than
+                guessed at.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">5</div>
+            <div>
+              <h3>Capture every page</h3>
+              <p>Each page is screenshotted and its text hashed and stored, including the pages
+                that blocked the browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="flow">
+          <div class="step">
+            <div class="n">6</div>
+            <div>
+              <h3>Propose facts, with quotes</h3>
+              <p>The model submits each fact together with the exact sentence it read and the page
+                it came from.</p>
+            </div>
+          </div>
+
+          <div class="step gate">
+            <div class="n">7</div>
+            <div>
+              <h3>The grounding gate</h3>
+              <p>A fact survives only if its quote appears character-for-character on a page that was
+                really captured, that page is the company's own rather than a search result or a job advert,
+                and a screenshot exists. Everything else is discarded — including the model's own
+                confident claims.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="n">8</div>
+            <div>
+              <h3>Store and rank</h3>
+              <p>Surviving facts, their screenshots, contact details and any quoted concern are written to
+                the database. A company corroborated by a government register is ranked highest, because a
+                register is written by the state rather than by the company. One with no evidence is
+                recorded as <em>unresolved</em> and held for review — never labelled a scam.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="cols">
+      <div class="panel invert">
+        <div class="label">Export</div>
+        <h2 class="section-title mt-xs">The dataset</h2>
+        <p class="muted" id="dataset-info">No companies researched yet.</p>
+        <p><a href="/api/crm.csv" download>Download companies.csv &rarr;</a></p>
+      </div>
+
+      <div class="panel">
+        <div class="label">History</div>
+        <h2 class="section-title mt-xs">Recent runs</h2>
+        <div id="runs" class="mono"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Companies ────────────────────────────────────────────────── -->
+  <section class="view" id="view-companies" hidden>
+    <div class="row mb-lg">
+      <select id="filter-country"><option value="">All countries</option></select>
+      <select id="filter-tag">
+        <option value="">All states</option>
+        <option value="registry_verified">Registry verified</option>
+        <option value="verified_evidence">Verified evidence</option>
+        <option value="partial_evidence">Partial evidence</option>
+        <option value="unresolved">Unresolved</option>
+        <option value="blocked">Blocked</option>
+        <option value="risk_flagged">Risk flagged</option>
+        <option value="not_researched">Not researched</option>
+      </select>
+      <input type="search" id="filter-q" placeholder="Search company name">
+      <span class="label" id="company-count"></span>
+    </div>
+    <div class="split">
+      <div class="list" id="company-list"></div>
+      <div class="detail" id="company-detail"><p class="muted">Select a company.</p></div>
+    </div>
+  </section>
+
+  <!-- ── Dataset ──────────────────────────────────────────────────── -->
+  <section class="view" id="view-dataset" hidden>
+    <div class="row mb-sm">
+      <div>
+        <div class="label">One row per company</div>
+        <h2 class="section-title mt-xs">Dataset</h2>
+      </div>
+      <div class="grow"></div>
+      <a href="/api/crm.csv" download class="bare"><button class="primary">Download CSV →</button></a>
+    </div>
+    <p class="lede muted">A blank cell means no observed page published that value — never zero, never
+      not-applicable. <strong>State and postal code are sparse by design</strong>: they are parsed only from an
+      address a page actually stated, never inferred from a city.</p>
+    <div class="table-wrap"><table id="dataset-table"></table></div>
+  </section>
+
+  <!-- ── Run ──────────────────────────────────────────────────────── -->
+  <section class="view" id="view-run" hidden>
+    <div class="cols">
+      <div class="stack">
+        <div class="panel" id="machine-panel">
+          <div class="label">Where this runs</div>
+          <h2 class="section-title mt-xs" id="machine-title">Checking…</h2>
+          <dl class="machine" id="machine-facts"></dl>
+          <div class="machine-links" id="machine-links"></div>
+          <p class="muted mt-sm" id="machine-note"></p>
+        </div>
+
+        <div class="panel">
+          <div class="label">Configure</div>
+          <h2 class="section-title mt-xs">Start a run</h2>
+          <p class="muted">The model drives a real browser: it searches Bing or DuckDuckGo, follows links it
+            observed, consults the national companies registry, and captures a screenshot of everything it
+            reaches. Google is blocked.</p>
+          <label class="field">
+            <span class="label">Research notes for this run (optional)</span>
+            <textarea id="run-notes" maxlength="400" rows="3"
+              placeholder="A hint about where to look — e.g. also trades as Acme Holdings; check the CAC register."></textarea>
+            <span class="muted" id="notes-help">Notes point the search at sources it might miss. They cannot
+              change what counts as evidence: every fact still needs a verbatim quote from a page the browser
+              opened. <span id="notes-count">0/400</span></span>
+          </label>
+
+          <div class="row mb-md">
+            <select id="run-country"><option value="all">All countries</option></select>
+            <select id="run-limit">
+              <option value="1">1 company</option>
+              <option value="10">10 companies</option>
+              <option value="50">50 companies</option>
+              <option value="250">250 companies</option>
+              <option value="1000">1,000 companies</option>
+              <option value="5000" id="run-all">Every remaining company</option>
+            </select>
+            <select id="run-concurrency" title="How many companies are researched at the same time">
+              <option value="1">1 at a time</option>
+              <option value="4" selected>4 at a time</option>
+              <option value="8">8 at a time</option>
+              <option value="12">12 at a time</option>
+              <option value="16">16 at a time (server)</option>
+            </select>
+          </div>
+          <div class="estimate" id="estimate">
+            <span class="label">Estimated time</span>
+            <b id="estimate-time">—</b>
+            <span class="muted" id="estimate-basis"></span>
+          </div>
+          <div class="row mt-md">
+            <button class="primary" id="run-headless">Run headless →</button>
+            <button class="outline" id="run-headed">Run with browser</button>
+            <button class="outline" id="run-watch">Watch one company</button>
+            <button class="outline" id="run-cancel" disabled>Cancel run</button>
+          </div>
+          <p class="muted mt-sm" id="run-state"></p>
+          <p class="muted" id="watch-note"></p>
+        </div>
+
+        <div class="panel">
+          <div class="label">Refusals, not failures</div>
+          <h2 class="section-title mt-xs">What a run will not do</h2>
+          <p class="muted">When one of these applies, the page is recorded as an access barrier with its
+            screenshot, and the run moves to another source.</p>
+          <ul class="muted">
+            <li>Solve a CAPTCHA or forge a challenge token</li>
+            <li>Log in to LinkedIn or anywhere else</li>
+            <li>Submit a form, apply, pay, or message anyone</li>
+            <li>Visit a domain it did not first observe as a link</li>
+            <li>Use Google</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <div class="label">Process log</div>
+          <h2 class="section-title mt-xs">Run output</h2>
+          <p class="muted">Lines beginning with a company name are that company's trace.
+            <strong>MODEL</strong> entries are tool calls the model chose; <strong>RUNNER</strong> entries are
+            fixed scaffolding.</p>
+          <pre class="log" id="run-log">Idle.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Evidence is attributed to its source. “Unresolved” means there was not enough evidence — never that a
+    company is a scam. <strong>No company is certified scam-free</strong>; that column is permanently null by design.
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

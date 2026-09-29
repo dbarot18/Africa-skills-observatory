@@ -1,0 +1,41 @@
+{
+  "name": "employer-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-driving employer verification agent: evidence, screenshots and government-registry cross-referencing, stored in Postgres.",
+  "scripts": {
+    "start": "node --import tsx web/server.ts",
+    "backfill": "node --import tsx run.ts backfill",
+    "doctor": "node --import tsx run.ts doctor",
+    "migrate": "node --import tsx run.ts migrate",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "comment": [
+    "Versions are pinned to the repository root's package.json, which is what",
+    "this folder has been developed and tested against. They are duplicated",
+    "rather than inherited so the folder can build as its own container image:",
+    "the Docker build context is this directory, and a context cannot reach a",
+    "parent. Keep the two in step when either moves.",
+    "",
+    "tsx is a RUNTIME dependency, not a dev one. The container executes the",
+    "TypeScript sources directly via `node --import tsx`; there is no build",
+    "step, so omitting it from a production install breaks the image."
+  ],
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.22.0",
+    "puppeteer": "^25.3.0",
+    "tsx": "^4.20.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.20.0",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
