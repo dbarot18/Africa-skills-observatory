@@ -15,7 +15,15 @@ import {
   ZAxis,
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
-import { AXIS, OTHER_GROUP, TOOLTIP, shortGroup } from "@/app/components/insights-shared";
+import { SeverityLegend } from "@/app/components/severity-legend";
+import {
+  AXIS,
+  OTHER_GROUP,
+  SEVERITY_LEGEND_GRADIENT,
+  TOOLTIP,
+  severityRamp,
+  shortGroup,
+} from "@/app/components/insights-shared";
 import type { InsightsData } from "@/lib/insights-data";
 
 /** The four ILO youth measures worth ranking, in the order they are offered. */
@@ -25,26 +33,38 @@ const ILO_METRICS = [
     label: "NEET",
     unit: "% of youth 15-24",
     note: "Not in employment, education or training — the closest measure to “needs work”.",
+    needDirection: "higher",
   },
   {
     id: "youthUnemploymentPct",
     label: "Youth unemployment",
     unit: "% of youth labour force",
     note: "Counts only those actively searching, which is why it can sit far below NEET.",
+    needDirection: "higher",
   },
   {
     id: "informalEmploymentPct",
     label: "Informal employment",
     unit: "% of youth in work",
     note: "In work, but without contract or protection. Not the same as unemployed, and often the larger problem.",
+    needDirection: "higher",
   },
   {
     id: "labourForceParticipationPct",
     label: "Labour force participation",
     unit: "% of youth 15-24",
     note: "Share in work or looking for it. A low value can mean study, or discouragement — the rate alone cannot say which.",
+    // Neither end means more need: a low rate is study as readily as
+    // discouragement, so this one is drawn in the neutral hue.
+    needDirection: null,
   },
-] as const;
+] as const satisfies readonly {
+  id: string;
+  label: string;
+  unit: string;
+  note: string;
+  needDirection: "higher" | "lower" | null;
+}[];
 
 type IloMetricId = (typeof ILO_METRICS)[number]["id"];
 
@@ -70,6 +90,13 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
     [data.ilo, metric],
   );
 
+  // Colour is normalised over THIS chart's values, so it is comparable between
+  // the bars in front of the reader and not against any other chart.
+  const rankedColor = useMemo(
+    () => severityRamp(ranked.map((r) => r.value), meta.needDirection),
+    [ranked, meta.needDirection],
+  );
+
   // NEET against informal employment separates "no work" from "insecure work" —
   // two different problems that a single unemployment rate hides.
   const pairs = useMemo(
@@ -83,6 +110,10 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
         })),
     [data.ilo],
   );
+
+  // The scatter's dots take their colour from NEET, the x axis — higher is more
+  // need — so the ramp reads the same way as the bars beside it.
+  const pairColor = useMemo(() => severityRamp(pairs.map((p) => p.x), "higher"), [pairs]);
 
   return (
     <section className="dashboard-card p-5">
@@ -140,7 +171,9 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
                       <Cell
                         key={d.country}
                         fill={
-                          selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"
+                          selected && d.country === selected
+                            ? "var(--accent-ink)"
+                            : rankedColor(d.value)
                         }
                         fillOpacity={selected && d.country !== selected ? 0.25 : 1}
                       />
@@ -150,6 +183,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
               </ResponsiveContainer>
             </div>
           </div>
+          {meta.needDirection !== null && <SeverityLegend />}
           <p className="mt-2 text-[11px] text-slate-500">
             {meta.label} — {meta.unit}. {ranked.length} of {data.ilo.length} countries reported a
             value; the rest are omitted rather than drawn as zero.
@@ -206,7 +240,7 @@ export function IloPanel({ data, selected }: { data: InsightsData; selected: str
                     <Cell
                       key={d.country}
                       fill={
-                        selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"
+                        selected && d.country === selected ? "var(--accent-ink)" : pairColor(d.x)
                       }
                       fillOpacity={selected && d.country !== selected ? 0.25 : 0.95}
                     />

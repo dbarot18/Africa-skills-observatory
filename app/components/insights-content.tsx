@@ -16,7 +16,8 @@ import {
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
 import { useCountrySelection } from "@/lib/use-country-selection";
-import { AXIS, TOOLTIP } from "@/app/components/insights-shared";
+import { AXIS, TOOLTIP, severityColor, severityRamp } from "@/app/components/insights-shared";
+import { SeverityLegend } from "@/app/components/severity-legend";
 import { IloPanel, SkillMixPanel } from "@/app/components/insights-panels";
 import { formatInt } from "@/app/components/charts/shared";
 import {
@@ -130,6 +131,14 @@ export function InsightsContent({ data }: { data: InsightsData }) {
         postings: r.postings,
       }));
   }, [data.rows, xId, yId]);
+
+  // Dots take their colour from the X indicator, on its own need direction; an
+  // indicator with no direction leaves them in the neutral hue rather than
+  // asserting one end is worse.
+  const pairColor = useMemo(
+    () => severityRamp(pairs.map((p) => p.x), xMeta.needDirection),
+    [pairs, xMeta.needDirection],
+  );
 
   // ── Demand vs need ──
   // Only the selection lives here; the ranking and its shaping belong to
@@ -287,7 +296,9 @@ export function InsightsContent({ data }: { data: InsightsData }) {
                 {pairs.map((d) => (
                   <Cell
                     key={d.country}
-                    fill={selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"}
+                    fill={
+                      selected && d.country === selected ? "var(--accent-ink)" : pairColor(d.x)
+                    }
                     fillOpacity={selected && d.country !== selected ? 0.25 : 0.95}
                   />
                 ))}
@@ -537,7 +548,11 @@ function DemandVsNeedPanel({
                         className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
                         style={{
                           left: `${position(row.needRank)}%`,
-                          background: "var(--series)",
+                          // Rank 1 is the most need, so it sits at the red end.
+                          background:
+                            count > 1
+                              ? severityColor((count - row.needRank) / (count - 1))
+                              : severityColor(0.5),
                         }}
                       />
                     </div>
@@ -603,6 +618,11 @@ function RankedChart({
     [data.rows, id],
   );
 
+  const barColor = useMemo(
+    () => severityRamp(ranked.map((r) => r.value), meta.needDirection),
+    [ranked, meta.needDirection],
+  );
+
   return (
     <section className="dashboard-card p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -636,7 +656,7 @@ function RankedChart({
                 {ranked.map((d) => (
                   <Cell
                     key={d.country}
-                    fill={selected && d.country === selected ? "var(--accent-ink)" : "var(--series)"}
+                    fill={selected && d.country === selected ? "var(--accent-ink)" : barColor(d.value)}
                     fillOpacity={selected && d.country !== selected ? 0.25 : 1}
                   />
                 ))}
@@ -645,6 +665,7 @@ function RankedChart({
           </ResponsiveContainer>
         </div>
       </div>
+      {meta.needDirection !== null && <SeverityLegend />}
       <p className="mt-2 text-[11px] text-slate-500">
         {meta.label} — {meta.unit}. {ranked.length} of {data.rows.length} countries carry a value;
         the rest publish none and are omitted rather than drawn as zero.

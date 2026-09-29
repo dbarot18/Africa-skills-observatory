@@ -66,3 +66,70 @@ export function shortGroup(g: string): string {
     .replace("management and administration", "management & admin")
     .replace("customer relationship management", "CRM");
 }
+
+/**
+ * The severity ramp the Insights charts encode value with.
+ *
+ * Five anchors, interpolated continuously, from the "Africa Charts Colour"
+ * design: green through olive, amber and orange to red. It is a SEQUENTIAL
+ * scale doing a sequential job — one country's indicator value against the
+ * others in the same chart — never a categorical one (see the note above about
+ * the ramp that was removed for that exact misuse).
+ *
+ * It carries meaning: red is more need for work, green is less. So it may only
+ * be applied to an indicator that HAS a `needDirection`; anything null-direction
+ * (population, density, migration) keeps the neutral `--series` hue, because
+ * colouring it on this ramp would assert a polarity the indicator does not have
+ * (rule 5 — null is not a value).
+ */
+export const SEVERITY_SCALE = ["#1aa37a", "#6aa51d", "#e0b50f", "#ec7a1c", "#d8322a"] as const;
+
+/** Mix two hex colours in sRGB. */
+function mixHex(a: string, b: string, t: number): string {
+  const parse = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const x = parse(a);
+  const y = parse(b);
+  return `rgb(${x.map((c, i) => Math.round(c + (y[i] - c) * t)).join(",")})`;
+}
+
+/**
+ * A colour for position `t` (0 = least need, 1 = most need) on the ramp.
+ * Values outside 0-1 clamp rather than extrapolating into a colour off the scale.
+ */
+export function severityColor(t: number): string {
+  const s = Math.max(0, Math.min(1, t)) * (SEVERITY_SCALE.length - 1);
+  const i = Math.min(SEVERITY_SCALE.length - 2, Math.floor(s));
+  return mixHex(SEVERITY_SCALE[i], SEVERITY_SCALE[i + 1], s - i);
+}
+
+/**
+ * Build a value→colour function for one chart's own value range.
+ *
+ * Normalising per chart is what keeps the ramp readable: indicators here run
+ * from percentages to US$ and to people per square mile, so there is no shared
+ * absolute scale to anchor against, and a fixed one would render every
+ * percentage indicator in the first tenth of the ramp. The consequence is that
+ * colour is comparable WITHIN a chart and not across two of them — the same
+ * constraint rule 6 states for supply units.
+ *
+ * `direction` is the indicator's `needDirection`. "lower" inverts the ramp so
+ * that low literacy, not high, reads red. `null` returns the neutral hue for
+ * every value.
+ */
+export function severityRamp(
+  values: number[],
+  direction: "higher" | "lower" | null,
+): (v: number) => string {
+  if (direction === null || values.length === 0) return () => "var(--series)";
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  // One distinct value carries no ranking; the midpoint avoids implying one.
+  if (hi === lo) return () => severityColor(0.5);
+  return (v: number) => {
+    const t = (v - lo) / (hi - lo);
+    return severityColor(direction === "higher" ? t : 1 - t);
+  };
+}
+
+/** A caption-sized strip showing what the ramp's ends mean. */
+export const SEVERITY_LEGEND_GRADIENT = `linear-gradient(to right, ${SEVERITY_SCALE.join(", ")})`;
