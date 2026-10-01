@@ -279,12 +279,18 @@ Every instance, whatever its role, runs `db-backup.sh watch`:
 
 | Trigger | Why |
 |---|---|
-| Every 60 minutes (`CHECKPOINT_MINUTES`) | bounds worst-case loss |
+| Every 60 minutes (`CHECKPOINT_MINUTES`), **only if data changed** | bounds worst-case loss |
 | Spot interruption notice | polls `/spot/instance-action` every 5 s |
 | Backfill exit, any code | `terminate-when-done.sh` dumps **before** shutting down |
 
 If the final dump of a backfill **fails**, the instance stays up rather than
 terminating — a few cents an hour is far cheaper than silent total data loss.
+
+A checkpoint is **skipped when nothing has been written** since the last dump,
+judged from Postgres's own insert/update/delete counters (the UI polling is reads
+and does not count). Before that, an idle instance uploaded 181 byte-identical
+4.1 GB dumps — 738 GiB, about $18/month, protecting nothing the first copy did
+not.
 
 The watcher used to run for backfills only. A `ui` instance then researched
 2,826 companies over two days — 4 GB, 20,417 screenshots — with S3 empty the
@@ -300,15 +306,16 @@ delete** them.
   schema, restored — 2,835 back, zero errors. That database was small.
 - **Proven:** the 4.1 GiB production dump is a well-formed archive —
   `pg_restore -l` reads it and lists all 11 tables, `screenshot` included.
-- **NOT proven:** a full restore of that 4 GB dump. The attempt on the instance
-  was killed (exit 137 — the OOM killer) while the box was also running Chrome
-  and Postgres in 8 GB.
+- **Proven on a Mac:** a full restore of a 4.1 GiB dump — 0 errors, every
+  screenshot intact. See "Moving the research into the live database".
+- **NOT proven on the instance:** the same restore there was killed (exit 137,
+  the OOM killer) while the 8 GB box was also running Chrome and Postgres.
 
 That last point also applies to **restore-on-boot**: `user-data.sh` restores the
 newest dump before the app starts, and on an 8 GB instance a 4 GB restore may be
 killed the same way, leaving a fresh instance with an empty database. The dump
-in S3 is unaffected. Until this is proven, restore large dumps by hand on a
-machine with headroom.
+in S3 is unaffected. Restore large dumps by hand on a machine with
+headroom, as was done for the verification above.
 
 ### Recovering a dump by hand
 
@@ -344,6 +351,67 @@ aws ec2 describe-volumes --profile asu-ev --filters Name=status,Values=available
 aws ec2 describe-addresses --profile asu-ev --query 'Addresses[?AssociationId==null].[PublicIp]' --output table
 ```
 
+## Moving the research into the live database
+
+The research from the AWS run is committed to this repository as
+`research-snapshot/` — so the next run against the live database starts from
+it instead of redoing 2,826 companies.
+
+| Part | Where | Size |
+|---|---|---|
+| Companies, facts, quotes, contacts, leads, run history | `research-snapshot/*.jsonl.gz` in git | 51 MB |
+| Screenshot image bytes | `s3://employer-verification-126679582787/screenshots/<sha256>.png` | 3.7 GB |
+
+The split exists because GitHub refuses files over 100 MB and the screenshots
+are 3.7 GB of the 4 GB. Each part is under 42 MB. The snapshot was scanned for
+the API key, AWS keys, database URLs and the UI password before commit; none
+are in it.
+
+**To load it**, point `DATABASE_URL` at the target and run:
+
+```bash
+cd "computer use"
+node --import tsx run.ts sync              # register all 2,835 employers (skip if already done)
+node --import tsx run.ts import-snapshot   # load the research on top
+```
+
+`import-snapshot` checks every part against its SHA-256 in `manifest.json`
+**before writing anything**, so a truncated clone fails cleanly rather than
+half-loading. It refuses a database that already holds research of its own
+unless given `--merge`, because colliding serial ids would silently drop rows.
+A company registered there as `not_researched` is filled in; one the target has
+researched itself is left alone.
+
+**Screenshots** arrive as metadata pointing at S3, which keeps the database
+small. To store the bytes in the database too — needed for the UI to display
+them, and roughly 3.7 GB of storage — fetch and hydrate:
+
+```bash
+aws s3 sync s3://employer-verification-126679582787/screenshots/ ./screenshots --profile asu-ev
+node --import tsx run.ts hydrate-screenshots --images ./screenshots
+```
+
+Every file is checked against the hash in its name before it is loaded.
+
+**Check the target's storage plan first.** With screenshots hydrated this is
+about 4 GB, which may exceed a hosted database's free tier. Without them it is
+a few hundred MB including indexes.
+
+### Verified end to end, on 2026-10-01
+
+From the newest S3 dump, restored into Postgres 16 on a Mac (16 GB RAM — the
+same restore on the 8 GB instance was OOM-killed):
+
+- Restore: 1 min 57 s, **0 errors**. 2,826 researched, 8,530 facts, 27,760
+  observations, 2,832 leads, 20,417 screenshots — every one a valid PNG, **0**
+  failing its SHA-256.
+- Export → fresh empty database → `sync` → `import-snapshot`: researched went
+  **0 → 2,826**, every table fully written.
+- The next run would **skip 2,675** and pick up **158**: the 151 that failed
+  last time (failures saved nothing, so they are retried by design) plus the 9
+  never started, less two with a known identity problem.
+- `hydrate-screenshots`: all 20,417 back, **0** corrupt.
+
 ## Switching to Neon later
 
 Point output at the production database instead of the instance: put the
@@ -363,7 +431,7 @@ runnable now that it is on `main`.
 - The CloudWatch billing alarm stays in `INSUFFICIENT_DATA` until **Receive
   billing alerts** is enabled in Billing preferences. There is no API for that
   checkbox. The budgets do not depend on it.
-- A 4 GB restore on an 8 GB instance is unproven — see above.
+- A 4 GB restore on an 8 GB **instance** is unproven; it works on a 16 GB Mac.
 - Gross usage once included **$0.0012 of Bedrock** (Claude Haiku/Sonnet). Nothing
   in this pipeline calls Bedrock; the likely source is the AWS Agent Toolkit's
   MCP server. Worth confirming if it recurs.
