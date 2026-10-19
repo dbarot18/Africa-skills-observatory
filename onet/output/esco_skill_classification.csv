@@ -1,0 +1,273 @@
+esco_skill,postings,checked_as_technology,basis
+SQL,2038,True,part of O*NET hot technology 'Microsoft SQL Server Reporting Services SSRS'
+Finance,1758,False,concept or unrecognised - not checked
+Data Analysis,1613,False,concept or unrecognised - not checked
+Python,1458,True,equals O*NET product 'Python'
+Computer technology,1398,False,concept or unrecognised - not checked
+Agile,1356,False,concept or unrecognised - not checked
+Microsoft Azure,1292,True,equals O*NET product 'Microsoft Azure software'
+Amazon Web Services,1289,True,part of O*NET hot technology 'Amazon Web Services AWS CloudFormation'
+DevOps,1282,False,concept or unrecognised - not checked
+Leadership,1127,False,concept or unrecognised - not checked
+Git,1017,True,equals O*NET product 'Git'
+Communication,1001,False,concept or unrecognised - not checked
+Salesforce,910,True,equals O*NET product 'Salesforce software'
+Customer Service,763,False,concept or unrecognised - not checked
+Docker,742,True,equals O*NET product 'Docker'
+Software Testing,739,False,concept or unrecognised - not checked
+REST APIs,734,False,concept or unrecognised - not checked
+Java,724,True,part of O*NET hot technology 'Oracle Java'
+Microservices,706,False,concept or unrecognised - not checked
+JavaScript,677,True,equals O*NET product 'JavaScript'
+C#,654,True,equals O*NET product 'C#'
+Data Science,645,False,concept or unrecognised - not checked
+Google Cloud Platform,625,False,concept or unrecognised - not checked
+Kubernetes,622,True,equals O*NET product 'Kubernetes'
+React,618,True,equals O*NET product 'React'
+Network Administration,604,False,concept or unrecognised - not checked
+Artificial Intelligence,550,False,concept or unrecognised - not checked
+Service-oriented modelling,497,False,concept or unrecognised - not checked
+Linux,491,True,equals O*NET product 'Linux'
+Power BI,471,True,part of O*NET hot technology 'Microsoft Power BI'
+Machine Learning,461,False,concept or unrecognised - not checked
+Angular,456,True,part of O*NET hot technology 'Google Angular'
+TypeScript,444,True,equals O*NET product 'TypeScript'
+"Data extraction, transformation and loading tools",428,False,concept or unrecognised - not checked
+E-commerce systems,423,False,concept or unrecognised - not checked
+Cybersecurity,417,False,concept or unrecognised - not checked
+CSS,410,True,part of O*NET hot technology 'Cascading style sheets CSS'
+Digital Marketing,376,False,concept or unrecognised - not checked
+HTML,376,True,part of O*NET hot technology 'Hypertext markup language HTML'
+UI/UX Design,373,False,concept or unrecognised - not checked
+SPARK,350,True,part of O*NET hot technology 'Apache Spark'
+Database,319,False,concept or unrecognised - not checked
+Computer science,312,False,concept or unrecognised - not checked
+MongoDB,300,True,equals O*NET product 'MongoDB'
+Accounting,295,False,concept or unrecognised - not checked
+Project Management,287,False,concept or unrecognised - not checked
+Business intelligence,284,False,concept or unrecognised - not checked
+Graphic Design,274,False,concept or unrecognised - not checked
+Data engineering,257,False,concept or unrecognised - not checked
+Electronic communication,236,False,concept or unrecognised - not checked
+Vue.js,230,True,equals O*NET product 'Vue.js'
+Computer Assisted Language Learning,225,False,concept or unrecognised - not checked
+Tableau,218,True,equals O*NET product 'Tableau'
+PHP,217,True,equals O*NET product 'PHP'
+Computer programming,205,False,concept or unrecognised - not checked
+Systems Administration,200,False,concept or unrecognised - not checked
+SAP Data Services,180,False,concept or unrecognised - not checked
+Source (digital game creation systems),164,False,concept or unrecognised - not checked
+Microsoft Excel,157,True,equals O*NET product 'Microsoft Excel'
+Redis,157,True,equals O*NET product 'Redis'
+Content Writing,130,False,concept or unrecognised - not checked
+Elasticsearch,128,True,equals O*NET product 'Elasticsearch'
+Geographic information systems,111,False,concept or unrecognised - not checked
+Android (mobile operating systems),111,False,concept or unrecognised - not checked
+Scala,110,True,equals O*NET product 'Scala'
+Swift,104,True,equals O*NET product 'Swift'
+Ruby,99,True,equals O*NET product 'Ruby'
+iOS,99,True,part of O*NET hot technology 'Apple iOS'
+Data models,94,False,concept or unrecognised - not checked
+Hadoop,93,True,part of O*NET hot technology 'Apache Hadoop'
+Kotlin,92,True,equals O*NET product 'Kotlin'
+GraphQL,90,True,equals O*NET product 'GraphQL'
+Information architecture,86,False,concept or unrecognised - not checked
+Data processing,78,False,concept or unrecognised - not checked
+Blockchain consensus mechanisms,78,False,concept or unrecognised - not checked
+SQL Server Integration Services,74,True,part of O*NET hot technology 'Microsoft SQL Server Integration Services SSIS'
+Blockchain,71,False,concept or unrecognised - not checked
+Cloud technologies,69,False,concept or unrecognised - not checked
+C++,68,True,equals O*NET product 'C++'
+Algorithms,55,False,concept or unrecognised - not checked
+LESS,52,False,concept or unrecognised - not checked
+Data warehouse,47,False,concept or unrecognised - not checked
+Agile development,46,False,concept or unrecognised - not checked
+ICT encryption,44,False,concept or unrecognised - not checked
+Computer engineering,44,False,concept or unrecognised - not checked
+Data protection,42,False,concept or unrecognised - not checked
+Information structure,41,False,concept or unrecognised - not checked
+Transmission technology,40,False,concept or unrecognised - not checked
+Assembly,39,False,concept or unrecognised - not checked
+Video Production,39,False,concept or unrecognised - not checked
+Unified modelling language,38,False,concept or unrecognised - not checked
+Web services,34,False,concept or unrecognised - not checked
+System design,34,False,concept or unrecognised - not checked
+Electronics,33,False,concept or unrecognised - not checked
+Augmented reality,32,False,concept or unrecognised - not checked
+Gather data,31,False,concept or unrecognised - not checked
+Learning management systems,30,False,concept or unrecognised - not checked
+Rust,28,False,concept or unrecognised - not checked
+Control systems,28,False,concept or unrecognised - not checked
+ICT system integration,27,False,concept or unrecognised - not checked
+Database management systems,25,False,concept or unrecognised - not checked
+Perl,24,True,equals O*NET product 'Perl'
+Digital media,24,False,concept or unrecognised - not checked
+Internet of Things,23,False,concept or unrecognised - not checked
+Outsourcing model,22,False,concept or unrecognised - not checked
+Disaster recovery,21,False,concept or unrecognised - not checked
+LDAP,20,False,concept or unrecognised - not checked
+DB2,19,True,part of O*NET hot technology 'IBM DB2'
+Social media management,19,False,concept or unrecognised - not checked
+Administer data,18,False,concept or unrecognised - not checked
+Cyber security,18,False,concept or unrecognised - not checked
+Google Docs,18,True,equals O*NET product 'Google Docs'
+Data storage,17,False,concept or unrecognised - not checked
+Apache Tomcat,17,True,equals O*NET product 'Apache Tomcat'
+Cloud security and compliance,17,False,concept or unrecognised - not checked
+Have computer literacy,17,False,concept or unrecognised - not checked
+Distributed directory information services,16,False,concept or unrecognised - not checked
+Scratch,15,False,concept or unrecognised - not checked
+Data mining,15,False,concept or unrecognised - not checked
+Programmable logic controller,15,False,concept or unrecognised - not checked
+Video surveillance,15,False,concept or unrecognised - not checked
+Design process,14,False,concept or unrecognised - not checked
+AJAX,13,True,equals O*NET product 'AJAX'
+Go,13,True,equals O*NET product 'Go'
+Repair database,12,False,concept or unrecognised - not checked
+System logging,12,False,concept or unrecognised - not checked
+Unstructured data,12,False,concept or unrecognised - not checked
+Visual Basic,12,True,part of O*NET hot technology 'Microsoft Visual Basic for Applications VBA'
+Search engines,12,False,concept or unrecognised - not checked
+Robotics,12,False,concept or unrecognised - not checked
+Computer vision,12,False,concept or unrecognised - not checked
+Concepts of telecommunications,12,False,concept or unrecognised - not checked
+Hybrid model,11,False,concept or unrecognised - not checked
+SQL Server,11,True,part of O*NET hot technology 'Microsoft SQL Server Reporting Services SSRS'
+Operating systems,11,False,concept or unrecognised - not checked
+Objective-C,11,True,equals O*NET product 'Objective C'
+Hardware testing methods,11,False,concept or unrecognised - not checked
+Adobe creative suite,10,False,concept or unrecognised - not checked
+Building information modelling,10,False,concept or unrecognised - not checked
+ML,9,False,concept or unrecognised - not checked
+Building automation,9,False,concept or unrecognised - not checked
+Software anomalies,9,False,concept or unrecognised - not checked
+E-learning,9,False,concept or unrecognised - not checked
+Unmanned air systems,9,False,concept or unrecognised - not checked
+Technical drawings,9,False,concept or unrecognised - not checked
+ABAP,9,False,concept or unrecognised - not checked
+Query languages,9,False,concept or unrecognised - not checked
+Integrated development environment software,8,False,concept or unrecognised - not checked
+procurement of ICT network equipment,8,False,concept or unrecognised - not checked
+Embedded systems,8,False,concept or unrecognised - not checked
+Firmware,8,False,concept or unrecognised - not checked
+Diagnose technical problems,8,False,concept or unrecognised - not checked
+Control engineering,8,False,concept or unrecognised - not checked
+Network engineering,7,False,concept or unrecognised - not checked
+Learning technologies,7,False,concept or unrecognised - not checked
+Wireshark,7,True,equals O*NET product 'Wireshark'
+Software interaction design,7,False,concept or unrecognised - not checked
+WorkStraight,7,False,concept or unrecognised - not checked
+Alarm systems,7,False,concept or unrecognised - not checked
+Unity (digital game creation systems),7,False,concept or unrecognised - not checked
+Quality control systems,6,False,concept or unrecognised - not checked
+Knowledge base,5,False,concept or unrecognised - not checked
+Marketing analytics,5,False,concept or unrecognised - not checked
+WildFly,5,False,concept or unrecognised - not checked
+Digital camera sensors,5,False,concept or unrecognised - not checked
+Nessus,5,False,concept or unrecognised - not checked
+Canvas (learning management systems),5,False,concept or unrecognised - not checked
+Web analytics,5,False,concept or unrecognised - not checked
+Lisp,5,False,concept or unrecognised - not checked
+Information categorisation,5,False,concept or unrecognised - not checked
+Puppet (tools for software configuration management),4,False,concept or unrecognised - not checked
+LINQ,4,False,concept or unrecognised - not checked
+Groovy,4,False,concept or unrecognised - not checked
+Digital systems,4,False,concept or unrecognised - not checked
+Consumer electronics,4,False,concept or unrecognised - not checked
+RAGE (digital game creation systems),4,False,concept or unrecognised - not checked
+Metasploit,4,True,equals O*NET product 'Metasploit'
+Penetration testing tool,4,False,concept or unrecognised - not checked
+GDPR,4,False,concept or unrecognised - not checked
+Erlang,4,False,concept or unrecognised - not checked
+Digitization,4,False,concept or unrecognised - not checked
+COBOL,4,False,concept or unrecognised - not checked
+Debug software,3,False,concept or unrecognised - not checked
+Electronic business,3,False,concept or unrecognised - not checked
+Operate relational database management system,3,False,concept or unrecognised - not checked
+Sensors,3,False,concept or unrecognised - not checked
+Information extraction,3,False,concept or unrecognised - not checked
+Systems thinking,3,False,concept or unrecognised - not checked
+Distributed computing,3,False,concept or unrecognised - not checked
+Salt (tools for software configuration management),3,False,concept or unrecognised - not checked
+Alfresco Standard Network,3,False,concept or unrecognised - not checked
+Staff support,3,False,concept or unrecognised - not checked
+Database development tools,3,False,concept or unrecognised - not checked
+Cryptocurrency,3,False,concept or unrecognised - not checked
+Tools for software configuration management,3,False,concept or unrecognised - not checked
+Property management software,3,False,concept or unrecognised - not checked
+ICT project management methodologies,3,False,concept or unrecognised - not checked
+Absorb (learning management systems),3,False,concept or unrecognised - not checked
+Managing a website,2,False,concept or unrecognised - not checked
+Analyse information systems,2,False,concept or unrecognised - not checked
+Automatic meter reading,2,False,concept or unrecognised - not checked
+Complete data cleansing,2,False,concept or unrecognised - not checked
+Inspect data,2,False,concept or unrecognised - not checked
+Human-computer interaction,2,False,concept or unrecognised - not checked
+Deploy cloud resource,2,False,concept or unrecognised - not checked
+Automation technology,2,False,concept or unrecognised - not checked
+Mobile device management,2,False,concept or unrecognised - not checked
+Stay up to date with social media,2,False,concept or unrecognised - not checked
+Signal processing,2,False,concept or unrecognised - not checked
+E-procurement,2,False,concept or unrecognised - not checked
+CAD software,2,False,concept or unrecognised - not checked
+Agile project management,2,False,concept or unrecognised - not checked
+File documents,2,False,concept or unrecognised - not checked
+Install software,2,False,concept or unrecognised - not checked
+STAF,2,False,concept or unrecognised - not checked
+Cognitive computing,2,False,concept or unrecognised - not checked
+Predictive maintenance,2,False,concept or unrecognised - not checked
+3D modelling,2,False,concept or unrecognised - not checked
+Systems theory,2,False,concept or unrecognised - not checked
+Supervise data entry,2,False,concept or unrecognised - not checked
+BlackBerry,1,False,concept or unrecognised - not checked
+Real-time computing,1,False,concept or unrecognised - not checked
+Online analytical processing,1,False,concept or unrecognised - not checked
+SPARQL,1,False,concept or unrecognised - not checked
+Microsoft Visual C++,1,False,concept or unrecognised - not checked
+Cloud monitoring and reporting,1,False,concept or unrecognised - not checked
+Record audio materials,1,False,concept or unrecognised - not checked
+Computer telephony,1,False,concept or unrecognised - not checked
+Printed circuit boards,1,False,concept or unrecognised - not checked
+Desktop publishing,1,False,concept or unrecognised - not checked
+Solution deployment,1,False,concept or unrecognised - not checked
+Artificial neural networks,1,False,concept or unrecognised - not checked
+Computational fluid dynamics,1,False,concept or unrecognised - not checked
+MDX,1,False,concept or unrecognised - not checked
+Hardware industry,1,False,concept or unrecognised - not checked
+Control objectives for information and related technology,1,False,concept or unrecognised - not checked
+Joomla,1,True,equals O*NET product 'Joomla'
+Mobile marketing,1,False,concept or unrecognised - not checked
+Motion graphics,1,False,concept or unrecognised - not checked
+Diagnose system problems,1,False,concept or unrecognised - not checked
+3D printing process,1,False,concept or unrecognised - not checked
+Compile customer data,1,False,concept or unrecognised - not checked
+Haskell,1,True,equals O*NET product 'Haskell'
+Planning marketing campaigns,1,False,concept or unrecognised - not checked
+Digital printing,1,False,concept or unrecognised - not checked
+Information security strategy,1,False,concept or unrecognised - not checked
+Computer equipment,1,False,concept or unrecognised - not checked
+Design user interface,1,False,concept or unrecognised - not checked
+Automotive engineering,1,False,concept or unrecognised - not checked
+Building systems monitoring technology,1,False,concept or unrecognised - not checked
+Blockchain platforms,1,False,concept or unrecognised - not checked
+Smart contract,1,False,concept or unrecognised - not checked
+Instrumentation engineering,1,False,concept or unrecognised - not checked
+R,1,True,equals O*NET product 'R'
+Preserve stock control systems,1,False,concept or unrecognised - not checked
+IBM WebSphere,1,True,equals O*NET product 'IBM WebSphere'
+Office software,1,False,concept or unrecognised - not checked
+Fibre optics,1,False,concept or unrecognised - not checked
+Pentaho Data Integration,1,False,concept or unrecognised - not checked
+Web programming,1,False,concept or unrecognised - not checked
+Analyse data performance,1,False,concept or unrecognised - not checked
+Data quality assessment,1,False,concept or unrecognised - not checked
+SAS language,1,False,concept or unrecognised - not checked
+business ICT systems,1,False,concept or unrecognised - not checked
+Blockchain applications security principles,1,False,concept or unrecognised - not checked
+ICT security standards,1,False,concept or unrecognised - not checked
+JavaScript Framework,1,False,concept or unrecognised - not checked
+Digital game creation systems,1,False,concept or unrecognised - not checked
+Operate private branch exchange,1,False,concept or unrecognised - not checked
+Litmos,1,False,concept or unrecognised - not checked
+Speech recognition,1,False,concept or unrecognised - not checked
+Attack vectors,1,False,concept or unrecognised - not checked

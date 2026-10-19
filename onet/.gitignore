@@ -1,0 +1,7 @@
+# The O*NET database itself (170 MB unzipped). Fetched and hash-checked by
+# scripts/fetch_onet.sh; never committed.
+data/raw/
+
+# Exports of the job database. Reproducible from the database with
+# scripts/export_postings.sh, and they carry employer names.
+data/*.csv

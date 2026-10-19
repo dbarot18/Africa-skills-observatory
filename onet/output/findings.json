@@ -1,0 +1,482 @@
+{
+  "postings": 10512,
+  "coverage": {
+    "esco_any_skill": 8985,
+    "esco_zero_skills": 1527,
+    "esco_one_skill": 1927,
+    "onet_occupation_identified": 3608,
+    "onet_distinct_occupations": 193,
+    "onet_tiers": {
+      "exact": 2552,
+      "unmapped": 6163,
+      "core": 1056,
+      "ambiguous": 741
+    },
+    "zero_esco_but_onet_identified": 482,
+    "zero_esco_recovered_top": [
+      [
+        "Sales Managers",
+        34
+      ],
+      [
+        "Managers, All Other",
+        30
+      ],
+      [
+        "Marketing Managers",
+        28
+      ],
+      [
+        "Human Resources Specialists",
+        21
+      ],
+      [
+        "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+        20
+      ],
+      [
+        "General and Operations Managers",
+        19
+      ],
+      [
+        "Architectural and Engineering Managers",
+        18
+      ],
+      [
+        "Chief Executives",
+        16
+      ],
+      [
+        "Human Resources Managers",
+        12
+      ],
+      [
+        "Financial Managers",
+        12
+      ],
+      [
+        "Architects, Except Landscape and Naval",
+        12
+      ],
+      [
+        "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+        12
+      ],
+      [
+        "Executive Secretaries and Executive Administrative Assistants",
+        11
+      ],
+      [
+        "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+        11
+      ],
+      [
+        "Advertising and Promotions Managers",
+        10
+      ]
+    ],
+    "esco_distinct_skills_used": 272
+  },
+  "esco_tag_spread": {
+    "SQL": {
+      "postings_tagged": 2038,
+      "of_which_mapped": 854,
+      "distinct_onet_occupations": 43,
+      "distinct_soc_major_groups": 8,
+      "share_outside_computing": 0.089
+    },
+    "Finance": {
+      "postings_tagged": 1758,
+      "of_which_mapped": 637,
+      "distinct_onet_occupations": 79,
+      "distinct_soc_major_groups": 12,
+      "share_outside_computing": 0.598
+    },
+    "Data Analysis": {
+      "postings_tagged": 1613,
+      "of_which_mapped": 731,
+      "distinct_onet_occupations": 64,
+      "distinct_soc_major_groups": 12,
+      "share_outside_computing": 0.287
+    },
+    "Python": {
+      "postings_tagged": 1458,
+      "of_which_mapped": 670,
+      "distinct_onet_occupations": 24,
+      "distinct_soc_major_groups": 5,
+      "share_outside_computing": 0.037
+    },
+    "Computer technology": {
+      "postings_tagged": 1398,
+      "of_which_mapped": 467,
+      "distinct_onet_occupations": 71,
+      "distinct_soc_major_groups": 13,
+      "share_outside_computing": 0.396
+    },
+    "Agile": {
+      "postings_tagged": 1356,
+      "of_which_mapped": 471,
+      "distinct_onet_occupations": 48,
+      "distinct_soc_major_groups": 10,
+      "share_outside_computing": 0.259
+    },
+    "Microsoft Azure": {
+      "postings_tagged": 1292,
+      "of_which_mapped": 536,
+      "distinct_onet_occupations": 27,
+      "distinct_soc_major_groups": 8,
+      "share_outside_computing": 0.034
+    },
+    "Amazon Web Services": {
+      "postings_tagged": 1289,
+      "of_which_mapped": 537,
+      "distinct_onet_occupations": 27,
+      "distinct_soc_major_groups": 7,
+      "share_outside_computing": 0.045
+    },
+    "DevOps": {
+      "postings_tagged": 1282,
+      "of_which_mapped": 458,
+      "distinct_onet_occupations": 27,
+      "distinct_soc_major_groups": 7,
+      "share_outside_computing": 0.061
+    },
+    "Leadership": {
+      "postings_tagged": 1127,
+      "of_which_mapped": 399,
+      "distinct_onet_occupations": 73,
+      "distinct_soc_major_groups": 12,
+      "share_outside_computing": 0.704
+    },
+    "Git": {
+      "postings_tagged": 1017,
+      "of_which_mapped": 369,
+      "distinct_onet_occupations": 24,
+      "distinct_soc_major_groups": 6,
+      "share_outside_computing": 0.03
+    },
+    "Communication": {
+      "postings_tagged": 1001,
+      "of_which_mapped": 363,
+      "distinct_onet_occupations": 85,
+      "distinct_soc_major_groups": 14,
+      "share_outside_computing": 0.824
+    }
+  },
+  "esco_tech_fit": {
+    "technology_tags_checked": 6513,
+    "by_group": {
+      "computing (SOC 15)": {
+        "in_profile": 5558,
+        "checked": 5825,
+        "share_in_profile": 0.954
+      },
+      "all other occupations": {
+        "in_profile": 326,
+        "checked": 688,
+        "share_in_profile": 0.474
+      }
+    },
+    "most_common_outside_profile": [
+      [
+        "Power BI @ Statisticians",
+        71
+      ],
+      [
+        "Kubernetes @ Database Architects",
+        27
+      ],
+      [
+        "Microsoft Azure @ Statisticians",
+        16
+      ],
+      [
+        "SQL @ Managers, All Other",
+        14
+      ],
+      [
+        "Amazon Web Services @ Computer Network Support Specialists",
+        10
+      ],
+      [
+        "TypeScript @ Software Quality Assurance Analysts and Testers",
+        10
+      ],
+      [
+        "Kubernetes @ Computer Network Support Specialists",
+        9
+      ],
+      [
+        "Power BI @ Managers, All Other",
+        9
+      ],
+      [
+        "Salesforce @ Statisticians",
+        8
+      ],
+      [
+        "Salesforce @ Managers, All Other",
+        8
+      ],
+      [
+        "Salesforce @ Executive Secretaries and Executive Administrative Assistants",
+        8
+      ],
+      [
+        "Python @ Managers, All Other",
+        7
+      ],
+      [
+        "Salesforce @ Chief Executives",
+        7
+      ],
+      [
+        "Salesforce @ Architectural and Engineering Managers",
+        7
+      ],
+      [
+        "SPARK @ Computer Network Support Specialists",
+        6
+      ]
+    ],
+    "esco_skills_that_are_technologies": 50,
+    "esco_skills_that_are_concepts": 222
+  },
+  "profiles": {
+    "mapped_postings_with_no_onet_ratings": 227,
+    "share": 0.063
+  },
+  "job_zones": {
+    "2 Some preparation (high school)": 213,
+    "3 Medium preparation (vocational / associate)": 330,
+    "4 Considerable preparation (bachelor's)": 2455,
+    "5 Extensive preparation (graduate)": 417
+  },
+  "in_demand_gap": {
+    "technologies_flagged_in_demand_for_this_demand": 209,
+    "flagged_for_50plus_postings_and_never_mentioned": 18,
+    "largest_gaps": [
+      [
+        "Microsoft Excel",
+        2627,
+        65
+      ],
+      [
+        "Microsoft Office software",
+        2540,
+        1
+      ],
+      [
+        "Microsoft PowerPoint",
+        2152,
+        0
+      ],
+      [
+        "Microsoft Outlook",
+        1175,
+        0
+      ],
+      [
+        "Python",
+        1532,
+        636
+      ],
+      [
+        "Structured query language SQL",
+        1686,
+        803
+      ],
+      [
+        "Microsoft Azure software",
+        1355,
+        489
+      ],
+      [
+        "Apache Kafka",
+        955,
+        114
+      ],
+      [
+        "Oracle Java",
+        1045,
+        215
+      ],
+      [
+        "Amazon Web Services AWS software",
+        1287,
+        475
+      ],
+      [
+        "Atlassian JIRA",
+        825,
+        57
+      ],
+      [
+        "C++",
+        788,
+        24
+      ],
+      [
+        "Tableau",
+        736,
+        101
+      ],
+      [
+        "Linux",
+        817,
+        189
+      ],
+      [
+        "Go",
+        594,
+        10
+      ]
+    ],
+    "best_observed": [
+      [
+        "Microsoft SQL Server",
+        50,
+        35
+      ],
+      [
+        "Jenkins CI",
+        644,
+        318
+      ],
+      [
+        "Structured query language SQL",
+        1686,
+        803
+      ],
+      [
+        "RESTful API",
+        568,
+        240
+      ],
+      [
+        "Microsoft Playwright",
+        50,
+        21
+      ],
+      [
+        "Python",
+        1532,
+        636
+      ],
+      [
+        "Figma",
+        75,
+        31
+      ],
+      [
+        "Amazon Web Services AWS SageMaker",
+        74,
+        30
+      ],
+      [
+        "Amazon Web Services AWS software",
+        1287,
+        475
+      ],
+      [
+        "Microsoft Azure software",
+        1355,
+        489
+      ]
+    ]
+  },
+  "unrepresentable": {
+    "onet_skills_rated": 35,
+    "important_ge_3": 16,
+    "important_not_representable": [
+      "Critical Thinking",
+      "Reading Comprehension",
+      "Active Listening",
+      "Speaking",
+      "Judgment and Decision Making",
+      "Complex Problem Solving",
+      "Writing",
+      "Active Learning",
+      "Monitoring",
+      "Time Management",
+      "Social Perceptiveness",
+      "Coordination",
+      "Systems Analysis",
+      "Systems Evaluation",
+      "Persuasion",
+      "Service Orientation"
+    ],
+    "important_representable": []
+  },
+  "unmapped": {
+    "postings": 6904,
+    "distinct_cleaned_titles": 4234,
+    "top50_titles_share": 0.201,
+    "top_titles": [
+      [
+        "full stack developer",
+        223
+      ],
+      [
+        "full stack engineer",
+        100
+      ],
+      [
+        "backend engineer",
+        83
+      ],
+      [
+        "business development manager",
+        75
+      ],
+      [
+        "sales development representative",
+        62
+      ],
+      [
+        "sales executive",
+        56
+      ],
+      [
+        "frontend developer",
+        36
+      ],
+      [
+        "cloud data engineer",
+        33
+      ],
+      [
+        "assistant manager",
+        33
+      ],
+      [
+        "head",
+        31
+      ]
+    ],
+    "top5_head_nouns": [
+      [
+        "manager",
+        1174
+      ],
+      [
+        "engineer",
+        1048
+      ],
+      [
+        "developer",
+        680
+      ],
+      [
+        "analyst",
+        332
+      ],
+      [
+        "specialist",
+        240
+      ]
+    ],
+    "top5_head_nouns_share": 0.503
+  },
+  "mapped_computing_share": 0.424
+}
