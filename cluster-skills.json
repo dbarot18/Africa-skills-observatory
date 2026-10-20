@@ -1,0 +1,1509 @@
+{
+  "Strong Health, Low Poverty": {
+    "contributors": [
+      "Mauritius",
+      "Morocco"
+    ],
+    "totalMentions": 1090,
+    "topContributor": {
+      "country": "Mauritius",
+      "share": 86.3
+    },
+    "skills": [
+      {
+        "skill": "Agile",
+        "tier1": "management and administration",
+        "pct": 7.029
+      },
+      {
+        "skill": "SQL",
+        "tier1": "database management",
+        "pct": 5.182
+      },
+      {
+        "skill": "Data Analysis",
+        "tier1": "data analysis and business intelligence",
+        "pct": 4.106
+      },
+      {
+        "skill": "Computer technology",
+        "tier1": "electronics and automation",
+        "pct": 3.813
+      },
+      {
+        "skill": "Git",
+        "tier1": "software and applications development",
+        "pct": 3.574
+      },
+      {
+        "skill": "DevOps",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.521
+      },
+      {
+        "skill": "Microsoft Azure",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.069
+      },
+      {
+        "skill": "JavaScript",
+        "tier1": "software and applications development",
+        "pct": 3.03
+      },
+      {
+        "skill": "Python",
+        "tier1": "software and applications development",
+        "pct": 3.03
+      },
+      {
+        "skill": "Amazon Web Services",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.976
+      },
+      {
+        "skill": "Network Administration",
+        "tier1": "network and systems administration",
+        "pct": 2.83
+      },
+      {
+        "skill": "Cybersecurity",
+        "tier1": "cybersecurity",
+        "pct": 2.737
+      },
+      {
+        "skill": "Power BI",
+        "tier1": "data analysis and business intelligence",
+        "pct": 2.605
+      },
+      {
+        "skill": "Docker",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.565
+      },
+      {
+        "skill": "Kubernetes",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.459
+      },
+      {
+        "skill": "Java",
+        "tier1": "software and applications development",
+        "pct": 2.378
+      },
+      {
+        "skill": "Software Testing",
+        "tier1": "software quality assurance",
+        "pct": 2.152
+      },
+      {
+        "skill": "Salesforce",
+        "tier1": "customer relationship management",
+        "pct": 2.152
+      },
+      {
+        "skill": "TypeScript",
+        "tier1": "software and applications development",
+        "pct": 2.113
+      },
+      {
+        "skill": "CSS",
+        "tier1": "software and applications development",
+        "pct": 2.099
+      },
+      {
+        "skill": "HTML",
+        "tier1": "software and applications development",
+        "pct": 2.099
+      },
+      {
+        "skill": "SAP Data Services",
+        "tier1": "data extraction, transformation and loading tools",
+        "pct": 1.741
+      },
+      {
+        "skill": "REST APIs",
+        "tier1": "software and applications development",
+        "pct": 1.727
+      },
+      {
+        "skill": "Linux",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.661
+      },
+      {
+        "skill": "Microservices",
+        "tier1": "software architecture",
+        "pct": 1.635
+      },
+      {
+        "skill": "Systems Administration",
+        "tier1": "network and systems administration",
+        "pct": 1.515
+      },
+      {
+        "skill": "Vue.js",
+        "tier1": "software and applications development",
+        "pct": 1.355
+      },
+      {
+        "skill": "Angular",
+        "tier1": "software and applications development",
+        "pct": 1.289
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.236
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "tier1": "artificial intelligence",
+        "pct": 1.09
+      },
+      {
+        "skill": "Machine Learning",
+        "tier1": "artificial intelligence",
+        "pct": 1.076
+      },
+      {
+        "skill": "Computer programming",
+        "tier1": "software and applications development and analysis",
+        "pct": 1.076
+      },
+      {
+        "skill": "Elasticsearch",
+        "tier1": "database management",
+        "pct": 1.037
+      },
+      {
+        "skill": "C#",
+        "tier1": "software and applications development",
+        "pct": 1.023
+      },
+      {
+        "skill": "Computer vision",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 0.983
+      },
+      {
+        "skill": "Graphic Design",
+        "tier1": "design",
+        "pct": 0.97
+      },
+      {
+        "skill": "Data extraction, transformation and loading tools",
+        "tier1": "database and network design and administration",
+        "pct": 0.97
+      },
+      {
+        "skill": "Data Science",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.917
+      },
+      {
+        "skill": "UI/UX Design",
+        "tier1": "design",
+        "pct": 0.864
+      },
+      {
+        "skill": "MongoDB",
+        "tier1": "database management",
+        "pct": 0.864
+      },
+      {
+        "skill": "React",
+        "tier1": "software and applications development",
+        "pct": 0.691
+      },
+      {
+        "skill": "Ruby",
+        "tier1": "software and applications development",
+        "pct": 0.651
+      },
+      {
+        "skill": "Electronic communication",
+        "tier1": "electronics and automation",
+        "pct": 0.638
+      },
+      {
+        "skill": "E-commerce systems",
+        "tier1": "software and applications development",
+        "pct": 0.638
+      },
+      {
+        "skill": "Transmission technology",
+        "tier1": "database and network design and administration",
+        "pct": 0.598
+      },
+      {
+        "skill": "Business intelligence",
+        "tier1": "management and administration",
+        "pct": 0.545
+      },
+      {
+        "skill": "SPARK",
+        "tier1": "software frameworks",
+        "pct": 0.545
+      },
+      {
+        "skill": "PHP",
+        "tier1": "software and applications development",
+        "pct": 0.531
+      },
+      {
+        "skill": "Programmable logic controller",
+        "tier1": "electronics and automation",
+        "pct": 0.492
+      },
+      {
+        "skill": "Service-oriented modelling",
+        "tier1": "database and network design and administration",
+        "pct": 0.478
+      },
+      {
+        "skill": "Integrated development environment software",
+        "tier1": "Unclassified",
+        "pct": 0.439
+      },
+      {
+        "skill": "Computer science",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.425
+      },
+      {
+        "skill": "Tableau",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.372
+      },
+      {
+        "skill": "Database",
+        "tier1": "database and network design and administration",
+        "pct": 0.372
+      },
+      {
+        "skill": "iOS",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.319
+      },
+      {
+        "skill": "Android (mobile operating systems)",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.319
+      },
+      {
+        "skill": "Swift",
+        "tier1": "software and applications development",
+        "pct": 0.266
+      },
+      {
+        "skill": "Microsoft Excel",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.213
+      },
+      {
+        "skill": "Operating systems",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.213
+      },
+      {
+        "skill": "GraphQL",
+        "tier1": "software and applications development",
+        "pct": 0.213
+      }
+    ]
+  },
+  "High Fertility, Low Literacy": {
+    "contributors": [
+      "Angola",
+      "Cameroon",
+      "Mozambique",
+      "Nigeria",
+      "Zambia"
+    ],
+    "totalMentions": 6970,
+    "topContributor": {
+      "country": "Nigeria",
+      "share": 90
+    },
+    "skills": [
+      {
+        "skill": "Computer technology",
+        "tier1": "electronics and automation",
+        "pct": 11.628
+      },
+      {
+        "skill": "Data Analysis",
+        "tier1": "data analysis and business intelligence",
+        "pct": 6.565
+      },
+      {
+        "skill": "Salesforce",
+        "tier1": "customer relationship management",
+        "pct": 5.848
+      },
+      {
+        "skill": "Network Administration",
+        "tier1": "network and systems administration",
+        "pct": 5.208
+      },
+      {
+        "skill": "SQL",
+        "tier1": "database management",
+        "pct": 4.09
+      },
+      {
+        "skill": "SAP Data Services",
+        "tier1": "data extraction, transformation and loading tools",
+        "pct": 3.845
+      },
+      {
+        "skill": "Python",
+        "tier1": "software and applications development",
+        "pct": 3.748
+      },
+      {
+        "skill": "Data Science",
+        "tier1": "data analysis and business intelligence",
+        "pct": 3.222
+      },
+      {
+        "skill": "Power BI",
+        "tier1": "data analysis and business intelligence",
+        "pct": 3.211
+      },
+      {
+        "skill": "Agile",
+        "tier1": "management and administration",
+        "pct": 2.814
+      },
+      {
+        "skill": "Software Testing",
+        "tier1": "software quality assurance",
+        "pct": 2.41
+      },
+      {
+        "skill": "Cybersecurity",
+        "tier1": "cybersecurity",
+        "pct": 2.114
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "tier1": "artificial intelligence",
+        "pct": 2.064
+      },
+      {
+        "skill": "Graphic Design",
+        "tier1": "design",
+        "pct": 1.851
+      },
+      {
+        "skill": "TypeScript",
+        "tier1": "software and applications development",
+        "pct": 1.762
+      },
+      {
+        "skill": "Microsoft Azure",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.692
+      },
+      {
+        "skill": "Service-oriented modelling",
+        "tier1": "database and network design and administration",
+        "pct": 1.672
+      },
+      {
+        "skill": "Systems Administration",
+        "tier1": "network and systems administration",
+        "pct": 1.592
+      },
+      {
+        "skill": "Amazon Web Services",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.562
+      },
+      {
+        "skill": "E-commerce systems",
+        "tier1": "software and applications development",
+        "pct": 1.535
+      },
+      {
+        "skill": "Tableau",
+        "tier1": "data analysis and business intelligence",
+        "pct": 1.45
+      },
+      {
+        "skill": "Microsoft Excel",
+        "tier1": "data analysis and business intelligence",
+        "pct": 1.288
+      },
+      {
+        "skill": "JavaScript",
+        "tier1": "software and applications development",
+        "pct": 1.221
+      },
+      {
+        "skill": "Electronic communication",
+        "tier1": "electronics and automation",
+        "pct": 1.212
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.086
+      },
+      {
+        "skill": "DevOps",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.047
+      },
+      {
+        "skill": "Docker",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.026
+      },
+      {
+        "skill": "Linux",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.022
+      },
+      {
+        "skill": "Git",
+        "tier1": "software and applications development",
+        "pct": 0.976
+      },
+      {
+        "skill": "React",
+        "tier1": "software and applications development",
+        "pct": 0.907
+      },
+      {
+        "skill": "Machine Learning",
+        "tier1": "artificial intelligence",
+        "pct": 0.844
+      },
+      {
+        "skill": "Business intelligence",
+        "tier1": "management and administration",
+        "pct": 0.815
+      },
+      {
+        "skill": "Sensors",
+        "tier1": "Unclassified",
+        "pct": 0.768
+      },
+      {
+        "skill": "SPARK",
+        "tier1": "software frameworks",
+        "pct": 0.759
+      },
+      {
+        "skill": "Blockchain consensus mechanisms",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 0.711
+      },
+      {
+        "skill": "Swift",
+        "tier1": "software and applications development",
+        "pct": 0.705
+      },
+      {
+        "skill": "Augmented reality",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 0.686
+      },
+      {
+        "skill": "Assembly",
+        "tier1": "computer programming",
+        "pct": 0.668
+      },
+      {
+        "skill": "Control engineering",
+        "tier1": "electronics and automation",
+        "pct": 0.625
+      },
+      {
+        "skill": "Java",
+        "tier1": "software and applications development",
+        "pct": 0.622
+      },
+      {
+        "skill": "UI/UX Design",
+        "tier1": "design",
+        "pct": 0.613
+      },
+      {
+        "skill": "REST APIs",
+        "tier1": "software and applications development",
+        "pct": 0.591
+      },
+      {
+        "skill": "Blockchain",
+        "tier1": "emerging technologies",
+        "pct": 0.576
+      },
+      {
+        "skill": "Kubernetes",
+        "tier1": "cloud and infrastructure",
+        "pct": 0.553
+      },
+      {
+        "skill": "Computer science",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.439
+      },
+      {
+        "skill": "C#",
+        "tier1": "software and applications development",
+        "pct": 0.433
+      },
+      {
+        "skill": "System design",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.388
+      },
+      {
+        "skill": "Electronics",
+        "tier1": "electronics and automation",
+        "pct": 0.378
+      },
+      {
+        "skill": "Computer programming",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.358
+      },
+      {
+        "skill": "Database",
+        "tier1": "database and network design and administration",
+        "pct": 0.351
+      },
+      {
+        "skill": "Source (digital game creation systems)",
+        "tier1": "Unclassified",
+        "pct": 0.349
+      },
+      {
+        "skill": "Hardware testing methods",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.33
+      },
+      {
+        "skill": "Consumer electronics",
+        "tier1": "Unclassified",
+        "pct": 0.32
+      },
+      {
+        "skill": "Cloud security and compliance",
+        "tier1": "cloud technologies",
+        "pct": 0.32
+      },
+      {
+        "skill": "Ruby",
+        "tier1": "software and applications development",
+        "pct": 0.32
+      },
+      {
+        "skill": "Android (mobile operating systems)",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.316
+      },
+      {
+        "skill": "Alfresco Standard Network",
+        "tier1": "Unclassified",
+        "pct": 0.311
+      },
+      {
+        "skill": "Microservices",
+        "tier1": "software architecture",
+        "pct": 0.31
+      },
+      {
+        "skill": "HTML",
+        "tier1": "software and applications development",
+        "pct": 0.307
+      },
+      {
+        "skill": "Programmable logic controller",
+        "tier1": "electronics and automation",
+        "pct": 0.296
+      }
+    ]
+  },
+  "Higher Income, Urban": {
+    "contributors": [
+      "Egypt",
+      "South Africa"
+    ],
+    "totalMentions": 57584,
+    "topContributor": {
+      "country": "South Africa",
+      "share": 99.4
+    },
+    "skills": [
+      {
+        "skill": "Agile",
+        "tier1": "management and administration",
+        "pct": 7.571
+      },
+      {
+        "skill": "SQL",
+        "tier1": "database management",
+        "pct": 5.138
+      },
+      {
+        "skill": "Computer technology",
+        "tier1": "electronics and automation",
+        "pct": 4.925
+      },
+      {
+        "skill": "Data Analysis",
+        "tier1": "data analysis and business intelligence",
+        "pct": 4.697
+      },
+      {
+        "skill": "Python",
+        "tier1": "software and applications development",
+        "pct": 4.132
+      },
+      {
+        "skill": "Microsoft Azure",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.834
+      },
+      {
+        "skill": "DevOps",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.465
+      },
+      {
+        "skill": "SAP Data Services",
+        "tier1": "data extraction, transformation and loading tools",
+        "pct": 3.298
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "tier1": "artificial intelligence",
+        "pct": 3.291
+      },
+      {
+        "skill": "Amazon Web Services",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.1
+      },
+      {
+        "skill": "Git",
+        "tier1": "software and applications development",
+        "pct": 2.607
+      },
+      {
+        "skill": "Power BI",
+        "tier1": "data analysis and business intelligence",
+        "pct": 2.246
+      },
+      {
+        "skill": "Salesforce",
+        "tier1": "customer relationship management",
+        "pct": 2.18
+      },
+      {
+        "skill": "Kubernetes",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.106
+      },
+      {
+        "skill": "E-commerce systems",
+        "tier1": "software and applications development",
+        "pct": 2.068
+      },
+      {
+        "skill": "Docker",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.983
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.922
+      },
+      {
+        "skill": "Software Testing",
+        "tier1": "software quality assurance",
+        "pct": 1.919
+      },
+      {
+        "skill": "Java",
+        "tier1": "software and applications development",
+        "pct": 1.916
+      },
+      {
+        "skill": "Network Administration",
+        "tier1": "network and systems administration",
+        "pct": 1.846
+      },
+      {
+        "skill": "SPARK",
+        "tier1": "software frameworks",
+        "pct": 1.63
+      },
+      {
+        "skill": "Microservices",
+        "tier1": "software architecture",
+        "pct": 1.541
+      },
+      {
+        "skill": "Linux",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.531
+      },
+      {
+        "skill": "React",
+        "tier1": "software and applications development",
+        "pct": 1.474
+      },
+      {
+        "skill": "C#",
+        "tier1": "software and applications development",
+        "pct": 1.474
+      },
+      {
+        "skill": "JavaScript",
+        "tier1": "software and applications development",
+        "pct": 1.411
+      },
+      {
+        "skill": "Data extraction, transformation and loading tools",
+        "tier1": "database and network design and administration",
+        "pct": 1.325
+      },
+      {
+        "skill": "Data Science",
+        "tier1": "data analysis and business intelligence",
+        "pct": 1.278
+      },
+      {
+        "skill": "REST APIs",
+        "tier1": "software and applications development",
+        "pct": 1.257
+      },
+      {
+        "skill": "UI/UX Design",
+        "tier1": "design",
+        "pct": 1.2
+      },
+      {
+        "skill": "Programmable logic controller",
+        "tier1": "electronics and automation",
+        "pct": 1.152
+      },
+      {
+        "skill": "Machine Learning",
+        "tier1": "artificial intelligence",
+        "pct": 1.09
+      },
+      {
+        "skill": "Computer programming",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.988
+      },
+      {
+        "skill": "Systems Administration",
+        "tier1": "network and systems administration",
+        "pct": 0.964
+      },
+      {
+        "skill": "CSS",
+        "tier1": "software and applications development",
+        "pct": 0.929
+      },
+      {
+        "skill": "Graphic Design",
+        "tier1": "design",
+        "pct": 0.924
+      },
+      {
+        "skill": "HTML",
+        "tier1": "software and applications development",
+        "pct": 0.915
+      },
+      {
+        "skill": "Cybersecurity",
+        "tier1": "cybersecurity",
+        "pct": 0.909
+      },
+      {
+        "skill": "Angular",
+        "tier1": "software and applications development",
+        "pct": 0.888
+      },
+      {
+        "skill": "Service-oriented modelling",
+        "tier1": "database and network design and administration",
+        "pct": 0.762
+      },
+      {
+        "skill": "Data engineering",
+        "tier1": "computer use",
+        "pct": 0.743
+      },
+      {
+        "skill": "TypeScript",
+        "tier1": "software and applications development",
+        "pct": 0.691
+      },
+      {
+        "skill": "Database",
+        "tier1": "database and network design and administration",
+        "pct": 0.629
+      },
+      {
+        "skill": "MongoDB",
+        "tier1": "database management",
+        "pct": 0.443
+      },
+      {
+        "skill": "Business intelligence",
+        "tier1": "management and administration",
+        "pct": 0.438
+      },
+      {
+        "skill": "Tableau",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.422
+      },
+      {
+        "skill": "Data models",
+        "tier1": "Unclassified",
+        "pct": 0.417
+      },
+      {
+        "skill": "Computer science",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.402
+      },
+      {
+        "skill": "Augmented reality",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 0.388
+      },
+      {
+        "skill": "Vue.js",
+        "tier1": "software and applications development",
+        "pct": 0.371
+      },
+      {
+        "skill": "Building information modelling",
+        "tier1": "building and civil engineering",
+        "pct": 0.353
+      },
+      {
+        "skill": "Hardware testing methods",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.33
+      },
+      {
+        "skill": "Elasticsearch",
+        "tier1": "database management",
+        "pct": 0.32
+      },
+      {
+        "skill": "PHP",
+        "tier1": "software and applications development",
+        "pct": 0.306
+      },
+      {
+        "skill": "Hadoop",
+        "tier1": "software frameworks",
+        "pct": 0.302
+      },
+      {
+        "skill": "Swift",
+        "tier1": "software and applications development",
+        "pct": 0.295
+      },
+      {
+        "skill": "Transmission technology",
+        "tier1": "database and network design and administration",
+        "pct": 0.248
+      },
+      {
+        "skill": "Electronic communication",
+        "tier1": "electronics and automation",
+        "pct": 0.23
+      },
+      {
+        "skill": "Blockchain consensus mechanisms",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 0.221
+      },
+      {
+        "skill": "Redis",
+        "tier1": "database management",
+        "pct": 0.215
+      }
+    ]
+  },
+  "Net Emigration, Slow Growth": {
+    "contributors": [
+      "Zimbabwe"
+    ],
+    "totalMentions": 138,
+    "topContributor": {
+      "country": "Zimbabwe",
+      "share": 82.6
+    },
+    "skills": [
+      {
+        "skill": "Computer technology",
+        "tier1": "electronics and automation",
+        "pct": 8.772
+      },
+      {
+        "skill": "Network Administration",
+        "tier1": "network and systems administration",
+        "pct": 7.018
+      },
+      {
+        "skill": "Salesforce",
+        "tier1": "customer relationship management",
+        "pct": 6.14
+      },
+      {
+        "skill": "Python",
+        "tier1": "software and applications development",
+        "pct": 6.14
+      },
+      {
+        "skill": "Data Analysis",
+        "tier1": "data analysis and business intelligence",
+        "pct": 5.263
+      },
+      {
+        "skill": "Data Science",
+        "tier1": "data analysis and business intelligence",
+        "pct": 4.386
+      },
+      {
+        "skill": "SPARK",
+        "tier1": "software frameworks",
+        "pct": 4.386
+      },
+      {
+        "skill": "Microsoft Azure",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.509
+      },
+      {
+        "skill": "DevOps",
+        "tier1": "cloud and infrastructure",
+        "pct": 3.509
+      },
+      {
+        "skill": "Blockchain consensus mechanisms",
+        "tier1": "information and communication technologies not elsewhere classified",
+        "pct": 3.509
+      },
+      {
+        "skill": "Amazon Web Services",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.632
+      },
+      {
+        "skill": "Linux",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.632
+      },
+      {
+        "skill": "Cybersecurity",
+        "tier1": "cybersecurity",
+        "pct": 2.632
+      },
+      {
+        "skill": "PHP",
+        "tier1": "software and applications development",
+        "pct": 1.754
+      },
+      {
+        "skill": "C++",
+        "tier1": "software and applications development",
+        "pct": 1.754
+      },
+      {
+        "skill": "Software Testing",
+        "tier1": "software quality assurance",
+        "pct": 1.754
+      },
+      {
+        "skill": "Data extraction, transformation and loading tools",
+        "tier1": "database and network design and administration",
+        "pct": 1.754
+      },
+      {
+        "skill": "SQL",
+        "tier1": "database management",
+        "pct": 1.754
+      },
+      {
+        "skill": "Business intelligence",
+        "tier1": "management and administration",
+        "pct": 1.754
+      },
+      {
+        "skill": "Java",
+        "tier1": "software and applications development",
+        "pct": 1.754
+      },
+      {
+        "skill": "Database",
+        "tier1": "database and network design and administration",
+        "pct": 1.754
+      },
+      {
+        "skill": "TypeScript",
+        "tier1": "software and applications development",
+        "pct": 1.754
+      },
+      {
+        "skill": "Computer programming",
+        "tier1": "software and applications development and analysis",
+        "pct": 1.754
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.754
+      },
+      {
+        "skill": "Graphic Design",
+        "tier1": "design",
+        "pct": 0.877
+      },
+      {
+        "skill": "Assembly",
+        "tier1": "computer programming",
+        "pct": 0.877
+      },
+      {
+        "skill": "E-commerce systems",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "Content Writing",
+        "tier1": "Unclassified",
+        "pct": 0.877
+      },
+      {
+        "skill": "SQL Server Integration Services",
+        "tier1": "data extraction, transformation and loading tools",
+        "pct": 0.877
+      },
+      {
+        "skill": "Agile",
+        "tier1": "management and administration",
+        "pct": 0.877
+      },
+      {
+        "skill": "Tableau",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.877
+      },
+      {
+        "skill": "Power BI",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.877
+      },
+      {
+        "skill": "Git",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "Kubernetes",
+        "tier1": "cloud and infrastructure",
+        "pct": 0.877
+      },
+      {
+        "skill": "Docker",
+        "tier1": "cloud and infrastructure",
+        "pct": 0.877
+      },
+      {
+        "skill": "HTML",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "REST APIs",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "C#",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "Service-oriented modelling",
+        "tier1": "database and network design and administration",
+        "pct": 0.877
+      },
+      {
+        "skill": "Swift",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "tier1": "artificial intelligence",
+        "pct": 0.877
+      },
+      {
+        "skill": "Information security strategy",
+        "tier1": "Unclassified",
+        "pct": 0.877
+      },
+      {
+        "skill": "LDAP",
+        "tier1": "query languages",
+        "pct": 0.877
+      },
+      {
+        "skill": "Systems Administration",
+        "tier1": "network and systems administration",
+        "pct": 0.877
+      },
+      {
+        "skill": "Source (digital game creation systems)",
+        "tier1": "Unclassified",
+        "pct": 0.877
+      },
+      {
+        "skill": "Electronic communication",
+        "tier1": "electronics and automation",
+        "pct": 0.877
+      },
+      {
+        "skill": "JavaScript",
+        "tier1": "software and applications development",
+        "pct": 0.877
+      }
+    ]
+  },
+  "Near the Average": {
+    "contributors": [
+      "Ethiopia",
+      "Kenya",
+      "Malawi",
+      "Rwanda",
+      "Senegal",
+      "Tanzania",
+      "Uganda"
+    ],
+    "totalMentions": 4892,
+    "topContributor": {
+      "country": "Kenya",
+      "share": 57.2
+    },
+    "skills": [
+      {
+        "skill": "Computer technology",
+        "tier1": "electronics and automation",
+        "pct": 7.468
+      },
+      {
+        "skill": "Data Analysis",
+        "tier1": "data analysis and business intelligence",
+        "pct": 6.383
+      },
+      {
+        "skill": "SQL",
+        "tier1": "database management",
+        "pct": 4.658
+      },
+      {
+        "skill": "Python",
+        "tier1": "software and applications development",
+        "pct": 4.642
+      },
+      {
+        "skill": "Network Administration",
+        "tier1": "network and systems administration",
+        "pct": 3.893
+      },
+      {
+        "skill": "Data Science",
+        "tier1": "data analysis and business intelligence",
+        "pct": 3.836
+      },
+      {
+        "skill": "Agile",
+        "tier1": "management and administration",
+        "pct": 3.593
+      },
+      {
+        "skill": "Salesforce",
+        "tier1": "customer relationship management",
+        "pct": 3.502
+      },
+      {
+        "skill": "Software Testing",
+        "tier1": "software quality assurance",
+        "pct": 2.694
+      },
+      {
+        "skill": "Git",
+        "tier1": "software and applications development",
+        "pct": 2.633
+      },
+      {
+        "skill": "Power BI",
+        "tier1": "data analysis and business intelligence",
+        "pct": 2.497
+      },
+      {
+        "skill": "SPARK",
+        "tier1": "software frameworks",
+        "pct": 2.216
+      },
+      {
+        "skill": "DevOps",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.146
+      },
+      {
+        "skill": "Cybersecurity",
+        "tier1": "cybersecurity",
+        "pct": 2.119
+      },
+      {
+        "skill": "Linux",
+        "tier1": "cloud and infrastructure",
+        "pct": 2.057
+      },
+      {
+        "skill": "JavaScript",
+        "tier1": "software and applications development",
+        "pct": 1.775
+      },
+      {
+        "skill": "C#",
+        "tier1": "software and applications development",
+        "pct": 1.732
+      },
+      {
+        "skill": "Amazon Web Services",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.722
+      },
+      {
+        "skill": "Graphic Design",
+        "tier1": "design",
+        "pct": 1.696
+      },
+      {
+        "skill": "Kubernetes",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.646
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "tier1": "artificial intelligence",
+        "pct": 1.635
+      },
+      {
+        "skill": "Microsoft Azure",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.61
+      },
+      {
+        "skill": "Docker",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.585
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "tier1": "cloud and infrastructure",
+        "pct": 1.533
+      },
+      {
+        "skill": "E-commerce systems",
+        "tier1": "software and applications development",
+        "pct": 1.442
+      },
+      {
+        "skill": "SAP Data Services",
+        "tier1": "data extraction, transformation and loading tools",
+        "pct": 1.419
+      },
+      {
+        "skill": "Systems Administration",
+        "tier1": "network and systems administration",
+        "pct": 1.39
+      },
+      {
+        "skill": "Java",
+        "tier1": "software and applications development",
+        "pct": 1.301
+      },
+      {
+        "skill": "React",
+        "tier1": "software and applications development",
+        "pct": 1.286
+      },
+      {
+        "skill": "TypeScript",
+        "tier1": "software and applications development",
+        "pct": 1.281
+      },
+      {
+        "skill": "Microservices",
+        "tier1": "software architecture",
+        "pct": 1.271
+      },
+      {
+        "skill": "UI/UX Design",
+        "tier1": "design",
+        "pct": 1.256
+      },
+      {
+        "skill": "Computer programming",
+        "tier1": "software and applications development and analysis",
+        "pct": 1.206
+      },
+      {
+        "skill": "Data extraction, transformation and loading tools",
+        "tier1": "database and network design and administration",
+        "pct": 1.151
+      },
+      {
+        "skill": "Tableau",
+        "tier1": "data analysis and business intelligence",
+        "pct": 1.063
+      },
+      {
+        "skill": "MongoDB",
+        "tier1": "database management",
+        "pct": 0.986
+      },
+      {
+        "skill": "REST APIs",
+        "tier1": "software and applications development",
+        "pct": 0.82
+      },
+      {
+        "skill": "Service-oriented modelling",
+        "tier1": "database and network design and administration",
+        "pct": 0.739
+      },
+      {
+        "skill": "Microsoft Excel",
+        "tier1": "data analysis and business intelligence",
+        "pct": 0.693
+      },
+      {
+        "skill": "HTML",
+        "tier1": "software and applications development",
+        "pct": 0.684
+      },
+      {
+        "skill": "Database",
+        "tier1": "database and network design and administration",
+        "pct": 0.662
+      },
+      {
+        "skill": "CSS",
+        "tier1": "software and applications development",
+        "pct": 0.649
+      },
+      {
+        "skill": "Vue.js",
+        "tier1": "software and applications development",
+        "pct": 0.62
+      },
+      {
+        "skill": "Machine Learning",
+        "tier1": "artificial intelligence",
+        "pct": 0.619
+      },
+      {
+        "skill": "Assembly",
+        "tier1": "computer programming",
+        "pct": 0.564
+      },
+      {
+        "skill": "Business intelligence",
+        "tier1": "management and administration",
+        "pct": 0.507
+      },
+      {
+        "skill": "Electronic communication",
+        "tier1": "electronics and automation",
+        "pct": 0.498
+      },
+      {
+        "skill": "PHP",
+        "tier1": "software and applications development",
+        "pct": 0.454
+      },
+      {
+        "skill": "iOS",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.439
+      },
+      {
+        "skill": "Android (mobile operating systems)",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.386
+      },
+      {
+        "skill": "Angular",
+        "tier1": "software and applications development",
+        "pct": 0.386
+      },
+      {
+        "skill": "Swift",
+        "tier1": "software and applications development",
+        "pct": 0.324
+      },
+      {
+        "skill": "Transmission technology",
+        "tier1": "database and network design and administration",
+        "pct": 0.309
+      },
+      {
+        "skill": "Computer science",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.297
+      },
+      {
+        "skill": "Property management software",
+        "tier1": "Unclassified",
+        "pct": 0.275
+      },
+      {
+        "skill": "Data protection",
+        "tier1": "database and network design and administration",
+        "pct": 0.271
+      },
+      {
+        "skill": "Elasticsearch",
+        "tier1": "database management",
+        "pct": 0.26
+      },
+      {
+        "skill": "Hardware testing methods",
+        "tier1": "software and applications development and analysis",
+        "pct": 0.257
+      },
+      {
+        "skill": "C++",
+        "tier1": "software and applications development",
+        "pct": 0.225
+      },
+      {
+        "skill": "GDPR",
+        "tier1": "Unclassified",
+        "pct": 0.225
+      }
+    ]
+  }
+}

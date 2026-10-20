@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills by Socio-Economic Cluster</title>
+<style>
+  :root { color-scheme: dark; --bg:#1d2d3d; --panel:#131e29; --ink:#eaf1f8; --dim:#9db2c6; --hair:rgba(148,188,227,.26); }
+  * { box-sizing:border-box }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--ink);
+         font:15px/1.6 "Barlow",system-ui,-apple-system,Segoe UI,sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto }
+  h1 { font-size:30px; margin:0 0 4px }
+  .sub { color:var(--dim); margin:0 0 6px }
+  .caveat { border:1px solid #d9a441; background:rgba(217,164,65,.10); padding:12px 14px; margin:18px 0 26px; font-size:13px }
+  .caveat strong { color:#e9c88c }
+  section { background:var(--panel); border:1px solid var(--hair); padding:18px; margin-bottom:20px }
+  h2 { font-size:19px; margin:0 0 6px; display:flex; align-items:center; gap:9px }
+  .dot { width:12px; height:12px; border-radius:50%; display:inline-block }
+  .meta { color:var(--dim); font-size:12.5px; margin:0 0 10px }
+  .warn { border-left:3px solid #e0706f; padding:6px 10px; margin:0 0 12px; font-size:12.5px; color:#f3b8b7; background:rgba(224,112,111,.08) }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+  @media (max-width:900px){ .grid { grid-template-columns:1fr } }
+  figure { margin:0 }
+  figcaption { color:var(--dim); font-size:12px; margin-bottom:6px }
+  .drop { color:var(--dim); font-size:11.5px; margin:4px 0 0 }
+  footer { color:var(--dim); font-size:12px; margin-top:26px; border-top:1px solid var(--hair); padding-top:14px }
+</style></head>
+<body><div class="wrap">
+<h1>Skills by socio-economic cluster</h1>
+<p class="sub">Skills extracted from job postings, aggregated to the k-means clusters shown on the Insights page.</p>
+
+<div class="caveat">
+  <strong>Read the country counts before the charts.</strong>
+  The clusters come from country-profile indicators that cover every country equally; the skills come
+  from a scraped posting corpus that does not. Pooling mentions would make a cluster into whichever
+  member we scraped hardest &mdash; South Africa alone is <strong>99%</strong> of the raw mentions in Higher Income, Urban; Nigeria alone is <strong>90%</strong> of the raw mentions in High Fertility, Low Literacy; Mauritius alone is <strong>86%</strong> of the raw mentions in Strong Health, Low Poverty; Zimbabwe alone is <strong>83%</strong> of the raw mentions in Net Emigration, Slow Growth; Kenya alone is <strong>57%</strong> of the raw mentions in Near the Average.
+  Every figure shown here is therefore <strong>country-balanced</strong>: each country that clears
+  50 mentions contributes its own skill shares once, regardless of how many postings we hold for it.
+  Where only two or three countries clear that floor, the balance is nominal and the panel says so.
+</div>
+
+<section>
+  <h2><span class="dot" style="background:#56b4e9"></span>Strong Health, Low Poverty</h2>
+  <p class="meta">Country-balanced profile from <strong>2</strong> contributing countries (Mauritius, Morocco) · 1,090 raw skill mentions in the cluster</p>
+  <p class="warn">Only 2 countries clear the 50-mention floor, so this &ldquo;balanced&rdquo; profile rests on very few countries and should not be read as a statement about the cluster.</p>
+  <div class="grid">
+    <figure><figcaption>Treemap — area is the balanced share. Read quantities here.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Treemap of the top 28 skills by balanced share">
+  <g>
+    <rect x="0.0" y="0.0" width="117.5" height="140.2" fill="#56b4e9" fill-opacity="1.00" stroke="#0e1620" stroke-width="1"><title>Agile — 7.03% (management and administration)</title></rect>
+    <text x="7.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Agile</text>
+    <text x="7.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">7.0%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="142.2" width="117.5" height="102.8" fill="#56b4e9" fill-opacity="0.82" stroke="#0e1620" stroke-width="1"><title>SQL — 5.18% (database management)</title></rect>
+    <text x="7.0" y="159.2" font-size="11" fill="#0e1620" font-weight="600">SQL</text>
+    <text x="7.0" y="173.2" font-size="10" fill="#0e1620" fill-opacity="0.75">5.2%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="247.0" width="117.5" height="81.0" fill="#56b4e9" fill-opacity="0.71" stroke="#0e1620" stroke-width="1"><title>Data Analysis — 4.11% (data analysis and business intelligence)</title></rect>
+    <text x="7.0" y="264.0" font-size="11" fill="#0e1620" font-weight="600">Data Analysis</text>
+    <text x="7.0" y="278.0" font-size="10" fill="#0e1620" fill-opacity="0.75">4.1%</text>
+  </g>
+  <g>
+    <rect x="119.5" y="0.0" width="100.4" height="88.0" fill="#56b4e9" fill-opacity="0.68" stroke="#0e1620" stroke-width="1"><title>Computer technology — 3.81% (electronics and automation)</title></rect>
+    <text x="126.5" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Computer techno…</text>
+    <text x="126.5" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.8%</text>
+  </g>
+  <g>
+    <rect x="119.5" y="90.0" width="100.4" height="82.4" fill="#56b4e9" fill-opacity="0.66" stroke="#0e1620" stroke-width="1"><title>Git — 3.57% (software and applications development)</title></rect>
+    <text x="126.5" y="107.0" font-size="11" fill="#0e1620" font-weight="600">Git</text>
+    <text x="126.5" y="121.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.6%</text>
+  </g>
+  <g>
+    <rect x="119.5" y="174.4" width="100.4" height="81.1" fill="#56b4e9" fill-opacity="0.65" stroke="#0e1620" stroke-width="1"><title>DevOps — 3.52% (cloud and infrastructure)</title></rect>
+    <text x="126.5" y="191.4" font-size="11" fill="#0e1620" font-weight="600">DevOps</text>
+    <text x="126.5" y="205.4" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="119.5" y="257.5" width="100.4" height="70.5" fill="#56b4e9" fill-opacity="0.61" stroke="#0e1620" stroke-width="1"><title>Microsoft Azure — 3.07% (cloud and infrastructure)</title></rect>
+    <text x="126.5" y="274.5" font-size="11" fill="#0e1620" font-weight="600">Microsoft Azure</text>
+    <text x="126.5" y="288.5" font-size="10" fill="#0e1620" fill-opacity="0.75">3.1%</text>
+  </g>
+  <g>
+    <rect x="221.9" y="0.0" width="84.9" height="82.3" fill="#56b4e9" fill-opacity="0.60" stroke="#0e1620" stroke-width="1"><title>JavaScript — 3.03% (software and applications development)</title></rect>
+    <text x="228.9" y="17.0" font-size="11" fill="#0e1620" font-weight="600">JavaScript</text>
+    <text x="228.9" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.0%</text>
+  </g>
+  <g>
+    <rect x="221.9" y="84.3" width="84.9" height="82.3" fill="#56b4e9" fill-opacity="0.60" stroke="#0e1620" stroke-width="1"><title>Python — 3.03% (software and applications development)</title></rect>
+    <text x="228.9" y="101.3" font-size="11" fill="#0e1620" font-weight="600">Python</text>
+    <text x="228.9" y="115.3" font-size="10" fill="#0e1620" fill-opacity="0.75">3.0%</text>
+  </g>
+  <g>
+    <rect x="221.9" y="168.5" width="84.9" height="80.8" fill="#56b4e9" fill-opacity="0.60" stroke="#0e1620" stroke-width="1"><title>Amazon Web Services — 2.98% (cloud and infrastructure)</title></rect>
+    <text x="228.9" y="185.5" font-size="11" fill="#0e1620" font-weight="600">Amazon Web Se…</text>
+    <text x="228.9" y="199.5" font-size="10" fill="#0e1620" fill-opacity="0.75">3.0%</text>
+  </g>
+  <g>
+    <rect x="221.9" y="251.3" width="84.9" height="76.7" fill="#56b4e9" fill-opacity="0.58" stroke="#0e1620" stroke-width="1"><title>Network Administration — 2.83% (network and systems administration)</title></rect>
+    <text x="228.9" y="268.3" font-size="11" fill="#0e1620" font-weight="600">Network Admin…</text>
+    <text x="228.9" y="282.3" font-size="10" fill="#0e1620" fill-opacity="0.75">2.8%</text>
+  </g>
+  <g>
+    <rect x="308.9" y="0.0" width="84.9" height="74.1" fill="#56b4e9" fill-opacity="0.57" stroke="#0e1620" stroke-width="1"><title>Cybersecurity — 2.74% (cybersecurity)</title></rect>
+    <text x="315.9" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Cybersecurity</text>
+    <text x="315.9" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">2.7%</text>
+  </g>
+  <g>
+    <rect x="395.8" y="0.0" width="80.7" height="74.1" fill="#56b4e9" fill-opacity="0.56" stroke="#0e1620" stroke-width="1"><title>Power BI — 2.60% (data analysis and business intelligence)</title></rect>
+    <text x="402.8" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Power BI</text>
+    <text x="402.8" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">2.6%</text>
+  </g>
+  <g>
+    <rect x="478.5" y="0.0" width="79.5" height="74.1" fill="#56b4e9" fill-opacity="0.56" stroke="#0e1620" stroke-width="1"><title>Docker — 2.56% (cloud and infrastructure)</title></rect>
+    <text x="485.5" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Docker</text>
+    <text x="485.5" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">2.6%</text>
+  </g>
+  <g>
+    <rect x="308.9" y="76.1" width="86.4" height="65.3" fill="#56b4e9" fill-opacity="0.54" stroke="#0e1620" stroke-width="1"><title>Kubernetes — 2.46% (cloud and infrastructure)</title></rect>
+    <text x="315.9" y="93.1" font-size="11" fill="#0e1620" font-weight="600">Kubernetes</text>
+    <text x="315.9" y="107.1" font-size="10" fill="#0e1620" fill-opacity="0.75">2.5%</text>
+  </g>
+  <g>
+    <rect x="397.2" y="76.1" width="83.5" height="65.3" fill="#56b4e9" fill-opacity="0.54" stroke="#0e1620" stroke-width="1"><title>Java — 2.38% (software and applications development)</title></rect>
+    <text x="404.2" y="93.1" font-size="11" fill="#0e1620" font-weight="600">Java</text>
+    <text x="404.2" y="107.1" font-size="10" fill="#0e1620" fill-opacity="0.75">2.4%</text>
+  </g>
+  <g>
+    <rect x="482.7" y="76.1" width="75.3" height="65.3" fill="#56b4e9" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Software Testing — 2.15% (software quality assurance)</title></rect>
+    <text x="489.7" y="93.1" font-size="11" fill="#0e1620" font-weight="600">Software Te…</text>
+    <text x="489.7" y="107.1" font-size="10" fill="#0e1620" fill-opacity="0.75">2.2%</text>
+  </g>
+  <g>
+    <rect x="308.9" y="143.4" width="80.4" height="61.1" fill="#56b4e9" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Salesforce — 2.15% (customer relationship management)</title></rect>
+    <text x="315.9" y="160.4" font-size="11" fill="#0e1620" font-weight="600">Salesforce</text>
+    <text x="315.9" y="174.4" font-size="10" fill="#0e1620" fill-opacity="0.75">2.2%</text>
+  </g>
+  <g>
+    <rect x="308.9" y="206.5" width="80.4" height="60.0" fill="#56b4e9" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>TypeScript — 2.11% (software and applications development)</title></rect>
+    <text x="315.9" y="223.5" font-size="11" fill="#0e1620" font-weight="600">TypeScript</text>
+    <text x="315.9" y="237.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="308.9" y="268.5" width="80.4" height="59.5" fill="#56b4e9" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>CSS — 2.10% (software and applications development)</title></rect>
+    <text x="315.9" y="285.5" font-size="11" fill="#0e1620" font-weight="600">CSS</text>
+    <text x="315.9" y="299.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="391.3" y="143.4" width="61.6" height="77.8" fill="#56b4e9" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>HTML — 2.10% (software and applications development)</title></rect>
+    <text x="398.3" y="160.4" font-size="11" fill="#0e1620" font-weight="600">HTML</text>
+
+  </g>
+  <g>
+    <rect x="454.9" y="143.4" width="50.8" height="77.8" fill="#56b4e9" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>SAP Data Services — 1.74% (data extraction, transformation and loading tools)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="507.7" y="143.4" width="50.3" height="77.8" fill="#56b4e9" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>REST APIs — 1.73% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="391.3" y="223.2" width="72.6" height="51.8" fill="#56b4e9" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>Linux — 1.66% (cloud and infrastructure)</title></rect>
+    <text x="398.3" y="240.2" font-size="11" fill="#0e1620" font-weight="600">Linux</text>
+
+  </g>
+  <g>
+    <rect x="391.3" y="277.0" width="72.6" height="51.0" fill="#56b4e9" fill-opacity="0.46" stroke="#0e1620" stroke-width="1"><title>Microservices — 1.64% (software architecture)</title></rect>
+    <text x="398.3" y="294.0" font-size="11" fill="#0e1620" font-weight="600">Microservic…</text>
+
+  </g>
+  <g>
+    <rect x="465.9" y="223.2" width="47.7" height="71.7" fill="#56b4e9" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Systems Administration — 1.51% (network and systems administration)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="515.6" y="223.2" width="42.4" height="71.7" fill="#56b4e9" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>Vue.js — 1.35% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="465.9" y="296.9" width="92.1" height="31.1" fill="#56b4e9" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>Angular — 1.29% (software and applications development)</title></rect>
+    <text x="472.9" y="313.9" font-size="11" fill="#0e1620" font-weight="600">Angular</text>
+
+  </g>
+</svg></figure>
+    <figure><figcaption>Word cloud — size only. Impressionistic, not measurable.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Word cloud of the top skills; size reflects balanced share">
+  <text x="218.4" y="179.1" font-size="44.0" fill="#56b4e9" fill-opacity="1.00" font-weight="700"><title>Agile — 7.03% (management and administration)</title>Agile</text>
+  <text x="263.4" y="220.7" font-size="37.4" fill="#56b4e9" fill-opacity="0.86" font-weight="700"><title>SQL — 5.18% (database management)</title>SQL</text>
+  <text x="164.7" y="134.9" font-size="33.0" fill="#56b4e9" fill-opacity="0.77" font-weight="700"><title>Data Analysis — 4.11% (data analysis and business intelligence)</title>Data Analysis</text>
+  <text x="68.9" y="96.3" font-size="31.7" fill="#56b4e9" fill-opacity="0.75" font-weight="700"><title>Computer technology — 3.81% (electronics and automation)</title>Computer technology</text>
+  <text x="208.5" y="221.1" font-size="30.6" fill="#56b4e9" fill-opacity="0.73" font-weight="700"><title>Git — 3.57% (software and applications development)</title>Git</text>
+  <text x="111.5" y="170.9" font-size="30.4" fill="#56b4e9" fill-opacity="0.73" font-weight="700"><title>DevOps — 3.52% (cloud and infrastructure)</title>DevOps</text>
+  <text x="166.6" y="253.2" font-size="28.2" fill="#56b4e9" fill-opacity="0.69" font-weight="700"><title>Microsoft Azure — 3.07% (cloud and infrastructure)</title>Microsoft Azure</text>
+  <text x="353.5" y="170.7" font-size="28.0" fill="#56b4e9" fill-opacity="0.69" font-weight="700"><title>JavaScript — 3.03% (software and applications development)</title>JavaScript</text>
+  <text x="346.8" y="206.5" font-size="28.0" fill="#56b4e9" fill-opacity="0.69" font-weight="700"><title>Python — 3.03% (software and applications development)</title>Python</text>
+  <text x="149.3" y="286.8" font-size="27.7" fill="#56b4e9" fill-opacity="0.68" font-weight="700"><title>Amazon Web Services — 2.98% (cloud and infrastructure)</title>Amazon Web Services</text>
+  <text x="84.8" y="57.4" font-size="27.0" fill="#56b4e9" fill-opacity="0.67" font-weight="700"><title>Network Administration — 2.83% (network and systems administration)</title>Network Administration</text>
+  <text x="8.6" y="212.2" font-size="26.5" fill="#56b4e9" fill-opacity="0.66" font-weight="700"><title>Cybersecurity — 2.74% (cybersecurity)</title>Cybersecurity</text>
+  <text x="44.3" y="137.0" font-size="25.8" fill="#56b4e9" fill-opacity="0.65" font-weight="700"><title>Power BI — 2.60% (data analysis and business intelligence)</title>Power BI</text>
+  <text x="414.1" y="126.2" font-size="25.6" fill="#56b4e9" fill-opacity="0.65" font-weight="700"><title>Docker — 2.56% (cloud and infrastructure)</title>Docker</text>
+  <text x="10.1" y="239.5" font-size="25.0" fill="#56b4e9" fill-opacity="0.64" font-weight="700"><title>Kubernetes — 2.46% (cloud and infrastructure)</title>Kubernetes</text>
+  <text x="52.2" y="176.1" font-size="24.5" fill="#56b4e9" fill-opacity="0.64" font-weight="700"><title>Java — 2.38% (software and applications development)</title>Java</text>
+  <text x="210.5" y="318.5" font-size="23.2" fill="#56b4e9" fill-opacity="0.62" font-weight="500"><title>Software Testing — 2.15% (software quality assurance)</title>Software Testing</text>
+  <text x="413.9" y="96.2" font-size="23.2" fill="#56b4e9" fill-opacity="0.62" font-weight="500"><title>Salesforce — 2.15% (customer relationship management)</title>Salesforce</text>
+  <text x="417.6" y="248.4" font-size="23.0" fill="#56b4e9" fill-opacity="0.62" font-weight="500"><title>TypeScript — 2.11% (software and applications development)</title>TypeScript</text>
+  <text x="448.6" y="202.7" font-size="22.9" fill="#56b4e9" fill-opacity="0.61" font-weight="500"><title>CSS — 2.10% (software and applications development)</title>CSS</text>
+  <text x="93.4" y="282.7" font-size="22.9" fill="#56b4e9" fill-opacity="0.61" font-weight="500"><title>HTML — 2.10% (software and applications development)</title>HTML</text>
+  <text x="162.7" y="28.7" font-size="20.6" fill="#56b4e9" fill-opacity="0.59" font-weight="500"><title>SAP Data Services — 1.74% (data extraction, transformation and loading tools)</title>SAP Data Services</text>
+  <text x="102.9" y="317.8" font-size="20.5" fill="#56b4e9" fill-opacity="0.59" font-weight="500"><title>REST APIs — 1.73% (software and applications development)</title>REST APIs</text>
+  <text x="496.1" y="202.5" font-size="20.1" fill="#56b4e9" fill-opacity="0.58" font-weight="500"><title>Linux — 1.66% (cloud and infrastructure)</title>Linux</text>
+  <text x="383.3" y="19.0" font-size="19.9" fill="#56b4e9" fill-opacity="0.58" font-weight="500"><title>Microservices — 1.64% (software architecture)</title>Microservices</text>
+  <text x="431.6" y="54.6" font-size="17.9" fill="#56b4e9" fill-opacity="0.56" font-weight="500"><title>Vue.js — 1.35% (software and applications development)</title>Vue.js</text>
+  <text x="472.7" y="270.1" font-size="17.4" fill="#56b4e9" fill-opacity="0.55" font-weight="500"><title>Angular — 1.29% (software and applications development)</title>Angular</text>
+  <text x="17.4" y="28.1" font-size="15.6" fill="#56b4e9" fill-opacity="0.53" font-weight="500"><title>Machine Learning — 1.08% (artificial intelligence)</title>Machine Learning</text>
+  <text x="435.2" y="307.2" font-size="15.3" fill="#56b4e9" fill-opacity="0.53" font-weight="500"><title>Elasticsearch — 1.04% (database management)</title>Elasticsearch</text>
+  <text x="29.7" y="163.2" font-size="15.2" fill="#56b4e9" fill-opacity="0.53" font-weight="500"><title>C# — 1.02% (software and applications development)</title>C#</text>
+  <text x="452.9" y="287.9" font-size="14.2" fill="#56b4e9" fill-opacity="0.52" font-weight="500"><title>Data Science — 0.92% (data analysis and business intelligence)</title>Data Science</text>
+  <text x="358.2" y="225.1" font-size="13.7" fill="#56b4e9" fill-opacity="0.52" font-weight="500"><title>UI/UX Design — 0.86% (design)</title>UI/UX Design</text>
+  <text x="10.4" y="95.2" font-size="13.7" fill="#56b4e9" fill-opacity="0.52" font-weight="500"><title>MongoDB — 0.86% (database management)</title>MongoDB</text>
+  <text x="455.9" y="72.7" font-size="12.0" fill="#56b4e9" fill-opacity="0.50" font-weight="500"><title>React — 0.69% (software and applications development)</title>React</text>
+  <text x="508.4" y="132.5" font-size="11.6" fill="#56b4e9" fill-opacity="0.50" font-weight="500"><title>Ruby — 0.65% (software and applications development)</title>Ruby</text>
+</svg><p class="drop">10 of 45 words would not fit and were dropped rather than shrunk.</p></figure>
+  </div>
+</section>
+<section>
+  <h2><span class="dot" style="background:#009e73"></span>High Fertility, Low Literacy</h2>
+  <p class="meta">Country-balanced profile from <strong>5</strong> contributing countries (Angola, Cameroon, Mozambique, Nigeria, Zambia) · 6,970 raw skill mentions in the cluster</p>
+  
+  <div class="grid">
+    <figure><figcaption>Treemap — area is the balanced share. Read quantities here.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Treemap of the top 28 skills by balanced share">
+  <g>
+    <rect x="0.0" y="0.0" width="129.0" height="208.9" fill="#009e73" fill-opacity="1.00" stroke="#0e1620" stroke-width="1"><title>Computer technology — 11.63% (electronics and automation)</title></rect>
+    <text x="7.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Computer technology</text>
+    <text x="7.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">11.6%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="210.9" width="129.0" height="117.1" fill="#009e73" fill-opacity="0.70" stroke="#0e1620" stroke-width="1"><title>Data Analysis — 6.57% (data analysis and business intelligence)</title></rect>
+    <text x="7.0" y="227.9" font-size="11" fill="#0e1620" font-weight="600">Data Analysis</text>
+    <text x="7.0" y="241.9" font-size="10" fill="#0e1620" fill-opacity="0.75">6.6%</text>
+  </g>
+  <g>
+    <rect x="131.0" y="0.0" width="107.0" height="125.4" fill="#009e73" fill-opacity="0.65" stroke="#0e1620" stroke-width="1"><title>Salesforce — 5.85% (customer relationship management)</title></rect>
+    <text x="138.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Salesforce</text>
+    <text x="138.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">5.8%</text>
+  </g>
+  <g>
+    <rect x="131.0" y="127.4" width="107.0" height="111.5" fill="#009e73" fill-opacity="0.61" stroke="#0e1620" stroke-width="1"><title>Network Administration — 5.21% (network and systems administration)</title></rect>
+    <text x="138.0" y="144.4" font-size="11" fill="#0e1620" font-weight="600">Network Administ…</text>
+    <text x="138.0" y="158.4" font-size="10" fill="#0e1620" fill-opacity="0.75">5.2%</text>
+  </g>
+  <g>
+    <rect x="131.0" y="240.9" width="107.0" height="87.1" fill="#009e73" fill-opacity="0.55" stroke="#0e1620" stroke-width="1"><title>SQL — 4.09% (database management)</title></rect>
+    <text x="138.0" y="257.9" font-size="11" fill="#0e1620" font-weight="600">SQL</text>
+    <text x="138.0" y="271.9" font-size="10" fill="#0e1620" fill-opacity="0.75">4.1%</text>
+  </g>
+  <g>
+    <rect x="240.0" y="0.0" width="111.8" height="78.3" fill="#009e73" fill-opacity="0.53" stroke="#0e1620" stroke-width="1"><title>SAP Data Services — 3.85% (data extraction, transformation and loading tools)</title></rect>
+    <text x="247.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">SAP Data Services</text>
+    <text x="247.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.8%</text>
+  </g>
+  <g>
+    <rect x="353.8" y="0.0" width="108.9" height="78.3" fill="#009e73" fill-opacity="0.53" stroke="#0e1620" stroke-width="1"><title>Python — 3.75% (software and applications development)</title></rect>
+    <text x="360.8" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Python</text>
+    <text x="360.8" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.7%</text>
+  </g>
+  <g>
+    <rect x="464.7" y="0.0" width="93.3" height="78.3" fill="#009e73" fill-opacity="0.49" stroke="#0e1620" stroke-width="1"><title>Data Science — 3.22% (data analysis and business intelligence)</title></rect>
+    <text x="471.7" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Data Science</text>
+    <text x="471.7" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.2%</text>
+  </g>
+  <g>
+    <rect x="240.0" y="80.3" width="78.3" height="93.1" fill="#009e73" fill-opacity="0.49" stroke="#0e1620" stroke-width="1"><title>Power BI — 3.21% (data analysis and business intelligence)</title></rect>
+    <text x="247.0" y="97.3" font-size="11" fill="#0e1620" font-weight="600">Power BI</text>
+    <text x="247.0" y="111.3" font-size="10" fill="#0e1620" fill-opacity="0.75">3.2%</text>
+  </g>
+  <g>
+    <rect x="240.0" y="175.4" width="78.3" height="81.3" fill="#009e73" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>Agile — 2.81% (management and administration)</title></rect>
+    <text x="247.0" y="192.4" font-size="11" fill="#0e1620" font-weight="600">Agile</text>
+    <text x="247.0" y="206.4" font-size="10" fill="#0e1620" fill-opacity="0.75">2.8%</text>
+  </g>
+  <g>
+    <rect x="240.0" y="258.7" width="78.3" height="69.3" fill="#009e73" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Software Testing — 2.41% (software quality assurance)</title></rect>
+    <text x="247.0" y="275.7" font-size="11" fill="#0e1620" font-weight="600">Software Te…</text>
+    <text x="247.0" y="289.7" font-size="10" fill="#0e1620" fill-opacity="0.75">2.4%</text>
+  </g>
+  <g>
+    <rect x="320.3" y="80.3" width="82.1" height="57.7" fill="#009e73" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>Cybersecurity — 2.11% (cybersecurity)</title></rect>
+    <text x="327.3" y="97.3" font-size="11" fill="#0e1620" font-weight="600">Cybersecurity</text>
+    <text x="327.3" y="111.3" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="404.3" y="80.3" width="80.1" height="57.7" fill="#009e73" fill-opacity="0.42" stroke="#0e1620" stroke-width="1"><title>Artificial Intelligence — 2.06% (artificial intelligence)</title></rect>
+    <text x="411.3" y="97.3" font-size="11" fill="#0e1620" font-weight="600">Artificial I…</text>
+    <text x="411.3" y="111.3" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="486.4" y="80.3" width="71.6" height="57.7" fill="#009e73" fill-opacity="0.41" stroke="#0e1620" stroke-width="1"><title>Graphic Design — 1.85% (design)</title></rect>
+    <text x="493.4" y="97.3" font-size="11" fill="#0e1620" font-weight="600">Graphic De…</text>
+
+  </g>
+  <g>
+    <rect x="320.3" y="140.0" width="62.1" height="63.3" fill="#009e73" fill-opacity="0.41" stroke="#0e1620" stroke-width="1"><title>TypeScript — 1.76% (software and applications development)</title></rect>
+    <text x="327.3" y="157.0" font-size="11" fill="#0e1620" font-weight="600">TypeScript</text>
+
+  </g>
+  <g>
+    <rect x="320.3" y="205.3" width="62.1" height="60.7" fill="#009e73" fill-opacity="0.40" stroke="#0e1620" stroke-width="1"><title>Microsoft Azure — 1.69% (cloud and infrastructure)</title></rect>
+    <text x="327.3" y="222.3" font-size="11" fill="#0e1620" font-weight="600">Microsoft…</text>
+
+  </g>
+  <g>
+    <rect x="320.3" y="268.0" width="62.1" height="60.0" fill="#009e73" fill-opacity="0.40" stroke="#0e1620" stroke-width="1"><title>Service-oriented modelling — 1.67% (database and network design and administration)</title></rect>
+    <text x="327.3" y="285.0" font-size="11" fill="#0e1620" font-weight="600">Service-o…</text>
+
+  </g>
+  <g>
+    <rect x="384.4" y="140.0" width="57.6" height="61.4" fill="#009e73" fill-opacity="0.40" stroke="#0e1620" stroke-width="1"><title>Systems Administration — 1.59% (network and systems administration)</title></rect>
+    <text x="391.4" y="157.0" font-size="11" fill="#0e1620" font-weight="600">Systems …</text>
+
+  </g>
+  <g>
+    <rect x="444.0" y="140.0" width="56.5" height="61.4" fill="#009e73" fill-opacity="0.39" stroke="#0e1620" stroke-width="1"><title>Amazon Web Services — 1.56% (cloud and infrastructure)</title></rect>
+    <text x="451.0" y="157.0" font-size="11" fill="#0e1620" font-weight="600">Amazon W…</text>
+
+  </g>
+  <g>
+    <rect x="502.5" y="140.0" width="55.5" height="61.4" fill="#009e73" fill-opacity="0.39" stroke="#0e1620" stroke-width="1"><title>E-commerce systems — 1.53% (software and applications development)</title></rect>
+    <text x="509.5" y="157.0" font-size="11" fill="#0e1620" font-weight="600">E-commer…</text>
+
+  </g>
+  <g>
+    <rect x="384.4" y="203.5" width="49.4" height="65.0" fill="#009e73" fill-opacity="0.39" stroke="#0e1620" stroke-width="1"><title>Tableau — 1.45% (data analysis and business intelligence)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="384.4" y="270.5" width="49.4" height="57.5" fill="#009e73" fill-opacity="0.38" stroke="#0e1620" stroke-width="1"><title>Microsoft Excel — 1.29% (data analysis and business intelligence)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="435.8" y="203.5" width="60.3" height="44.5" fill="#009e73" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>JavaScript — 1.22% (software and applications development)</title></rect>
+    <text x="442.8" y="220.5" font-size="11" fill="#0e1620" font-weight="600">JavaScript</text>
+
+  </g>
+  <g>
+    <rect x="498.1" y="203.5" width="59.9" height="44.5" fill="#009e73" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>Electronic communication — 1.21% (electronics and automation)</title></rect>
+    <text x="505.1" y="220.5" font-size="11" fill="#0e1620" font-weight="600">Electron…</text>
+
+  </g>
+  <g>
+    <rect x="435.8" y="250.0" width="61.4" height="38.7" fill="#009e73" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>Google Cloud Platform — 1.09% (cloud and infrastructure)</title></rect>
+    <text x="442.8" y="267.0" font-size="11" fill="#0e1620" font-weight="600">Google Cl…</text>
+
+  </g>
+  <g>
+    <rect x="435.8" y="290.7" width="61.4" height="37.3" fill="#009e73" fill-opacity="0.36" stroke="#0e1620" stroke-width="1"><title>DevOps — 1.05% (cloud and infrastructure)</title></rect>
+    <text x="442.8" y="307.7" font-size="11" fill="#0e1620" font-weight="600">DevOps</text>
+
+  </g>
+  <g>
+    <rect x="499.2" y="250.0" width="58.8" height="38.1" fill="#009e73" fill-opacity="0.36" stroke="#0e1620" stroke-width="1"><title>Docker — 1.03% (cloud and infrastructure)</title></rect>
+    <text x="506.2" y="267.0" font-size="11" fill="#0e1620" font-weight="600">Docker</text>
+
+  </g>
+  <g>
+    <rect x="499.2" y="290.1" width="58.8" height="37.9" fill="#009e73" fill-opacity="0.36" stroke="#0e1620" stroke-width="1"><title>Linux — 1.02% (cloud and infrastructure)</title></rect>
+    <text x="506.2" y="307.1" font-size="11" fill="#0e1620" font-weight="600">Linux</text>
+
+  </g>
+</svg></figure>
+    <figure><figcaption>Word cloud — size only. Impressionistic, not measurable.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Word cloud of the top skills; size reflects balanced share">
+  <text x="45.9" y="179.1" font-size="44.0" fill="#009e73" fill-opacity="1.00" font-weight="700"><title>Computer technology — 11.63% (electronics and automation)</title>Computer technology</text>
+  <text x="171.7" y="219.6" font-size="33.8" fill="#009e73" fill-opacity="0.76" font-weight="700"><title>Data Analysis — 6.57% (data analysis and business intelligence)</title>Data Analysis</text>
+  <text x="180.7" y="135.2" font-size="32.1" fill="#009e73" fill-opacity="0.73" font-weight="700"><title>Salesforce — 5.85% (customer relationship management)</title>Salesforce</text>
+  <text x="95.1" y="99.7" font-size="30.5" fill="#009e73" fill-opacity="0.70" font-weight="700"><title>Network Administration — 5.21% (network and systems administration)</title>Network Administration</text>
+  <text x="262.1" y="252.9" font-size="27.3" fill="#009e73" fill-opacity="0.64" font-weight="700"><title>SQL — 4.09% (database management)</title>SQL</text>
+  <text x="109.8" y="68.0" font-size="26.6" fill="#009e73" fill-opacity="0.63" font-weight="700"><title>SAP Data Services — 3.85% (data extraction, transformation and loading tools)</title>SAP Data Services</text>
+  <text x="167.7" y="251.2" font-size="26.3" fill="#009e73" fill-opacity="0.63" font-weight="700"><title>Python — 3.75% (software and applications development)</title>Python</text>
+  <text x="321.3" y="255.0" font-size="24.6" fill="#009e73" fill-opacity="0.60" font-weight="700"><title>Data Science — 3.22% (data analysis and business intelligence)</title>Data Science</text>
+  <text x="378.4" y="135.1" font-size="24.6" fill="#009e73" fill-opacity="0.60" font-weight="700"><title>Power BI — 3.21% (data analysis and business intelligence)</title>Power BI</text>
+  <text x="92.1" y="217.8" font-size="23.2" fill="#009e73" fill-opacity="0.58" font-weight="500"><title>Agile — 2.81% (management and administration)</title>Agile</text>
+  <text x="238.9" y="279.6" font-size="21.7" fill="#009e73" fill-opacity="0.56" font-weight="500"><title>Software Testing — 2.41% (software quality assurance)</title>Software Testing</text>
+  <text x="27.4" y="135.4" font-size="20.5" fill="#009e73" fill-opacity="0.55" font-weight="500"><title>Cybersecurity — 2.11% (cybersecurity)</title>Cybersecurity</text>
+  <text x="110.3" y="38.9" font-size="20.3" fill="#009e73" fill-opacity="0.55" font-weight="500"><title>Artificial Intelligence — 2.06% (artificial intelligence)</title>Artificial Intelligence</text>
+  <text x="257.7" y="306.1" font-size="19.4" fill="#009e73" fill-opacity="0.54" font-weight="500"><title>Graphic Design — 1.85% (design)</title>Graphic Design</text>
+  <text x="422.2" y="215.6" font-size="19.0" fill="#009e73" fill-opacity="0.53" font-weight="500"><title>TypeScript — 1.76% (software and applications development)</title>TypeScript</text>
+  <text x="66.9" y="283.5" font-size="18.7" fill="#009e73" fill-opacity="0.53" font-weight="500"><title>Microsoft Azure — 1.69% (cloud and infrastructure)</title>Microsoft Azure</text>
+  <text x="12.5" y="316.1" font-size="18.2" fill="#009e73" fill-opacity="0.53" font-weight="500"><title>Systems Administration — 1.59% (network and systems administration)</title>Systems Administration</text>
+  <text x="91.8" y="248.7" font-size="17.5" fill="#009e73" fill-opacity="0.52" font-weight="500"><title>Tableau — 1.45% (data analysis and business intelligence)</title>Tableau</text>
+  <text x="376.8" y="69.2" font-size="16.7" fill="#009e73" fill-opacity="0.51" font-weight="500"><title>Microsoft Excel — 1.29% (data analysis and business intelligence)</title>Microsoft Excel</text>
+  <text x="388.3" y="50.6" font-size="16.3" fill="#009e73" fill-opacity="0.51" font-weight="500"><title>JavaScript — 1.22% (software and applications development)</title>JavaScript</text>
+  <text x="284.2" y="15.6" font-size="16.3" fill="#009e73" fill-opacity="0.51" font-weight="500"><title>Electronic communication — 1.21% (electronics and automation)</title>Electronic communication</text>
+  <text x="35.2" y="207.9" font-size="15.3" fill="#009e73" fill-opacity="0.50" font-weight="500"><title>DevOps — 1.05% (cloud and infrastructure)</title>DevOps</text>
+  <text x="32.0" y="227.5" font-size="15.2" fill="#009e73" fill-opacity="0.50" font-weight="500"><title>Docker — 1.03% (cloud and infrastructure)</title>Docker</text>
+  <text x="43.7" y="99.7" font-size="15.2" fill="#009e73" fill-opacity="0.50" font-weight="500"><title>Linux — 1.02% (cloud and infrastructure)</title>Linux</text>
+  <text x="489.8" y="101.9" font-size="14.9" fill="#009e73" fill-opacity="0.50" font-weight="500"><title>Git — 0.98% (software and applications development)</title>Git</text>
+  <text x="501.1" y="133.4" font-size="14.5" fill="#009e73" fill-opacity="0.49" font-weight="500"><title>React — 0.91% (software and applications development)</title>React</text>
+  <text x="427.9" y="306.9" font-size="14.1" fill="#009e73" fill-opacity="0.49" font-weight="500"><title>Machine Learning — 0.84% (artificial intelligence)</title>Machine Learning</text>
+  <text x="265.5" y="325.5" font-size="13.6" fill="#009e73" fill-opacity="0.49" font-weight="500"><title>Sensors — 0.77% (Unclassified)</title>Sensors</text>
+  <text x="40.0" y="247.6" font-size="13.5" fill="#009e73" fill-opacity="0.49" font-weight="500"><title>SPARK — 0.76% (software frameworks)</title>SPARK</text>
+  <text x="46.7" y="17.6" font-size="13.2" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Blockchain consensus mechanisms — 0.71% (information and communication technologies not elsewhere classified)</title>Blockchain consensus mechanisms</text>
+  <text x="46.8" y="81.7" font-size="13.1" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Swift — 0.70% (software and applications development)</title>Swift</text>
+  <text x="415.3" y="325.4" font-size="13.0" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Augmented reality — 0.69% (information and communication technologies not elsewhere classified)</title>Augmented reality</text>
+  <text x="387.4" y="31.5" font-size="12.9" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Assembly — 0.67% (computer programming)</title>Assembly</text>
+  <text x="493.7" y="232.5" font-size="12.5" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Java — 0.62% (software and applications development)</title>Java</text>
+  <text x="458.9" y="287.4" font-size="12.4" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>UI/UX Design — 0.61% (design)</title>UI/UX Design</text>
+  <text x="38.0" y="63.5" font-size="12.3" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>REST APIs — 0.59% (software and applications development)</title>REST APIs</text>
+  <text x="16.8" y="37.0" font-size="12.2" fill="#009e73" fill-opacity="0.48" font-weight="500"><title>Blockchain — 0.58% (emerging technologies)</title>Blockchain</text>
+</svg><p class="drop">8 of 45 words would not fit and were dropped rather than shrunk.</p></figure>
+  </div>
+</section>
+<section>
+  <h2><span class="dot" style="background:#e69f00"></span>Higher Income, Urban</h2>
+  <p class="meta">Country-balanced profile from <strong>2</strong> contributing countries (Egypt, South Africa) · 57,584 raw skill mentions in the cluster</p>
+  <p class="warn">Only 2 countries clear the 50-mention floor, so this &ldquo;balanced&rdquo; profile rests on very few countries and should not be read as a statement about the cluster.</p>
+  <div class="grid">
+    <figure><figcaption>Treemap — area is the balanced share. Read quantities here.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Treemap of the top 28 skills by balanced share">
+  <g>
+    <rect x="0.0" y="0.0" width="128.1" height="139.7" fill="#e69f00" fill-opacity="1.00" stroke="#0e1620" stroke-width="1"><title>Agile — 7.57% (management and administration)</title></rect>
+    <text x="7.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Agile</text>
+    <text x="7.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">7.6%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="141.7" width="128.1" height="94.2" fill="#e69f00" fill-opacity="0.78" stroke="#0e1620" stroke-width="1"><title>SQL — 5.14% (database management)</title></rect>
+    <text x="7.0" y="158.7" font-size="11" fill="#0e1620" font-weight="600">SQL</text>
+    <text x="7.0" y="172.7" font-size="10" fill="#0e1620" fill-opacity="0.75">5.1%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="237.8" width="128.1" height="90.2" fill="#e69f00" fill-opacity="0.76" stroke="#0e1620" stroke-width="1"><title>Computer technology — 4.92% (electronics and automation)</title></rect>
+    <text x="7.0" y="254.8" font-size="11" fill="#0e1620" font-weight="600">Computer technology</text>
+    <text x="7.0" y="268.8" font-size="10" fill="#0e1620" fill-opacity="0.75">4.9%</text>
+  </g>
+  <g>
+    <rect x="130.1" y="0.0" width="91.4" height="120.4" fill="#e69f00" fill-opacity="0.73" stroke="#0e1620" stroke-width="1"><title>Data Analysis — 4.70% (data analysis and business intelligence)</title></rect>
+    <text x="137.1" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Data Analysis</text>
+    <text x="137.1" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">4.7%</text>
+  </g>
+  <g>
+    <rect x="130.1" y="122.4" width="91.4" height="105.7" fill="#e69f00" fill-opacity="0.68" stroke="#0e1620" stroke-width="1"><title>Python — 4.13% (software and applications development)</title></rect>
+    <text x="137.1" y="139.4" font-size="11" fill="#0e1620" font-weight="600">Python</text>
+    <text x="137.1" y="153.4" font-size="10" fill="#0e1620" fill-opacity="0.75">4.1%</text>
+  </g>
+  <g>
+    <rect x="130.1" y="230.1" width="91.4" height="97.9" fill="#e69f00" fill-opacity="0.65" stroke="#0e1620" stroke-width="1"><title>Microsoft Azure — 3.83% (cloud and infrastructure)</title></rect>
+    <text x="137.1" y="247.1" font-size="11" fill="#0e1620" font-weight="600">Microsoft Azure</text>
+    <text x="137.1" y="261.1" font-size="10" fill="#0e1620" fill-opacity="0.75">3.8%</text>
+  </g>
+  <g>
+    <rect x="223.5" y="0.0" width="95.0" height="84.9" fill="#e69f00" fill-opacity="0.62" stroke="#0e1620" stroke-width="1"><title>DevOps — 3.46% (cloud and infrastructure)</title></rect>
+    <text x="230.5" y="17.0" font-size="11" fill="#0e1620" font-weight="600">DevOps</text>
+    <text x="230.5" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="223.5" y="86.9" width="95.0" height="80.7" fill="#e69f00" fill-opacity="0.60" stroke="#0e1620" stroke-width="1"><title>SAP Data Services — 3.30% (data extraction, transformation and loading tools)</title></rect>
+    <text x="230.5" y="103.9" font-size="11" fill="#0e1620" font-weight="600">SAP Data Servi…</text>
+    <text x="230.5" y="117.9" font-size="10" fill="#0e1620" fill-opacity="0.75">3.3%</text>
+  </g>
+  <g>
+    <rect x="223.5" y="169.7" width="95.0" height="80.6" fill="#e69f00" fill-opacity="0.60" stroke="#0e1620" stroke-width="1"><title>Artificial Intelligence — 3.29% (artificial intelligence)</title></rect>
+    <text x="230.5" y="186.7" font-size="11" fill="#0e1620" font-weight="600">Artificial Int…</text>
+    <text x="230.5" y="200.7" font-size="10" fill="#0e1620" fill-opacity="0.75">3.3%</text>
+  </g>
+  <g>
+    <rect x="223.5" y="252.2" width="95.0" height="75.8" fill="#e69f00" fill-opacity="0.59" stroke="#0e1620" stroke-width="1"><title>Amazon Web Services — 3.10% (cloud and infrastructure)</title></rect>
+    <text x="230.5" y="269.2" font-size="11" fill="#0e1620" font-weight="600">Amazon Web Ser…</text>
+    <text x="230.5" y="283.2" font-size="10" fill="#0e1620" fill-opacity="0.75">3.1%</text>
+  </g>
+  <g>
+    <rect x="320.6" y="0.0" width="86.8" height="69.5" fill="#e69f00" fill-opacity="0.54" stroke="#0e1620" stroke-width="1"><title>Git — 2.61% (software and applications development)</title></rect>
+    <text x="327.6" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Git</text>
+    <text x="327.6" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">2.6%</text>
+  </g>
+  <g>
+    <rect x="409.3" y="0.0" width="74.5" height="69.5" fill="#e69f00" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Power BI — 2.25% (data analysis and business intelligence)</title></rect>
+    <text x="416.3" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Power BI</text>
+    <text x="416.3" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">2.2%</text>
+  </g>
+  <g>
+    <rect x="485.8" y="0.0" width="72.2" height="69.5" fill="#e69f00" fill-opacity="0.50" stroke="#0e1620" stroke-width="1"><title>Salesforce — 2.18% (customer relationship management)</title></rect>
+    <text x="492.8" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Salesforce</text>
+
+  </g>
+  <g>
+    <rect x="320.6" y="71.5" width="79.9" height="60.6" fill="#e69f00" fill-opacity="0.49" stroke="#0e1620" stroke-width="1"><title>Kubernetes — 2.11% (cloud and infrastructure)</title></rect>
+    <text x="327.6" y="88.5" font-size="11" fill="#0e1620" font-weight="600">Kubernetes</text>
+    <text x="327.6" y="102.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="402.5" y="71.5" width="78.4" height="60.6" fill="#e69f00" fill-opacity="0.49" stroke="#0e1620" stroke-width="1"><title>E-commerce systems — 2.07% (software and applications development)</title></rect>
+    <text x="409.5" y="88.5" font-size="11" fill="#0e1620" font-weight="600">E-commerce …</text>
+    <text x="409.5" y="102.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.1%</text>
+  </g>
+  <g>
+    <rect x="482.9" y="71.5" width="75.1" height="60.6" fill="#e69f00" fill-opacity="0.48" stroke="#0e1620" stroke-width="1"><title>Docker — 1.98% (cloud and infrastructure)</title></rect>
+    <text x="489.9" y="88.5" font-size="11" fill="#0e1620" font-weight="600">Docker</text>
+    <text x="489.9" y="102.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.0%</text>
+  </g>
+  <g>
+    <rect x="320.6" y="134.1" width="69.5" height="63.4" fill="#e69f00" fill-opacity="0.48" stroke="#0e1620" stroke-width="1"><title>Google Cloud Platform — 1.92% (cloud and infrastructure)</title></rect>
+    <text x="327.6" y="151.1" font-size="11" fill="#0e1620" font-weight="600">Google Clo…</text>
+
+  </g>
+  <g>
+    <rect x="320.6" y="199.5" width="69.5" height="63.3" fill="#e69f00" fill-opacity="0.48" stroke="#0e1620" stroke-width="1"><title>Software Testing — 1.92% (software quality assurance)</title></rect>
+    <text x="327.6" y="216.5" font-size="11" fill="#0e1620" font-weight="600">Software T…</text>
+
+  </g>
+  <g>
+    <rect x="320.6" y="264.8" width="69.5" height="63.2" fill="#e69f00" fill-opacity="0.48" stroke="#0e1620" stroke-width="1"><title>Java — 1.92% (software and applications development)</title></rect>
+    <text x="327.6" y="281.8" font-size="11" fill="#0e1620" font-weight="600">Java</text>
+
+  </g>
+  <g>
+    <rect x="392.1" y="134.1" width="59.8" height="70.7" fill="#e69f00" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>Network Administration — 1.85% (network and systems administration)</title></rect>
+    <text x="399.1" y="151.1" font-size="11" fill="#0e1620" font-weight="600">Network …</text>
+
+  </g>
+  <g>
+    <rect x="453.9" y="134.1" width="52.5" height="70.7" fill="#e69f00" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>SPARK — 1.63% (software frameworks)</title></rect>
+    <text x="460.9" y="151.1" font-size="11" fill="#0e1620" font-weight="600">SPARK</text>
+
+  </g>
+  <g>
+    <rect x="508.4" y="134.1" width="49.6" height="70.7" fill="#e69f00" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Microservices — 1.54% (software architecture)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="392.1" y="206.9" width="57.4" height="60.7" fill="#e69f00" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Linux — 1.53% (cloud and infrastructure)</title></rect>
+    <text x="399.1" y="223.9" font-size="11" fill="#0e1620" font-weight="600">Linux</text>
+
+  </g>
+  <g>
+    <rect x="392.1" y="269.6" width="57.4" height="58.4" fill="#e69f00" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>React — 1.47% (software and applications development)</title></rect>
+    <text x="399.1" y="286.6" font-size="11" fill="#0e1620" font-weight="600">React</text>
+
+  </g>
+  <g>
+    <rect x="451.5" y="206.9" width="53.4" height="62.7" fill="#e69f00" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>C# — 1.47% (software and applications development)</title></rect>
+    <text x="458.5" y="223.9" font-size="11" fill="#0e1620" font-weight="600">C#</text>
+
+  </g>
+  <g>
+    <rect x="506.9" y="206.9" width="51.1" height="62.7" fill="#e69f00" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>JavaScript — 1.41% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="451.5" y="271.6" width="53.2" height="56.4" fill="#e69f00" fill-opacity="0.42" stroke="#0e1620" stroke-width="1"><title>Data extraction, transformation and loading tools — 1.32% (database and network design and administration)</title></rect>
+    <text x="458.5" y="288.6" font-size="11" fill="#0e1620" font-weight="600">Data ex…</text>
+
+  </g>
+  <g>
+    <rect x="506.7" y="271.6" width="51.3" height="56.4" fill="#e69f00" fill-opacity="0.42" stroke="#0e1620" stroke-width="1"><title>Data Science — 1.28% (data analysis and business intelligence)</title></rect>
+
+
+  </g>
+</svg></figure>
+    <figure><figcaption>Word cloud — size only. Impressionistic, not measurable.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Word cloud of the top skills; size reflects balanced share">
+  <text x="218.4" y="179.1" font-size="44.0" fill="#e69f00" fill-opacity="1.00" font-weight="700"><title>Agile — 7.57% (management and administration)</title>Agile</text>
+  <text x="264.3" y="220.4" font-size="36.3" fill="#e69f00" fill-opacity="0.82" font-weight="700"><title>SQL — 5.14% (database management)</title>SQL</text>
+  <text x="53.9" y="133.5" font-size="35.6" fill="#e69f00" fill-opacity="0.81" font-weight="700"><title>Computer technology — 4.92% (electronics and automation)</title>Computer technology</text>
+  <text x="139.9" y="93.1" font-size="34.8" fill="#e69f00" fill-opacity="0.79" font-weight="700"><title>Data Analysis — 4.70% (data analysis and business intelligence)</title>Data Analysis</text>
+  <text x="147.3" y="216.4" font-size="32.6" fill="#e69f00" fill-opacity="0.75" font-weight="700"><title>Python — 4.13% (software and applications development)</title>Python</text>
+  <text x="200.4" y="256.1" font-size="31.5" fill="#e69f00" fill-opacity="0.73" font-weight="700"><title>Microsoft Azure — 3.83% (cloud and infrastructure)</title>Microsoft Azure</text>
+  <text x="112.2" y="170.7" font-size="29.9" fill="#e69f00" fill-opacity="0.70" font-weight="700"><title>DevOps — 3.46% (cloud and infrastructure)</title>DevOps</text>
+  <text x="153.5" y="56.7" font-size="29.2" fill="#e69f00" fill-opacity="0.69" font-weight="700"><title>SAP Data Services — 3.30% (data extraction, transformation and loading tools)</title>SAP Data Services</text>
+  <text x="134.0" y="293.4" font-size="29.2" fill="#e69f00" fill-opacity="0.69" font-weight="700"><title>Artificial Intelligence — 3.29% (artificial intelligence)</title>Artificial Intelligence</text>
+  <text x="78.9" y="25.5" font-size="28.4" fill="#e69f00" fill-opacity="0.68" font-weight="700"><title>Amazon Web Services — 3.10% (cloud and infrastructure)</title>Amazon Web Services</text>
+  <text x="354.9" y="174.4" font-size="26.0" fill="#e69f00" fill-opacity="0.64" font-weight="700"><title>Git — 2.61% (software and applications development)</title>Git</text>
+  <text x="346.2" y="216.3" font-size="24.2" fill="#e69f00" fill-opacity="0.61" font-weight="700"><title>Power BI — 2.25% (data analysis and business intelligence)</title>Power BI</text>
+  <text x="406.7" y="176.9" font-size="23.9" fill="#e69f00" fill-opacity="0.61" font-weight="500"><title>Salesforce — 2.18% (customer relationship management)</title>Salesforce</text>
+  <text x="60.4" y="250.7" font-size="23.5" fill="#e69f00" fill-opacity="0.60" font-weight="500"><title>Kubernetes — 2.11% (cloud and infrastructure)</title>Kubernetes</text>
+  <text x="144.9" y="320.0" font-size="23.3" fill="#e69f00" fill-opacity="0.60" font-weight="500"><title>E-commerce systems — 2.07% (software and applications development)</title>E-commerce systems</text>
+  <text x="66.7" y="211.0" font-size="22.8" fill="#e69f00" fill-opacity="0.59" font-weight="500"><title>Docker — 1.98% (cloud and infrastructure)</title>Docker</text>
+  <text x="444.7" y="150.2" font-size="22.4" fill="#e69f00" fill-opacity="0.59" font-weight="500"><title>Java — 1.92% (software and applications development)</title>Java</text>
+  <text x="50.7" y="174.9" font-size="20.7" fill="#e69f00" fill-opacity="0.57" font-weight="500"><title>SPARK — 1.63% (software frameworks)</title>SPARK</text>
+  <text x="405.4" y="95.2" font-size="20.2" fill="#e69f00" fill-opacity="0.56" font-weight="500"><title>Microservices — 1.54% (software architecture)</title>Microservices</text>
+  <text x="467.8" y="202.6" font-size="20.1" fill="#e69f00" fill-opacity="0.56" font-weight="500"><title>Linux — 1.53% (cloud and infrastructure)</title>Linux</text>
+  <text x="64.0" y="90.1" font-size="19.7" fill="#e69f00" fill-opacity="0.56" font-weight="500"><title>React — 1.47% (software and applications development)</title>React</text>
+  <text x="446.0" y="124.3" font-size="19.7" fill="#e69f00" fill-opacity="0.56" font-weight="500"><title>C# — 1.47% (software and applications development)</title>C#</text>
+  <text x="14.8" y="65.8" font-size="19.3" fill="#e69f00" fill-opacity="0.55" font-weight="500"><title>JavaScript — 1.41% (software and applications development)</title>JavaScript</text>
+  <text x="392.2" y="316.5" font-size="18.4" fill="#e69f00" fill-opacity="0.54" font-weight="500"><title>Data Science — 1.28% (data analysis and business intelligence)</title>Data Science</text>
+  <text x="443.6" y="60.6" font-size="18.3" fill="#e69f00" fill-opacity="0.54" font-weight="500"><title>REST APIs — 1.26% (software and applications development)</title>REST APIs</text>
+  <text x="395.7" y="18.4" font-size="17.8" fill="#e69f00" fill-opacity="0.54" font-weight="500"><title>UI/UX Design — 1.20% (design)</title>UI/UX Design</text>
+  <text x="488.1" y="122.4" font-size="15.8" fill="#e69f00" fill-opacity="0.52" font-weight="500"><title>CSS — 0.93% (software and applications development)</title>CSS</text>
+  <text x="24.7" y="196.2" font-size="15.7" fill="#e69f00" fill-opacity="0.52" font-weight="500"><title>HTML — 0.92% (software and applications development)</title>HTML</text>
+  <text x="5.9" y="306.4" font-size="15.6" fill="#e69f00" fill-opacity="0.52" font-weight="500"><title>Cybersecurity — 0.91% (cybersecurity)</title>Cybersecurity</text>
+  <text x="477.5" y="233.5" font-size="15.4" fill="#e69f00" fill-opacity="0.51" font-weight="500"><title>Angular — 0.89% (software and applications development)</title>Angular</text>
+  <text x="53.9" y="275.5" font-size="13.7" fill="#e69f00" fill-opacity="0.50" font-weight="500"><title>TypeScript — 0.69% (software and applications development)</title>TypeScript</text>
+  <text x="479.7" y="250.4" font-size="13.1" fill="#e69f00" fill-opacity="0.50" font-weight="500"><title>Database — 0.63% (database and network design and administration)</title>Database</text>
+  <text x="14.6" y="215.1" font-size="11.1" fill="#e69f00" fill-opacity="0.48" font-weight="500"><title>MongoDB — 0.44% (database management)</title>MongoDB</text>
+  <text x="11.6" y="44.9" font-size="11.0" fill="#e69f00" fill-opacity="0.48" font-weight="500"><title>Business intelligence — 0.44% (management and administration)</title>Business intelligence</text>
+</svg><p class="drop">11 of 45 words would not fit and were dropped rather than shrunk.</p></figure>
+  </div>
+</section>
+<section>
+  <h2><span class="dot" style="background:#cc79a7"></span>Net Emigration, Slow Growth</h2>
+  <p class="meta">Country-balanced profile from <strong>1</strong> contributing country (Zimbabwe) · 138 raw skill mentions in the cluster</p>
+  <p class="warn">Only 1 countries clear the 50-mention floor, so this &ldquo;balanced&rdquo; profile rests on a single country and should not be read as a statement about the cluster.</p>
+  <div class="grid">
+    <figure><figcaption>Treemap — area is the balanced share. Read quantities here.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Treemap of the top 28 skills by balanced share">
+  <g>
+    <rect x="0.0" y="0.0" width="145.4" height="130.0" fill="#cc79a7" fill-opacity="1.00" stroke="#0e1620" stroke-width="1"><title>Computer technology — 8.77% (electronics and automation)</title></rect>
+    <text x="7.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Computer technology</text>
+    <text x="7.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">8.8%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="132.0" width="145.4" height="103.6" fill="#cc79a7" fill-opacity="0.86" stroke="#0e1620" stroke-width="1"><title>Network Administration — 7.02% (network and systems administration)</title></rect>
+    <text x="7.0" y="149.0" font-size="11" fill="#0e1620" font-weight="600">Network Administration</text>
+    <text x="7.0" y="163.0" font-size="10" fill="#0e1620" fill-opacity="0.75">7.0%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="237.6" width="145.4" height="90.4" fill="#cc79a7" fill-opacity="0.79" stroke="#0e1620" stroke-width="1"><title>Salesforce — 6.14% (customer relationship management)</title></rect>
+    <text x="7.0" y="254.6" font-size="11" fill="#0e1620" font-weight="600">Salesforce</text>
+    <text x="7.0" y="268.6" font-size="10" fill="#0e1620" fill-opacity="0.75">6.1%</text>
+  </g>
+  <g>
+    <rect x="147.4" y="0.0" width="104.1" height="126.3" fill="#cc79a7" fill-opacity="0.79" stroke="#0e1620" stroke-width="1"><title>Python — 6.14% (software and applications development)</title></rect>
+    <text x="154.4" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Python</text>
+    <text x="154.4" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">6.1%</text>
+  </g>
+  <g>
+    <rect x="147.4" y="128.3" width="104.1" height="108.0" fill="#cc79a7" fill-opacity="0.72" stroke="#0e1620" stroke-width="1"><title>Data Analysis — 5.26% (data analysis and business intelligence)</title></rect>
+    <text x="154.4" y="145.3" font-size="11" fill="#0e1620" font-weight="600">Data Analysis</text>
+    <text x="154.4" y="159.3" font-size="10" fill="#0e1620" fill-opacity="0.75">5.3%</text>
+  </g>
+  <g>
+    <rect x="147.4" y="238.3" width="104.1" height="89.7" fill="#cc79a7" fill-opacity="0.65" stroke="#0e1620" stroke-width="1"><title>Data Science — 4.39% (data analysis and business intelligence)</title></rect>
+    <text x="154.4" y="255.3" font-size="11" fill="#0e1620" font-weight="600">Data Science</text>
+    <text x="154.4" y="269.3" font-size="10" fill="#0e1620" fill-opacity="0.75">4.4%</text>
+  </g>
+  <g>
+    <rect x="253.5" y="0.0" width="115.9" height="80.5" fill="#cc79a7" fill-opacity="0.65" stroke="#0e1620" stroke-width="1"><title>SPARK — 4.39% (software frameworks)</title></rect>
+    <text x="260.5" y="17.0" font-size="11" fill="#0e1620" font-weight="600">SPARK</text>
+    <text x="260.5" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">4.4%</text>
+  </g>
+  <g>
+    <rect x="371.4" y="0.0" width="92.3" height="80.5" fill="#cc79a7" fill-opacity="0.58" stroke="#0e1620" stroke-width="1"><title>Microsoft Azure — 3.51% (cloud and infrastructure)</title></rect>
+    <text x="378.4" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Microsoft Azure</text>
+    <text x="378.4" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="465.7" y="0.0" width="92.3" height="80.5" fill="#cc79a7" fill-opacity="0.58" stroke="#0e1620" stroke-width="1"><title>DevOps — 3.51% (cloud and infrastructure)</title></rect>
+    <text x="472.7" y="17.0" font-size="11" fill="#0e1620" font-weight="600">DevOps</text>
+    <text x="472.7" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="253.5" y="82.5" width="76.6" height="97.0" fill="#cc79a7" fill-opacity="0.58" stroke="#0e1620" stroke-width="1"><title>Blockchain consensus mechanisms — 3.51% (information and communication technologies not elsewhere classified)</title></rect>
+    <text x="260.5" y="99.5" font-size="11" fill="#0e1620" font-weight="600">Blockchain …</text>
+    <text x="260.5" y="113.5" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="253.5" y="181.5" width="76.6" height="72.3" fill="#cc79a7" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Amazon Web Services — 2.63% (cloud and infrastructure)</title></rect>
+    <text x="260.5" y="198.5" font-size="11" fill="#0e1620" font-weight="600">Amazon Web …</text>
+    <text x="260.5" y="212.5" font-size="10" fill="#0e1620" fill-opacity="0.75">2.6%</text>
+  </g>
+  <g>
+    <rect x="253.5" y="255.7" width="76.6" height="72.3" fill="#cc79a7" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Linux — 2.63% (cloud and infrastructure)</title></rect>
+    <text x="260.5" y="272.7" font-size="11" fill="#0e1620" font-weight="600">Linux</text>
+    <text x="260.5" y="286.7" font-size="10" fill="#0e1620" fill-opacity="0.75">2.6%</text>
+  </g>
+  <g>
+    <rect x="332.1" y="82.5" width="74.0" height="74.8" fill="#cc79a7" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>Cybersecurity — 2.63% (cybersecurity)</title></rect>
+    <text x="339.1" y="99.5" font-size="11" fill="#0e1620" font-weight="600">Cybersecuri…</text>
+
+  </g>
+  <g>
+    <rect x="408.1" y="82.5" width="48.6" height="74.8" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>PHP — 1.75% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="458.7" y="82.5" width="48.6" height="74.8" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>C++ — 1.75% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="509.4" y="82.5" width="48.6" height="74.8" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Software Testing — 1.75% (software quality assurance)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="332.1" y="159.3" width="66.4" height="54.9" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Data extraction, transformation and loading tools — 1.75% (database and network design and administration)</title></rect>
+    <text x="339.1" y="176.3" font-size="11" fill="#0e1620" font-weight="600">Data extra…</text>
+
+  </g>
+  <g>
+    <rect x="332.1" y="216.2" width="66.4" height="54.9" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>SQL — 1.75% (database management)</title></rect>
+    <text x="339.1" y="233.2" font-size="11" fill="#0e1620" font-weight="600">SQL</text>
+
+  </g>
+  <g>
+    <rect x="332.1" y="273.1" width="66.4" height="54.9" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Business intelligence — 1.75% (management and administration)</title></rect>
+    <text x="339.1" y="290.1" font-size="11" fill="#0e1620" font-weight="600">Business i…</text>
+
+  </g>
+  <g>
+    <rect x="400.5" y="159.3" width="51.2" height="71.1" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Java — 1.75% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="453.6" y="159.3" width="51.2" height="71.1" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Database — 1.75% (database and network design and administration)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="506.8" y="159.3" width="51.2" height="71.1" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>TypeScript — 1.75% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="400.5" y="232.5" width="77.8" height="46.8" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Computer programming — 1.75% (software and applications development and analysis)</title></rect>
+    <text x="407.5" y="249.5" font-size="11" fill="#0e1620" font-weight="600">Computer pr…</text>
+    <text x="407.5" y="263.5" font-size="10" fill="#0e1620" fill-opacity="0.75">1.8%</text>
+  </g>
+  <g>
+    <rect x="400.5" y="281.2" width="77.8" height="46.8" fill="#cc79a7" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Google Cloud Platform — 1.75% (cloud and infrastructure)</title></rect>
+    <text x="407.5" y="298.2" font-size="11" fill="#0e1620" font-weight="600">Google Clou…</text>
+    <text x="407.5" y="312.2" font-size="10" fill="#0e1620" fill-opacity="0.75">1.8%</text>
+  </g>
+  <g>
+    <rect x="480.2" y="232.5" width="37.9" height="46.8" fill="#cc79a7" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>Graphic Design — 0.88% (design)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="520.1" y="232.5" width="37.9" height="46.8" fill="#cc79a7" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>Assembly — 0.88% (computer programming)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="480.2" y="281.2" width="37.9" height="46.8" fill="#cc79a7" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>E-commerce systems — 0.88% (software and applications development)</title></rect>
+
+
+  </g>
+  <g>
+    <rect x="520.1" y="281.2" width="37.9" height="46.8" fill="#cc79a7" fill-opacity="0.37" stroke="#0e1620" stroke-width="1"><title>Content Writing — 0.88% (Unclassified)</title></rect>
+
+
+  </g>
+</svg></figure>
+    <figure><figcaption>Word cloud — size only. Impressionistic, not measurable.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Word cloud of the top skills; size reflects balanced share">
+  <text x="45.9" y="179.1" font-size="44.0" fill="#cc79a7" fill-opacity="1.00" font-weight="700"><title>Computer technology — 8.77% (electronics and automation)</title>Computer technology</text>
+  <text x="55.1" y="221.2" font-size="38.9" fill="#cc79a7" fill-opacity="0.89" font-weight="700"><title>Network Administration — 7.02% (network and systems administration)</title>Network Administration</text>
+  <text x="142.1" y="133.6" font-size="36.1" fill="#cc79a7" fill-opacity="0.83" font-weight="700"><title>Salesforce — 6.14% (customer relationship management)</title>Salesforce</text>
+  <text x="205.8" y="93.6" font-size="36.1" fill="#cc79a7" fill-opacity="0.83" font-weight="700"><title>Python — 6.14% (software and applications development)</title>Python</text>
+  <text x="182.3" y="262.1" font-size="33.1" fill="#cc79a7" fill-opacity="0.78" font-weight="700"><title>Data Analysis — 5.26% (data analysis and business intelligence)</title>Data Analysis</text>
+  <text x="356.7" y="127.5" font-size="29.9" fill="#cc79a7" fill-opacity="0.73" font-weight="700"><title>Data Science — 4.39% (data analysis and business intelligence)</title>Data Science</text>
+  <text x="342.7" y="85.5" font-size="29.9" fill="#cc79a7" fill-opacity="0.73" font-weight="700"><title>SPARK — 4.39% (software frameworks)</title>SPARK</text>
+  <text x="211.7" y="292.4" font-size="26.3" fill="#cc79a7" fill-opacity="0.67" font-weight="700"><title>Microsoft Azure — 3.51% (cloud and infrastructure)</title>Microsoft Azure</text>
+  <text x="99.0" y="93.2" font-size="26.3" fill="#cc79a7" fill-opacity="0.67" font-weight="700"><title>DevOps — 3.51% (cloud and infrastructure)</title>DevOps</text>
+  <text x="40.4" y="47.3" font-size="26.3" fill="#cc79a7" fill-opacity="0.67" font-weight="700"><title>Blockchain consensus mechanisms — 3.51% (information and communication technologies not elsewhere classified)</title>Blockchain consensus mechanisms</text>
+  <text x="196.4" y="318.2" font-size="22.2" fill="#cc79a7" fill-opacity="0.62" font-weight="500"><title>Amazon Web Services — 2.63% (cloud and infrastructure)</title>Amazon Web Services</text>
+  <text x="71.0" y="135.9" font-size="22.2" fill="#cc79a7" fill-opacity="0.62" font-weight="500"><title>Linux — 2.63% (cloud and infrastructure)</title>Linux</text>
+  <text x="2.9" y="258.2" font-size="22.2" fill="#cc79a7" fill-opacity="0.62" font-weight="500"><title>Cybersecurity — 2.63% (cybersecurity)</title>Cybersecurity</text>
+  <text x="440.3" y="88.0" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>PHP — 1.75% (software and applications development)</title>PHP</text>
+  <text x="440.1" y="256.2" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>C++ — 1.75% (software and applications development)</title>C++</text>
+  <text x="205.7" y="18.4" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>Software Testing — 1.75% (software quality assurance)</title>Software Testing</text>
+  <text x="130.8" y="283.1" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>SQL — 1.75% (database management)</title>SQL</text>
+  <text x="26.5" y="131.3" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>Java — 1.75% (software and applications development)</title>Java</text>
+  <text x="436.4" y="281.0" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>Database — 1.75% (database and network design and administration)</title>Database</text>
+  <text x="76.1" y="315.8" font-size="17.3" fill="#cc79a7" fill-opacity="0.56" font-weight="500"><title>TypeScript — 1.75% (software and applications development)</title>TypeScript</text>
+  <text x="81.3" y="63.6" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Graphic Design — 0.88% (design)</title>Graphic Design</text>
+  <text x="40.3" y="98.4" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Assembly — 0.88% (computer programming)</title>Assembly</text>
+  <text x="78.9" y="297.2" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>E-commerce systems — 0.88% (software and applications development)</title>E-commerce systems</text>
+  <text x="78.2" y="20.0" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Content Writing — 0.88% (Unclassified)</title>Content Writing</text>
+  <text x="431.4" y="67.4" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Agile — 0.88% (management and administration)</title>Agile</text>
+  <text x="70.6" y="274.6" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Tableau — 0.88% (data analysis and business intelligence)</title>Tableau</text>
+  <text x="15.4" y="112.3" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Power BI — 0.88% (data analysis and business intelligence)</title>Power BI</text>
+  <text x="185.6" y="279.3" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Git — 0.88% (software and applications development)</title>Git</text>
+  <text x="34.4" y="81.1" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Kubernetes — 0.88% (cloud and infrastructure)</title>Kubernetes</text>
+  <text x="480.1" y="79.6" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Docker — 0.88% (cloud and infrastructure)</title>Docker</text>
+  <text x="23.9" y="215.1" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>HTML — 0.88% (software and applications development)</title>HTML</text>
+  <text x="481.3" y="249.7" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>REST APIs — 0.88% (software and applications development)</title>REST APIs</text>
+  <text x="164.6" y="281.2" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>C# — 0.88% (software and applications development)</title>C#</text>
+  <text x="375.6" y="16.2" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Service-oriented modelling — 0.88% (database and network design and administration)</title>Service-oriented modelling</text>
+  <text x="9.8" y="181.0" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>Swift — 0.88% (software and applications development)</title>Swift</text>
+  <text x="14.2" y="146.2" font-size="11.0" fill="#cc79a7" fill-opacity="0.50" font-weight="500"><title>LDAP — 0.88% (query languages)</title>LDAP</text>
+</svg><p class="drop">9 of 45 words would not fit and were dropped rather than shrunk.</p></figure>
+  </div>
+</section>
+<section>
+  <h2><span class="dot" style="background:#d0d6de"></span>Near the Average</h2>
+  <p class="meta">Country-balanced profile from <strong>7</strong> contributing countries (Ethiopia, Kenya, Malawi, Rwanda, Senegal, Tanzania, Uganda) · 4,892 raw skill mentions in the cluster</p>
+  
+  <div class="grid">
+    <figure><figcaption>Treemap — area is the balanced share. Read quantities here.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Treemap of the top 28 skills by balanced share">
+  <g>
+    <rect x="0.0" y="0.0" width="136.5" height="131.1" fill="#d0d6de" fill-opacity="1.00" stroke="#0e1620" stroke-width="1"><title>Computer technology — 7.47% (electronics and automation)</title></rect>
+    <text x="7.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Computer technology</text>
+    <text x="7.0" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">7.5%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="133.1" width="136.5" height="111.8" fill="#d0d6de" fill-opacity="0.90" stroke="#0e1620" stroke-width="1"><title>Data Analysis — 6.38% (data analysis and business intelligence)</title></rect>
+    <text x="7.0" y="150.1" font-size="11" fill="#0e1620" font-weight="600">Data Analysis</text>
+    <text x="7.0" y="164.1" font-size="10" fill="#0e1620" fill-opacity="0.75">6.4%</text>
+  </g>
+  <g>
+    <rect x="0.0" y="247.0" width="136.5" height="81.0" fill="#d0d6de" fill-opacity="0.74" stroke="#0e1620" stroke-width="1"><title>SQL — 4.66% (database management)</title></rect>
+    <text x="7.0" y="264.0" font-size="11" fill="#0e1620" font-weight="600">SQL</text>
+    <text x="7.0" y="278.0" font-size="10" fill="#0e1620" fill-opacity="0.75">4.7%</text>
+  </g>
+  <g>
+    <rect x="138.5" y="0.0" width="90.6" height="121.8" fill="#d0d6de" fill-opacity="0.74" stroke="#0e1620" stroke-width="1"><title>Python — 4.64% (software and applications development)</title></rect>
+    <text x="145.5" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Python</text>
+    <text x="145.5" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">4.6%</text>
+  </g>
+  <g>
+    <rect x="138.5" y="123.8" width="90.6" height="101.8" fill="#d0d6de" fill-opacity="0.66" stroke="#0e1620" stroke-width="1"><title>Network Administration — 3.89% (network and systems administration)</title></rect>
+    <text x="145.5" y="140.8" font-size="11" fill="#0e1620" font-weight="600">Network Admin…</text>
+    <text x="145.5" y="154.8" font-size="10" fill="#0e1620" fill-opacity="0.75">3.9%</text>
+  </g>
+  <g>
+    <rect x="138.5" y="227.7" width="90.6" height="100.3" fill="#d0d6de" fill-opacity="0.66" stroke="#0e1620" stroke-width="1"><title>Data Science — 3.84% (data analysis and business intelligence)</title></rect>
+    <text x="145.5" y="244.7" font-size="11" fill="#0e1620" font-weight="600">Data Science</text>
+    <text x="145.5" y="258.7" font-size="10" fill="#0e1620" fill-opacity="0.75">3.8%</text>
+  </g>
+  <g>
+    <rect x="231.1" y="0.0" width="93.1" height="91.3" fill="#d0d6de" fill-opacity="0.64" stroke="#0e1620" stroke-width="1"><title>Agile — 3.59% (management and administration)</title></rect>
+    <text x="238.1" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Agile</text>
+    <text x="238.1" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.6%</text>
+  </g>
+  <g>
+    <rect x="326.2" y="0.0" width="90.7" height="91.3" fill="#d0d6de" fill-opacity="0.63" stroke="#0e1620" stroke-width="1"><title>Salesforce — 3.50% (customer relationship management)</title></rect>
+    <text x="333.2" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Salesforce</text>
+    <text x="333.2" y="31.0" font-size="10" fill="#0e1620" fill-opacity="0.75">3.5%</text>
+  </g>
+  <g>
+    <rect x="419.0" y="0.0" width="69.3" height="91.3" fill="#d0d6de" fill-opacity="0.55" stroke="#0e1620" stroke-width="1"><title>Software Testing — 2.69% (software quality assurance)</title></rect>
+    <text x="426.0" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Software T…</text>
+
+  </g>
+  <g>
+    <rect x="490.3" y="0.0" width="67.7" height="91.3" fill="#d0d6de" fill-opacity="0.55" stroke="#0e1620" stroke-width="1"><title>Git — 2.63% (software and applications development)</title></rect>
+    <text x="497.3" y="17.0" font-size="11" fill="#0e1620" font-weight="600">Git</text>
+
+  </g>
+  <g>
+    <rect x="231.1" y="93.3" width="69.6" height="84.2" fill="#d0d6de" fill-opacity="0.53" stroke="#0e1620" stroke-width="1"><title>Power BI — 2.50% (data analysis and business intelligence)</title></rect>
+    <text x="238.1" y="110.3" font-size="11" fill="#0e1620" font-weight="600">Power BI</text>
+
+  </g>
+  <g>
+    <rect x="231.1" y="179.5" width="69.6" height="74.5" fill="#d0d6de" fill-opacity="0.51" stroke="#0e1620" stroke-width="1"><title>SPARK — 2.22% (software frameworks)</title></rect>
+    <text x="238.1" y="196.5" font-size="11" fill="#0e1620" font-weight="600">SPARK</text>
+
+  </g>
+  <g>
+    <rect x="231.1" y="255.9" width="69.6" height="72.1" fill="#d0d6de" fill-opacity="0.50" stroke="#0e1620" stroke-width="1"><title>DevOps — 2.15% (cloud and infrastructure)</title></rect>
+    <text x="238.1" y="272.9" font-size="11" fill="#0e1620" font-weight="600">DevOps</text>
+
+  </g>
+  <g>
+    <rect x="302.7" y="93.3" width="60.1" height="82.3" fill="#d0d6de" fill-opacity="0.50" stroke="#0e1620" stroke-width="1"><title>Cybersecurity — 2.12% (cybersecurity)</title></rect>
+    <text x="309.7" y="110.3" font-size="11" fill="#0e1620" font-weight="600">Cybersecu…</text>
+
+  </g>
+  <g>
+    <rect x="302.7" y="177.6" width="60.1" height="79.8" fill="#d0d6de" fill-opacity="0.49" stroke="#0e1620" stroke-width="1"><title>Linux — 2.06% (cloud and infrastructure)</title></rect>
+    <text x="309.7" y="194.6" font-size="11" fill="#0e1620" font-weight="600">Linux</text>
+
+  </g>
+  <g>
+    <rect x="302.7" y="259.4" width="60.1" height="68.6" fill="#d0d6de" fill-opacity="0.47" stroke="#0e1620" stroke-width="1"><title>JavaScript — 1.77% (software and applications development)</title></rect>
+    <text x="309.7" y="276.4" font-size="11" fill="#0e1620" font-weight="600">JavaScript</text>
+
+  </g>
+  <g>
+    <rect x="364.8" y="93.3" width="63.7" height="63.2" fill="#d0d6de" fill-opacity="0.46" stroke="#0e1620" stroke-width="1"><title>C# — 1.73% (software and applications development)</title></rect>
+    <text x="371.8" y="110.3" font-size="11" fill="#0e1620" font-weight="600">C#</text>
+
+  </g>
+  <g>
+    <rect x="430.4" y="93.3" width="63.3" height="63.2" fill="#d0d6de" fill-opacity="0.46" stroke="#0e1620" stroke-width="1"><title>Amazon Web Services — 1.72% (cloud and infrastructure)</title></rect>
+    <text x="437.4" y="110.3" font-size="11" fill="#0e1620" font-weight="600">Amazon We…</text>
+
+  </g>
+  <g>
+    <rect x="495.7" y="93.3" width="62.3" height="63.2" fill="#d0d6de" fill-opacity="0.46" stroke="#0e1620" stroke-width="1"><title>Graphic Design — 1.70% (design)</title></rect>
+    <text x="502.7" y="110.3" font-size="11" fill="#0e1620" font-weight="600">Graphic D…</text>
+
+  </g>
+  <g>
+    <rect x="364.8" y="158.4" width="68.4" height="55.7" fill="#d0d6de" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Kubernetes — 1.65% (cloud and infrastructure)</title></rect>
+    <text x="371.8" y="175.4" font-size="11" fill="#0e1620" font-weight="600">Kubernetes</text>
+
+  </g>
+  <g>
+    <rect x="364.8" y="216.2" width="68.4" height="55.4" fill="#d0d6de" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Artificial Intelligence — 1.64% (artificial intelligence)</title></rect>
+    <text x="371.8" y="233.2" font-size="11" fill="#0e1620" font-weight="600">Artificial…</text>
+
+  </g>
+  <g>
+    <rect x="364.8" y="273.5" width="68.4" height="54.5" fill="#d0d6de" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Microsoft Azure — 1.61% (cloud and infrastructure)</title></rect>
+    <text x="371.8" y="290.5" font-size="11" fill="#0e1620" font-weight="600">Microsoft …</text>
+
+  </g>
+  <g>
+    <rect x="435.2" y="158.4" width="61.4" height="59.7" fill="#d0d6de" fill-opacity="0.45" stroke="#0e1620" stroke-width="1"><title>Docker — 1.58% (cloud and infrastructure)</title></rect>
+    <text x="442.2" y="175.4" font-size="11" fill="#0e1620" font-weight="600">Docker</text>
+
+  </g>
+  <g>
+    <rect x="498.6" y="158.4" width="59.4" height="59.7" fill="#d0d6de" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>Google Cloud Platform — 1.53% (cloud and infrastructure)</title></rect>
+    <text x="505.6" y="175.4" font-size="11" fill="#0e1620" font-weight="600">Google C…</text>
+
+  </g>
+  <g>
+    <rect x="435.2" y="220.1" width="62.3" height="53.4" fill="#d0d6de" fill-opacity="0.44" stroke="#0e1620" stroke-width="1"><title>E-commerce systems — 1.44% (software and applications development)</title></rect>
+    <text x="442.2" y="237.1" font-size="11" fill="#0e1620" font-weight="600">E-commerc…</text>
+
+  </g>
+  <g>
+    <rect x="435.2" y="275.5" width="62.3" height="52.5" fill="#d0d6de" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>SAP Data Services — 1.42% (data extraction, transformation and loading tools)</title></rect>
+    <text x="442.2" y="292.5" font-size="11" fill="#0e1620" font-weight="600">SAP Data …</text>
+
+  </g>
+  <g>
+    <rect x="499.5" y="220.1" width="58.5" height="54.7" fill="#d0d6de" fill-opacity="0.43" stroke="#0e1620" stroke-width="1"><title>Systems Administration — 1.39% (network and systems administration)</title></rect>
+    <text x="506.5" y="237.1" font-size="11" fill="#0e1620" font-weight="600">Systems …</text>
+
+  </g>
+  <g>
+    <rect x="499.5" y="276.9" width="58.5" height="51.1" fill="#d0d6de" fill-opacity="0.42" stroke="#0e1620" stroke-width="1"><title>Java — 1.30% (software and applications development)</title></rect>
+    <text x="506.5" y="293.9" font-size="11" fill="#0e1620" font-weight="600">Java</text>
+
+  </g>
+</svg></figure>
+    <figure><figcaption>Word cloud — size only. Impressionistic, not measurable.</figcaption><svg viewBox="0 0 560 330" width="100%" height="330" role="img" aria-label="Word cloud of the top skills; size reflects balanced share">
+  <text x="45.9" y="179.1" font-size="44.0" fill="#d0d6de" fill-opacity="1.00" font-weight="700"><title>Computer technology — 7.47% (electronics and automation)</title>Computer technology</text>
+  <text x="131.4" y="223.0" font-size="40.6" fill="#d0d6de" fill-opacity="0.92" font-weight="700"><title>Data Analysis — 6.38% (data analysis and business intelligence)</title>Data Analysis</text>
+  <text x="214.3" y="133.1" font-size="34.4" fill="#d0d6de" fill-opacity="0.79" font-weight="700"><title>SQL — 4.66% (database management)</title>SQL</text>
+  <text x="284.0" y="131.3" font-size="34.4" fill="#d0d6de" fill-opacity="0.79" font-weight="700"><title>Python — 4.64% (software and applications development)</title>Python</text>
+  <text x="73.3" y="92.0" font-size="31.3" fill="#d0d6de" fill-opacity="0.74" font-weight="700"><title>Network Administration — 3.89% (network and systems administration)</title>Network Administration</text>
+  <text x="198.4" y="261.4" font-size="31.1" fill="#d0d6de" fill-opacity="0.73" font-weight="700"><title>Data Science — 3.84% (data analysis and business intelligence)</title>Data Science</text>
+  <text x="107.4" y="133.9" font-size="30.1" fill="#d0d6de" fill-opacity="0.71" font-weight="700"><title>Agile — 3.59% (management and administration)</title>Agile</text>
+  <text x="167.9" y="58.2" font-size="29.7" fill="#d0d6de" fill-opacity="0.71" font-weight="700"><title>Salesforce — 3.50% (customer relationship management)</title>Salesforce</text>
+  <text x="206.3" y="292.3" font-size="25.8" fill="#d0d6de" fill-opacity="0.65" font-weight="700"><title>Software Testing — 2.69% (software quality assurance)</title>Software Testing</text>
+  <text x="411.9" y="135.4" font-size="25.5" fill="#d0d6de" fill-opacity="0.64" font-weight="700"><title>Git — 2.63% (software and applications development)</title>Git</text>
+  <text x="77.8" y="268.3" font-size="24.8" fill="#d0d6de" fill-opacity="0.63" font-weight="700"><title>Power BI — 2.50% (data analysis and business intelligence)</title>Power BI</text>
+  <text x="442.7" y="217.0" font-size="23.3" fill="#d0d6de" fill-opacity="0.61" font-weight="500"><title>SPARK — 2.22% (software frameworks)</title>SPARK</text>
+  <text x="42.5" y="220.1" font-size="22.9" fill="#d0d6de" fill-opacity="0.61" font-weight="500"><title>DevOps — 2.15% (cloud and infrastructure)</title>DevOps</text>
+  <text x="231.6" y="318.4" font-size="22.7" fill="#d0d6de" fill-opacity="0.61" font-weight="500"><title>Cybersecurity — 2.12% (cybersecurity)</title>Cybersecurity</text>
+  <text x="349.7" y="51.8" font-size="22.4" fill="#d0d6de" fill-opacity="0.60" font-weight="500"><title>Linux — 2.06% (cloud and infrastructure)</title>Linux</text>
+  <text x="171.9" y="23.0" font-size="20.7" fill="#d0d6de" fill-opacity="0.58" font-weight="500"><title>JavaScript — 1.77% (software and applications development)</title>JavaScript</text>
+  <text x="465.5" y="132.7" font-size="20.4" fill="#d0d6de" fill-opacity="0.58" font-weight="500"><title>C# — 1.73% (software and applications development)</title>C#</text>
+  <text x="26.7" y="297.4" font-size="20.2" fill="#d0d6de" fill-opacity="0.57" font-weight="500"><title>Graphic Design — 1.70% (design)</title>Graphic Design</text>
+  <text x="424.7" y="264.3" font-size="19.9" fill="#d0d6de" fill-opacity="0.57" font-weight="500"><title>Kubernetes — 1.65% (cloud and infrastructure)</title>Kubernetes</text>
+  <text x="373.2" y="19.0" font-size="19.6" fill="#d0d6de" fill-opacity="0.57" font-weight="500"><title>Microsoft Azure — 1.61% (cloud and infrastructure)</title>Microsoft Azure</text>
+  <text x="35.3" y="117.6" font-size="19.5" fill="#d0d6de" fill-opacity="0.57" font-weight="500"><title>Docker — 1.58% (cloud and infrastructure)</title>Docker</text>
+  <text x="435.8" y="240.6" font-size="17.5" fill="#d0d6de" fill-opacity="0.55" font-weight="500"><title>Java — 1.30% (software and applications development)</title>Java</text>
+  <text x="108.7" y="49.8" font-size="17.4" fill="#d0d6de" fill-opacity="0.54" font-weight="500"><title>React — 1.29% (software and applications development)</title>React</text>
+  <text x="441.1" y="60.3" font-size="17.3" fill="#d0d6de" fill-opacity="0.54" font-weight="500"><title>TypeScript — 1.28% (software and applications development)</title>TypeScript</text>
+  <text x="24.6" y="28.6" font-size="17.3" fill="#d0d6de" fill-opacity="0.54" font-weight="500"><title>Microservices — 1.27% (software architecture)</title>Microservices</text>
+  <text x="417.7" y="38.9" font-size="17.2" fill="#d0d6de" fill-opacity="0.54" font-weight="500"><title>UI/UX Design — 1.26% (design)</title>UI/UX Design</text>
+  <text x="306.2" y="21.7" font-size="15.7" fill="#d0d6de" fill-opacity="0.53" font-weight="500"><title>Tableau — 1.06% (data analysis and business intelligence)</title>Tableau</text>
+  <text x="472.9" y="102.0" font-size="15.0" fill="#d0d6de" fill-opacity="0.52" font-weight="500"><title>MongoDB — 0.99% (database management)</title>MongoDB</text>
+  <text x="149.1" y="314.4" font-size="13.6" fill="#d0d6de" fill-opacity="0.51" font-weight="500"><title>REST APIs — 0.82% (software and applications development)</title>REST APIs</text>
+  <text x="448.8" y="287.3" font-size="12.4" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>Microsoft Excel — 0.69% (data analysis and business intelligence)</title>Microsoft Excel</text>
+  <text x="89.2" y="242.3" font-size="12.3" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>HTML — 0.68% (software and applications development)</title>HTML</text>
+  <text x="494.4" y="132.7" font-size="12.0" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>Database — 0.66% (database and network design and administration)</title>Database</text>
+  <text x="518.7" y="166.1" font-size="11.9" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>CSS — 0.65% (software and applications development)</title>CSS</text>
+  <text x="479.0" y="79.8" font-size="11.6" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>Vue.js — 0.62% (software and applications development)</title>Vue.js</text>
+  <text x="402.1" y="314.3" font-size="11.6" fill="#d0d6de" fill-opacity="0.50" font-weight="500"><title>Machine Learning — 0.62% (artificial intelligence)</title>Machine Learning</text>
+  <text x="10.3" y="236.8" font-size="11.0" fill="#d0d6de" fill-opacity="0.49" font-weight="500"><title>Assembly — 0.56% (computer programming)</title>Assembly</text>
+</svg><p class="drop">9 of 45 words would not fit and were dropped rather than shrunk.</p></figure>
+  </div>
+</section>
+
+<footer>
+  Generated 2026-10-17 by <code>scripts/build-cluster-skill-viz.mjs</code> from <code>cluster-skills.json</code>.
+  This page is a SNAPSHOT of the corpus at that moment, not a live view &mdash; re-run both scripts to refresh it.
+  Skills come from posting titles and technology tags only &mdash; there is no job-description column &mdash;
+  so this is the mix of what employers NAME, not what the jobs require. Soft skills and trade subjects
+  are effectively invisible to it. Cluster membership comes from <code>scripts/kmeans_socioeconomic_clusters.py</code>
+  over the country-profile layer, which publishes no year for its values.
+</footer>
+</div></body></html>

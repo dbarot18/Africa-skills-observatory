@@ -1,0 +1,42 @@
+﻿cluster,country,fit_to_cluster,mentions,pct_of_cluster_mentions,closer_to_another_cluster
+"Strong Health, Low Poverty",Mauritius,0.144,941,86.33,no
+"Strong Health, Low Poverty",Morocco,0.050,114,10.46,no
+"Strong Health, Low Poverty",Tunisia,0.147,20,1.83,no
+"Strong Health, Low Poverty",Algeria,0.143,14,1.28,no
+"Strong Health, Low Poverty",Libya,0.078,1,0.09,no
+"High Fertility, Low Literacy",Nigeria,0.198,6271,89.97,no
+"High Fertility, Low Literacy",Mozambique,0.220,311,4.46,no
+"High Fertility, Low Literacy",Zambia,0.186,157,2.25,no
+"High Fertility, Low Literacy",Cameroon,0.120,76,1.09,no
+"High Fertility, Low Literacy",Angola,0.224,65,0.93,no
+"High Fertility, Low Literacy",Benin,0.304,22,0.32,no
+"High Fertility, Low Literacy",Guinea,0.233,20,0.29,no
+"High Fertility, Low Literacy",Liberia,0.160,18,0.26,no
+"High Fertility, Low Literacy",Sierra Leone,0.240,13,0.19,no
+"High Fertility, Low Literacy",Mali,0.339,11,0.16,no
+"High Fertility, Low Literacy",Niger,0.304,6,0.09,no
+"Higher Income, Urban",South Africa,0.204,57227,99.38,no
+"Higher Income, Urban",Egypt,-0.010,307,0.53,yes
+"Higher Income, Urban",Namibia,0.152,25,0.04,no
+"Higher Income, Urban",Gabon,0.226,17,0.03,no
+"Higher Income, Urban",Botswana,0.245,7,0.01,no
+"Higher Income, Urban",Equatorial Guinea,0.193,1,0.00,no
+"Net Emigration, Slow Growth",Zimbabwe,0.003,114,82.61,no
+"Net Emigration, Slow Growth",Eswatini,0.352,12,8.70,no
+"Net Emigration, Slow Growth",Lesotho,0.312,12,8.70,no
+"Net Emigration, Slow Growth",Eritrea,0.226,0,0.00,no
+Near the Average,Kenya,0.179,2798,57.20,no
+Near the Average,Tanzania,0.084,557,11.39,no
+Near the Average,Ethiopia,0.219,453,9.26,no
+Near the Average,Senegal,0.148,383,7.83,no
+Near the Average,Rwanda,0.118,296,6.05,no
+Near the Average,Uganda,0.096,269,5.50,no
+Near the Average,Malawi,0.020,53,1.08,no
+Near the Average,Madagascar,0.144,28,0.57,no
+Near the Average,Burkina Faso,0.083,23,0.47,no
+Near the Average,Central African Republic,0.164,12,0.25,no
+Near the Average,Sudan,0.164,7,0.14,no
+Near the Average,Republic of the Congo,-0.008,6,0.12,yes
+Near the Average,Togo,0.146,4,0.08,no
+Near the Average,Mauritania,-0.073,3,0.06,yes
+Near the Average,Comoros,0.132,0,0.00,no
