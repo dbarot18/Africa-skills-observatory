@@ -1,5 +1,5 @@
 esco_skill,postings,checked_as_technology,basis
-SQL,2038,True,part of O*NET hot technology 'Microsoft SQL Server Reporting Services SSRS'
+SQL,2038,True,part of O*NET hot technology 'Oracle PL/SQL'
 Finance,1758,False,concept or unrecognised - not checked
 Data Analysis,1613,False,concept or unrecognised - not checked
 Python,1458,True,equals O*NET product 'Python'
@@ -16,7 +16,7 @@ Customer Service,763,False,concept or unrecognised - not checked
 Docker,742,True,equals O*NET product 'Docker'
 Software Testing,739,False,concept or unrecognised - not checked
 REST APIs,734,False,concept or unrecognised - not checked
-Java,724,True,part of O*NET hot technology 'Oracle Java'
+Java,724,True,part of O*NET hot technology 'Oracle Java 2 Platform Enterprise Edition J2EE'
 Microservices,706,False,concept or unrecognised - not checked
 JavaScript,677,True,equals O*NET product 'JavaScript'
 C#,654,True,equals O*NET product 'C#'
@@ -126,7 +126,7 @@ Go,13,True,equals O*NET product 'Go'
 Repair database,12,False,concept or unrecognised - not checked
 System logging,12,False,concept or unrecognised - not checked
 Unstructured data,12,False,concept or unrecognised - not checked
-Visual Basic,12,True,part of O*NET hot technology 'Microsoft Visual Basic for Applications VBA'
+Visual Basic,12,True,part of O*NET hot technology 'Microsoft Visual Basic'
 Search engines,12,False,concept or unrecognised - not checked
 Robotics,12,False,concept or unrecognised - not checked
 Computer vision,12,False,concept or unrecognised - not checked

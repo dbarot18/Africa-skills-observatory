@@ -1,5 +1,8 @@
 {
   "postings": 10512,
+  "mapping": {
+    "variant": "before"
+  },
   "coverage": {
     "esco_any_skill": 8985,
     "esco_zero_skills": 1527,

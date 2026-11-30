@@ -54,9 +54,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from analyse import MAJOR, JOB_ZONE, is_computing, major  # noqa: E402
-from onet_layer import TitleMapper, load_occupations  # noqa: E402
+from mapping import OUT, VARIANT, assign_all  # noqa: E402
+from onet_layer import load_occupations  # noqa: E402
 
-OUT = ROOT / "output"
+AUDIT = ROOT / "output" / "audit"
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(20261019)
@@ -95,10 +96,9 @@ def save(fig, name: str) -> str:
 
 def load() -> tuple[pd.DataFrame, dict]:
     occ = load_occupations()
-    mapper = TitleMapper(occ)
     rows = []
-    for r in csv.DictReader(open(ROOT / "data" / "postings.csv")):
-        m = mapper.map(r["title"])
+    for r in assign_all()[0]:
+        m = r["match"]
         rows.append({"id": int(r["id"]), "esco": [s for s in r["esco_skills"].split("|") if s],
                      "tier": m.tier, "code": m.code, "title": r["title"]})
     return pd.DataFrame(rows), occ
@@ -133,8 +133,11 @@ def main() -> None:
     ax.set_xlim(0, 1.05)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.set_title(f"Fig. 1  Coverage of all {n:,} postings")
-    note(ax, "ESCO tags more postings, but a tag is not an occupation (Figs. 3–4). O*NET identifies fewer, "
-             "at audited 88–90% accuracy (Fig. 9). Intervals: Wilson 95%.", -0.32)
+    note(ax, ("ESCO tags more postings, but a tag is not an occupation (Figs. 3–4). The title-only O*NET layer "
+              "identifies fewer, at audited 88–90% accuracy (Fig. 9). Intervals: Wilson 95%.") if VARIANT == "before" else
+             ("ESCO tags are not an occupation (Figs. 3–4). The layered O*NET mapping — title rules and ESCO evidence "
+              "as candidates, the Decisions API choosing — identifies nearly every posting, audited 96% acceptable "
+              "(Fig. 9). Intervals: Wilson 95%."), -0.32)
     ax.grid(axis="y", visible=False)
     S["figures"] = [save(fig, "fig1_coverage")]
 
@@ -347,7 +350,7 @@ def main() -> None:
     ax.set_xticks(np.linspace(0, 1, 6))
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.set_xlabel("ESCO technology tags found in the occupation's O*NET technology profile")
-    ax.set_title("Fig. 5  Outside computing, half of ESCO's technology tags don't fit the job")
+    ax.set_title("Fig. 5  ESCO's technology tags fit computing jobs better than any other")
     note(ax, f"Difference {point[True] - point[False]:.1%} (95% CI {ci['diff'][0]:.1%}–{ci['diff'][1]:.1%}). "
              f"Intervals from a cluster bootstrap over postings (4,000 resamples): tags on one posting are not independent. "
              f"'Not in profile' is not 'wrong' — it means the tag no longer describes the occupation.", -0.42)
@@ -407,7 +410,7 @@ def main() -> None:
     ax.set_title("Fig. 7  O*NET gives demand a preparation level, which ESCO cannot")
     ax.grid(axis="x", visible=False)
     note(ax, f"{zc.sum():,} mapped postings in occupations with a Job Zone; Goodman simultaneous 95% intervals. "
-             f"Skewed toward Zone 4 partly because the mapped subset over-represents computing.", -0.36)
+             "Job Zones are O*NET's U.S. reference preparation levels for each occupation.", -0.36)
     S["figures"].append(save(fig, "fig7_job_zones"))
 
     # ── Figure 8. Missing demand: expected vs observed technologies ──────────
@@ -464,30 +467,40 @@ def main() -> None:
     S["figures"].append(save(fig, "fig8_demand_gap"))
 
     # ── Figure 9. Mapping accuracy (methods) ─────────────────────────────────
-    audit = pd.read_csv(OUT / "mapping_audit_sample.csv")
+    audit = pd.read_csv(AUDIT / "title_tiers.csv")
+    new_tiers = AUDIT / "layered_tiers.csv"
+    if VARIANT == "after" and new_tiers.exists():
+        audit = pd.concat([audit, pd.read_csv(new_tiers)], ignore_index=True)
+    labels = {"exact": "exact match", "core": "core (seniority removed)", "esco_resolved": "ESCO-resolved ambiguity",
+              "contained": "contained O*NET title", "decision": "Decisions API (gpt-6-luna)",
+              "head_evidence": "head noun + ESCO evidence", "token": "token (fuzzy)"}
+    unused = {"token", "head_evidence"}
     acc = []
-    for tier in ["exact", "core", "token"]:
+    for tier in labels:
         a = audit[audit.tier == tier]
+        if not len(a):
+            continue
         k_ok = int(a.verdict.isin(["correct", "defensible"]).sum()); k_bad = int((a.verdict == "wrong").sum())
         acc.append((tier, len(a), k_ok, k_bad, wilson(k_ok, len(a)), wilson(k_bad, len(a))))
     S["mapping_audit"] = {t: {"n": n_, "acceptable": ok, "wrong": bad, "acceptable_ci": list(cok), "wrong_ci": list(cbad)}
                           for t, n_, ok, bad, cok, cbad in acc}
-    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    fig, ax = plt.subplots(figsize=(6.4, 0.75 + 0.5 * len(acc)))
     for i, (t, n_, ok, bad, cok, cbad) in enumerate(acc):
-        c = ONET if t != "token" else MUTED
+        c = ONET if t not in unused else MUTED
         p = ok / n_
         ax.plot([cok[0], cok[1]], [i, i], color=c, lw=2.2, solid_capstyle="round")
         ax.plot(p, i, "o", ms=7, color=c, mec="white", mew=1.2)
-        ax.text(cok[1] + 0.015, i, f"{p:.1%} acceptable  ({cok[0]:.0%}–{cok[1]:.0%})" + ("  — not used" if t == "token" else ""),
-                va="center", fontsize=8, color=INK2)
-    ax.set_yticks(range(3), ["exact match", "core (seniority removed)", "token (fuzzy)"])
-    ax.set_xlim(0.3, 1.25)
+        ax.text(cok[1] + 0.015, i, f"{p:.1%} acceptable  ({cok[0]:.0%}–{cok[1]:.0%}, n={n_})"
+                + ("  — not used" if t in unused else ""), va="center", fontsize=8, color=INK2)
+    ax.set_yticks(range(len(acc)), [labels[t] for t, *_ in acc])
+    ax.set_xlim(0.3, 1.32)
     ax.set_xticks(np.linspace(0.3, 1, 8))
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.invert_yaxis()
-    ax.set_title("Fig. 9  Audited accuracy of the O*NET title mapping")
-    note(ax, "40 random postings per tier, judged correct / defensible / wrong by one reviewer; Wilson 95% intervals. "
-             "The fuzzy tier was switched off. A second independent coder is needed before publication.", -0.36)
+    ax.set_title("Fig. 9  Audited accuracy of each mapping tier")
+    note(ax, "Random postings per tier, judged correct / defensible / wrong by one reviewer; Wilson 95% intervals. "
+             "Grey tiers failed and are not used. A second independent coder is needed before publication.",
+         -0.9 / (0.75 + 0.5 * len(acc)))
     ax.grid(axis="y", visible=False)
     S["figures"].append(save(fig, "fig9_mapping_accuracy"))
 

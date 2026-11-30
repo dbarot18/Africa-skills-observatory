@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -28,15 +29,19 @@ from reportlab.platypus import (Image, KeepTogether, ListFlowable, ListItem, Pag
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
-FIG = OUT / "figures"
+AFTER = OUT / "after"
+CMP = OUT / "comparison"
+TREE = OUT / "skill_tree"
 
-F = json.load(open(OUT / "findings.json"))
-S = json.load(open(OUT / "statistics.json"))
-W = json.load(open(OUT / "worked_examples.json"))
+F = json.load(open(AFTER / "findings.json"))
+S = json.load(open(AFTER / "statistics.json"))
+W = json.load(open(AFTER / "worked_examples.json"))
+CM = json.load(open(CMP / "comparison.json"))
+DOM = json.load(open(CMP / "skill_domains.json"))
 
 
-def rows(name: str) -> list[dict]:
-    return list(csv.DictReader(open(OUT / name)))
+def rows(name: str, base: Path = AFTER) -> list[dict]:
+    return list(csv.DictReader(open(base / name)))
 
 
 # ── number formatting ───────────────────────────────────────────────────────
@@ -73,262 +78,239 @@ def content() -> list[tuple]:
     au = S["mapping_audit"]
     gap = S["demand_gap"]
     sp = S["skill_profiles"]
-    um = F["unmapped"]
-    tiers = C["onet_tiers"]
     det, grp = rec["detailed occupation"], rec["occupational group"]
     gap_rows = {r["technology"]: r for r in rows("in_demand_technology_gap.csv")}
-    occ_gap = {r["onet_occupation"]: r for r in rows("in_demand_gap_by_occupation.csv")}
+    occ_gap = rows("in_demand_gap_by_occupation.csv")
     skills = rows("onet_skills_vs_deployed_esco.csv")
     important = [r for r in skills if float(r["mean_us_importance_over_demand"]) >= 3.0]
     ctx = [r for r in rows("demand_work_context.csv") if r["all_mapped"]]
     spread = F["esco_tag_spread"]
-    noncomp_groups = {k: v for k, v in bl["groups"].items() if k != "Computer and Mathematical"}
+    ident = C["onet_occupation_identified"]
+    T = CM["tests"]
+    cb, ca = CM["coverage"]["before"], CM["coverage"]["after"]
+    src = CM["after_sources"]
+    hh = CM["head_to_head"]
+    bands = CM["decision_band_audit"]
+    rec20 = CM["shortlist_recall"]["recall_at"]
+    reasons = CM["unidentified_reasons_after"]
+    rep = CM["representativeness_tvd"]
+    tree = rows("tree.csv", TREE)
+    placed = [r for r in tree if r["method"] != "not_a_skill"]
+    tree_audit = rows("skill_tree_placements.csv", OUT / "audit")
+    t_ok = sum(r["verdict"] != "wrong" for r in tree_audit)
+    band_acc = [b["acceptable"] for b in bands.values()]
+    n_band = sum(b["n"] for b in bands.values())
 
     def g(tech):
         r = gap_rows[tech]
         return int(r["expected_postings"]), int(r["observed_postings"]), float(r["observed_share"])
 
-    def occ_line(name):
-        r = occ_gap[name]
-        return int(r["in_demand_technologies"]), int(r["never_mentioned"]), int(r["mentioned_in_25pct_plus"])
-
-    hr = occ_line("Human Resources Specialists")
-    ex = occ_line("Executive Secretaries and Executive Administrative Assistants")
-    st = occ_line("Statisticians")
-    sd = occ_line("Software Developers")
-    ident = C["onet_occupation_identified"]
+    def leaf(name):
+        return next((int(r["postings"]) for r in tree if r["skill"] == name), 0)
 
     B: list[tuple] = []
     add = B.append
 
-    add(("title", "Adding an O*NET occupation layer to the Africa Skills Observatory"))
-    add(("subtitle", f"A statistical comparison with the deployed ESCO skill extraction across all {n(N)} job postings"))
+    add(("title", "An O*NET occupation layer for the Africa Skills Observatory"))
+    add(("subtitle", f"ESCO as the base, O*NET on top: a statistical comparison across all {n(N)} job postings"))
     add(("meta", f"Africa Skills Observatory · research report · {date.today():%d %B %Y}  \n"
                  f"Data: {n(N)} job postings · O*NET 31.0 (August 2026) · ESCO v1.2.1 Digital Skills Collection"))
 
     # ── Summary
     add(("h1", "Summary"))
-    add(("p", "The observatory classifies labour demand by string-matching skill names from ESCO's **Digital "
-              "Skills Collection** against each posting's title and technology tags. This report tests, over "
-              f"every one of the {n(N)} postings in the database, what that extraction can and cannot see, and "
-              "whether an **O*NET occupation layer** fixes what it misses. Each claim below is a hypothesis with a "
-              "named test, an effect size and a confidence interval; the full methods are in §4.4."))
+    add(("p", "The observatory classifies labour demand by string-matching skill names from ESCO's **Digital Skills "
+              "Collection** against each posting's title and technology tags. That produces skill words, never an "
+              "occupation. This report adds an **O*NET occupation layer on top of ESCO** and tests, over every posting "
+              "in the database, what each can and cannot see. Every claim is a hypothesis with a named test, an "
+              "effect size and a confidence interval (§4.7)."))
+    add(("p", f"**The layer covers {pct(cov['onet_identified']['p'])} of postings** ({n(ident)} of {n(N)}; 95% CI "
+              f"{ci(cov['onet_identified']['ci'])}) across {C['onet_distinct_occupations']} O*NET occupations. Each "
+              "posting's title, country, ESCO skills and board tags go to a two-stage pipeline: "
+              "**Qwen3-Embedding-8B** shortlists the 20 nearest of O*NET's 1,016 occupations, a job-title match adds its "
+              "own candidates, and the **OpenAI Decisions API** (gpt-6-luna) chooses one or declines. In a blind audit "
+              f"the model's answers were acceptable in {min(band_acc):.0%}–{max(band_acc):.0%} of postings in every "
+              f"confidence band (n = {n_band}), and where it disagreed with the job-title match it was better "
+              f"{hh['better']['decision']} times to {hh['better'].get('rule', 0)} (n = {hh['n']}). (Figs. 9–11)"))
     add(("bullets", [
-        f"**ESCO is blind outside computing.** Among postings whose occupation is known, ESCO assigns no skill to "
-        f"{pct(bl['computing_zero_rate'])} of computing jobs but {pct(bl['noncomputing_zero_rate'])} of all others "
-        f"(odds ratio {bl['noncomputing_vs_computing_odds_ratio']:.1f}, 95% CI "
-        f"{bl['odds_ratio_ci'][0]:.1f}–{bl['odds_ratio_ci'][1]:.1f}; χ²({bl['dof']}) = {bl['chi2']:.1f}, "
-        f"Cramér's V = {bl['cramers_v']:.2f}, permutation p < 10^{{−4}}). Transport loses "
-        f"{pct(bl['groups']['Transportation and Material Moving']['p'], 0)}, engineering "
-        f"{pct(bl['groups']['Architecture and Engineering']['p'], 0)}, sales "
-        f"{pct(bl['groups']['Sales and Related']['p'], 0)}. (Fig. 2)",
-        f"**ESCO tags do not identify the job.** Generic tags spread across dozens of occupations — "
-        f"*Communication* across {spread['Communication']['distinct_onet_occupations']}, *Finance* across "
-        f"{spread['Finance']['distinct_onet_occupations']}, *Data Analysis* across "
-        f"{spread['Data Analysis']['distinct_onet_occupations']}. Concept tags carry more uncertainty about the "
-        f"occupation than product tags (median {ti['median_entropy_bits_concept_tags']:.1f} vs "
-        f"{ti['median_entropy_bits_product_tags']:.1f} bits, one-sided Mann–Whitney p = "
-        f"{sci(ti['mann_whitney_concepts_gt_products']['p'])}). (Fig. 3)",
-        f"**Even a trained classifier cannot recover the occupation from ESCO tags.** Predicting the O*NET "
-        f"occupation from a posting's ESCO tags reaches macro-F1 {det['f1_macro']['esco_model_mean']:.2f} over "
-        f"{det['classes']} occupations — far above chance ({det['f1_macro']['chance_mean']:.3f}; corrected "
-        f"t = {det['f1_macro']['corrected_t']:.1f}) but wrong for most postings. (Fig. 4)",
-        f"**Outside computing, half of ESCO's technology tags do not fit the job.** "
-        f"{pct(tf['computing']['p'])} of technology tags on computing postings are in that occupation's O*NET "
-        f"technology profile, against {pct(tf['noncomputing']['p'])} elsewhere (difference "
-        f"{100 * tf['difference']['p']:.1f} points, 95% cluster-bootstrap CI {ci(tf['difference']['ci'])}). (Fig. 5)",
-        f"**The skills that matter most cannot be expressed in the deployed ESCO.** All "
-        f"{sp['important_skills_ge3']} skills that O*NET rates 3.0 or higher on average across this demand — "
-        f"Critical Thinking, Reading Comprehension, Active Listening and others — have no entry in the deployed "
-        f"taxonomy. (Fig. 6)",
+        f"**ESCO is blind outside computing.** ESCO assigns no skill to {pct(bl['computing_zero_rate'])} of computing "
+        f"postings but {pct(bl['noncomputing_zero_rate'])} of all others (odds ratio "
+        f"{bl['noncomputing_vs_computing_odds_ratio']:.1f}, 95% CI {bl['odds_ratio_ci'][0]:.1f}–"
+        f"{bl['odds_ratio_ci'][1]:.1f}; χ²({bl['dof']}) = {bl['chi2']:.1f}, Cramér's V = {bl['cramers_v']:.2f}). "
+        f"Of the {n(C['esco_zero_skills'])} postings ESCO found nothing in, O*NET identifies "
+        f"{n(C['zero_esco_but_onet_identified'])}. (Fig. 2)",
+        f"**ESCO tags do not identify the job.** *Communication* sits on "
+        f"{spread['Communication']['distinct_onet_occupations']} occupations, *Finance* on "
+        f"{spread['Finance']['distinct_onet_occupations']}, *Data Analysis* on "
+        f"{spread['Data Analysis']['distinct_onet_occupations']}; concept tags leave more uncertainty than product "
+        f"tags ({ti['median_entropy_bits_concept_tags']:.1f} vs {ti['median_entropy_bits_product_tags']:.1f} bits, "
+        f"one-sided Mann–Whitney p = {sci(ti['mann_whitney_concepts_gt_products']['p'])}). (Fig. 3)",
+        f"**An occupation cannot be derived from ESCO tags.** A classifier trained on them reaches macro-F1 "
+        f"{det['f1_macro']['esco_model_mean']:.2f} over {det['classes']} occupations — far above chance "
+        f"({det['f1_macro']['chance_mean']:.3f}; corrected t = {det['f1_macro']['corrected_t']:.1f}) but wrong for "
+        f"most postings. (Fig. 4)",
+        f"**Outside computing, ESCO's technology tags often do not fit the job.** {pct(tf['computing']['p'])} fit "
+        f"the occupation's O*NET technology profile on computing postings, {pct(tf['noncomputing']['p'])} elsewhere "
+        f"(difference {100 * tf['difference']['p']:.1f} points, 95% CI {ci(tf['difference']['ci'])}). (Fig. 5)",
+        f"**The skills that matter most cannot be expressed in the deployed ESCO.** All {sp['important_skills_ge3']} "
+        f"skills O*NET rates ≥ 3.0 across this demand are absent from it. (Fig. 6)",
         f"**O*NET finds demand the postings never state.** Of {gap['technologies_expected_50plus']} technologies "
-        f"O*NET flags *In Demand* for at least 50 mapped postings, the median is stated in "
-        f"{pct(gap['median_observed_share'], 0)} of them and {gap['never_observed']} are never stated. Microsoft "
-        f"Excel is stated in {n(g('Microsoft Excel')[1])} of {n(g('Microsoft Excel')[0])} postings that would be "
-        f"expected to need it. (Fig. 8)",
+        f"flagged In Demand for ≥ 50 postings, the median is stated in {pct(gap['median_observed_share'], 0)} and "
+        f"{gap['never_observed']} never. Excel is stated in {n(g('Microsoft Excel')[1])} of "
+        f"{n(g('Microsoft Excel')[0])} postings expected to need it. (Fig. 8)",
+        f"**Demand gets a skill tree.** {len(placed)} skills stated in the postings are placed on O*NET's own "
+        f"hierarchy — e.g. *Development software → Object-oriented development → TypeScript* "
+        f"({n(leaf('typescript'))} postings), *Data management → CRM software → crm* ({n(leaf('crm'))}). (Figs. 12–13)",
     ]))
-    add(("p", f"**The cost.** O*NET identifies the occupation of {n(ident)} postings "
-              f"({pct(cov['onet_identified']['p'])}, 95% CI {ci(cov['onet_identified']['ci'])}) across "
-              f"{C['onet_distinct_occupations']} occupations, at an audited 88–90% accuracy. ESCO tags "
-              f"{pct(cov['esco_any_tag']['p'])} of postings with at least one skill. ESCO reaches more postings; "
-              "O*NET says much more about the ones it reaches. The two answer different questions, and the "
-              "recommendation is to use them together. (Figs. 1, 9)"))
     add(("table", ["", "Deployed ESCO", "O*NET layer"], [
         ["Occupation identity", "none", f"{C['onet_distinct_occupations']} occupations"],
         ["Postings reached", f"{pct(cov['esco_any_tag']['p'])} (≥ 1 tag)", f"{pct(cov['onet_identified']['p'])} (occupation identified)"],
         ["Skill importance", "presence only", "1–5 importance for 35 skills"],
         ["Cognitive and interpersonal skills", f"0 of {sp['important_skills_ge3']} that matter here", f"all {sp['important_skills_ge3']} rated"],
-        ["Work environment", "none", "rated context items (public contact, hazards, time pressure)"],
-        ["Preparation level", "none", f"Job Zone 1–5 ({pct(jz['zone_4']['p'], 0)} of mapped demand at bachelor's level)"],
+        ["Work environment", "none", "rated context items"],
+        ["Preparation level", "none", f"Job Zone 1–5 ({pct(jz['zone_4']['p'], 0)} of demand at bachelor's level)"],
+        ["Skill hierarchy", "flat list", "O*NET branch → sub-branch → stated skill"],
         ["Hot / In-Demand technologies", "none", "flagged per occupation"],
     ], [0.34, 0.28, 0.38]))
-    add(("callout", "**Recommendation.** Add O*NET as a second layer *alongside* ESCO, not as a replacement. Label "
-                    "every O*NET figure as a U.S. reference profile for the occupation, never as a measurement of "
-                    "the African job, and never merge the two into one number."))
+    add(("callout", "**Recommendation.** Keep ESCO as the base and add O*NET on top. Label every O*NET figure as a "
+                    "U.S. reference profile for the occupation, never as a measurement of the African job, and never "
+                    "merge the two into one number."))
 
     # ── 1. Question
     add(("h1", "1. The question"))
     add(("p", "The observatory measures skill demand from African job postings and compares it with national "
-              "curricula. Its demand side rests on a single step — extracting skills from each posting. This "
-              "report asks whether that extraction is adequate, where it fails, and whether O*NET can be layered "
-              "on top to repair what it misses; in particular, whether it can reveal skills that are needed but "
-              "absent from demand as it is written."))
-    add(("p", "The comparison is framed as five testable claims. Each is paired with the figure that tests it "
-              "and the statistic that decides it (summarised in §7)."))
+              "curricula. Its demand side rests on one step — extracting skills from each posting. This report asks "
+              "where that extraction fails, whether O*NET layered on top repairs it, and whether the layer can reveal "
+              "skills that are needed but absent from demand as it is written."))
 
     # ── 2. Data
     add(("h1", "2. Data"))
     add(("h2", "2.1 Postings"))
-    add(("p", f"{n(N)} postings from the observatory's job database, weighted toward South Africa, Nigeria and "
-              "Kenya. Each has a **title** and, for 75.5% of them, a **technologies** field of tags supplied by the "
-              "source board. **There is no job-description column.** Everything below — ESCO and O*NET alike — "
-              "works from titles and tags alone. The postings have 8,194 distinct titles."))
+    add(("p", f"{n(N)} postings from the observatory's job database, weighted toward South Africa, Nigeria and Kenya. "
+              "Each has a **title** and, for 75.5% of them, a **technologies** field of tags supplied by the source "
+              "board. **There is no job-description column**: everything below works from titles and tags."))
     add(("h2", "2.2 ESCO, as the observatory uses it"))
     add(("p", f"The taxonomy (`lib/esco-taxonomy.json`) is built from **one ESCO file**, "
-              f"`digitalSkillsCollection_en.csv`: 1,160 entries, almost all ICT. The extractor lowercases the title "
-              f"and tags and looks for each entry's surface forms as substrings. Across all postings it assigned "
-              f"{C['esco_distinct_skills_used']} distinct skills. The comparison uses the skills **the observatory "
-              f"actually stored**, not a re-run of the extractor, so it measures what the dashboard shows."))
-    add(("callout", "**This is not a verdict on ESCO.** Full ESCO has an occupations pillar of roughly 3,000 "
-                    "occupations and a skills pillar of roughly 13,900 skills; the observatory loaded neither. "
-                    "Several failures below belong to *this use of ESCO*, and loading ESCO's occupations would "
-                    "repair some of them. §7 separates what O*NET adds over full ESCO from what it merely restores."))
+              f"`digitalSkillsCollection_en.csv`: 1,160 entries, almost all ICT, matched as substrings of the title "
+              f"and tags. Across all postings it assigned {C['esco_distinct_skills_used']} distinct skills. The "
+              "comparison uses the skills **the observatory actually stored**, so it measures what the dashboard shows."))
+    add(("callout", "**This is not a verdict on ESCO.** Full ESCO has an occupations pillar (~3,000 occupations) and a "
+                    "skills pillar (~13,900 skills); the observatory loaded neither. Several failures below belong to "
+                    "*this use of ESCO*."))
     add(("h2", "2.3 O*NET"))
-    add(("p", "O*NET 31.0 (U.S. Department of Labor, Employment and Training Administration, August 2026), "
-              "downloaded as `db_31_0_csv.zip` and verified against SHA-256 `55033fc6…3987cd`. It describes 1,016 "
-              "occupations. Ratings flagged *Recommend Suppress* are excluded."))
-    add(("table", ["File", "Used for"], [
-        ["occupation_data", "title and description of each occupation"],
-        ["job_titles, sample_of_reported_titles", "~54,000 alternate and reported titles, for matching"],
-        ["essential_skills, transferable_skills", "importance (1–5) of 35 skills — split into two files from 31.0"],
-        ["knowledge", "importance of 33 knowledge domains"],
-        ["work_context", "the physical and social work environment"],
-        ["job_zones", "preparation level, 1–5"],
-        ["software_skills", "technologies, with Hot Technology and In Demand flags"],
-        ["task_statements", "core tasks"],
-    ], [0.42, 0.58]))
+    add(("p", "O*NET 31.0 (U.S. Department of Labor, Employment and Training Administration, August 2026), verified "
+              "against SHA-256 `55033fc6…3987cd`: 1,016 occupations with titles, ~54,000 alternate titles, importance "
+              "ratings for 35 skills and 33 knowledge areas, work context, Job Zones, task statements and technologies "
+              "flagged *Hot* and *In Demand*. Ratings flagged *Recommend Suppress* are excluded."))
+    add(("h2", "2.4 Models"))
+    add(("table", ["Model", "Where it runs", "Used for", "Why this one"], [
+        ["Qwen3-Embedding-8B", "ASU Research Computing gateway", "shortlisting occupations",
+         "4,096-d embeddings on university infrastructure; retrieval only"],
+        ["gpt-6-luna", "OpenAI Decisions API", "choosing the occupation; placing skills",
+         "answers only with an offered value, with a probability for every option"],
+    ], [0.2, 0.24, 0.24, 0.32]))
 
     # ── 3. Examples
-    add(("h1", "3. A handful of postings"))
-    add(("p", "What the deployed extraction stores for a few real postings:"))
+    add(("h1", "3. What the deployed extraction produces"))
     add(("table", ["Posting title", "ESCO skills assigned"], [
         ["Nursery and Primary Teachers", "**TypeScript**, Communication"],
         ["Customer Service Representative", "Customer Service, **Blockchain consensus mechanisms**"],
         ["Procurement Officer", "**Source (digital game creation systems)**"],
         ["Human Resources Officer", "**Database**"],
-        ["Inside Sales Representative", "**SPARK**, Salesforce, **Service-oriented modelling**"],
         ["Legal Counsel", "**Finance**"],
-        ["Executive Assistant", "**Finance**"],
         ["Full Stack Software Engineer", "**Scratch**"],
-        ["School Bus Driver · Primary School Teachers · Accountant · HR Generalist", "**— nothing —**"],
+        ["School Bus Driver · Accountant · HR Generalist", "**— nothing —**"],
     ], [0.5, 0.5]))
-    add(("p", "Three different failures appear, and they need different fixes:"))
-    add(("bullets", [
-        "**Blindness.** Teachers, drivers, accountants and HR staff get nothing, because a digital-skills taxonomy "
-        "has no words for their work.",
-        "**Substring false positives.** *Scratch*, *SPARK*, *Source* and *Blockchain consensus mechanisms* are "
-        "matched on a word that occurs in the posting with a different meaning.",
-        "**No occupation.** Even where the tags are right, they describe skills, never the job. Nothing separates "
-        "a statistician tagged *Data Analysis* from a marketing manager tagged *Data Analysis* — the sense in "
-        "which the current data \"classifies everyone as a data person\".",
-    ]))
+    add(("p", "Three failures appear — **blindness** (no words for the work), **substring false positives** "
+              "(*Scratch*, *Source*), and **no occupation**: nothing separates a statistician tagged *Data Analysis* "
+              "from a marketing manager tagged *Data Analysis*."))
 
     # ── 4. Method
     add(("h1", "4. Method"))
-    add(("h2", "4.1 Matching a posting to an O*NET occupation"))
-    add(("p", "Matching is **lexical and deterministic**: every match can be explained from the strings alone. "
-              "Resolving an entity by its *name* is where nearest-neighbour similarity does the most damage — a "
-              "confident wrong occupation is worse than none — so no embeddings are used here."))
-    add(("p", "Each title is cleaned: the employer is cut (\"Driver *at MOE Business Limited*\"), the first segment "
-              "is kept, plurals are folded only where O*NET has the singular, and *full time* / *part time* are "
-              "removed as phrases (removing \"full\" alone turned \"Senior Full Stack Developer\" into \"stack "
-              "developer\"). Two tiers are then tried:"))
-    add(("table", ["Tier", "Rule"], [
-        ["exact", "the cleaned title is one of O*NET's titles"],
-        ["core", "exact once seniority words are removed (\"Senior Accountant\" → \"accountant\")"],
-    ], [0.2, 0.8]))
-    add(("p", "When an O*NET title belongs to several occupations — \"Data Analyst\" is listed under eight — it is "
-              "resolved only by O*NET's own evidence: the occupation whose *primary* title it is; then the one "
-              "O*NET attests from the most *sources*; then its *reported* titles. A remaining tie is marked "
-              "**ambiguous** and excluded rather than settled by picking one. A **specialty** occupation (code not "
-              "ending in .00) is accepted only if the posting contains the words that distinguish it — O*NET lists "
-              "\"Business Development Manager\" only under *Wind Energy Development Managers*."))
+    add(("h2", "4.1 The pipeline"))
+    add(("figure", "comparison/fig10_pipeline.png", "ESCO stays the evidence base; job-title matching and embedding retrieval "
+         "propose candidates; the Decisions API chooses among them or declines; O*NET's profile is attached."))
+    add(("p", "Each stage exists because the one before it is not enough on its own:"))
+    add(("numbered", [
+        "**Job-title match (lexical candidates).** An O*NET job title in the posting, with seniority removed and "
+        "ambiguous titles settled by the posting's ESCO skills, is strong evidence — but it reaches only a third of "
+        f"postings, and it follows O*NET's title lists literally: the job-title match was wrong on "
+        f"{hh['rule'].get('wrong', 0)} of {hh['n']} postings where it disagreed with the model.",
+        f"**Retrieval (Qwen3-Embedding-8B).** Offering all 1,016 occupations to a decision model is unreliable, so "
+        f"each posting is embedded with its tags and the 20 nearest occupations are retrieved. The shortlist contains "
+        f"the job-title match's occupation {pct(rec20['20'])} of the time (recall@20; {pct(rec20['5'])} at 5). Vectors "
+        "**retrieve; they never decide**.",
+        "**Decision (gpt-6-luna).** A `choice` question offers the shortlist plus the rules' candidates, and two "
+        "escape values: *none* (an occupation not offered) and *not_identifiable* (\"Head\", \"Intern\"). The model "
+        "can only return an offered value and gives a probability for every option.",
+        "**O*NET profile.** The chosen occupation's ratings, Job Zone, work context and technologies are attached as "
+        "U.S. reference values.",
+    ]))
 
-    add(("h2", "4.2 Audited accuracy"))
-    add(("p", "A third, fuzzy **token** tier (weighted word overlap) was built and then switched off after an audit. "
-              "Forty random postings were drawn from each tier and every match judged correct, defensible or wrong "
-              "(`output/mapping_audit_sample.csv`)."))
-    add(("table", ["Tier", "n", "Acceptable", "95% CI", "Wrong", "95% CI"], [
-        [t, str(au[t]["n"]), pct(au[t]["acceptable"] / au[t]["n"]), ci(au[t]["acceptable_ci"]),
-         pct(au[t]["wrong"] / au[t]["n"]), ci(au[t]["wrong_ci"])] for t in ("exact", "core", "token")
-    ], [0.14, 0.08, 0.17, 0.22, 0.15, 0.24]))
-    add(("figure", "fig9_mapping_accuracy.png", "The exact and core tiers are acceptable about nine times in "
-         "ten; the fuzzy tier was wrong more than a third of the time (\"Support Officer\" → *Military Officer "
-         "Special and Tactical Operations Leaders*) and is not used."))
-    add(("p", "Most \"defensible\" verdicts reflect O*NET's own coding — \"Data Engineer\" → *Database Architects* "
-              "is where O*NET files it — rather than mapping errors."))
+    add(("h2", "4.2 Validation"))
+    add(("p", "Two blind audits by one reviewer. **Head-to-head:** where the model and the job-title match disagreed, "
+              "60 postings were shown with the two answers as A and B in random order. **Bands:** 25 postings no rule "
+              "matched were drawn from each of five confidence bands, the band hidden from the reviewer."))
+    add(("table", ["Audit", "n", "Correct", "Defensible", "Wrong"], [
+        ["Head-to-head: job-title match", str(hh["n"]), str(hh["rule"].get("correct", 0)),
+         str(hh["rule"].get("defensible", 0)), str(hh["rule"].get("wrong", 0))],
+        ["Head-to-head: Decisions API", str(hh["n"]), str(hh["decision"].get("correct", 0)),
+         str(hh["decision"].get("defensible", 0)), str(hh["decision"].get("wrong", 0))],
+    ] + [[f"Decisions API, confidence {b}", str(v["n"]), str(v["correct"]), str(v["defensible"]), str(v["wrong"])]
+         for b, v in bands.items()], [0.42, 0.1, 0.16, 0.16, 0.16]))
+    add(("figure", "comparison/fig11_validation.png", "Every confidence band reaches the exact job-title match's audited "
+         "87.5%, so all answers are used; where the model and the match disagree, the model is better."))
+    add(("p", f"The model was better in {hh['better']['decision']} disagreements, the rule in "
+              f"{hh['better'].get('rule', 0)} for the job-title match (sign test p = {sci(hh['sign_test_p'])}). Confidence orders *precision* "
+              "— the share judged fully correct falls from the top band to the bottom — but not acceptability, so the "
+              "threshold set by the pre-registered rule (lowest band reaching 87.5%) is 0. Agreement with "
+              "job-title matches was tried first as a calibration target and abandoned: it reached only "
+              f"{pct(CM['calibration_against_rules'][0]['agreement'], 0)}–"
+              f"{pct(CM['calibration_against_rules'][-1]['agreement'], 0)}, because it scores the matches' own errors "
+              "as the model's."))
+    add(("figure", "after/figures/fig9_mapping_accuracy.png", "Audited acceptability of each tier, Wilson 95% intervals."))
 
     add(("h2", "4.3 Coverage"))
-    add(("table", ["Outcome", "Postings", "Share"], [
-        ["exact", n(tiers["exact"]), pct(tiers["exact"] / N)],
-        ["core", n(tiers["core"]), pct(tiers["core"] / N)],
-        ["**identified, single occupation**", f"**{n(ident)}**", f"**{pct(ident / N)}**"],
-        ["ambiguous", n(tiers["ambiguous"]), pct(tiers["ambiguous"] / N)],
-        ["unmapped", n(tiers["unmapped"]), pct(tiers["unmapped"] / N)],
-    ], [0.5, 0.25, 0.25]))
-    add(("figure", "fig1_coverage.png", "Coverage is the price of precision: ESCO reaches more postings, but a tag "
-         "is not an occupation."))
-    add(("p", f"**The mapped subset is not a random sample.** {pct(F['mapped_computing_share'])} of mapped postings "
-              "are computing jobs, because software titles are standardised and match O*NET well. Every share "
-              f"computed over mapped postings inherits that skew. Of the {n(ident)} mapped postings, "
-              f"{n(F['profiles']['mapped_postings_with_no_onet_ratings'])} ({pct(F['profiles']['share'])}) fall in "
-              "catch-all occupations such as *Managers, All Other*, which carry no ratings."))
-    add(("p", f"The {n(um['postings'])} postings not identified (unmapped or ambiguous) form a long tail: they have "
-              f"{n(um['distinct_cleaned_titles'])} distinct cleaned titles, and the 50 most common cover only "
-              f"{pct(um['top50_titles_share'])}. They are, however, concentrated in a few **head nouns**: "
-              + ", ".join(f"*{h}* ({n(c)})" for h, c in um["top5_head_nouns"])
-              + f" together cover {pct(um['top5_head_nouns_share'])}. The most frequent single titles are "
-              + ", ".join(f"\"{t}\" ({n(c)})" for t, c in um["top_titles"][:5]) + "."))
+    add(("table", ["Source of the occupation", "Postings", "Share"],
+         [[k, n(v), pct(v / N)] for k, v in src.items()]
+         + [[f"unidentified — model answered *{k}*", n(v), pct(v / N)] for k, v in reasons.items()],
+         [0.6, 0.2, 0.2]))
+    add(("figure", "after/figures/fig1_coverage.png", "The layer reaches nearly every posting; a tag is still not an "
+         "occupation."))
+    add(("p", f"{n(F['profiles']['mapped_postings_with_no_onet_ratings'])} mapped postings "
+              f"({pct(F['profiles']['share'])}) fall in O*NET catch-all occupations such as *Managers, All Other*, which "
+              f"carry no ratings. Computing is {pct(F['mapped_computing_share'])} of mapped postings."))
 
     add(("h2", "4.4 Statistical methods"))
     add(("bullets", [
-        "**Proportions** carry Wilson 95% intervals, which stay inside [0, 1] and behave at small n.",
-        f"**Association** between occupational group and ESCO blindness: Pearson χ² with Cramér's V. Small "
-        f"expected cells were checked against Cochran's rule (minimum expected count "
-        f"{bl['min_expected_count']:.1f}; {pct(bl['share_expected_cells_below_5'], 0)} of cells below 5 — rule "
-        f"met), and the p-value was confirmed by {n(bl['permutations'])} label permutations. The computing vs "
-        "non-computing contrast is an odds ratio with a Woolf interval (statsmodels `Table2x2`).",
-        "**Tag informativeness**: Shannon entropy (bits) of each tag's distribution over O*NET occupations, for "
-        f"the {ti['tags_with_30plus_mapped_postings']} tags on at least 30 mapped postings; concept vs product "
-        "tags compared by one-sided Mann–Whitney U, and the frequency–entropy relation by Spearman's ρ.",
-        "**Occupation recovery**: multinomial logistic regression on binary ESCO-tag features, 5 × 5 repeated "
-        "stratified cross-validation, compared with a stratified dummy classifier on identical folds using the "
-        "Nadeau–Bengio corrected resampled t-test (the naive paired t-test is anti-conservative because training "
-        "sets overlap). Reported for macro-F1 and balanced accuracy, at the detailed-occupation and SOC-group levels.",
-        "**Technology fit**: a cluster bootstrap over postings (4,000 resamples), because tags on one posting are "
-        "not independent; intervals are percentile intervals.",
-        "**Job Zone shares**: Goodman simultaneous 95% intervals for the multinomial.",
-        "**Demand gap**: expected − observed, a subtraction, never a ratio. No significance test is applied to "
-        "observed ≤ expected, because it holds by construction.",
+        "**Proportions**: Wilson 95% intervals.",
+        f"**Association** between occupational group and ESCO blindness: Pearson χ² with Cramér's V, Cochran's rule "
+        f"checked (minimum expected count {bl['min_expected_count']:.1f}), p confirmed by {n(bl['permutations'])} "
+        "label permutations; computing vs other as an odds ratio with a Woolf interval.",
+        f"**Tag informativeness**: Shannon entropy over occupations for the {ti['tags_with_30plus_mapped_postings']} "
+        "tags on ≥ 30 mapped postings; one-sided Mann–Whitney U and Spearman's ρ.",
+        "**Occupation recovery**: logistic regression on ESCO-tag features, 5 × 5 repeated stratified CV against a "
+        "stratified dummy on identical folds, Nadeau–Bengio corrected resampled t-test.",
+        "**Technology fit**: cluster bootstrap over postings (4,000 resamples).",
+        "**Job Zone shares**: Goodman simultaneous 95% intervals.",
+        "**Representativeness**: total variation distance from all postings, bootstrap intervals.",
+        "**Demand gap**: expected − observed, never a ratio; no test of observed ≤ expected, which holds by construction.",
     ]))
 
     # ── 5. Results
     add(("h1", "5. Results"))
     add(("h2", "5.1 Who the deployed extraction cannot see"))
-    add(("p", "Among mapped postings, the share that received **no ESCO skill at all**, by SOC major group:"))
     add(("table", ["Occupational group", "Mapped postings", "No ESCO skill", "95% CI"], [
         [k, n(v["n"]), pct(v["p"]), ci(v["ci"])] for k, v in bl["groups"].items()
     ], [0.46, 0.17, 0.17, 0.2]))
-    add(("figure", "fig2_blind_by_group.png", "The extraction sees computing demand almost perfectly and loses a "
-         "fifth to a half of most other groups."))
-    add(("p", f"The association is strong and not a small-sample artefact: χ²({bl['dof']}) = {bl['chi2']:.1f}, "
-              f"p = {sci(bl['p_value'])}, Cramér's V = {bl['cramers_v']:.3f}, permutation p < 10^{{−4}} "
-              f"({n(bl['permutations'])} permutations, none as extreme). A non-computing posting has "
-              f"{bl['noncomputing_vs_computing_odds_ratio']:.1f} times the odds of receiving no skill (95% CI "
-              f"{bl['odds_ratio_ci'][0]:.1f}–{bl['odds_ratio_ci'][1]:.1f}). Of the {n(C['esco_zero_skills'])} "
-              f"postings ESCO found nothing in, the O*NET layer identifies {n(C['zero_esco_but_onet_identified'])} "
-              f"({pct(C['zero_esco_but_onet_identified'] / C['esco_zero_skills'])}) — mostly sales, marketing, HR, "
-              "finance and general managers."))
+    add(("figure", "after/figures/fig2_blind_by_group.png", f"ESCO finds no skill in {pct(bl['computing_zero_rate'])} "
+         f"of computing postings and {pct(bl['noncomputing_zero_rate'])} of the rest."))
+    top_rec = ", ".join(t for t, _c in C["zero_esco_recovered_top"][:3])
+    add(("p", f"χ²({bl['dof']}) = {bl['chi2']:.1f}, p = {sci(bl['p_value'])}, Cramér's V = {bl['cramers_v']:.3f}, "
+              f"permutation p < 10^{{−4}}. A non-computing posting has {bl['noncomputing_vs_computing_odds_ratio']:.1f} "
+              f"times the odds of receiving no skill (95% CI {bl['odds_ratio_ci'][0]:.1f}–{bl['odds_ratio_ci'][1]:.1f}). "
+              f"Of the {n(C['esco_zero_skills'])} postings ESCO found nothing in, O*NET identifies "
+              f"{n(C['zero_esco_but_onet_identified'])} ({pct(C['zero_esco_but_onet_identified'] / C['esco_zero_skills'])}); "
+              f"the most common are {top_rec}."))
 
     add(("h2", "5.2 One tag, many occupations"))
     add(("table", ["ESCO tag", "Postings tagged", "Distinct occupations", "SOC groups", "Outside computing"], [
@@ -336,150 +318,129 @@ def content() -> list[tuple]:
          pct(v["share_outside_computing"], 0)]
         for k, v in sorted(spread.items(), key=lambda kv: -kv[1]["distinct_onet_occupations"])
     ], [0.3, 0.17, 0.2, 0.14, 0.19]))
-    add(("p", "A tag that sits on 64 occupations cannot tell them apart. Entropy makes that precise: it is the "
-              "number of bits still needed to name the occupation once the tag is known."))
-    add(("figure", "fig3_tag_entropy.png", "Concept tags (filled diamonds) sit higher — they leave more "
-         "uncertainty about the occupation than tags that name a product."))
+    add(("figure", "after/figures/fig3_tag_entropy.png", "Concept tags (filled) leave more uncertainty about the "
+         "occupation than tags that name a product."))
     add(("p", f"Concept tags carry a median {ti['median_entropy_bits_concept_tags']:.2f} bits against "
-              f"{ti['median_entropy_bits_product_tags']:.2f} for product tags (Mann–Whitney U = "
+              f"{ti['median_entropy_bits_product_tags']:.2f} for product tags (U = "
               f"{ti['mann_whitney_concepts_gt_products']['U']:.0f}, one-sided p = "
-              f"{sci(ti['mann_whitney_concepts_gt_products']['p'])}). More frequent tags are also less informative "
+              f"{sci(ti['mann_whitney_concepts_gt_products']['p'])}); more frequent tags are less informative "
               f"(Spearman ρ = {ti['spearman_postings_vs_entropy']['rho']:.2f}, p = "
-              f"{sci(ti['spearman_postings_vs_entropy']['p'])}), so the tags that dominate the dashboard are the "
-              "ones that say least about who is being hired. The repository already records that *Data Analysis* "
-              "also absorbs \"data entry\", clerical work, which inflates it further."))
+              f"{sci(ti['spearman_postings_vs_entropy']['p'])}). The tags that dominate the dashboard say least about "
+              "who is being hired."))
 
     add(("h2", "5.3 Can ESCO tags stand in for an occupation?"))
-    add(("p", "The strongest form of the question: give a classifier every ESCO tag and the O*NET occupation as "
-              "the label, and see how well it learns to recover the job."))
     add(("table", ["Target", "Classes", "n", "Metric", "ESCO model", "Chance", "Corrected t", "p"], [
         [lvl, str(r["classes"]), n(r["n"]), m.replace("_", " "), f"{r[m]['esco_model_mean']:.3f}",
          f"{r[m]['chance_mean']:.3f}", f"{r[m]['corrected_t']:.1f}", sci(r[m]["p_value"])]
         for lvl, r in rec.items() for m in ("f1_macro", "balanced_accuracy")
     ], [0.19, 0.09, 0.09, 0.17, 0.12, 0.1, 0.12, 0.12]))
-    add(("figure", "fig4_occupation_recovery.png", "ESCO tags carry real occupational signal — far above "
-         "chance — but not enough to identify the job."))
-    add(("p", f"Both readings matter. ESCO tags are not noise: the model beats chance by a wide, significant margin. "
-              f"But at macro-F1 {det['f1_macro']['esco_model_mean']:.2f} across {det['classes']} occupations, and "
-              f"{grp['f1_macro']['esco_model_mean']:.2f} even across just {grp['classes']} broad groups, most postings "
-              f"would be assigned the wrong occupation; {pct(det['share_with_no_esco_tag'], 0)} of them have no tag "
-              "to learn from at all. An occupation layer cannot be derived from the ESCO output — it has to come "
-              "from the title."))
+    add(("figure", "after/figures/fig4_occupation_recovery.png", "Real occupational signal, far above chance, but not "
+         "enough to identify the job."))
+    add(("p", f"At macro-F1 {det['f1_macro']['esco_model_mean']:.2f} across {det['classes']} occupations and "
+              f"{grp['f1_macro']['esco_model_mean']:.2f} across {grp['classes']} broad groups, most postings would get "
+              f"the wrong occupation, and {pct(det['share_with_no_esco_tag'], 0)} have no tag to learn from. The "
+              "occupation has to come from the title."))
 
     add(("h2", "5.4 Do the technology tags fit the job?"))
-    add(("p", f"O*NET lists the technologies each occupation actually uses. For each technology tag ESCO assigned "
-              f"to a mapped posting, we checked whether it is in that occupation's O*NET technology profile. Only "
-              f"tags that name a real product were checked ({F['esco_tech_fit']['technology_tags_checked']:,} tags); "
-              "concepts such as *Finance*, *Agile* and *Leadership* cannot be checked against a technology list "
-              "and were **excluded, not failed**."))
-    add(("figure", "fig5_tech_fit.png", "On computing jobs the tags fit; on every other kind of job, about half "
-         "do not."))
-    add(("p", f"The difference is {100 * tf['difference']['p']:.1f} percentage points (95% CI "
-              f"{ci(tf['difference']['ci'])}, cluster bootstrap over postings). The most frequent mismatches include "
-              "*Power BI* on Statisticians and *SQL* or *Power BI* on catch-all managers. \"Not in the O*NET "
-              "profile\" is **not** the same as wrong — a statistician in Nairobi may genuinely use Power BI — but "
-              "outside computing the tags stop being a reliable description of the occupation."))
+    add(("p", f"Each ESCO technology tag on a mapped posting was checked against that occupation's O*NET technology "
+              f"profile ({F['esco_tech_fit']['technology_tags_checked']:,} tags that name a product; concepts were "
+              "excluded, not failed)."))
+    add(("figure", "after/figures/fig5_tech_fit.png", f"{pct(tf['computing']['p'])} fit on computing postings, "
+         f"{pct(tf['noncomputing']['p'])} elsewhere."))
+    mis = "; ".join(f"*{x.split(' @ ')[0]}* on {x.split(' @ ')[1]} ({c})" for x, c in F["esco_tech_fit"]["most_common_outside_profile"][:3])
+    add(("p", f"Difference {100 * tf['difference']['p']:.1f} points (95% CI {ci(tf['difference']['ci'])}). Most "
+              f"frequent misfits: {mis}. \"Not in the profile\" is not the same as wrong — the U.S. profile may simply "
+              "not list it — but outside computing the tags are a weaker description of the job."))
 
     add(("h2", "5.5 What only O*NET provides"))
-    add(("p", "**Preparation level.** O*NET's Job Zone gives each occupation a preparation level, which the "
-              "observatory cannot estimate today."))
-    zl = {"zone_2": "Some preparation (high school)", "zone_3": "Medium preparation (vocational / associate)",
-          "zone_4": "Considerable preparation (bachelor's)", "zone_5": "Extensive preparation (graduate)"}
+    zl = {"zone_1": "Little or no preparation", "zone_2": "Some preparation (high school)",
+          "zone_3": "Medium preparation (vocational / associate)", "zone_4": "Considerable preparation (bachelor's)",
+          "zone_5": "Extensive preparation (graduate)"}
     add(("table", ["Job Zone", "Meaning", "Postings", "Share", "Goodman 95% CI"], [
         [k[-1], zl[k], n(v["n"]), pct(v["p"]), ci(v["ci"])] for k, v in jz.items()
     ], [0.12, 0.42, 0.13, 0.13, 0.2]))
-    add(("figure", "fig7_job_zones.png", "Mapped demand is mostly bachelor's level — partly because the mapped "
-         "subset over-represents computing."))
-    add(("p", "This connects to the curriculum side, which already separates degree, vocational and secondary "
-              "sources and forbids ranking across them (CLAUDE.md, rule 12). With Job Zones, demand can be split "
-              "the same way, so Rwanda's TVET Level 5 curriculum is compared with Zone 3 demand rather than with "
-              "all demand."))
-    add(("p", "**Work environment.** O*NET rates the conditions of each occupation. Posting-weighted over the "
-              "mapped demand (U.S. reference scale 1–5):"))
+    add(("figure", "after/figures/fig7_job_zones.png", "Preparation level of demand, which ESCO cannot give."))
+    add(("p", "Job Zones let demand be split the way the curriculum side already is — degree, vocational, secondary "
+              "(CLAUDE.md, rule 12) — so Rwanda's TVET Level 5 curriculum is compared with Zone 3 demand rather than "
+              "all demand. O*NET also rates the conditions of work (U.S. reference, 1–5):"))
     add(("table", ["Work context item", "All mapped", "Computing", "Other"], [
         [r["work_context_item_us_reference_1to5"], r["all_mapped"], r["computing"], r["non_computing"]] for r in ctx
     ], [0.55, 0.15, 0.15, 0.15]))
-    add(("p", "ESCO has no equivalent. This is what would let the observatory describe *what the work is like*, "
-              "not only which tools it uses."))
 
     add(("h2", "5.6 Skills the deployed extraction cannot represent"))
-    add(("p", f"Averaging O*NET importance over the mapped demand gives {len(important)} skills rated 3.0 or higher. "
-              "**None has any surface form in the deployed ESCO taxonomy:** "
+    add(("p", f"{len(important)} O*NET skills average ≥ 3.0 importance over this demand, and **none has any surface "
+              "form in the deployed ESCO taxonomy:** "
               + " · ".join(f"{r['onet_skill']} ({float(r['mean_us_importance_over_demand']):.2f})" for r in important)
               + "."))
-    add(("figure", "fig6_skill_profiles.png", "Importance differs by occupation, which is the information a "
-         "presence-only skill list cannot hold."))
-    sds = sp["sd_across_occupations"]
-    add(("p", f"The profiles are not uniform: across the {sp['occupations_shown']} occupations shown, Programming "
-              f"varies with standard deviation {sds['Programming']:.2f} and Mathematics {sds['Mathematics']:.2f}, "
-              f"while Critical Thinking varies by only {sds['Critical Thinking']:.2f} — it matters everywhere. This "
-              "is the documented soft-skill blind spot (soft skills are unmeasurable from titles) seen from the "
-              "other side: O*NET supplies, as a reference, exactly what title-only extraction can never measure."))
+    add(("figure", "after/figures/fig6_skill_profiles.png", "Importance differs by occupation — information a "
+         "presence-only list cannot hold."))
 
     add(("h2", "5.7 Finding skills that are missing from demand"))
-    add(("p", "This is the capability asked for. For each technology O*NET flags **In Demand** for an occupation:"))
-    add(("bullets", [
-        "**expected** — mapped postings whose occupation carries that flag;",
-        "**observed** — those that actually mention it, in the title, tags or ESCO skills;",
-        "**gap = expected − observed** — a subtraction, as the repository requires for every gap (rule 3).",
-    ]))
-    add(("p", "Technology names are matched by alias, because postings use short names — \"SQL\" rather than "
-              "\"Structured query language SQL\". Requiring every word of O*NET's full name, as a first version "
-              "did, reported SQL in 0 of 1,673 postings while ESCO had found it in over 2,000: a gap made entirely "
-              "by the matcher. The office-suite results were also checked by plain text search of all postings: "
-              "\"powerpoint\" occurs once, \"outlook\" and \"microsoft office\" never, \"excel\" 157 times."))
-    add(("figure", "fig8_demand_gap.png", "Every point sits on or below the line by construction; the distance "
-         "below it is the gap. The office suite is expected almost everywhere and stated almost nowhere."))
+    add(("p", "For each technology O*NET flags **In Demand** for an occupation: **expected** = mapped postings whose "
+              "occupation carries the flag; **observed** = those that mention it; **gap = expected − observed**. "
+              "Names are matched by alias (\"SQL\" for \"Structured query language SQL\"); the office-suite result was "
+              "confirmed by plain text search (\"powerpoint\" occurs once in all postings, \"outlook\" never)."))
+    add(("figure", "after/figures/fig8_demand_gap.png", "Points sit on or below the line by construction; distance "
+         "below it is the gap."))
     show = ["Microsoft Excel", "Microsoft Office software", "Microsoft PowerPoint", "Microsoft Outlook",
             "Structured query language SQL", "Python", "Amazon Web Services AWS software", "Microsoft Azure software",
-            "Oracle Java", "Apache Kafka", "Atlassian JIRA", "C++"]
+            "Atlassian JIRA", "C++", "Linux"]
     add(("table", ["Technology", "Expected", "Observed", "Gap", "Observed share"], [
         [t, n(g(t)[0]), n(g(t)[1]), n(g(t)[0] - g(t)[1]), pct(g(t)[2], 0)] for t in show if t in gap_rows
     ], [0.4, 0.15, 0.15, 0.15, 0.15]))
-    add(("p", f"By occupation, the gaps concentrate outside computing. Software Developers state {sd[2]} of their "
-              f"{sd[0]} in-demand technologies in at least a quarter of postings. Human Resources Specialists never "
-              f"state {hr[1]} of {hr[0]} — including applicant tracking software, Oracle HRIS and Workday. Executive "
-              f"Secretaries never state {ex[1]} of {ex[0]}, and none appears in a quarter of their postings. "
-              f"Statisticians never state {st[1]} of {st[0]} — R, Stata and statistical software — partly a mapping "
-              "effect, since many arrive through the ambiguous title \"Data Analyst\"."))
-    add(("callout", "**How to read a gap.** A gap is not proof that African employers do not want a tool. Three "
-                    "things produce it, and the data cannot yet separate them: the tool is **assumed** and never "
-                    "written down (most likely for the office suite); the board's **tags were not built to carry "
-                    "it** (the technologies field leans toward software roles); or it is **genuinely less in "
-                    "demand** than in the U.S. What the layer provides is a principled list of *where to look* — "
-                    "specific occupation–technology pairs that a survey, or posting text once descriptions are "
-                    "collected, can resolve."))
+    add(("table", ["Occupation", "Postings", "In-demand technologies", "Never stated", "Stated in ≥ 25%"], [
+        [r["onet_occupation"][:48], n(r["postings"]), r["in_demand_technologies"], r["never_mentioned"],
+         r["mentioned_in_25pct_plus"]] for r in occ_gap[:10]
+    ], [0.44, 0.12, 0.16, 0.13, 0.15]))
+    add(("callout", "**How to read a gap.** It is not proof that employers do not want a tool. It may be **assumed** "
+                    "and never written (the office suite), **untagged** (board tags lean toward software), or "
+                    "**genuinely less in demand** than in the U.S. The layer gives a list of *where to look*."))
 
-    # ── 6. Worked examples
-    add(("h1", "6. Worked examples"))
-    add(("p", "Ten postings, chosen deterministically: for each occupation, the earliest posting whose ESCO output "
-              "was empty or thinnest. O*NET values are U.S. reference ratings."))
-    notes = {
-        "Service Delivery Manager": "**A mapping error, kept on purpose.** O*NET lists the title under this "
-        "occupation, but in a South African posting it is far more likely an IT service role — a concrete instance "
-        "of the 10–12% of matches the audit found wrong.",
-        "Procurement Officer": "*Note:* \"Officer\" in African and British usage is often more senior than the "
-        "U.S. \"Clerk\", so the Job Zone likely understates the role.",
-    }
+    # ── 6. Skills by domain and the skill tree
+    add(("h1", "6. Skills by domain, and the skill tree"))
+    add(("h2", "6.1 What each domain needs"))
+    add(("p", "Domains are the SOC major groups carried in every O*NET code — a standard taxonomy, not a clustering. "
+              "Word size is a skill's importance above the all-demand average, so skills that matter everywhere do "
+              "not fill every cloud."))
+    add(("figure", "comparison/fig12_skill_domains.png", "Domains with ≥ 100 postings; smaller domains pooled. "
+         "Exact weights in skill_domains.csv."))
+    add(("table", ["Domain", "Postings", "Most distinctive O*NET skills and knowledge"], [
+        [d["domain"], n(d["postings"]), ", ".join(d["top_lift"][:5])] for d in DOM
+    ], [0.32, 0.12, 0.56]))
+    add(("h2", "6.2 The skill tree"))
+    meth = Counter(r["method"] for r in tree)
+    add(("p", f"The {len(tree)} skills stated in ≥ 5 postings (board tags and ESCO skills, merged by spelling) are "
+              "placed on **O*NET's own content-model hierarchy** — Software Skills (2.E) and Knowledge (2.C), each "
+              f"with branches and sub-branches. {meth['product']} are O*NET products and take O*NET's own filing; "
+              f"{meth['decision']} were placed by the Decisions API in two `choice` steps (branch, then sub-branch); "
+              f"{meth['not_a_skill']} were judged not to be skills (sectors such as fintech and SaaS). A blind audit of "
+              f"40 placements found {t_ok} acceptable ({pct(t_ok / len(tree_audit))})."))
+    add(("figure", "skill_tree/fig13_skill_tree.png", "O*NET branch → sub-branch → the skills African postings state. "
+         "Full tree in tree.csv."))
+    add(("p", f"Management appears as *Business and Management → Administration and Management* (leadership "
+              f"{n(leaf('leadership'))}, stakeholder management {n(leaf('stakeholder management'))}, project management "
+              f"{n(leaf('project management'))}); HR as *Personnel and Human Resources* (talent management "
+              f"{n(leaf('talent management'))}, employee relations {n(leaf('employee relations'))}). Certifications such "
+              "as SHRM appear in **no** posting, so the tree cannot show them; absence here is absence from the "
+              "postings, not from the labour market."))
+
+    # ── 7. Worked examples
+    add(("h1", "7. Worked examples"))
+    add(("p", "Ten postings, chosen deterministically: for each occupation, the earliest posting whose ESCO output was "
+              "empty or thinnest. O*NET values are U.S. reference ratings."))
     for e in W:
-        title = e["posting_title"]
         esco = ", ".join(e["esco_skills_assigned"]) or "nothing"
         code, _, occ = e["onet_occupation"].partition(" ")
-        body = (f"ESCO: *{esco}* → **{occ}** ({code}, {e['match_tier']} match) · Job Zone {e['job_zone']}. "
-                f"Top skills: {', '.join(e['top_skills_us'][:3])}. "
-                f"Knowledge: {', '.join(e['top_knowledge_us'][:2])}.")
+        body = (f"ESCO: *{esco}* → **{occ}** ({code}) · Job Zone {e['job_zone']}. "
+                f"Top skills: {', '.join(e['top_skills_us'][:3])}. Knowledge: {', '.join(e['top_knowledge_us'][:2])}.")
         if e["work_context_us"]:
             body += f" Context: {e['work_context_us'][0]}."
         if e["in_demand_technologies"]:
             body += f" In demand: {', '.join(e['in_demand_technologies'][:5])}."
-        note = next((v for k, v in notes.items() if title.startswith(k)), None)
-        if note:
-            body += " " + note
-        add(("example", f"{title} — {e['country']}", body))
+        add(("example", f"{e['posting_title']} — {e['country']}", body))
 
-    # ── 7. Verdict
-    add(("h1", "7. Is O*NET useful?"))
-    add(("p", "Yes — as a **layer**. Each claim, the test that decides it, and the result:"))
+    # ── 8. Verdict
+    add(("h1", "8. Is O*NET useful?"))
     add(("table", ["Claim", "Test", "Result", "Fig."], [
         ["ESCO misses non-computing demand", "χ², Cramér's V, permutation, odds ratio",
          f"OR {bl['noncomputing_vs_computing_odds_ratio']:.0f} ({bl['odds_ratio_ci'][0]:.0f}–{bl['odds_ratio_ci'][1]:.0f}); V = {bl['cramers_v']:.2f}", "2"],
@@ -493,88 +454,75 @@ def content() -> list[tuple]:
         ["O*NET adds preparation level", "Goodman intervals", f"Zone 4: {pct(jz['zone_4']['p'])} ({ci(jz['zone_4']['ci'])})", "7"],
         ["O*NET reveals unstated demand", "expected − observed",
          f"median stated {pct(gap['median_observed_share'], 0)}; {gap['never_observed']} never", "8"],
-        ["The layer is accurate enough to use", "audit, Wilson CI",
-         f"exact {pct(au['exact']['acceptable'] / 40)}, core {pct(au['core']['acceptable'] / 40)}", "9"],
-    ], [0.3, 0.26, 0.36, 0.08]))
-    add(("p", "Five capabilities follow that the observatory does not have today:"))
-    add(("numbered", [
-        "**Identify the occupation** behind a posting, so demand is reported by job, not only by skill word.",
-        f"**Recover non-technical demand** a digital-skills taxonomy cannot see — {n(C['zero_esco_but_onet_identified'])} "
-        "postings in this sample alone.",
-        "**Rate skill importance and work conditions**, including the cognitive and interpersonal skills that "
-        "title-only extraction can never measure.",
-        "**Split demand by preparation level**, so it is compared with curricula at the matching level.",
-        "**Point to missing demand**: occupation–technology pairs O*NET expects and the postings never state.",
-    ]))
-    add(("p", "It should **not replace** ESCO. ESCO is the EU standard and multilingual — which matters for "
-              "francophone and lusophone Africa — and its own occupations pillar would restore occupation identity. "
-              "What O*NET adds *even over full ESCO* is quantitative content: importance and level ratings, work "
-              "context, Job Zones, task statements, and the Hot and In-Demand flags. The European Commission "
-              "publishes an official ESCO–O*NET crosswalk, so the two can share occupation codes."))
+        ["The layer is accurate enough to use", "blind audits, Wilson CI",
+         f"{min(band_acc):.0%}–{max(band_acc):.0%} acceptable by band; {hh['better']['decision']}:{hh['better'].get('rule', 0)} vs job-title match", "9, 11"],
+    ], [0.3, 0.24, 0.36, 0.1]))
+    add(("p", "O*NET should **not replace** ESCO. ESCO is the EU standard and multilingual, which matters for "
+              "francophone and lusophone Africa, and its occupations pillar would restore occupation identity. What "
+              "O*NET adds even over full ESCO is quantitative: importance ratings, work context, Job Zones, a skill "
+              "hierarchy, and the Hot and In-Demand flags. The European Commission publishes an official ESCO–O*NET "
+              "crosswalk, so the two can share codes."))
 
-    # ── 8. Limitations
-    add(("h1", "8. Limitations"))
+    # ── 9. Limitations
+    add(("h1", "9. Limitations"))
     add(("bullets", [
-        "**O*NET describes U.S. occupations.** Its ratings come from U.S. workers and analysts, its Hot and "
-        "In-Demand flags from U.S. postings. Every O*NET figure here is a U.S. reference profile, not a measurement "
-        "of the African job.",
-        "**Titles and tags only.** No posting has a description, so both systems work from very little text.",
-        f"**Coverage is {pct(cov['onet_identified']['p'])}, and the mapped subset is not representative** — "
-        f"computing is {pct(F['mapped_computing_share'], 0)} of it. Shares over mapped postings, such as the Job Zone "
-        "distribution, inherit that skew. Figs. 2–5 compare *within* the mapped subset, so the skew affects their "
-        "generality, not their internal validity.",
-        "**The accuracy audit is indicative.** 40 postings per tier gives wide intervals, every verdict was made by "
-        "one judge, and the sample was drawn before the *full time* phrase fix. A paper needs a second, independent "
-        "coder, a larger sample and Cohen's κ.",
-        "**Label noise in Fig. 4.** The occupation labels are O*NET matches, themselves 88–90% accurate, so the "
-        "classifier is scored against imperfect truth. This caps attainable F1 for any model; it does not explain "
-        "a gap of this size.",
-        "**Title conventions differ.** \"Officer\" and \"Executive\" often mark more senior roles in African and "
-        "British usage than in U.S. titles, which can push a match to a lower-level occupation.",
-        "**O*NET's own coding has quirks** — \"Business Development Manager\" under a wind-energy specialty; "
-        "\"Full Stack Developer\" also under photographic processing. The guards catch some; the audit measures "
-        "the rest.",
-        "**The technology check covers named products only.** Four generic nouns that occur inside product names — "
-        "*Project Management*, *Database*, *Web services*, *Database management systems* — were excluded by hand "
-        "and are listed so the choice can be contested.",
+        "**O*NET describes U.S. occupations.** Every O*NET figure is a U.S. reference profile, not a measurement of "
+        "the African job.",
+        "**Titles and tags only.** No posting has a description.",
+        "**One reviewer.** Every audit verdict was made by one person, blind to source and band where stated. A paper "
+        "needs a second, independent coder and Cohen's κ.",
+        "**A proprietary, non-deterministic model.** gpt-6-luna is an OpenAI beta model; a re-run need not reproduce "
+        "its answers, so every answer is cached in `output/decisions.csv` and committed, with the model name.",
+        f"**The shortlist can miss.** Recall@20 is {pct(rec20['20'])}: for the rest, the right occupation was not "
+        "offered and the model could only choose a neighbour or decline.",
+        "**Title conventions differ.** \"Officer\" and \"Executive\" often mean more senior roles in African and "
+        "British usage than in U.S. titles.",
+        f"**The skill tree inherits two judgements**: O*NET's filing of products (AWS sits under database query "
+        f"software) and the model's placement of concepts ({pct(t_ok / len(tree_audit))} acceptable; Agile and Scrum "
+        "landed under Engineering and Technology while Kanban went to Administration and Management).",
+        "**The technology check covers named products only**, and four generic nouns inside product names were "
+        "excluded by hand (*Project Management*, *Database*, *Web services*, *Database management systems*).",
         "**The gap measure cannot separate assumed, untagged and genuinely absent demand** (§5.7).",
     ]))
 
-    # ── 9. Next steps
-    add(("h1", "9. Next steps"))
+    # ── 10. Next steps
+    add(("h1", "10. Next steps"))
     add(("numbered", [
-        "**Load ESCO's occupations and full skills pillars** and use the official ESCO–O*NET crosswalk, so both "
-        "layers share occupation codes.",
-        "**Collect posting descriptions.** Almost every limitation traces back to working from titles alone.",
-        f"**Add a small, documented alias table for head nouns**, starting with the most frequent unidentified "
-        f"titles (" + ", ".join(f"\"{t}\"" for t, _c in um["top_titles"][:4]) + "), and re-audit. The long tail "
-        f"means a title list alone will not do it — the top 50 titles cover {pct(um['top50_titles_share'])} — but "
-        f"five head nouns cover {pct(um['top5_head_nouns_share'])}.",
-        "**A second coder** on a larger audit sample, with Cohen's κ reported.",
+        "**A second coder** on the head-to-head, band and skill-tree audits, with Cohen's κ.",
+        "**Load ESCO's occupations and full skills pillars** and the official ESCO–O*NET crosswalk, so both layers "
+        "share occupation codes.",
+        "**Collect posting descriptions**, which would let the layer see soft skills, certifications and trade "
+        "skills that titles cannot carry.",
         "**Use Job Zones to align demand with curriculum level** in the gap measure.",
+        "**Pin and re-validate the decision model** whenever its version changes.",
     ]))
 
-    # ── 10. Reproduction
-    add(("h1", "10. Reproducing this report"))
-    add(("code", "cd onet\n./scripts/fetch_onet.sh        # O*NET 31.0, verified against its SHA-256\n"
-                 "./scripts/export_postings.sh   # postings + the ESCO skills the app stored\n"
-                 "python3 scripts/analyse.py     # tables in output/, headline figures in findings.json\n"
-                 "python3 scripts/figures.py     # Figs. 1-9 and statistics.json\n"
-                 "python3 scripts/build_report.py  # REPORT.md and REPORT.pdf"))
+    # ── 11. Reproduction
+    add(("h1", "11. Reproducing this report"))
+    add(("code", "cd onet\n./scripts/fetch_onet.sh                  # O*NET 31.0, SHA-256 checked\n"
+                 "./scripts/export_postings.sh             # postings + stored ESCO skills\n"
+                 "python3 scripts/shortlist.py             # Qwen3-Embedding-8B shortlists (ASU)\n"
+                 "python3 scripts/decide.py                # Decisions API, cached in output/decisions.csv\n"
+                 "MAPPING=before python3 scripts/analyse.py && MAPPING=before python3 scripts/figures.py\n"
+                 "MAPPING=after  python3 scripts/analyse.py && MAPPING=after  python3 scripts/figures.py\n"
+                 "python3 scripts/compare.py && python3 scripts/pipeline_figure.py\n"
+                 "python3 scripts/skill_domains.py && python3 scripts/skill_tree.py && python3 scripts/skill_tree_figure.py\n"
+                 "python3 scripts/build_report.py          # REPORT.md and REPORT.pdf"))
     add(("p", "Every number in this report is read from `output/` by `scripts/build_report.py`; none is typed by hand."))
 
     add(("h2", "Attribution"))
     add(("p", "This report includes information from the **O*NET 31.0 Database** by the U.S. Department of Labor, "
               "Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license "
               "(creativecommons.org/licenses/by/4.0). O*NET® is a trademark of USDOL/ETA. The data were filtered, "
-              "aggregated and matched to job-posting titles by the authors; USDOL/ETA has not approved, endorsed "
-              "or tested these modifications. ESCO v1.2.1 is published by the European Commission."))
+              "aggregated and matched to job postings by the authors, with the help of language models; USDOL/ETA has "
+              "not approved, endorsed or tested these modifications. ESCO v1.2.1 is published by the European "
+              "Commission."))
     return B
 
 
 def fig_num(fname: str) -> str:
     """The number the figure carries in its own title, so caption and image agree."""
-    return re.match(r"fig(\d+)_", fname).group(1)
+    return re.match(r"(?:fig|cw|lp|fw)(\d+)_", Path(fname).name).group(1)
 
 
 # ── Markdown renderer ───────────────────────────────────────────────────────
@@ -610,7 +558,7 @@ def to_md(B) -> str:
                        + "\n".join("| " + " | ".join(md_inline(c) for c in r) + " |" for r in body) + "\n")
         elif k == "figure":
             fig_no += 1
-            out.append(f"![Fig. {fig_num(b[1])}](output/figures/{b[1]})\n\n*Fig. {fig_num(b[1])}. {md_inline(b[2])}*\n")
+            out.append(f"![Fig. {fig_num(b[1])}](output/{b[1]})\n\n*Fig. {fig_num(b[1])}. {md_inline(b[2])}*\n")
         elif k == "example":
             out.append(f"**{b[1]}**  \n{md_inline(b[2])}\n")
         elif k == "code":
@@ -663,11 +611,12 @@ def styles():
     }
 
 
-def to_pdf(B, path: Path) -> None:
+def to_pdf(B, path: Path, title: str = "An O*NET occupation layer for the Africa Skills Observatory",
+           footer: str = "Africa Skills Observatory · O*NET layer vs deployed ESCO") -> None:
     register_fonts()
     st = styles()
     doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm,
-                            bottomMargin=18 * mm, title="Adding an O*NET occupation layer to the Africa Skills Observatory",
+                            bottomMargin=18 * mm, title=title,
                             author="Africa Skills Observatory", subject="ESCO vs O*NET comparison")
     width = doc.width
     story, fig_no = [], 0
@@ -708,12 +657,13 @@ def to_pdf(B, path: Path) -> None:
             story += [t, Spacer(1, 9)]
         elif k == "figure":
             fig_no += 1
-            p = FIG / b[1]
+            p = OUT / b[1]
             iw, ih = ImageReader(str(p)).getSize()
             w = width
             h = w * ih / iw
-            if h > 175 * mm:
-                h = 175 * mm
+            cap = 245 * mm if ("skill_tree" in b[1] or "tall" in b[1]) else 175 * mm
+            if h > cap:
+                h = cap
                 w = h * iw / ih
             img = Image(str(p), width=w, height=h)
             story.append(KeepTogether([Spacer(1, 4), img, Spacer(1, 3),
@@ -728,7 +678,7 @@ def to_pdf(B, path: Path) -> None:
         canvas.saveState()
         canvas.setFont("DV", 7.5)
         canvas.setFillColor(colors.HexColor(MUTED))
-        canvas.drawString(20 * mm, 10 * mm, "Africa Skills Observatory · O*NET layer vs deployed ESCO")
+        canvas.drawString(20 * mm, 10 * mm, footer)
         canvas.drawRightString(A4[0] - 20 * mm, 10 * mm, str(doc_.page))
         canvas.restoreState()
 

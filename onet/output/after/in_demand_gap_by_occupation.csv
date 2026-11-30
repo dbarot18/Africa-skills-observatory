@@ -1,0 +1,67 @@
+onet_occupation,postings,in_demand_technologies,never_mentioned,mentioned_in_25pct_plus,never_mentioned_examples,most_mentioned
+Software Developers,1743,30,1,11,Spring Framework,RESTful API 52%; Structured query language SQL 47%; Git 33%; Jenkins CI 33%
+"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",492,3,1,1,Microsoft Office software,Salesforce software 45%; Microsoft Excel 1%
+Data Scientists,422,21,1,5,Microsoft PowerPoint,Python 69%; Structured query language SQL 56%; Microsoft Azure software 27%; Amazon Web Services AWS software 27%
+Computer Systems Engineers/Architects,416,22,0,10,,Jenkins CI 51%; Amazon Web Services AWS CloudFormation 47%; Amazon Web Services AWS software 47%; Microsoft Azure software 42%
+Sales Managers,409,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Salesforce software 21%; Microsoft Excel 1%
+Marketing Managers,322,6,2,0,Microsoft Office software; Microsoft PowerPoint,Salesforce software 23%; Structured query language SQL 4%; Atlassian JIRA 2%; Microsoft Excel 1%
+Data Warehousing Specialists,284,10,5,2,Microsoft Access; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Operational Data Store ODS software,Structured query language SQL 73%; Python 54%; Microsoft Power BI 22%; Tableau 7%
+Customer Service Representatives,255,3,2,0,Microsoft Office software; Microsoft Outlook,Microsoft Excel 2%
+General and Operations Managers,252,3,2,0,Microsoft Office software; Microsoft PowerPoint,Microsoft Excel 1%
+Project Management Specialists,239,6,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Atlassian JIRA 10%; Microsoft Project 2%; Microsoft Excel 1%
+Financial Managers,230,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,SAP software 5%; Microsoft Excel 3%
+Database Architects,222,13,3,5,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Structured query language SQL 65%; Microsoft Azure software 52%; Python 49%; Amazon Web Services AWS software 44%
+Business Intelligence Analysts,189,14,3,4,Microsoft Office software; Microsoft PowerPoint; R,Microsoft Power BI 66%; Structured query language SQL 66%; Tableau 32%; Python 29%
+Web Developers,183,37,4,8,JavaScript framework software; Node.js; Spring Boot; Spring Framework,RESTful API 56%; Cascading style sheets CSS 54%; JavaScript 53%; React 49%
+Market Research Analysts and Marketing Specialists,174,9,4,2,Adobe Creative Cloud software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Google Analytics 37%; Salesforce software 28%; Canva 15%; Microsoft Excel 2%
+Network and Computer Systems Administrators,167,18,3,4,Microsoft Office software; Microsoft Outlook; Red Hat Enterprise Linux,Linux 45%; Amazon Web Services AWS software 43%; Microsoft Azure software 38%; Python 28%
+Human Resources Specialists,149,7,6,0,Applicant tracking software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Oracle HRIS; Workday software,Microsoft Excel 1%
+Computer User Support Specialists,135,12,2,0,Microsoft Office software; Microsoft Outlook,Structured query language SQL 21%; Linux 20%; Microsoft Active Directory 13%; Microsoft Azure software 10%
+Computer and Information Systems Managers,129,3,1,0,Enterprise application integration EAI software,Amazon Web Services AWS software 19%; Microsoft Azure software 16%
+Human Resources Managers,120,7,6,0,Applicant tracking software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Oracle HRIS; Workday software,Microsoft Excel 2%
+Software Quality Assurance Analysts and Testers,120,24,1,6,Microsoft Office software,RESTful API 39%; Jenkins CI 35%; Structured query language SQL 34%; Microsoft Playwright 32%
+Executive Secretaries and Executive Administrative Assistants,116,9,6,0,Google Workspace software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word; Zoom,Microsoft Excel 9%; Microsoft SharePoint 6%; SAP Concur 2%
+Graphic Designers,111,13,2,4,Microsoft Excel; Microsoft Office software,Adobe Photoshop 67%; Adobe Illustrator 64%; Adobe InDesign 48%; Figma 35%
+Computer Systems Analysts,110,10,5,1,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Microsoft SharePoint; Python,Structured query language SQL 46%; Microsoft Power BI 12%; SAP software 9%; Atlassian JIRA 5%
+Accountants and Auditors,104,6,4,0,Intuit QuickBooks; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Microsoft Excel 12%; SAP software 6%
+"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",93,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Salesforce software 6%; Microsoft Excel 5%
+Management Analysts,86,11,3,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Structured query language SQL 14%; Atlassian JIRA 10%; Microsoft Visio 7%; Microsoft Power BI 6%
+Web and Digital Interface Designers,69,12,1,3,Adobe Creative Cloud software,Figma 58%; Cascading style sheets CSS 29%; Hypertext markup language HTML 29%; Adobe XD 14%
+"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",68,4,2,0,Microsoft Office software; Microsoft Outlook,Salesforce software 19%; Microsoft Excel 1%
+Financial and Investment Analysts,64,8,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Microsoft Power BI 14%; Structured query language SQL 14%; SAP software 6%; Tableau 6%
+Sales Engineers,59,7,4,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Python,Salesforce software 19%; Microsoft Azure software 3%; Amazon Web Services AWS software 2%
+"Transportation, Storage, and Distribution Managers",58,5,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Warehouse management system WMS,Microsoft Excel 3%
+Public Relations Specialists,54,10,9,0,Adobe Creative Cloud software; Adobe InDesign; Adobe Photoshop; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft SharePoint,Canva 13%
+Writers and Authors,52,9,6,0,Adobe Creative Cloud software; Adobe Photoshop; Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Microsoft Word,Canva 8%; Adobe Premiere Pro 2%; TikTok 2%
+Information Technology Project Managers,52,10,4,1,Atlassian Confluence; Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Atlassian JIRA 35%; Microsoft Azure software 12%; ServiceNow 6%; Amazon Web Services AWS software 2%
+Lawyers,51,1,1,0,Microsoft Office software,
+First-Line Supervisors of Retail Sales Workers,51,1,1,0,Microsoft Office software,
+Search Marketing Strategists,48,20,5,7,Ahrefs Site Explorer; Bing Ads; Content management systems CMS; Microsoft Office software; Microsoft PowerPoint,Google 79%; Adobe Analytics 73%; Google Analytics 73%; Moz search engine optimization SEO software 67%
+Social and Community Service Managers,46,1,1,0,Microsoft Office software,
+"Purchasing Agents, Except Wholesale, Retail, and Farm Products",44,7,5,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft SharePoint; Microsoft Word,SAP software 11%; Microsoft Excel 2%
+Information Security Analysts,42,14,7,1,MITRE ATT&CK software; Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Splunk Enterprise; Tenable Nessus; eMASS,Firewall software 31%; Linux 24%; Microsoft Azure software 21%; Amazon Web Services AWS software 12%
+Purchasing Managers,42,6,5,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Purchasing software,SAP software 14%
+"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",41,5,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word,Microsoft Excel 2%
+Treasurers and Controllers,41,5,3,0,Intuit QuickBooks; Microsoft Office software; Microsoft PowerPoint,SAP software 17%; Microsoft Excel 2%
+First-Line Supervisors of Non-Retail Sales Workers,38,5,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Salesforce software 24%
+Compliance Officers,37,5,5,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word,
+Information Security Engineers,36,13,2,3,Microsoft Active Directory; Splunk Enterprise,Amazon Web Services AWS software 39%; Microsoft Azure software 33%; Firewall software 28%; Python 22%
+Database Administrators,34,38,14,7,Amazon Redshift; Apache Airflow; Apache Hadoop; Apache Kafka; Apache Spark; Informatica software; Microsoft Access; Microsoft Azure Data Factory,Microsoft SQL Server 88%; Microsoft SQL Server Integration Services SSIS 88%; Oracle PL/SQL 88%; Structured query language SQL 88%
+Public Relations Managers,34,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Salesforce software,
+Architectural and Engineering Managers,33,4,3,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Autodesk AutoCAD 3%
+"Architects, Except Landscape and Naval",33,10,8,2,Adobe Creative Cloud software; Adobe Illustrator; Adobe InDesign; Adobe Photoshop; Chaos Enscape; McNeel Rhinoceros 3D; Microsoft Office software; Trimble SketchUp Pro,Autodesk Revit 58%; Autodesk AutoCAD 33%
+Compliance Managers,32,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+Food Service Managers,31,1,1,0,Microsoft Office software,
+Industrial Production Managers,31,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,SAP software 6%; Microsoft Excel 3%
+Training and Development Managers,31,5,5,0,Learning management system LMS; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+Construction Managers,30,6,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Procore software,Microsoft Excel 7%; Microsoft Project 3%
+First-Line Supervisors of Office and Administrative Support Workers,30,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+Loan Officers,29,3,3,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook,
+Supply Chain Managers,29,7,6,0,Inventory management systems; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Warehouse management system WMS,SAP software 10%
+Financial Risk Specialists,28,8,4,1,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; R,Python 25%; Structured query language SQL 21%; Microsoft Power BI 11%; Tableau 7%
+Quality Control Systems Managers,26,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+"Securities, Commodities, and Financial Services Sales Agents",26,2,2,0,Microsoft Excel; Microsoft Office software,
+Facilities Managers,25,5,5,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word,
+Administrative Services Managers,22,5,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word,Microsoft Excel 5%
+Training and Development Specialists,20,5,5,0,Learning management system LMS; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+Medical and Health Services Managers,20,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,

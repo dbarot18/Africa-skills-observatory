@@ -33,10 +33,10 @@ from statistics import mean
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-from onet_layer import TitleMapper, clean_title, load_occupations, strip_seniority  # noqa: E402
+from mapping import OUT, assign_all  # noqa: E402
+from onet_layer import clean_title, load_occupations, strip_seniority  # noqa: E402
 
-OUT = ROOT / "output"
-OUT.mkdir(exist_ok=True)
+OUT.mkdir(parents=True, exist_ok=True)
 REPO = ROOT.parent
 
 # SOC 2018 major groups.
@@ -124,20 +124,27 @@ class Mentions:
 
 def main() -> None:
     occ = load_occupations()
-    mapper = TitleMapper(occ)
+    assigned, mapping_meta = assign_all()
     taxonomy = json.load(open(REPO / "lib" / "esco-taxonomy.json"))
     esco_surface = set(taxonomy["lookup"])
 
     postings = []
-    for r in csv.DictReader(open(ROOT / "data" / "postings.csv")):
-        m = mapper.map(r["title"])
+    for r in assigned:
+        m = r["match"]
         tech_tags = [t.strip() for t in re.split(r"[,;|]", r["technologies"]) if t.strip()]
         esco = [s for s in r["esco_skills"].split("|") if s]
         text_tokens = tokens(" ".join([r["title"], " ".join(t.replace("-", " ") for t in tech_tags), " ".join(esco)]))
         postings.append({**r, "match": m, "esco": esco, "tech_tags": tech_tags, "tokens": text_tokens})
     n = len(postings)
     mapped = [p for p in postings if p["match"].code]
-    F: dict = {"postings": n}
+    with open(OUT / "posting_assignments.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["posting_id", "country", "tier", "onet_code", "decision_confidence"])
+        for p in postings:
+            m = p["match"]
+            w.writerow([p["id"], p["country"], m.tier, m.code or "",
+                        m.score if m.tier in ("decision", "unmapped") and m.score is not None else ""])
+    F: dict = {"postings": n, "mapping": mapping_meta}
 
     # ── A. Coverage ─────────────────────────────────────────────────────────
     zero_esco = [p for p in postings if not p["esco"]]

@@ -1,0 +1,644 @@
+{
+  "figures": [
+    "figS1_coverage.png",
+    "figS2_representativeness.png",
+    "figS3_estimates.png",
+    "fig11_validation.png"
+  ],
+  "coverage": {
+    "before": {
+      "by_tier": {
+        "exact": 2552,
+        "core": 1056,
+        "esco_resolved": 0,
+        "contained": 0,
+        "decision": 0
+      },
+      "identified": 3608,
+      "share": 0.3432267884322679,
+      "ci": [
+        0.3342093423084419,
+        0.3523587737185153
+      ],
+      "distinct_occupations": 193
+    },
+    "after": {
+      "by_tier": {
+        "exact": 68,
+        "core": 18,
+        "esco_resolved": 1,
+        "contained": 41,
+        "decision": 10129
+      },
+      "identified": 10257,
+      "share": 0.97574200913242,
+      "ci": [
+        0.9726225896996864,
+        0.9785138494685092
+      ],
+      "distinct_occupations": 326
+    }
+  },
+  "unidentified_reasons_after": {
+    "none": 155,
+    "not_identifiable": 100
+  },
+  "decision_threshold": 0.0,
+  "after_sources": {
+    "Decisions API, agrees with job-title match": 3052,
+    "Decisions API, overrides job-title match": 2591,
+    "Decisions API, no job-title match": 4486,
+    "job-title match only (model declined)": 128
+  },
+  "representativeness_tvd": {
+    "before": {
+      "country": [
+        0.03145027792121007,
+        0.0240204475538536,
+        0.040961989685347096
+      ],
+      "board supplied technology tags": [
+        0.018612030765388615,
+        0.00752836177297184,
+        0.03015876124535726
+      ],
+      "ESCO found any skill": [
+        0.011670539339266386,
+        0.0027585076601963515,
+        0.020742824191517732
+      ],
+      "computing_share_of_mapped": 0.42378048780487804
+    },
+    "after": {
+      "country": [
+        0.008079180138922866,
+        0.006598038736637164,
+        0.009893794552503849
+      ],
+      "board supplied technology tags": [
+        0.004339613485923224,
+        0.0028626894185841863,
+        0.005818999821887663
+      ],
+      "ESCO found any skill": [
+        0.005065618401599456,
+        0.0036046369903968336,
+        0.006646372371995301
+      ],
+      "computing_share_of_mapped": 0.424198108608755
+    }
+  },
+  "estimates": {
+    "ESCO finds no skill \u2014 computing jobs": {
+      "before": [
+        0.005886200130804447,
+        0.003099828600281015,
+        0.011149171969874529
+      ],
+      "after": [
+        0.012181107791312342,
+        0.009325177140166604,
+        0.015897660444014836
+      ]
+    },
+    "ESCO finds no skill \u2014 all other jobs": {
+      "before": [
+        0.2275132275132275,
+        0.2100047788448683,
+        0.2460267903358676
+      ],
+      "after": [
+        0.23450728073145954,
+        0.22387635845223058,
+        0.2454833491048335
+      ]
+    },
+    "Tech tag fits occupation \u2014 computing": {
+      "before": [
+        0.9541630901287553,
+        0.9469603704571441,
+        0.9608424354702828
+      ],
+      "after": [
+        0.9681057954103461,
+        0.9632171582878861,
+        0.9724101228163285
+      ]
+    },
+    "Tech tag fits occupation \u2014 other jobs": {
+      "before": [
+        0.4738372093023256,
+        0.4237013143131912,
+        0.5262429697153587
+      ],
+      "after": [
+        0.6234375,
+        0.5982575850893864,
+        0.6488913563166625
+      ]
+    },
+    "Job Zone 4 (bachelor's) share of demand": {
+      "before": [
+        0.718887262079063,
+        0.699287559991567,
+        0.7376886945836243
+      ],
+      "after": [
+        0.7331228999083597,
+        0.7218291968518712,
+        0.7441206205655893
+      ]
+    },
+    "Job Zones 2\u20133 (school / vocational) share": {
+      "before": [
+        0.15900439238653002,
+        0.14712382367539398,
+        0.17165125611336804
+      ],
+      "after": [
+        0.24101415334487322,
+        0.2326576709687757,
+        0.24957315979614048
+      ]
+    }
+  },
+  "tests": {
+    "before": {
+      "chi2": 478.0916217357489,
+      "dof": 10,
+      "cramers_v": 0.36401753301067313,
+      "odds_ratio": 49.74124809741248,
+      "odds_ratio_ci": [
+        25.62601338413951,
+        96.55000663582223
+      ],
+      "entropy_concept_median": 3.4188746603768316,
+      "entropy_product_median": 2.259724882032053,
+      "mann_whitney_p": 8.41932895357819e-05,
+      "recovery_detailed_f1": 0.3130533885852723,
+      "recovery_detailed_chance": 0.02455674746038018,
+      "recovery_detailed_classes": 40,
+      "recovery_detailed_n": 3007,
+      "recovery_group_f1": 0.34523617283257957,
+      "tech_fit_difference": 0.48032588082642974,
+      "tech_fit_difference_ci": [
+        0.42724660910360224,
+        0.5301371771090326
+      ],
+      "gap_technologies_50plus": 108,
+      "gap_median_stated": 0.0745,
+      "gap_never": 18,
+      "important_skills": 16,
+      "blind_groups": {
+        "Computer and Mathematical": {
+          "n": 1529,
+          "p": 0.005886200130804447,
+          "ci": [
+            0.003099828600281015,
+            0.011149171969874529
+          ]
+        },
+        "Arts, Design, Entertainment, Sports, and Media": {
+          "n": 134,
+          "p": 0.11940298507462686,
+          "ci": [
+            0.07484831936905419,
+            0.18517111982824236
+          ]
+        },
+        "Office and Administrative Support": {
+          "n": 249,
+          "p": 0.1646586345381526,
+          "ci": [
+            0.12375659414799553,
+            0.21575045988134275
+          ]
+        },
+        "Business and Financial Operations": {
+          "n": 341,
+          "p": 0.17595307917888564,
+          "ci": [
+            0.13921158626700586,
+            0.21991419647446986
+          ]
+        },
+        "Management": {
+          "n": 1017,
+          "p": 0.22615535889872174,
+          "ci": [
+            0.20150264524529116,
+            0.25286904470991245
+          ]
+        },
+        "Legal": {
+          "n": 26,
+          "p": 0.23076923076923078,
+          "ci": [
+            0.11033849405783289,
+            0.42051554078943687
+          ]
+        },
+        "Life, Physical, and Social Science": {
+          "n": 17,
+          "p": 0.23529411764705882,
+          "ci": [
+            0.09555044322080111,
+            0.4726179811956498
+          ]
+        },
+        "Sales and Related": {
+          "n": 159,
+          "p": 0.37735849056603776,
+          "ci": [
+            0.3057459476738116,
+            0.45475730326461694
+          ]
+        },
+        "Other groups (n<15 each, pooled)": {
+          "n": 62,
+          "p": 0.3870967741935484,
+          "ci": [
+            0.27584645167113864,
+            0.5115215646098165
+          ]
+        },
+        "Architecture and Engineering": {
+          "n": 58,
+          "p": 0.39655172413793105,
+          "ci": [
+            0.28088757794874364,
+            0.525067840489988
+          ]
+        },
+        "Transportation and Material Moving": {
+          "n": 16,
+          "p": 0.5625,
+          "ci": [
+            0.331785563988119,
+            0.7690134759450765
+          ]
+        }
+      }
+    },
+    "after": {
+      "chi2": 1292.7294534457335,
+      "dof": 18,
+      "cramers_v": 0.3550124994463718,
+      "odds_ratio": 24.843101167298936,
+      "odds_ratio_ci": [
+        18.8233094373204,
+        32.78805343256939
+      ],
+      "entropy_concept_median": 3.620481684613116,
+      "entropy_product_median": 2.447104529834351,
+      "mann_whitney_p": 2.0397140457266397e-05,
+      "recovery_detailed_f1": 0.18605070365352855,
+      "recovery_detailed_chance": 0.013197907754357228,
+      "recovery_detailed_classes": 72,
+      "recovery_detailed_n": 9194,
+      "recovery_group_f1": 0.21645445943667738,
+      "tech_fit_difference": 0.34466829541034616,
+      "tech_fit_difference_ci": [
+        0.31882634451389996,
+        0.37038203484133836
+      ],
+      "gap_technologies_50plus": 115,
+      "gap_median_stated": 0.074,
+      "gap_never": 23,
+      "important_skills": 16,
+      "blind_groups": {
+        "Computer and Mathematical": {
+          "n": 4351,
+          "p": 0.012181107791312342,
+          "ci": [
+            0.009325177140166604,
+            0.015897660444014836
+          ]
+        },
+        "Arts, Design, Entertainment, Sports, and Media": {
+          "n": 298,
+          "p": 0.12080536912751678,
+          "ci": [
+            0.08855008610024565,
+            0.1627124777536714
+          ]
+        },
+        "Office and Administrative Support": {
+          "n": 549,
+          "p": 0.13114754098360656,
+          "ci": [
+            0.1054555584832408,
+            0.16196551940781573
+          ]
+        },
+        "Business and Financial Operations": {
+          "n": 1338,
+          "p": 0.20254110612855009,
+          "ci": [
+            0.18187236969889256,
+            0.22491298875948937
+          ]
+        },
+        "Management": {
+          "n": 2249,
+          "p": 0.23788350377945755,
+          "ci": [
+            0.2207424774799105,
+            0.2559184320644403
+          ]
+        },
+        "Personal Care and Service": {
+          "n": 16,
+          "p": 0.25,
+          "ci": [
+            0.10182067491213043,
+            0.4949831653550878
+          ]
+        },
+        "Sales and Related": {
+          "n": 979,
+          "p": 0.27477017364657813,
+          "ci": [
+            0.24772859197333696,
+            0.3035723874041981
+          ]
+        },
+        "Healthcare Practitioners and Technical": {
+          "n": 19,
+          "p": 0.3157894736842105,
+          "ci": [
+            0.1536437908779228,
+            0.5398959232467254
+          ]
+        },
+        "Architecture and Engineering": {
+          "n": 131,
+          "p": 0.35877862595419846,
+          "ci": [
+            0.2817450752586219,
+            0.4438586053630712
+          ]
+        },
+        "Protective Service": {
+          "n": 44,
+          "p": 0.36363636363636365,
+          "ci": [
+            0.2378352970882018,
+            0.5113362312095656
+          ]
+        },
+        "Other groups (n<15 each, pooled)": {
+          "n": 24,
+          "p": 0.375,
+          "ci": [
+            0.21159367559548778,
+            0.5729003755732573
+          ]
+        },
+        "Life, Physical, and Social Science": {
+          "n": 60,
+          "p": 0.4,
+          "ci": [
+            0.2856949053488255,
+            0.5263394650795925
+          ]
+        },
+        "Installation, Maintenance, and Repair": {
+          "n": 22,
+          "p": 0.4090909090909091,
+          "ci": [
+            0.2325581619647187,
+            0.6126518152368489
+          ]
+        },
+        "Legal": {
+          "n": 61,
+          "p": 0.4098360655737705,
+          "ci": [
+            0.2953533743182536,
+            0.5350020772699307
+          ]
+        },
+        "Educational Instruction and Library": {
+          "n": 32,
+          "p": 0.4375,
+          "ci": [
+            0.28165331115040365,
+            0.6067440886314801
+          ]
+        },
+        "Production": {
+          "n": 19,
+          "p": 0.47368421052631576,
+          "ci": [
+            0.27329805161179566,
+            0.6829219075488684
+          ]
+        },
+        "Community and Social Service": {
+          "n": 25,
+          "p": 0.48,
+          "ci": [
+            0.30031285954112963,
+            0.6650148304964323
+          ]
+        },
+        "Transportation and Material Moving": {
+          "n": 22,
+          "p": 0.6363636363636364,
+          "ci": [
+            0.4295170809013101,
+            0.8026679532963388
+          ]
+        },
+        "Food Preparation and Serving": {
+          "n": 18,
+          "p": 0.7222222222222222,
+          "ci": [
+            0.49127343439702553,
+            0.8750024662044602
+          ]
+        }
+      }
+    }
+  },
+  "decision_band_audit": {
+    "0.95+": {
+      "n": 25,
+      "correct": 15,
+      "defensible": 9,
+      "wrong": 1,
+      "acceptable": 0.96,
+      "acceptable_ci": [
+        0.8045593626380626,
+        0.9929037664980128
+      ],
+      "correct_share": 0.6
+    },
+    "0.80-0.95": {
+      "n": 25,
+      "correct": 13,
+      "defensible": 11,
+      "wrong": 1,
+      "acceptable": 0.96,
+      "acceptable_ci": [
+        0.8045593626380626,
+        0.9929037664980128
+      ],
+      "correct_share": 0.52
+    },
+    "0.60-0.80": {
+      "n": 25,
+      "correct": 17,
+      "defensible": 7,
+      "wrong": 1,
+      "acceptable": 0.96,
+      "acceptable_ci": [
+        0.8045593626380626,
+        0.9929037664980128
+      ],
+      "correct_share": 0.68
+    },
+    "0.40-0.60": {
+      "n": 25,
+      "correct": 10,
+      "defensible": 15,
+      "wrong": 0,
+      "acceptable": 1.0,
+      "acceptable_ci": [
+        0.8668077490609515,
+        1.0
+      ],
+      "correct_share": 0.4
+    },
+    "<0.40": {
+      "n": 25,
+      "correct": 9,
+      "defensible": 14,
+      "wrong": 2,
+      "acceptable": 0.92,
+      "acceptable_ci": [
+        0.7503389104960468,
+        0.9777795987151524
+      ],
+      "correct_share": 0.36
+    }
+  },
+  "head_to_head": {
+    "rule": {
+      "defensible": 39,
+      "wrong": 20,
+      "correct": 1
+    },
+    "decision": {
+      "defensible": 19,
+      "correct": 41
+    },
+    "better": {
+      "tie": 15,
+      "decision": 44,
+      "rule": 1
+    },
+    "sign_test_p": 2.6147972675971687e-12,
+    "n": 60
+  },
+  "calibration_against_rules": [
+    {
+      "threshold": 0.3,
+      "reference_items": 2552,
+      "kept": 2496,
+      "agreement": 0.5304
+    },
+    {
+      "threshold": 0.35,
+      "reference_items": 2552,
+      "kept": 2454,
+      "agreement": 0.5387
+    },
+    {
+      "threshold": 0.4,
+      "reference_items": 2552,
+      "kept": 2395,
+      "agreement": 0.5503
+    },
+    {
+      "threshold": 0.45,
+      "reference_items": 2552,
+      "kept": 2319,
+      "agreement": 0.5623
+    },
+    {
+      "threshold": 0.5,
+      "reference_items": 2552,
+      "kept": 2250,
+      "agreement": 0.5756
+    },
+    {
+      "threshold": 0.55,
+      "reference_items": 2552,
+      "kept": 2193,
+      "agreement": 0.5855
+    },
+    {
+      "threshold": 0.6,
+      "reference_items": 2552,
+      "kept": 2117,
+      "agreement": 0.598
+    },
+    {
+      "threshold": 0.65,
+      "reference_items": 2552,
+      "kept": 2054,
+      "agreement": 0.6076
+    },
+    {
+      "threshold": 0.7,
+      "reference_items": 2552,
+      "kept": 1992,
+      "agreement": 0.617
+    },
+    {
+      "threshold": 0.75,
+      "reference_items": 2552,
+      "kept": 1909,
+      "agreement": 0.6354
+    },
+    {
+      "threshold": 0.8,
+      "reference_items": 2552,
+      "kept": 1829,
+      "agreement": 0.6484
+    },
+    {
+      "threshold": 0.85,
+      "reference_items": 2552,
+      "kept": 1720,
+      "agreement": 0.6703
+    },
+    {
+      "threshold": 0.9,
+      "reference_items": 2552,
+      "kept": 1595,
+      "agreement": 0.6972
+    },
+    {
+      "threshold": 0.95,
+      "reference_items": 2552,
+      "kept": 1434,
+      "agreement": 0.7336
+    }
+  ],
+  "shortlist_recall": {
+    "model": "qwen3-embedding-8b",
+    "dims": 4096,
+    "K": 12,
+    "reference_items": 3428,
+    "recall_at": {
+      "1": 0.4419,
+      "5": 0.7675,
+      "12": 0.8845,
+      "20": 0.9186,
+      "30": 0.9475
+    }
+  }
+}

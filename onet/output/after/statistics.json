@@ -1,0 +1,427 @@
+{
+  "coverage": {
+    "n": 10512,
+    "esco_any_tag": {
+      "k": 8985,
+      "p": 0.8547374429223744,
+      "ci": [
+        0.8478718940409523,
+        0.8613438191480501
+      ]
+    },
+    "onet_identified": {
+      "k": 10257,
+      "p": 0.97574200913242,
+      "ci": [
+        0.9726225896996864,
+        0.9785138494685092
+      ]
+    }
+  },
+  "figures": [
+    "fig1_coverage.png",
+    "fig2_blind_by_group.png",
+    "fig3_tag_entropy.png",
+    "fig4_occupation_recovery.png",
+    "fig5_tech_fit.png",
+    "fig6_skill_profiles.png",
+    "fig7_job_zones.png",
+    "fig8_demand_gap.png",
+    "fig9_mapping_accuracy.png"
+  ],
+  "blind_by_group": {
+    "groups": {
+      "Computer and Mathematical": {
+        "n": 4351,
+        "zero": 53,
+        "p": 0.012181107791312342,
+        "ci": [
+          0.009325177140166604,
+          0.015897660444014836
+        ]
+      },
+      "Arts, Design, Entertainment, Sports, and Media": {
+        "n": 298,
+        "zero": 36,
+        "p": 0.12080536912751678,
+        "ci": [
+          0.08855008610024565,
+          0.1627124777536714
+        ]
+      },
+      "Office and Administrative Support": {
+        "n": 549,
+        "zero": 72,
+        "p": 0.13114754098360656,
+        "ci": [
+          0.1054555584832408,
+          0.16196551940781573
+        ]
+      },
+      "Business and Financial Operations": {
+        "n": 1338,
+        "zero": 271,
+        "p": 0.20254110612855009,
+        "ci": [
+          0.18187236969889256,
+          0.22491298875948937
+        ]
+      },
+      "Management": {
+        "n": 2249,
+        "zero": 535,
+        "p": 0.23788350377945755,
+        "ci": [
+          0.2207424774799105,
+          0.2559184320644403
+        ]
+      },
+      "Personal Care and Service": {
+        "n": 16,
+        "zero": 4,
+        "p": 0.25,
+        "ci": [
+          0.10182067491213043,
+          0.4949831653550878
+        ]
+      },
+      "Sales and Related": {
+        "n": 979,
+        "zero": 269,
+        "p": 0.27477017364657813,
+        "ci": [
+          0.24772859197333696,
+          0.3035723874041981
+        ]
+      },
+      "Healthcare Practitioners and Technical": {
+        "n": 19,
+        "zero": 6,
+        "p": 0.3157894736842105,
+        "ci": [
+          0.1536437908779228,
+          0.5398959232467254
+        ]
+      },
+      "Architecture and Engineering": {
+        "n": 131,
+        "zero": 47,
+        "p": 0.35877862595419846,
+        "ci": [
+          0.2817450752586219,
+          0.4438586053630712
+        ]
+      },
+      "Protective Service": {
+        "n": 44,
+        "zero": 16,
+        "p": 0.36363636363636365,
+        "ci": [
+          0.2378352970882018,
+          0.5113362312095656
+        ]
+      },
+      "Other groups (n<15 each, pooled)": {
+        "n": 24,
+        "zero": 9,
+        "p": 0.375,
+        "ci": [
+          0.21159367559548778,
+          0.5729003755732573
+        ]
+      },
+      "Life, Physical, and Social Science": {
+        "n": 60,
+        "zero": 24,
+        "p": 0.4,
+        "ci": [
+          0.2856949053488255,
+          0.5263394650795925
+        ]
+      },
+      "Installation, Maintenance, and Repair": {
+        "n": 22,
+        "zero": 9,
+        "p": 0.4090909090909091,
+        "ci": [
+          0.2325581619647187,
+          0.6126518152368489
+        ]
+      },
+      "Legal": {
+        "n": 61,
+        "zero": 25,
+        "p": 0.4098360655737705,
+        "ci": [
+          0.2953533743182536,
+          0.5350020772699307
+        ]
+      },
+      "Educational Instruction and Library": {
+        "n": 32,
+        "zero": 14,
+        "p": 0.4375,
+        "ci": [
+          0.28165331115040365,
+          0.6067440886314801
+        ]
+      },
+      "Production": {
+        "n": 19,
+        "zero": 9,
+        "p": 0.47368421052631576,
+        "ci": [
+          0.27329805161179566,
+          0.6829219075488684
+        ]
+      },
+      "Community and Social Service": {
+        "n": 25,
+        "zero": 12,
+        "p": 0.48,
+        "ci": [
+          0.30031285954112963,
+          0.6650148304964323
+        ]
+      },
+      "Transportation and Material Moving": {
+        "n": 22,
+        "zero": 14,
+        "p": 0.6363636363636364,
+        "ci": [
+          0.4295170809013101,
+          0.8026679532963388
+        ]
+      },
+      "Food Preparation and Serving": {
+        "n": 18,
+        "zero": 13,
+        "p": 0.7222222222222222,
+        "ci": [
+          0.49127343439702553,
+          0.8750024662044602
+        ]
+      }
+    },
+    "chi2": 1292.7294534457335,
+    "dof": 18,
+    "p_value": 1.4827461908582099e-263,
+    "cramers_v": 0.3550124994463718,
+    "min_expected_count": 2.243151018816418,
+    "share_expected_cells_below_5": 0.23684210526315788,
+    "cochran_rule_met": false,
+    "permutation_p": 9.999000099990002e-05,
+    "permutations": 10000,
+    "noncomputing_vs_computing_odds_ratio": 24.843101167298936,
+    "odds_ratio_ci": [
+      18.8233094373204,
+      32.78805343256939
+    ],
+    "noncomputing_zero_rate": 0.23450728073145954,
+    "computing_zero_rate": 0.012181107791312342
+  },
+  "tag_information": {
+    "tags_with_30plus_mapped_postings": 96,
+    "median_entropy_bits_product_tags": 2.447104529834351,
+    "median_entropy_bits_concept_tags": 3.620481684613116,
+    "mann_whitney_concepts_gt_products": {
+      "U": 1607.0,
+      "p": 2.0397140457266397e-05
+    },
+    "spearman_postings_vs_entropy": {
+      "rho": 0.16498572274961923,
+      "p": 0.10819114218335599
+    }
+  },
+  "occupation_recovery": {
+    "detailed occupation": {
+      "n": 9194,
+      "classes": 72,
+      "share_with_no_esco_tag": 0.12214487709375679,
+      "f1_macro": {
+        "esco_model_mean": 0.18605070365352855,
+        "esco_model_sd": 0.006783054403070914,
+        "chance_mean": 0.013197907754357228,
+        "chance_sd": 0.003009474951785838,
+        "corrected_t": 43.034627862741765,
+        "p_value": 3.1166660692700723e-24
+      },
+      "balanced_accuracy": {
+        "esco_model_mean": 0.2393437884919884,
+        "esco_model_sd": 0.008178678722462097,
+        "chance_mean": 0.01332191965029673,
+        "chance_sd": 0.0031555988342571568,
+        "corrected_t": 44.39474560541746,
+        "p_value": 1.4901686403435526e-24
+      }
+    },
+    "occupational group": {
+      "n": 10161,
+      "classes": 14,
+      "share_with_no_esco_tag": 0.1374864678673359,
+      "f1_macro": {
+        "esco_model_mean": 0.21645445943667738,
+        "esco_model_sd": 0.007947909719516373,
+        "chance_mean": 0.07050680772312044,
+        "chance_sd": 0.004524085801359021,
+        "corrected_t": 30.08105893000161,
+        "p_value": 1.4442064476463722e-20
+      },
+      "balanced_accuracy": {
+        "esco_model_mean": 0.3042579750496524,
+        "esco_model_sd": 0.030828400704902538,
+        "chance_mean": 0.07068963944752887,
+        "chance_sd": 0.004371197095662734,
+        "corrected_t": 14.263590014360759,
+        "p_value": 3.232058272311708e-13
+      }
+    }
+  },
+  "tech_fit": {
+    "computing": {
+      "tags": 15426,
+      "postings": 3625,
+      "p": 0.9681057954103461,
+      "ci": [
+        0.9632171582878861,
+        0.9724101228163285
+      ]
+    },
+    "noncomputing": {
+      "tags": 1920,
+      "postings": 1318,
+      "p": 0.6234375,
+      "ci": [
+        0.5982575850893864,
+        0.6488913563166625
+      ]
+    },
+    "difference": {
+      "p": 0.34466829541034616,
+      "ci": [
+        0.31882634451389996,
+        0.37038203484133836
+      ]
+    },
+    "method": "cluster bootstrap over postings, 4,000 resamples"
+  },
+  "skill_profiles": {
+    "occupations_shown": 16,
+    "skills_shown": 18,
+    "important_skills_ge3": 16,
+    "important_skills_in_deployed_esco": 0,
+    "sd_across_occupations": {
+      "Programming": 1.0193950411886454,
+      "Mathematics": 0.4844305075722075,
+      "Systems Evaluation": 0.4609008389375456,
+      "Systems Analysis": 0.44973279103633673,
+      "Persuasion": 0.4160108171670539,
+      "Service Orientation": 0.40456097603863544,
+      "Monitoring": 0.39274249409335205,
+      "Social Perceptiveness": 0.3639230687933921,
+      "Coordination": 0.35843874418557675,
+      "Writing": 0.3135967421174312,
+      "Judgment and Decision Making": 0.3120036057483952,
+      "Speaking": 0.3109313965062604,
+      "Time Management": 0.3002825058729418,
+      "Active Learning": 0.2953860468381448,
+      "Complex Problem Solving": 0.2657536453183662,
+      "Active Listening": 0.24917781468929642,
+      "Critical Thinking": 0.2357364347458124,
+      "Reading Comprehension": 0.20959882315191242
+    }
+  },
+  "job_zones": {
+    "zone_2": {
+      "n": 1097,
+      "p": 0.11169941961103758,
+      "ci": [
+        0.10400555916984204,
+        0.11988628240190487
+      ]
+    },
+    "zone_3": {
+      "n": 1270,
+      "p": 0.12931473373383565,
+      "ci": [
+        0.12109243084159248,
+        0.13800767385014592
+      ]
+    },
+    "zone_4": {
+      "n": 7200,
+      "p": 0.7331228999083597,
+      "ci": [
+        0.7218291968518712,
+        0.7441206205655893
+      ]
+    },
+    "zone_5": {
+      "n": 254,
+      "p": 0.025862946746767132,
+      "ci": [
+        0.022153415147621917,
+        0.030174462203588128
+      ]
+    }
+  },
+  "demand_gap": {
+    "technologies_expected_50plus": 115,
+    "median_observed_share": 0.074,
+    "never_observed": 23
+  },
+  "mapping_audit": {
+    "exact": {
+      "n": 40,
+      "acceptable": 35,
+      "wrong": 5,
+      "acceptable_ci": [
+        0.738878801611489,
+        0.945404997490546
+      ],
+      "wrong_ci": [
+        0.054595002509454024,
+        0.261121198388511
+      ]
+    },
+    "core": {
+      "n": 40,
+      "acceptable": 36,
+      "wrong": 4,
+      "acceptable_ci": [
+        0.769482247724777,
+        0.9604204713173937
+      ],
+      "wrong_ci": [
+        0.03957952868260635,
+        0.23051775227522303
+      ]
+    },
+    "decision": {
+      "n": 125,
+      "acceptable": 120,
+      "wrong": 5,
+      "acceptable_ci": [
+        0.9097744468602555,
+        0.9827953909280842
+      ],
+      "wrong_ci": [
+        0.017204609071915906,
+        0.09022555313974445
+      ]
+    },
+    "token": {
+      "n": 40,
+      "acceptable": 25,
+      "wrong": 15,
+      "acceptable_ci": [
+        0.47032439137301096,
+        0.7577702083276673
+      ],
+      "wrong_ci": [
+        0.2422297916723327,
+        0.529675608626989
+      ]
+    }
+  }
+}

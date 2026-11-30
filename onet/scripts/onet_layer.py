@@ -321,3 +321,112 @@ class TitleMapper:
                 return Match("token", code, self.occ[code].title, key, round(score, 3), cands)
         best = max(scored, default=(None, None))
         return Match("unmapped", None, None, best[1], round(best[0], 3) if best[0] else None)
+
+
+# ── ESCO as the base, O*NET on top ───────────────────────────────────────────
+#
+# The title tiers above identify a third of postings. LayeredMapper adds three
+# tiers that use what ESCO already found in the posting — its skill tags and the
+# board's technology tags — as EVIDENCE for choosing among O*NET occupations the
+# title has already narrowed down. ESCO never names the occupation by itself;
+# Fig. 4 measured that it cannot (macro-F1 0.31). It only breaks ties the title
+# leaves open, and each tier's accuracy is audited separately.
+#
+#   esco_resolved  the title is an O*NET title shared by several occupations;
+#                  the posting's ESCO evidence matches one profile clearly best
+#   contained      the longest O*NET title (2+ words) that ENDS the posting
+#                  title: "cloud data engineer" -> "data engineer"
+#   head_evidence  no O*NET title fits, so the candidates are every occupation
+#                  with a title sharing the posting's head noun ("engineer"),
+#                  and ESCO evidence must pick one by a wider margin
+#
+# A posting with no evidence, or evidence that does not separate candidates,
+# stays unmapped. Forcing a guess would turn an unknown into a wrong answer.
+
+# Scores are sums of IDF weights (see LayeredMapper.score), so margins are
+# RATIOS: the winner must beat the runner-up by this factor.
+EVIDENCE_RATIO = 1.25        # esco_resolved / contained
+HEAD_EVIDENCE_RATIO = 1.5    # head_evidence: the candidate pool is large, so demand more
+MIN_SCORE = 2.0
+
+
+class LayeredMapper(TitleMapper):
+    def __init__(self, occ: dict[str, Occupation], **kw):
+        super().__init__(occ, **kw)
+        title_vocab = {t for code, o in occ.items() for t in _tokens(o.title)}
+        first = Counter(_tokens(ex)[0] for o in occ.values() for ex in o.software if _tokens(ex))
+        vendors = {w for w, c in first.items() if c >= 8}
+        self.profile: dict[str, list[frozenset[str]]] = {}
+        for code, o in occ.items():
+            items = []
+            names = list(o.software) + [k for k, v in o.knowledge.items() if v >= 3.5]
+            for name in names:
+                aliases = []
+                full = [t for t in _tokens(name) if t not in STOP]
+                if full:
+                    aliases.append(frozenset(full))
+                if len(full) > 1 and full[0] in vendors:
+                    aliases.append(frozenset(full[1:]))
+                aliases += [frozenset([w.lower()]) for w in re.findall(r"\b[A-Z][A-Z0-9#+]{1,}\b", name)]
+                # A one-word alias that is also a job-title word ("office",
+                # "word", "project") would credit every office manager.
+                aliases = [a for a in aliases if not (len(a) == 1 and next(iter(a)) in title_vocab)]
+                if aliases:
+                    items.append(aliases)
+            self.profile[code] = items
+        # Count each distinct alias once per occupation, weighted by how few
+        # occupations list it. Counting software ITEMS let one evidence word
+        # ("sql") score once per SQL product, so occupations with long software
+        # lists won on size alone: "Backend Developer" became Database Architects.
+        self.aliases = {code: {a for item in items for a in item} for code, items in self.profile.items()}
+        df = Counter(a for al in self.aliases.values() for a in al)
+        n_occ = len(occ)
+        self.alias_idf = {a: math.log(n_occ / c) for a, c in df.items()}
+        self.by_final: dict[str, set[str]] = defaultdict(set)
+        for key, codes in self.index.items():
+            toks = key.split()
+            if len(toks) >= 2:
+                self.by_final[toks[-1]].update(codes)
+
+    def score(self, code: str, evidence: set[str]) -> float:
+        return sum(self.alias_idf[a] for a in self.aliases.get(code, ()) if a <= evidence)
+
+    def _pick(self, codes, evidence, ratio, min_score=MIN_SCORE):
+        if not evidence or not codes:
+            return None, 0.0
+        scored = sorted(((self.score(c, evidence), c) for c in codes), reverse=True)
+        top = scored[0][0]
+        second = scored[1][0] if len(scored) > 1 else 0.0
+        if top >= min_score and top >= ratio * second and top > second:
+            return scored[0][1], round(top, 2)
+        return None, round(top, 2)
+
+    def map(self, raw_title: str, evidence: set[str] | None = None) -> Match:
+        m = super().map(raw_title)
+        evidence = evidence or set()
+        if m.code:
+            return m
+        if m.tier == "ambiguous":
+            code, h = self._pick(m.candidates, evidence, EVIDENCE_RATIO)
+            if code:
+                return Match("esco_resolved", code, self.occ[code].title, m.matched_on, float(h), m.candidates)
+            return m
+        forms = [self._norm(f) for f in clean_title(raw_title)]
+        if not forms:
+            return m
+        posting = {t for f in forms for t in f.split()}
+        core = self._norm(strip_seniority(forms[0])).split()
+        for i in range(1, len(core) - 1):           # longest proper suffix first, 2+ words
+            key = " ".join(core[i:])
+            if key in self.index:
+                code, cands = self._resolve(key, posting)
+                if code is None and cands:
+                    code, h = self._pick(cands, evidence, EVIDENCE_RATIO)
+                if code:
+                    return Match("contained", code, self.occ[code].title, key, 1.0, tuple(cands))
+        if core:
+            cands = {c for c in self.by_final.get(core[-1], ()) if c.endswith(".00")}
+            code, h = self._pick(cands, evidence, HEAD_EVIDENCE_RATIO)
+            if code:
+                return Match("head_evidence", code, self.occ[code].title, core[-1], float(h), ())
+        return m

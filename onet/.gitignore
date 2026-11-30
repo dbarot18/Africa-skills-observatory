@@ -5,3 +5,22 @@ data/raw/
 # Exports of the job database. Reproducible from the database with
 # scripts/export_postings.sh, and they carry employer names.
 data/*.csv
+
+# Embedding vectors and shortlists: rebuilt from the ASU gateway by scripts/shortlist.py.
+data/embeddings/
+data/shortlists.json
+
+# SFIA 9 is licensed (SFIA Foundation): the workbook and anything holding its text stay local, never committed
+data/sfia/
+data/embeddings/sfia_*.npz
+data/sfia_shortlists.json
+
+# Plain-text conversions of the TEC course documents (internal ASU material): rebuilt by
+# scripts/learning_paths_convert.py from ~/Downloads/Tier 1/2/3 Courses; never committed.
+data/course_text/
+
+# Local cache of classify_live.py decisions; production keeps its results in the database.
+output/decisions_live.csv
+
+# Python bytecode caches.
+__pycache__/

@@ -1,0 +1,302 @@
+[
+ {
+  "item": "H01",
+  "A_is": "rule",
+  "decision_confidence": 0.55
+ },
+ {
+  "item": "H02",
+  "A_is": "rule",
+  "decision_confidence": 0.3
+ },
+ {
+  "item": "H03",
+  "A_is": "rule",
+  "decision_confidence": 1.0
+ },
+ {
+  "item": "H04",
+  "A_is": "decision",
+  "decision_confidence": 0.88
+ },
+ {
+  "item": "H05",
+  "A_is": "rule",
+  "decision_confidence": 0.72
+ },
+ {
+  "item": "H06",
+  "A_is": "rule",
+  "decision_confidence": 0.97
+ },
+ {
+  "item": "H07",
+  "A_is": "decision",
+  "decision_confidence": 0.72
+ },
+ {
+  "item": "H08",
+  "A_is": "rule",
+  "decision_confidence": 0.42
+ },
+ {
+  "item": "H09",
+  "A_is": "decision",
+  "decision_confidence": 0.91
+ },
+ {
+  "item": "H10",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H11",
+  "A_is": "rule",
+  "decision_confidence": 0.58
+ },
+ {
+  "item": "H12",
+  "A_is": "decision",
+  "decision_confidence": 0.97
+ },
+ {
+  "item": "H13",
+  "A_is": "rule",
+  "decision_confidence": 0.98
+ },
+ {
+  "item": "H14",
+  "A_is": "rule",
+  "decision_confidence": 0.58
+ },
+ {
+  "item": "H15",
+  "A_is": "decision",
+  "decision_confidence": 0.31
+ },
+ {
+  "item": "H16",
+  "A_is": "decision",
+  "decision_confidence": 0.71
+ },
+ {
+  "item": "H17",
+  "A_is": "rule",
+  "decision_confidence": 0.96
+ },
+ {
+  "item": "H18",
+  "A_is": "decision",
+  "decision_confidence": 0.61
+ },
+ {
+  "item": "H19",
+  "A_is": "rule",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H20",
+  "A_is": "decision",
+  "decision_confidence": 0.38
+ },
+ {
+  "item": "H21",
+  "A_is": "rule",
+  "decision_confidence": 0.61
+ },
+ {
+  "item": "H22",
+  "A_is": "rule",
+  "decision_confidence": 0.8
+ },
+ {
+  "item": "H23",
+  "A_is": "rule",
+  "decision_confidence": 1.0
+ },
+ {
+  "item": "H24",
+  "A_is": "rule",
+  "decision_confidence": 0.4
+ },
+ {
+  "item": "H25",
+  "A_is": "decision",
+  "decision_confidence": 0.48
+ },
+ {
+  "item": "H26",
+  "A_is": "rule",
+  "decision_confidence": 0.98
+ },
+ {
+  "item": "H27",
+  "A_is": "rule",
+  "decision_confidence": 0.91
+ },
+ {
+  "item": "H28",
+  "A_is": "decision",
+  "decision_confidence": 0.55
+ },
+ {
+  "item": "H29",
+  "A_is": "decision",
+  "decision_confidence": 0.94
+ },
+ {
+  "item": "H30",
+  "A_is": "rule",
+  "decision_confidence": 0.95
+ },
+ {
+  "item": "H31",
+  "A_is": "rule",
+  "decision_confidence": 0.45
+ },
+ {
+  "item": "H32",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H33",
+  "A_is": "decision",
+  "decision_confidence": 0.84
+ },
+ {
+  "item": "H34",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H35",
+  "A_is": "decision",
+  "decision_confidence": 0.6
+ },
+ {
+  "item": "H36",
+  "A_is": "decision",
+  "decision_confidence": 0.88
+ },
+ {
+  "item": "H37",
+  "A_is": "rule",
+  "decision_confidence": 0.97
+ },
+ {
+  "item": "H38",
+  "A_is": "rule",
+  "decision_confidence": 0.98
+ },
+ {
+  "item": "H39",
+  "A_is": "rule",
+  "decision_confidence": 0.9
+ },
+ {
+  "item": "H40",
+  "A_is": "decision",
+  "decision_confidence": 0.34
+ },
+ {
+  "item": "H41",
+  "A_is": "rule",
+  "decision_confidence": 0.9
+ },
+ {
+  "item": "H42",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H43",
+  "A_is": "rule",
+  "decision_confidence": 0.96
+ },
+ {
+  "item": "H44",
+  "A_is": "rule",
+  "decision_confidence": 0.85
+ },
+ {
+  "item": "H45",
+  "A_is": "rule",
+  "decision_confidence": 0.98
+ },
+ {
+  "item": "H46",
+  "A_is": "rule",
+  "decision_confidence": 1.0
+ },
+ {
+  "item": "H47",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H48",
+  "A_is": "decision",
+  "decision_confidence": 0.89
+ },
+ {
+  "item": "H49",
+  "A_is": "rule",
+  "decision_confidence": 0.92
+ },
+ {
+  "item": "H50",
+  "A_is": "decision",
+  "decision_confidence": 0.7
+ },
+ {
+  "item": "H51",
+  "A_is": "decision",
+  "decision_confidence": 0.66
+ },
+ {
+  "item": "H52",
+  "A_is": "rule",
+  "decision_confidence": 0.55
+ },
+ {
+  "item": "H53",
+  "A_is": "decision",
+  "decision_confidence": 0.74
+ },
+ {
+  "item": "H54",
+  "A_is": "rule",
+  "decision_confidence": 1.0
+ },
+ {
+  "item": "H55",
+  "A_is": "decision",
+  "decision_confidence": 0.96
+ },
+ {
+  "item": "H56",
+  "A_is": "rule",
+  "decision_confidence": 0.78
+ },
+ {
+  "item": "H57",
+  "A_is": "decision",
+  "decision_confidence": 0.87
+ },
+ {
+  "item": "H58",
+  "A_is": "decision",
+  "decision_confidence": 0.99
+ },
+ {
+  "item": "H59",
+  "A_is": "decision",
+  "decision_confidence": 0.89
+ },
+ {
+  "item": "H60",
+  "A_is": "rule",
+  "decision_confidence": 1.0
+ }
+]

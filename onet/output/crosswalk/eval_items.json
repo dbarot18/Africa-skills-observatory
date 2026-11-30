@@ -1,0 +1,1261 @@
+[
+ {
+  "item_key": "controleur qualite senior gestion de la relation clients | vue | Vue.js",
+  "title": "CONTROLEUR QUALITE SENIOR GESTION DE LA RELATION CLIENTS",
+  "country": "Senegal",
+  "tags": [
+   "vue"
+  ],
+  "esco": [
+   "Vue.js"
+  ],
+  "stratum": "Office and Administrative Support",
+  "id": "X01",
+  "batch": 1
+ },
+ {
+  "item_key": "network engineer team lead | cisco,firewall,network-security,networking,wan | Computer technology,Network Administration,Software Testing",
+  "title": "Network Engineer Team Lead",
+  "country": "South Africa",
+  "tags": [
+   "cisco",
+   "firewall",
+   "network-security",
+   "networking",
+   "wan"
+  ],
+  "esco": [
+   "Computer technology",
+   "Network Administration",
+   "Software Testing"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X02",
+  "batch": 1
+ },
+ {
+  "item_key": "senior full stack & data analytics engineer | analytics,angular,api,data-pipelines,etl,powerbi,pyspark,qlik,react,sql,tableau | Angular,Augmented reality,Business intelligence,Computer technology,Data Analysis,Data extraction, transformation and loading tools,Power BI,React,SQL,Tableau",
+  "title": "Senior Full Stack & Data Analytics Engineer",
+  "country": "South Africa",
+  "tags": [
+   "analytics",
+   "angular",
+   "api",
+   "data-pipelines",
+   "etl",
+   "powerbi",
+   "pyspark",
+   "qlik",
+   "react",
+   "sql",
+   "tableau"
+  ],
+  "esco": [
+   "Angular",
+   "Augmented reality",
+   "Business intelligence",
+   "Computer technology",
+   "Data Analysis",
+   "Data extraction, transformation and loading tools",
+   "Power BI",
+   "React",
+   "SQL",
+   "Tableau"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X03",
+  "batch": 1
+ },
+ {
+  "item_key": "in-house legal counsel (ftc) - international large law firm - sandton |  | ",
+  "title": "In-House Legal Counsel (FTC) - International Large Law Firm - Sandton",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [],
+  "stratum": "Legal",
+  "id": "X04",
+  "batch": 1
+ },
+ {
+  "item_key": "technical sales executive- (ref tse) |  | Blockchain consensus mechanisms",
+  "title": "Technical Sales Executive- (REF TSE)",
+  "country": "Nigeria",
+  "tags": [],
+  "esco": [
+   "Blockchain consensus mechanisms"
+  ],
+  "stratum": "Sales and Related",
+  "id": "X05",
+  "batch": 1
+ },
+ {
+  "item_key": "marsh construction leader |  | Leadership",
+  "title": "Marsh Construction Leader",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Management",
+  "id": "X06",
+  "batch": 1
+ },
+ {
+  "item_key": "senior full stack developer | agile,aks,angular,automation,azure,ci-cd,cloud,cloud-native,csharp,java,owasp,react,secure-coding,sql,sql-server,vue | Agile,Angular,C#,Cybersecurity,DevOps,Java,Microsoft Azure,React,SQL,UI/UX Design,Vue.js",
+  "title": "Senior full stack developer",
+  "country": "South Africa",
+  "tags": [
+   "agile",
+   "aks",
+   "angular",
+   "automation",
+   "azure",
+   "ci-cd",
+   "cloud",
+   "cloud-native",
+   "csharp",
+   "java",
+   "owasp",
+   "react",
+   "secure-coding",
+   "sql",
+   "sql-server",
+   "vue"
+  ],
+  "esco": [
+   "Agile",
+   "Angular",
+   "C#",
+   "Cybersecurity",
+   "DevOps",
+   "Java",
+   "Microsoft Azure",
+   "React",
+   "SQL",
+   "UI/UX Design",
+   "Vue.js"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X07",
+  "batch": 1
+ },
+ {
+  "item_key": "health, safety & environment (hse) manager |  | Programmable logic controller",
+  "title": "Health, Safety & Environment (HSE) Manager",
+  "country": "Nigeria",
+  "tags": [],
+  "esco": [
+   "Programmable logic controller"
+  ],
+  "stratum": "Life, Physical, and Social Science",
+  "id": "X08",
+  "batch": 1
+ },
+ {
+  "item_key": "product data engineer iii | aws,cloud,data-warehousing,etl,oracle,solution-design,sql,sql-server | Amazon Web Services,Computer technology,Data Analysis,Data extraction, transformation and loading tools,Finance,SQL",
+  "title": "Product Data Engineer III",
+  "country": "South Africa",
+  "tags": [
+   "aws",
+   "cloud",
+   "data-warehousing",
+   "etl",
+   "oracle",
+   "solution-design",
+   "sql",
+   "sql-server"
+  ],
+  "esco": [
+   "Amazon Web Services",
+   "Computer technology",
+   "Data Analysis",
+   "Data extraction, transformation and loading tools",
+   "Finance",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X09",
+  "batch": 1
+ },
+ {
+  "item_key": "data steward |  | ",
+  "title": "Data Steward",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [],
+  "stratum": "Unmapped",
+  "id": "X10",
+  "batch": 1
+ },
+ {
+  "item_key": "head of business support & development | cybersecurity | Cybersecurity,Finance,Leadership",
+  "title": "Head of Business Support & Development",
+  "country": "Nigeria",
+  "tags": [
+   "cybersecurity"
+  ],
+  "esco": [
+   "Cybersecurity",
+   "Finance",
+   "Leadership"
+  ],
+  "stratum": "Management",
+  "id": "X11",
+  "batch": 1
+ },
+ {
+  "item_key": "senior sales representative \u2013 johannesburg, south africa |  | Leadership",
+  "title": "Senior Sales Representative \u2013 Johannesburg, South Africa",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Sales and Related",
+  "id": "X12",
+  "batch": 1
+ },
+ {
+  "item_key": "full stack engineer - future talent pool | agile,angular,api,dotnet,express,nodejs,nosql,python,react,rest,sql | Agile,Angular,C#,Finance,JavaScript,MongoDB,Python,REST APIs,React,SQL",
+  "title": "Full Stack Engineer - Future Talent Pool",
+  "country": "South Africa",
+  "tags": [
+   "agile",
+   "angular",
+   "api",
+   "dotnet",
+   "express",
+   "nodejs",
+   "nosql",
+   "python",
+   "react",
+   "rest",
+   "sql"
+  ],
+  "esco": [
+   "Agile",
+   "Angular",
+   "C#",
+   "Finance",
+   "JavaScript",
+   "MongoDB",
+   "Python",
+   "REST APIs",
+   "React",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X13",
+  "batch": 1
+ },
+ {
+  "item_key": "senior data engineer - randburg - r950k pa 950000 | cloud,kafka,linux,microservices,networking,oracle,sql-server | Linux,Microservices,Network Administration,SQL",
+  "title": "Senior Data Engineer - Randburg - R950K pa 950000",
+  "country": "South Africa",
+  "tags": [
+   "cloud",
+   "kafka",
+   "linux",
+   "microservices",
+   "networking",
+   "oracle",
+   "sql-server"
+  ],
+  "esco": [
+   "Linux",
+   "Microservices",
+   "Network Administration",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X14",
+  "batch": 1
+ },
+ {
+  "item_key": "product designer | agile,ai,copywriting,figma,prototyping,salesforce | Agile,Content Writing,Finance,Project Management,Salesforce,UI/UX Design",
+  "title": "Product Designer",
+  "country": "South Africa",
+  "tags": [
+   "agile",
+   "ai",
+   "copywriting",
+   "figma",
+   "prototyping",
+   "salesforce"
+  ],
+  "esco": [
+   "Agile",
+   "Content Writing",
+   "Finance",
+   "Project Management",
+   "Salesforce",
+   "UI/UX Design"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X15",
+  "batch": 1
+ },
+ {
+  "item_key": "data scientist, health & personalisation ai | data-science | Data Science,Integrated development environment software",
+  "title": "Data Scientist, Health & Personalisation AI",
+  "country": "South Africa",
+  "tags": [
+   "data-science"
+  ],
+  "esco": [
+   "Data Science",
+   "Integrated development environment software"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X16",
+  "batch": 1
+ },
+ {
+  "item_key": "seo specialist | ahrefs,analytics,customer-retention,google-analytics,google-search-console,html,llm,looker-studio,screaming-frog,semrush,seo,talent-management,wordpress | Artificial Intelligence,Data Analysis,Digital Marketing,HTML,PHP",
+  "title": "SEO Specialist",
+  "country": "South Africa",
+  "tags": [
+   "ahrefs",
+   "analytics",
+   "customer-retention",
+   "google-analytics",
+   "google-search-console",
+   "html",
+   "llm",
+   "looker-studio",
+   "screaming-frog",
+   "semrush",
+   "seo",
+   "talent-management",
+   "wordpress"
+  ],
+  "esco": [
+   "Artificial Intelligence",
+   "Data Analysis",
+   "Digital Marketing",
+   "HTML",
+   "PHP"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X17",
+  "batch": 1
+ },
+ {
+  "item_key": "customer service intern |  | Customer Service",
+  "title": "Customer Service Intern",
+  "country": "Ethiopia",
+  "tags": [],
+  "esco": [
+   "Customer Service"
+  ],
+  "stratum": "Office and Administrative Support",
+  "id": "X18",
+  "batch": 1
+ },
+ {
+  "item_key": "reliever security officer - cape town |  | ",
+  "title": "Reliever Security Officer - Cape Town",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [],
+  "stratum": "Protective Service",
+  "id": "X19",
+  "batch": 1
+ },
+ {
+  "item_key": "food and beverage manager |  | LESS",
+  "title": "FOOD AND BEVERAGE MANAGER",
+  "country": "Nigeria",
+  "tags": [],
+  "esco": [
+   "LESS"
+  ],
+  "stratum": "Management",
+  "id": "X20",
+  "batch": 1
+ },
+ {
+  "item_key": "talent acquisition & retention specialist | analytics,candidate-experience,employer-branding,networking | Data Analysis,Network Administration",
+  "title": "Talent Acquisition & Retention Specialist",
+  "country": "Nigeria",
+  "tags": [
+   "analytics",
+   "candidate-experience",
+   "employer-branding",
+   "networking"
+  ],
+  "esco": [
+   "Data Analysis",
+   "Network Administration"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X21",
+  "batch": 2
+ },
+ {
+  "item_key": "senior architect | cad | Computer technology,REST APIs",
+  "title": "Senior Architect",
+  "country": "Nigeria",
+  "tags": [
+   "cad"
+  ],
+  "esco": [
+   "Computer technology",
+   "REST APIs"
+  ],
+  "stratum": "Architecture and Engineering",
+  "id": "X22",
+  "batch": 2
+ },
+ {
+  "item_key": "portfolio manager: uma | business-development,performance-management | Project Management",
+  "title": "Portfolio Manager: UMA",
+  "country": "South Africa",
+  "tags": [
+   "business-development",
+   "performance-management"
+  ],
+  "esco": [
+   "Project Management"
+  ],
+  "stratum": "Management",
+  "id": "X23",
+  "batch": 2
+ },
+ {
+  "item_key": "senior full stack web developer: cloud services remote | agile,angular,api,aws,azure,ci-cd,cloud,devops,django,gcp,gitlab,kubernetes,linux,microservices,mysql,oop,python,react,ruby,tdd,typescript,unix | Agile,Agile development,Amazon Web Services,Angular,Cloud technologies,DevOps,Git,Google Cloud Platform,Kubernetes,Linux,Microservices,Microsoft Azure,Python,React,Ruby,SQL,TypeScript,UI/UX Design",
+  "title": "Senior Full Stack Web Developer: Cloud Services Remote",
+  "country": "South Africa",
+  "tags": [
+   "agile",
+   "angular",
+   "api",
+   "aws",
+   "azure",
+   "ci-cd",
+   "cloud",
+   "devops",
+   "django",
+   "gcp",
+   "gitlab",
+   "kubernetes",
+   "linux",
+   "microservices",
+   "mysql",
+   "oop",
+   "python",
+   "react",
+   "ruby",
+   "tdd",
+   "typescript",
+   "unix"
+  ],
+  "esco": [
+   "Agile",
+   "Agile development",
+   "Amazon Web Services",
+   "Angular",
+   "Cloud technologies",
+   "DevOps",
+   "Git",
+   "Google Cloud Platform",
+   "Kubernetes",
+   "Linux",
+   "Microservices",
+   "Microsoft Azure",
+   "Python",
+   "React",
+   "Ruby",
+   "SQL",
+   "TypeScript",
+   "UI/UX Design"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X24",
+  "batch": 2
+ },
+ {
+  "item_key": "country manager \u2013 kenya | stakeholder-management | ",
+  "title": "Country Manager \u2013 Kenya",
+  "country": "Kenya",
+  "tags": [
+   "stakeholder-management"
+  ],
+  "esco": [],
+  "stratum": "Management",
+  "id": "X25",
+  "batch": 2
+ },
+ {
+  "item_key": "evergreen requisition telesales agent | lead-generation | ",
+  "title": "Evergreen Requisition Telesales Agent",
+  "country": "Kenya",
+  "tags": [
+   "lead-generation"
+  ],
+  "esco": [],
+  "stratum": "Sales and Related",
+  "id": "X26",
+  "batch": 2
+ },
+ {
+  "item_key": "senior data engineer | ai,analytics,api,api-design,cloud,data-engineering,data-modeling,data-pipelines,data-quality,data-warehousing,elt,etl,machine-learning,observability,python,sql,typescript | Data Analysis,Data extraction, transformation and loading tools,Finance,Machine Learning,Python,SQL,TypeScript",
+  "title": "Senior Data Engineer",
+  "country": "South Africa",
+  "tags": [
+   "ai",
+   "analytics",
+   "api",
+   "api-design",
+   "cloud",
+   "data-engineering",
+   "data-modeling",
+   "data-pipelines",
+   "data-quality",
+   "data-warehousing",
+   "elt",
+   "etl",
+   "machine-learning",
+   "observability",
+   "python",
+   "sql",
+   "typescript"
+  ],
+  "esco": [
+   "Data Analysis",
+   "Data extraction, transformation and loading tools",
+   "Finance",
+   "Machine Learning",
+   "Python",
+   "SQL",
+   "TypeScript"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X27",
+  "batch": 2
+ },
+ {
+  "item_key": "financial planning & reporting analyst | automation,erp,powerbi,tableau,xero | Accounting,Power BI,Tableau",
+  "title": "Financial Planning & Reporting Analyst",
+  "country": "South Africa",
+  "tags": [
+   "automation",
+   "erp",
+   "powerbi",
+   "tableau",
+   "xero"
+  ],
+  "esco": [
+   "Accounting",
+   "Power BI",
+   "Tableau"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X28",
+  "batch": 2
+ },
+ {
+  "item_key": "digital marketing & sales intern | canva,google-ads | Content Writing,Digital Marketing,Graphic Design,Social media management",
+  "title": "Digital Marketing & Sales Intern",
+  "country": "Kenya",
+  "tags": [
+   "canva",
+   "google-ads"
+  ],
+  "esco": [
+   "Content Writing",
+   "Digital Marketing",
+   "Graphic Design",
+   "Social media management"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X29",
+  "batch": 2
+ },
+ {
+  "item_key": "integrated logistics support (ils) engineer | erp,technical-writing,windchill | System design",
+  "title": "Integrated Logistics Support (ILS) Engineer",
+  "country": "South Africa",
+  "tags": [
+   "erp",
+   "technical-writing",
+   "windchill"
+  ],
+  "esco": [
+   "System design"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X30",
+  "batch": 2
+ },
+ {
+  "item_key": "business systems analyst |  | Computer technology,System logging",
+  "title": "Business systems analyst",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Computer technology",
+   "System logging"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X31",
+  "batch": 2
+ },
+ {
+  "item_key": "assistant manager - operations |  | Electronic communication",
+  "title": "Assistant Manager - Operations",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Electronic communication"
+  ],
+  "stratum": "Management",
+  "id": "X32",
+  "batch": 2
+ },
+ {
+  "item_key": "head of support and repair division |  | Leadership",
+  "title": "Head of Support and Repair Division",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Installation, Maintenance, and Repair",
+  "id": "X33",
+  "batch": 2
+ },
+ {
+  "item_key": "production manager | performance-management | Leadership",
+  "title": "Production Manager",
+  "country": "South Africa",
+  "tags": [
+   "performance-management"
+  ],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Management",
+  "id": "X34",
+  "batch": 2
+ },
+ {
+  "item_key": "customer service & call center agent |  | Computer Assisted Language Learning,Customer Service",
+  "title": "Customer Service & Call Center Agent",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Computer Assisted Language Learning",
+   "Customer Service"
+  ],
+  "stratum": "Office and Administrative Support",
+  "id": "X35",
+  "batch": 2
+ },
+ {
+  "item_key": "operations officer |  | ",
+  "title": "Operations Officer",
+  "country": "Nigeria",
+  "tags": [],
+  "esco": [],
+  "stratum": "Business and Financial Operations",
+  "id": "X36",
+  "batch": 2
+ },
+ {
+  "item_key": "principal cloud technical architect (google) | ai,automation,azure,bash,ci-cd,cloud,cloud-native,cloud-security,containerization,datadog,devops,dns,docker,elk,event-driven-architecture,finops,gcp,git,gke,grafana,iam,infrastructure-as-code,kubernetes,networking,observability,opensearch,powershell,pre-sales,prometheus,python,serverless,solution-de | Computer programming,Cybersecurity,DevOps,Docker,Elasticsearch,Git,Google Cloud Platform,Kubernetes,Leadership,Linux,Microsoft Azure,Network Administration,Python,SQL",
+  "title": "Principal Cloud Technical Architect (Google)",
+  "country": "South Africa",
+  "tags": [
+   "ai",
+   "automation",
+   "azure",
+   "bash",
+   "ci-cd",
+   "cloud",
+   "cloud-native",
+   "cloud-security",
+   "containerization",
+   "datadog",
+   "devops",
+   "dns",
+   "docker",
+   "elk",
+   "event-driven-architecture",
+   "finops",
+   "gcp",
+   "git",
+   "gke",
+   "grafana",
+   "iam",
+   "infrastructure-as-code",
+   "kubernetes",
+   "networking",
+   "observability",
+   "opensearch",
+   "powershell",
+   "pre-sales",
+   "prometheus",
+   "python",
+   "serverless",
+   "solution-design",
+   "splunk",
+   "sql",
+   "stakeholder-management",
+   "terraform",
+   "vpc"
+  ],
+  "esco": [
+   "Computer programming",
+   "Cybersecurity",
+   "DevOps",
+   "Docker",
+   "Elasticsearch",
+   "Git",
+   "Google Cloud Platform",
+   "Kubernetes",
+   "Leadership",
+   "Linux",
+   "Microsoft Azure",
+   "Network Administration",
+   "Python",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X37",
+  "batch": 2
+ },
+ {
+  "item_key": "graphic designer | employer-branding,figma,motion-design | UI/UX Design",
+  "title": "Graphic Designer",
+  "country": "South Africa",
+  "tags": [
+   "employer-branding",
+   "figma",
+   "motion-design"
+  ],
+  "esco": [
+   "UI/UX Design"
+  ],
+  "stratum": "Arts, Design, Entertainment, Sports, and Media",
+  "id": "X38",
+  "batch": 2
+ },
+ {
+  "item_key": "student success manager |  | Communication",
+  "title": "Student Success Manager",
+  "country": "South Africa",
+  "tags": [],
+  "esco": [
+   "Communication"
+  ],
+  "stratum": "Community and Social Service",
+  "id": "X39",
+  "batch": 2
+ },
+ {
+  "item_key": "d\u00e9veloppeur fullstack exp\u00e9riment\u00e9 java / react | ci-cd,devops,event-driven-architecture,git,gitlab,java,javascript,jest,junit,microservices,mockito,mongodb,postgresql,react,scrum,spring,tdd,typescript,vite,vitest | Agile,DevOps,Git,Java,JavaScript,Microservices,MongoDB,React,SQL,Software Testing,TypeScript",
+  "title": "D\u00e9veloppeur Fullstack Exp\u00e9riment\u00e9 Java / React",
+  "country": "Senegal",
+  "tags": [
+   "ci-cd",
+   "devops",
+   "event-driven-architecture",
+   "git",
+   "gitlab",
+   "java",
+   "javascript",
+   "jest",
+   "junit",
+   "microservices",
+   "mockito",
+   "mongodb",
+   "postgresql",
+   "react",
+   "scrum",
+   "spring",
+   "tdd",
+   "typescript",
+   "vite",
+   "vitest"
+  ],
+  "esco": [
+   "Agile",
+   "DevOps",
+   "Git",
+   "Java",
+   "JavaScript",
+   "Microservices",
+   "MongoDB",
+   "React",
+   "SQL",
+   "Software Testing",
+   "TypeScript"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X40",
+  "batch": 2
+ },
+ {
+  "item_key": "business development manager \u2013 commercial & merchant growth | business-development,lead-generation,pipeline-management | Finance",
+  "title": "Business Development Manager \u2013 Commercial & Merchant Growth",
+  "country": "Kenya",
+  "tags": [
+   "business-development",
+   "lead-generation",
+   "pipeline-management"
+  ],
+  "esco": [
+   "Finance"
+  ],
+  "stratum": "Management",
+  "id": "X41",
+  "batch": 3
+ },
+ {
+  "item_key": "senior dynamics 365 developer | azure,csharp,customer-retention,erp,microsoft-dynamics,power-automate,power-platform,powerapps,powerbi,sql,sql-server,talent-management,visual-studio | C#,Customer Service,Microsoft Azure,Power BI,SQL",
+  "title": "Senior Dynamics 365 Developer",
+  "country": "South Africa",
+  "tags": [
+   "azure",
+   "csharp",
+   "customer-retention",
+   "erp",
+   "microsoft-dynamics",
+   "power-automate",
+   "power-platform",
+   "powerapps",
+   "powerbi",
+   "sql",
+   "sql-server",
+   "talent-management",
+   "visual-studio"
+  ],
+  "esco": [
+   "C#",
+   "Customer Service",
+   "Microsoft Azure",
+   "Power BI",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X42",
+  "batch": 3
+ },
+ {
+  "item_key": "sales development representative team lead | account-executive,crm,pipeline-management,saas,salesforce | Communication,Electronic communication,Leadership,Salesforce,Service-oriented modelling",
+  "title": "Sales Development Representative Team Lead",
+  "country": "South Africa",
+  "tags": [
+   "account-executive",
+   "crm",
+   "pipeline-management",
+   "saas",
+   "salesforce"
+  ],
+  "esco": [
+   "Communication",
+   "Electronic communication",
+   "Leadership",
+   "Salesforce",
+   "Service-oriented modelling"
+  ],
+  "stratum": "Sales and Related",
+  "id": "X43",
+  "batch": 3
+ },
+ {
+  "item_key": "digital health systems instructional designer consultant | analytics,copywriting,motion-graphics | Computer technology,Content Writing,Data Analysis",
+  "title": "Digital Health Systems Instructional Designer Consultant",
+  "country": "Ethiopia",
+  "tags": [
+   "analytics",
+   "copywriting",
+   "motion-graphics"
+  ],
+  "esco": [
+   "Computer technology",
+   "Content Writing",
+   "Data Analysis"
+  ],
+  "stratum": "Educational Instruction and Library",
+  "id": "X44",
+  "batch": 3
+ },
+ {
+  "item_key": "devops senior kubernetes/cloud | agile,ansible,api,azure,azure-devops,ci-cd,cloud,cloud-native,devops,docker,gcp,github,github-actions,gitlab,helm,kubernetes,microservices,scrum,terraform | Agile,DevOps,Docker,Git,Google Cloud Platform,Kubernetes,Microservices,Microsoft Azure",
+  "title": "DevOps Senior Kubernetes/Cloud",
+  "country": "Senegal",
+  "tags": [
+   "agile",
+   "ansible",
+   "api",
+   "azure",
+   "azure-devops",
+   "ci-cd",
+   "cloud",
+   "cloud-native",
+   "devops",
+   "docker",
+   "gcp",
+   "github",
+   "github-actions",
+   "gitlab",
+   "helm",
+   "kubernetes",
+   "microservices",
+   "scrum",
+   "terraform"
+  ],
+  "esco": [
+   "Agile",
+   "DevOps",
+   "Docker",
+   "Git",
+   "Google Cloud Platform",
+   "Kubernetes",
+   "Microservices",
+   "Microsoft Azure"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X45",
+  "batch": 3
+ },
+ {
+  "item_key": "senior creative strategist - paid social (meta ads) | ai,chatgpt,copywriting,ecommerce,lead-generation,meta-ads,paid-social,saas | Artificial Intelligence,Content Writing,E-commerce systems,Service-oriented modelling",
+  "title": "Senior Creative Strategist - Paid Social (Meta Ads)",
+  "country": "South Africa",
+  "tags": [
+   "ai",
+   "chatgpt",
+   "copywriting",
+   "ecommerce",
+   "lead-generation",
+   "meta-ads",
+   "paid-social",
+   "saas"
+  ],
+  "esco": [
+   "Artificial Intelligence",
+   "Content Writing",
+   "E-commerce systems",
+   "Service-oriented modelling"
+  ],
+  "stratum": "Management",
+  "id": "X46",
+  "batch": 3
+ },
+ {
+  "item_key": "business support consultant | erp,microsoft-dynamics,oracle,sap | Accounting,SAP Data Services,SQL",
+  "title": "Business Support Consultant",
+  "country": "Nigeria",
+  "tags": [
+   "erp",
+   "microsoft-dynamics",
+   "oracle",
+   "sap"
+  ],
+  "esco": [
+   "Accounting",
+   "SAP Data Services",
+   "SQL"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X47",
+  "batch": 3
+ },
+ {
+  "item_key": "sales development representative (sdr) | crm,data-quality,hubspot,saas,salesforce | Salesforce,Service-oriented modelling",
+  "title": "Sales Development Representative (SDR)",
+  "country": "South Africa",
+  "tags": [
+   "crm",
+   "data-quality",
+   "hubspot",
+   "saas",
+   "salesforce"
+  ],
+  "esco": [
+   "Salesforce",
+   "Service-oriented modelling"
+  ],
+  "stratum": "Sales and Related",
+  "id": "X48",
+  "batch": 3
+ },
+ {
+  "item_key": "hybrid full-stack developer & azure it engineer | api,bash,cloud,mysql,powershell,rest,sharepoint | Computer programming,Computer technology,Linux,Microsoft Azure,REST APIs,SQL",
+  "title": "Hybrid Full-Stack Developer & Azure IT Engineer",
+  "country": "South Africa",
+  "tags": [
+   "api",
+   "bash",
+   "cloud",
+   "mysql",
+   "powershell",
+   "rest",
+   "sharepoint"
+  ],
+  "esco": [
+   "Computer programming",
+   "Computer technology",
+   "Linux",
+   "Microsoft Azure",
+   "REST APIs",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X49",
+  "batch": 3
+ },
+ {
+  "item_key": "content writer - igbo - remote | ai,generative-ai | Artificial Intelligence",
+  "title": "Content Writer - Igbo - Remote",
+  "country": "Nigeria",
+  "tags": [
+   "ai",
+   "generative-ai"
+  ],
+  "esco": [
+   "Artificial Intelligence"
+  ],
+  "stratum": "Arts, Design, Entertainment, Sports, and Media",
+  "id": "X50",
+  "batch": 3
+ },
+ {
+  "item_key": "data scientist \u2013 stellenbosch | analytics,bigquery,cloud,data-science,gcp,looker,looker-studio,machine-learning,predictive-modeling,python,sql,statistics | Computer science,Data Analysis,Data Science,Finance,Google Cloud Platform,Machine Learning,Python,SQL",
+  "title": "Data Scientist \u2013 Stellenbosch",
+  "country": "South Africa",
+  "tags": [
+   "analytics",
+   "bigquery",
+   "cloud",
+   "data-science",
+   "gcp",
+   "looker",
+   "looker-studio",
+   "machine-learning",
+   "predictive-modeling",
+   "python",
+   "sql",
+   "statistics"
+  ],
+  "esco": [
+   "Computer science",
+   "Data Analysis",
+   "Data Science",
+   "Finance",
+   "Google Cloud Platform",
+   "Machine Learning",
+   "Python",
+   "SQL"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X51",
+  "batch": 3
+ },
+ {
+  "item_key": "azure platform devops engineer \u2014 hybrid, aks & iac | automation,azure,cloud,cloud-native,containerization,devops,docker,kubernetes,terraform | Database,DevOps,Docker,Kubernetes,Microsoft Azure,Repair database",
+  "title": "Azure Platform DevOps Engineer \u2014 Hybrid, AKS & IaC",
+  "country": "South Africa",
+  "tags": [
+   "automation",
+   "azure",
+   "cloud",
+   "cloud-native",
+   "containerization",
+   "devops",
+   "docker",
+   "kubernetes",
+   "terraform"
+  ],
+  "esco": [
+   "Database",
+   "DevOps",
+   "Docker",
+   "Kubernetes",
+   "Microsoft Azure",
+   "Repair database"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X52",
+  "batch": 3
+ },
+ {
+  "item_key": "programme gender, girl capital and adaptation manager | technical-writing | Leadership,Project Management",
+  "title": "Programme Gender, Girl Capital and Adaptation Manager",
+  "country": "Nigeria",
+  "tags": [
+   "technical-writing"
+  ],
+  "esco": [
+   "Leadership",
+   "Project Management"
+  ],
+  "stratum": "Management",
+  "id": "X53",
+  "batch": 3
+ },
+ {
+  "item_key": "terminal manager | regulatory-compliance | Leadership",
+  "title": "Terminal Manager",
+  "country": "Nigeria",
+  "tags": [
+   "regulatory-compliance"
+  ],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Management",
+  "id": "X54",
+  "batch": 3
+ },
+ {
+  "item_key": "senior business analyst (ai) | acceptance-criteria,accessibility,agile,ai,api,automation,aws,bpmn,cloud,data-governance,gcp,llm,machine-learning,process-improvement,requirements-gathering,rpa,six-sigma,solution-design,sql,stakeholder-management,user-stories | Agile,Amazon Web Services,Artificial Intelligence,Communication,Google Cloud Platform,Leadership,SQL",
+  "title": "Senior Business Analyst (AI)",
+  "country": "South Africa",
+  "tags": [
+   "acceptance-criteria",
+   "accessibility",
+   "agile",
+   "ai",
+   "api",
+   "automation",
+   "aws",
+   "bpmn",
+   "cloud",
+   "data-governance",
+   "gcp",
+   "llm",
+   "machine-learning",
+   "process-improvement",
+   "requirements-gathering",
+   "rpa",
+   "six-sigma",
+   "solution-design",
+   "sql",
+   "stakeholder-management",
+   "user-stories"
+  ],
+  "esco": [
+   "Agile",
+   "Amazon Web Services",
+   "Artificial Intelligence",
+   "Communication",
+   "Google Cloud Platform",
+   "Leadership",
+   "SQL"
+  ],
+  "stratum": "Business and Financial Operations",
+  "id": "X55",
+  "batch": 3
+ },
+ {
+  "item_key": "intermediate microsoft back-end and front-end developer | accessibility,agile,angular,api,authentication,azure,ci-cd,cloud,csharp,css,git,html,react,rest,secure-coding,solution-design,sql,sql-server,vault,version-control | Agile,Angular,C#,CSS,Git,HTML,Microsoft Azure,REST APIs,React,SQL,Software Testing",
+  "title": "Intermediate microsoft back-end and front-end developer",
+  "country": "South Africa",
+  "tags": [
+   "accessibility",
+   "agile",
+   "angular",
+   "api",
+   "authentication",
+   "azure",
+   "ci-cd",
+   "cloud",
+   "csharp",
+   "css",
+   "git",
+   "html",
+   "react",
+   "rest",
+   "secure-coding",
+   "solution-design",
+   "sql",
+   "sql-server",
+   "vault",
+   "version-control"
+  ],
+  "esco": [
+   "Agile",
+   "Angular",
+   "C#",
+   "CSS",
+   "Git",
+   "HTML",
+   "Microsoft Azure",
+   "REST APIs",
+   "React",
+   "SQL",
+   "Software Testing"
+  ],
+  "stratum": "Computer and Mathematical",
+  "id": "X56",
+  "batch": 3
+ },
+ {
+  "item_key": "driver operations specialist | stakeholder-management | Leadership",
+  "title": "Driver Operations Specialist",
+  "country": "South Africa",
+  "tags": [
+   "stakeholder-management"
+  ],
+  "esco": [
+   "Leadership"
+  ],
+  "stratum": "Transportation and Material Moving",
+  "id": "X57",
+  "batch": 3
+ },
+ {
+  "item_key": "sr account / sales manager - instrumentation / oil & gas | automation,crm,salesforce | Customer Service,Salesforce",
+  "title": "Sr Account / Sales Manager - Instrumentation / Oil & Gas",
+  "country": "Nigeria",
+  "tags": [
+   "automation",
+   "crm",
+   "salesforce"
+  ],
+  "esco": [
+   "Customer Service",
+   "Salesforce"
+  ],
+  "stratum": "Management",
+  "id": "X58",
+  "batch": 3
+ },
+ {
+  "item_key": "regional security lead (south east) |  | Artificial Intelligence,Blockchain consensus mechanisms,Finance",
+  "title": "Regional Security Lead (South East)",
+  "country": "Nigeria",
+  "tags": [],
+  "esco": [
+   "Artificial Intelligence",
+   "Blockchain consensus mechanisms",
+   "Finance"
+  ],
+  "stratum": "Management",
+  "id": "X59",
+  "batch": 3
+ },
+ {
+  "item_key": "business development representative. - empbrib01 | ai,automation,crm,hubspot,sast | Digital Marketing,Salesforce",
+  "title": "Business Development Representative. - EMPBRIB01",
+  "country": "South Africa",
+  "tags": [
+   "ai",
+   "automation",
+   "crm",
+   "hubspot",
+   "sast"
+  ],
+  "esco": [
+   "Digital Marketing",
+   "Salesforce"
+  ],
+  "stratum": "Sales and Related",
+  "id": "X60",
+  "batch": 3
+ }
+]
