@@ -1,0 +1,61 @@
+# Classify job postings to O*NET occupations, for the TEC learning paths' live counts
+# (table "JobOccupation", read by /api/learning-paths).
+#
+# Runs after every completed "Sync job postings" run, so each sync's new postings are
+# classified, and by hand from the Actions tab. onet/scripts/classify_live.py reuses every
+# earlier decision (the October 2026 analysis cache, onet/output/decisions.csv, and every
+# row already in the database), so a sync that added nothing new costs nothing; only new
+# title + tag + skill combinations reach the models.
+#
+# A separate workflow rather than a step of the sync: the first run classifies the whole
+# backlog (36,024 postings on 30 November 2026; the 10,512 of the analysis need no model
+# call, each other new title + tag + skill combination is one Decisions API call of about
+# 700 input tokens), far beyond the sync job's 30 minutes, and a classifier failure must
+# never fail or roll back a sync. New items are written 500 at a time as they are decided,
+# so a run cut short keeps its work and the next run carries on; a posting is never
+# written without a decision. Without the model secrets the run still classifies every
+# posting the caches know, and warns how many it left.
+#
+# Required repository secrets:
+#   DATABASE_URL       the production Postgres connection string (already used by the sync)
+#   OPENAI_API_KEY     OpenAI Decisions API (gpt-6-luna)
+#   RESEARCH_BASE_URL  the ASU research gateway's OpenAI-compatible base URL (qwen3-embedding-8b)
+#   RESEARCH_API_KEY   its key
+name: Classify job occupations
+
+on:
+  workflow_run:
+    workflows: ["Sync job postings"]
+    types: [completed]
+  workflow_dispatch:
+
+# Two runs at once would both classify the same postings; queue instead.
+concurrency:
+  group: classify-occupations
+  cancel-in-progress: false
+
+jobs:
+  classify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install --quiet psycopg2-binary numpy certifi
+
+      # The O*NET 31.0 database is not committed (170 MB); the script refuses any copy
+      # that is not byte-identical to the release the analysis used.
+      - run: bash onet/scripts/fetch_onet.sh
+
+      - name: Classify postings without an occupation
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RESEARCH_BASE_URL: ${{ secrets.RESEARCH_BASE_URL }}
+          RESEARCH_API_KEY: ${{ secrets.RESEARCH_API_KEY }}
+        run: python3 onet/scripts/classify_live.py

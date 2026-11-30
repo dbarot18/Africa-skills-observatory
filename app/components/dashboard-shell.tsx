@@ -90,6 +90,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
         <nav className="flex-1 overflow-y-auto py-(--space-3)">
           {NAV_ITEMS.map((item) => {
+            if ("external" in item && item.external) {
+              // Not a Next.js route: a full page load, without the country query string.
+              return (
+                <a key={item.href} href={item.href} className="sidebar-link" onClick={() => setMobileOpen(false)}>
+                  <item.icon className="h-4.5 w-4.5 shrink-0" strokeWidth={1.5} />
+                  {item.label}
+                </a>
+              );
+            }
             const active = pathname === item.href;
             const href = qs ? `${item.href}?${qs}` : item.href;
             return (

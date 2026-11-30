@@ -38,6 +38,10 @@ model Job {
   /** Derived: the copilot's semantic-search vector. Absent until embed-corpus runs. */
   embedding    JobEmbedding?
 
+  /** Derived: the job's O*NET occupation, for the learning paths' live counts. Absent until
+   *  onet/scripts/classify_live.py has classified the job (it runs after each sync). */
+  occupation   JobOccupation?
+
   // Normalised "title||company||country" (lowercased, punctuation stripped) used
   // by the cross-source duplicate check. The check used to compare the raw
   // columns, so "Sr. Software Engineer" and "Sr Software Engineer" at the same
@@ -171,4 +175,29 @@ model SyncRun {
   status   String
   message  String?
   ranAt    DateTime @default(now())
+}
+
+/// The O*NET occupation of a job posting, chosen by onet/scripts/classify_live.py with the
+/// same pipeline as the October 2026 O*NET layer: a qwen3-embedding-8b shortlist of the 12
+/// nearest occupations plus the title rules' candidates, one OpenAI Decisions API choice
+/// (gpt-6-luna), and the title rules where the model assigns nothing.
+///
+/// One row per classified job; a job with no row has not been classified yet. onetCode is
+/// NULL when the posting was classified and judged to name no identifiable occupation —
+/// "unknown" stays representable (CLAUDE.md rule 5). itemKey is the classifier's unit
+/// (title + board tags + ESCO skills): identical items share one decision, so a repeated
+/// posting never costs a second model call.
+model JobOccupation {
+  jobId      Int      @id
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  onetCode   String?
+  /// "decision", "title-<tier>" (exact, core, esco_resolved, contained) or "unidentified"
+  method     String
+  confidence Float?
+  model      String
+  itemKey    String
+  decidedAt  DateTime @default(now())
+
+  @@index([onetCode])
+  @@index([itemKey])
 }

@@ -1,0 +1,545 @@
+[
+  {
+    "posting_title": "Senior Accounting Officer",
+    "country": "Ghana",
+    "esco_skills_assigned": [
+      "Accounting"
+    ],
+    "technologies_field": [
+      "accounts-payable",
+      "accounts-receivable",
+      "financial-reporting",
+      "general-ledger",
+      "revenue-recognition"
+    ],
+    "onet_occupation": "13-2011.00 Accountants and Auditors",
+    "match_tier": "core",
+    "onet_description": "Examine, analyze, and interpret accounting records to prepare financial statements, give advice, or audit and evaluate statements prepared by others. Install or advise on systems of recording costs or other financial and budgetary data.",
+    "job_zone": "4 — Considerable preparation (bachelor's)",
+    "top_skills_us": [
+      "Reading Comprehension (3.88)",
+      "Active Listening (3.50)",
+      "Writing (3.50)",
+      "Critical Thinking (3.50)",
+      "Complex Problem Solving (3.50)"
+    ],
+    "top_knowledge_us": [
+      "Economics and Accounting (4.38)",
+      "English Language (3.62)",
+      "Mathematics (3.48)",
+      "Law and Government (3.34)"
+    ],
+    "work_context_us": [
+      "Importance of Being Exact or Accurate (4.7)",
+      "Spend Time Sitting (4.5)",
+      "Face-to-Face Discussions with Individuals and Within Teams (4.5)"
+    ],
+    "core_tasks": [
+      "Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards.",
+      "Process invoices for payment.",
+      "Review accounts for discrepancies and reconcile differences."
+    ],
+    "hot_technologies": [
+      "Adobe Acrobat",
+      "Alteryx software",
+      "Epic Systems",
+      "Google Docs",
+      "Google Sheets",
+      "IBM SPSS Statistics",
+      "Intuit QuickBooks",
+      "Intuit TurboTax"
+    ],
+    "in_demand_technologies": [
+      "Intuit QuickBooks",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "SAP software"
+    ],
+    "postings_with_this_occupation": 38
+  },
+  {
+    "posting_title": "School Bus Driver at Appleton Schools",
+    "country": "Kenya",
+    "esco_skills_assigned": [],
+    "technologies_field": [],
+    "onet_occupation": "53-3051.00 Bus Drivers, School",
+    "match_tier": "exact",
+    "onet_description": "Drive a school bus to transport students. Ensure adherence to safety rules. May assist students in boarding or exiting.",
+    "job_zone": "2 — Some preparation (high school)",
+    "top_skills_us": [
+      "Active Listening (3.38)",
+      "Critical Thinking (3.38)",
+      "Monitoring (3.38)",
+      "Social Perceptiveness (3.25)",
+      "Speaking (3.12)"
+    ],
+    "top_knowledge_us": [
+      "Transportation (4.55)",
+      "Public Safety and Security (3.97)",
+      "Customer and Personal Service (3.94)",
+      "English Language (3.68)"
+    ],
+    "work_context_us": [
+      "Spend Time Sitting (4.3)",
+      "Face-to-Face Discussions with Individuals and Within Teams (4.2)",
+      "Time Pressure (4.1)"
+    ],
+    "core_tasks": [
+      "Comply with traffic regulations to operate vehicles in a safe and courteous manner.",
+      "Follow safety rules as students board and exit buses or cross streets near bus stops.",
+      "Check the condition of a vehicle's tires, brakes, windshield wipers, lights, oil, fuel, water, and safety equipment to ensure that everything is in working order."
+    ],
+    "hot_technologies": [
+      "Microsoft Windows"
+    ],
+    "in_demand_technologies": [],
+    "postings_with_this_occupation": 1
+  },
+  {
+    "posting_title": "Customer Service Representative",
+    "country": "Kenya",
+    "esco_skills_assigned": [
+      "Customer Service"
+    ],
+    "technologies_field": [],
+    "onet_occupation": "43-4051.00 Customer Service Representatives",
+    "match_tier": "exact",
+    "onet_description": "Interact with customers to provide basic or scripted information in response to routine inquiries about products and services. May handle and resolve general complaints. Excludes individuals whose duties are primarily installation, sales, repair, and technical support.",
+    "job_zone": "2 — Some preparation (high school)",
+    "top_skills_us": [
+      "Active Listening (4.00)",
+      "Service Orientation (4.00)",
+      "Speaking (3.88)",
+      "Reading Comprehension (3.38)",
+      "Critical Thinking (3.25)"
+    ],
+    "top_knowledge_us": [
+      "Customer and Personal Service (4.70)",
+      "English Language (3.92)",
+      "Administration and Management (3.51)",
+      "Sales and Marketing (3.45)"
+    ],
+    "work_context_us": [
+      "Deal With External Customers or the Public in General (4.8)",
+      "Time Pressure (4.5)",
+      "Importance of Being Exact or Accurate (4.5)"
+    ],
+    "core_tasks": [
+      "Confer with customers by telephone or in person to provide information about products or services, take or enter orders, cancel accounts, or obtain details of complaints.",
+      "Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken.",
+      "Check to ensure that appropriate changes were made to resolve customers' problems."
+    ],
+    "hot_technologies": [
+      "Adobe Acrobat",
+      "Adobe Creative Cloud software",
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "Apple macOS",
+      "Facebook",
+      "Google Docs",
+      "Intuit QuickBooks"
+    ],
+    "in_demand_technologies": [
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook"
+    ],
+    "postings_with_this_occupation": 62
+  },
+  {
+    "posting_title": "Data Scientist (NPSA)",
+    "country": "South Africa",
+    "esco_skills_assigned": [
+      "Data Science"
+    ],
+    "technologies_field": [],
+    "onet_occupation": "15-2051.00 Data Scientists",
+    "match_tier": "exact",
+    "onet_description": "Develop and implement a set of techniques or analytics applications to transform raw data into meaningful information using data-oriented programming languages and visualization software. Apply data mining, data modeling, natural language processing, and machine learning to extract and analyze information from large structured and unstructured datasets. Visualize, interpret, and report data findings. May create dynamic data reports.",
+    "job_zone": "4 — Considerable preparation (bachelor's)",
+    "top_skills_us": [
+      "Mathematics (4.38)",
+      "Critical Thinking (4.25)",
+      "Reading Comprehension (3.88)",
+      "Complex Problem Solving (3.75)",
+      "Programming (3.75)"
+    ],
+    "top_knowledge_us": [
+      "Mathematics (4.52)",
+      "Computers and Electronics (4.24)",
+      "English Language (3.00)",
+      "Engineering and Technology (2.88)"
+    ],
+    "work_context_us": [
+      "Spend Time Sitting (4.8)",
+      "Face-to-Face Discussions with Individuals and Within Teams (4.2)",
+      "Importance of Being Exact or Accurate (4.2)"
+    ],
+    "core_tasks": [
+      "Analyze, manipulate, or process large sets of data using statistical software.",
+      "Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software.",
+      "Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest."
+    ],
+    "hot_technologies": [
+      "Alteryx software",
+      "Amazon Elastic Compute Cloud EC2",
+      "Amazon Redshift",
+      "Amazon Web Services AWS software",
+      "Apache Airflow",
+      "Apache Cassandra",
+      "Apache Hadoop",
+      "Apache Hive"
+    ],
+    "in_demand_technologies": [
+      "Amazon Web Services AWS software",
+      "Apache Hadoop",
+      "Apache Spark",
+      "C++",
+      "Git",
+      "Microsoft Azure software",
+      "Microsoft Excel",
+      "Microsoft Power BI"
+    ],
+    "postings_with_this_occupation": 162
+  },
+  {
+    "posting_title": "HR Generalist",
+    "country": "Nigeria",
+    "esco_skills_assigned": [],
+    "technologies_field": [
+      "employee-relations",
+      "performance-management"
+    ],
+    "onet_occupation": "13-1071.00 Human Resources Specialists",
+    "match_tier": "exact",
+    "onet_description": "Recruit, screen, interview, or place individuals within an organization. May perform other activities in multiple human resources areas.",
+    "job_zone": "4 — Considerable preparation (bachelor's)",
+    "top_skills_us": [
+      "Speaking (4.12)",
+      "Reading Comprehension (4.00)",
+      "Active Listening (4.00)",
+      "Writing (3.88)",
+      "Critical Thinking (3.88)"
+    ],
+    "top_knowledge_us": [
+      "Personnel and Human Resources (4.62)",
+      "Administrative (3.94)",
+      "Administration and Management (3.83)",
+      "English Language (3.81)"
+    ],
+    "work_context_us": [
+      "Face-to-Face Discussions with Individuals and Within Teams (4.9)",
+      "Work With or Contribute to a Work Group or Team (4.7)",
+      "Freedom to Make Decisions (4.4)"
+    ],
+    "core_tasks": [
+      "Interpret and explain human resources policies, procedures, laws, standards, or regulations.",
+      "Hire employees and process hiring-related paperwork.",
+      "Maintain current knowledge of Equal Employment Opportunity (EEO) and affirmative action guidelines and laws, such as the Americans with Disabilities Act (ADA)."
+    ],
+    "hot_technologies": [
+      "Adobe Acrobat",
+      "Adobe Creative Cloud software",
+      "Adobe Illustrator",
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Apple macOS",
+      "Cisco Webex",
+      "ESRI ArcGIS software"
+    ],
+    "in_demand_technologies": [
+      "Applicant tracking software",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Oracle HRIS",
+      "Workday software"
+    ],
+    "postings_with_this_occupation": 81
+  },
+  {
+    "posting_title": "Executive Assistant",
+    "country": "South Africa",
+    "esco_skills_assigned": [
+      "Finance"
+    ],
+    "technologies_field": [
+      "ai",
+      "automation",
+      "monday-com"
+    ],
+    "onet_occupation": "43-6011.00 Executive Secretaries and Executive Administrative Assistants",
+    "match_tier": "exact",
+    "onet_description": "Provide high-level administrative support by conducting research, preparing statistical reports, and handling information requests, as well as performing routine administrative functions such as preparing correspondence, receiving visitors, arranging conference calls, and scheduling meetings. May also train and supervise lower-level clerical staff.",
+    "job_zone": "3 — Medium preparation (vocational / associate)",
+    "top_skills_us": [
+      "Reading Comprehension (4.00)",
+      "Active Listening (4.00)",
+      "Speaking (3.88)",
+      "Writing (3.75)",
+      "Service Orientation (3.75)"
+    ],
+    "top_knowledge_us": [
+      "Administrative (4.52)",
+      "English Language (4.16)",
+      "Customer and Personal Service (3.46)",
+      "Computers and Electronics (3.30)"
+    ],
+    "work_context_us": [
+      "Face-to-Face Discussions with Individuals and Within Teams (4.7)",
+      "Work With or Contribute to a Work Group or Team (4.6)",
+      "Importance of Being Exact or Accurate (4.5)"
+    ],
+    "core_tasks": [
+      "Manage and maintain executives' schedules.",
+      "Make travel arrangements for executives.",
+      "Prepare invoices, reports, memos, letters, financial statements, and other documents, using word processing, spreadsheet, database, or presentation software."
+    ],
+    "hot_technologies": [
+      "Adobe Acrobat",
+      "Adobe Illustrator",
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Apple macOS",
+      "Cisco Webex",
+      "Facebook",
+      "Google Docs"
+    ],
+    "in_demand_technologies": [
+      "Google Workspace software",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft SharePoint",
+      "Microsoft Word",
+      "SAP Concur"
+    ],
+    "postings_with_this_occupation": 65
+  },
+  {
+    "posting_title": "Service Delivery Manager",
+    "country": "South Africa",
+    "esco_skills_assigned": [],
+    "technologies_field": [
+      "automation",
+      "itil",
+      "stakeholder-management",
+      "vendor-management"
+    ],
+    "onet_occupation": "11-3071.00 Transportation, Storage, and Distribution Managers",
+    "match_tier": "exact",
+    "onet_description": "Plan, direct, or coordinate transportation, storage, or distribution activities in accordance with organizational policies and applicable government laws or regulations. Includes logistics managers.",
+    "job_zone": "4 — Considerable preparation (bachelor's)",
+    "top_skills_us": [
+      "Reading Comprehension (3.88)",
+      "Active Listening (3.88)",
+      "Monitoring (3.75)",
+      "Coordination (3.75)",
+      "Writing (3.62)"
+    ],
+    "top_knowledge_us": [
+      "Transportation (4.46)",
+      "Administration and Management (4.14)",
+      "Customer and Personal Service (3.98)",
+      "English Language (3.80)"
+    ],
+    "work_context_us": [
+      "Face-to-Face Discussions with Individuals and Within Teams (4.8)",
+      "Work With or Contribute to a Work Group or Team (4.4)",
+      "Time Pressure (4.4)"
+    ],
+    "core_tasks": [
+      "Supervise the activities of workers engaged in receiving, storing, testing, and shipping products or materials.",
+      "Plan, develop, or implement warehouse safety and security programs and activities.",
+      "Inspect physical conditions of warehouses, vehicle fleets, or equipment and order testing, maintenance, repairs, or replacements."
+    ],
+    "hot_technologies": [
+      "Autodesk AutoCAD Civil 3D",
+      "Bentley MicroStation",
+      "Microsoft Access",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft Project"
+    ],
+    "in_demand_technologies": [
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Warehouse management system WMS"
+    ],
+    "postings_with_this_occupation": 24
+  },
+  {
+    "posting_title": "Legal Counsel",
+    "country": "Burkina Faso",
+    "esco_skills_assigned": [
+      "Finance"
+    ],
+    "technologies_field": [
+      "contract-drafting"
+    ],
+    "onet_occupation": "23-1011.00 Lawyers",
+    "match_tier": "exact",
+    "onet_description": "Represent clients in criminal and civil litigation and other legal proceedings, draw up legal documents, or manage or advise clients on legal transactions. May specialize in a single area or may practice broadly in many areas of law.",
+    "job_zone": "5 — Extensive preparation (graduate)",
+    "top_skills_us": [
+      "Speaking (4.62)",
+      "Reading Comprehension (4.50)",
+      "Active Listening (4.50)",
+      "Critical Thinking (4.50)",
+      "Writing (4.25)"
+    ],
+    "top_knowledge_us": [
+      "Law and Government (4.98)",
+      "English Language (4.66)",
+      "Customer and Personal Service (4.00)",
+      "Administrative (3.20)"
+    ],
+    "work_context_us": [
+      "Freedom to Make Decisions (4.7)",
+      "Spend Time Sitting (4.5)",
+      "Face-to-Face Discussions with Individuals and Within Teams (4.4)"
+    ],
+    "core_tasks": [
+      "Interpret laws, rulings and regulations for individuals and businesses.",
+      "Analyze the probable outcomes of cases, using knowledge of legal precedents.",
+      "Gather evidence to formulate defense or to initiate legal actions by such means as interviewing clients and witnesses to ascertain the facts of a case."
+    ],
+    "hot_technologies": [
+      "Adobe Acrobat",
+      "Google Analytics",
+      "Microsoft Access",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft Project"
+    ],
+    "in_demand_technologies": [
+      "Microsoft Office software"
+    ],
+    "postings_with_this_occupation": 24
+  },
+  {
+    "posting_title": "Procurement Officer",
+    "country": "Uganda",
+    "esco_skills_assigned": [],
+    "technologies_field": [
+      "Procurement",
+      "Logistics",
+      "Transportation and Supply Chain",
+      "P-4"
+    ],
+    "onet_occupation": "43-3061.00 Procurement Clerks",
+    "match_tier": "exact",
+    "onet_description": "Compile information and records to draw up purchase orders for procurement of materials and services.",
+    "job_zone": "2 — Some preparation (high school)",
+    "top_skills_us": [
+      "Reading Comprehension (4.00)",
+      "Speaking (4.00)",
+      "Active Listening (3.88)",
+      "Critical Thinking (3.75)",
+      "Writing (3.62)"
+    ],
+    "top_knowledge_us": [
+      "English Language (3.95)",
+      "Administrative (3.78)",
+      "Customer and Personal Service (3.76)",
+      "Economics and Accounting (3.47)"
+    ],
+    "work_context_us": [
+      "Importance of Being Exact or Accurate (4.8)",
+      "Freedom to Make Decisions (4.3)",
+      "Face-to-Face Discussions with Individuals and Within Teams (4.3)"
+    ],
+    "core_tasks": [
+      "Track the status of requisitions, contracts, and orders.",
+      "Perform buying duties when necessary.",
+      "Prepare purchase orders and send copies to suppliers and to departments originating requests."
+    ],
+    "hot_technologies": [
+      "Intuit QuickBooks",
+      "Microsoft Access",
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft SharePoint",
+      "Microsoft Windows"
+    ],
+    "in_demand_technologies": [
+      "Microsoft Excel",
+      "Microsoft Office software",
+      "Microsoft Outlook",
+      "Microsoft PowerPoint",
+      "Microsoft Word",
+      "SAP software"
+    ],
+    "postings_with_this_occupation": 22
+  },
+  {
+    "posting_title": "Full Stack Software Engineer",
+    "country": "South Africa",
+    "esco_skills_assigned": [
+      "Scratch"
+    ],
+    "technologies_field": [
+      "data-pipelines"
+    ],
+    "onet_occupation": "15-1252.00 Software Developers",
+    "match_tier": "exact",
+    "onet_description": "Research, design, and develop computer and network software or specialized utility programs. Analyze user needs and develop software solutions, applying principles and techniques of computer science, engineering, and mathematical analysis. Update software or enhance existing software capabilities. May work with computer hardware engineers to integrate hardware and software systems, and develop specifications and performance requirements. May maintain databases within an application area, working individually or coordinating database development as part of a team.",
+    "job_zone": "4 — Considerable preparation (bachelor's)",
+    "top_skills_us": [
+      "Programming (4.00)",
+      "Critical Thinking (3.88)",
+      "Judgment and Decision Making (3.62)",
+      "Reading Comprehension (3.50)",
+      "Active Learning (3.50)"
+    ],
+    "top_knowledge_us": [
+      "Computers and Electronics (4.75)",
+      "Mathematics (3.57)",
+      "Customer and Personal Service (3.56)",
+      "English Language (3.27)"
+    ],
+    "work_context_us": [
+      "Spend Time Sitting (5.0)",
+      "Work With or Contribute to a Work Group or Team (4.6)",
+      "Freedom to Make Decisions (4.3)"
+    ],
+    "core_tasks": [
+      "Analyze user needs and software requirements to determine feasibility of design within time and cost constraints.",
+      "Develop or direct software system testing or validation procedures, programming, or documentation.",
+      "Confer with systems analysts, engineers, programmers and others to design systems and to obtain information on project limitations and capabilities, performance requirements and interfaces."
+    ],
+    "hot_technologies": [
+      "AJAX",
+      "Adobe Acrobat",
+      "Adobe After Effects",
+      "Adobe Creative Cloud software",
+      "Adobe Illustrator",
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Alteryx software"
+    ],
+    "in_demand_technologies": [
+      "Amazon Web Services AWS software",
+      "Apache Kafka",
+      "Atlassian JIRA",
+      "C",
+      "C#",
+      "C++",
+      "Cascading style sheets CSS",
+      "Docker"
+    ],
+    "postings_with_this_occupation": 463
+  }
+]

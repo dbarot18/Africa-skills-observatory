@@ -1,0 +1,41 @@
+item,skill,postings,placed_branch,placed_sub_branch,verdict
+S01,d 1,8,Business and Management,Administration and Management,wrong
+S02,nestjs,26,Development software,Web platform development software,correct
+S03,building information modelling,10,Engineering and Technology,Design,defensible
+S04,jetpack,14,Development software,Development environment software,defensible
+S05,memcached,7,Data management and query software,Data base management system software,defensible
+S06,agile development,46,Engineering and Technology,Engineering and Technology,defensible
+S07,cloudformation,81,Development software,Configuration management software,correct
+S08,sns,24,Network management software,Network monitoring software,wrong
+S09,infrastructure as code,360,Engineering and Technology,Engineering and Technology,defensible
+S10,triton,5,Development software,Development environment software,defensible
+S11,qos,8,Engineering and Technology,Computers and Electronics,defensible
+S12,mixpanel,24,Data management and query software,Business intelligence and data analysis software,correct
+S13,process improvement,280,Business and Management,Administration and Management,correct
+S14,customer retention,122,Business and Management,Customer and Personal Service,correct
+S15,google cloud platform,625,Development software,Development environment software,defensible
+S16,swagger,44,Development software,Web platform development software,defensible
+S17,voip,22,Engineering and Technology,Computers and Electronics,defensible
+S18,vector databases,85,Data management and query software,Data base management system software,correct
+S19,data analytics,315,Mathematics and Science,Mathematics,defensible
+S20,acceptance criteria,71,Business and Management,Administration and Management,defensible
+S21,n8n,30,Development software,Enterprise application integration software,correct
+S22,databricks,239,Data management and query software,Data base management system software,defensible
+S23,dast,18,Development software,Program testing software,correct
+S24,openai,77,Development software,Development environment software,defensible
+S25,sales engineering,15,Business and Management,Sales and Marketing,correct
+S26,management and administration,12,Business and Management,Administration and Management,correct
+S27,soc 2,20,Law and Public Safety,Public Safety and Security,defensible
+S28,microsoft fabric,80,Data management and query software,Data base management system software,defensible
+S29,email marketing,118,Business and Management,Sales and Marketing,correct
+S30,"data extraction, transformation and loading tools",428,Engineering and Technology,Computers and Electronics,defensible
+S31,data engineering,537,Engineering and Technology,Computers and Electronics,defensible
+S32,geographic information systems,111,Mathematics and Science,Geography,correct
+S33,go to market,187,Business and Management,Sales and Marketing,correct
+S34,adobe creative suite,10,Content authoring and editing software,Graphics or photo imaging software,correct
+S35,zustand,9,Development software,Development environment software,correct
+S36,kanban,62,Business and Management,Administration and Management,correct
+S37,argocd,26,Development software,Configuration management software,correct
+S38,xero,32,Finance accounting and enterprise resource planning ERP software,Accounting software,correct
+S39,demand generation,58,Business and Management,Sales and Marketing,correct
+S40,procurement of ict network equipment,8,Engineering and Technology,Computers and Electronics,wrong

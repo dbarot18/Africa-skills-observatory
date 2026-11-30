@@ -16,6 +16,7 @@ import { migrate } from './src/db/migrate';
 import { closePool } from './src/db/pool';
 import { saveOutcome, startRun, finishRun, syncInventory, researchedIds, clearEmptyFailures } from './src/db/repository';
 import { saveLead } from './src/crm/leads';
+import { exportSnapshot, importSnapshot, hydrateScreenshots } from './src/snapshot';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 loadEnv({ path: path.join(root, '..', '.env'), quiet: true });
@@ -179,6 +180,50 @@ async function main() {
   }
 
   if (command === 'migrate') { await migrate(console.error); await closePool(); return; }
+
+  if (command === 'export-snapshot') {
+    // The research itself, as text that git can carry. Screenshot BYTES go to
+    // --images (for `aws s3 sync`), never into the snapshot directory.
+    await migrate(() => {});
+    const dir = flag('--out') ?? path.join(root, 'research-snapshot');
+    const manifest = await exportSnapshot({
+      dir,
+      source: flag('--source') ?? 'unspecified',
+      bucket: flag('--bucket') ?? 'employer-verification-126679582787',
+      imagesDir: flag('--images'),
+      log: line => console.error(line),
+    });
+    const bytes = Object.values(manifest.tables).flatMap(t => t.parts).reduce((sum, p) => sum + p.bytes, 0);
+    console.log(JSON.stringify({
+      wrote: dir,
+      tables: Object.fromEntries(Object.entries(manifest.tables).map(([k, v]) => [k, v.rows])),
+      megabytes: Number((bytes / 1e6).toFixed(1)),
+      largestPartMB: Number((Math.max(...Object.values(manifest.tables).flatMap(t => t.parts.map(p => p.bytes))) / 1e6).toFixed(1)),
+      screenshotFiles: manifest.screenshots.count,
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'import-snapshot') {
+    // Loads into whatever DATABASE_URL points at — production Neon included.
+    // migrate() first, so a database that has never seen research.* gets it.
+    await migrate(console.error);
+    const report = await importSnapshot({
+      dir: flag('--from') ?? path.join(root, 'research-snapshot'),
+      merge: has('--merge'),
+      log: line => console.error(line),
+    });
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (command === 'hydrate-screenshots') {
+    const dir = flag('--images');
+    if (!dir) throw new Error('--images <dir of <sha256>.png files> is required');
+    const filled = await hydrateScreenshots(dir, line => console.error(line));
+    console.log(JSON.stringify({ filled }, null, 2));
+    return;
+  }
 
   if (command === 'export-seed') {
     // Deliberately reads the LIVE table, never another seed: exporting a seed
@@ -373,6 +418,9 @@ async function main() {
     '  doctor                        check model, browser and database configuration',
     '  migrate                       create or update the research schema',
     '  sync                          register every company from the job database',
+    '  export-snapshot               write research.* as gzipped JSONL for git (--images <dir> for screenshot bytes)',
+    '  import-snapshot               load a snapshot into DATABASE_URL (--from <dir>, --merge)',
+    '  hydrate-screenshots           fill screenshot bytes back in from --images <dir>',
     '  export-seed [--out <path>]    freeze the employer list to a file, so a machine',
     '                                with no Job table can still run (a SNAPSHOT)',
     '  check-registries              drive every official register against a real company',

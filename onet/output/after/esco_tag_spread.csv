@@ -1,0 +1,26 @@
+esco_skill,postings_tagged,of_which_mapped,distinct_onet_occupations,distinct_soc_major_groups,share_outside_computing,top_occupations
+SQL,2038,2029,63,8,0.086,Software Developers (814); Data Scientists (235); Data Warehousing Specialists (207); Database Architects (145); Business Intelligence Analysts (124)
+Finance,1758,1717,125,13,0.628,"Software Developers (244); Financial Managers (162); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (79); Sales Managers (70); Marketing Managers (67)"
+Data Analysis,1613,1585,108,13,0.39,Data Scientists (279); Data Warehousing Specialists (152); Database Architects (142); Business Intelligence Analysts (133); Software Developers (128)
+Python,1458,1453,50,8,0.06,Software Developers (481); Data Scientists (292); Data Warehousing Specialists (152); Computer Systems Engineers/Architects (131); Database Architects (108)
+Computer technology,1398,1380,126,18,0.412,Software Developers (258); Computer Systems Engineers/Architects (86); Network and Computer Systems Administrators (64); Computer User Support Specialists (61); Sales Managers (56)
+Agile,1356,1343,74,9,0.181,Software Developers (580); Computer Systems Engineers/Architects (99); Web Developers (70); Data Warehousing Specialists (61); Project Management Specialists (56)
+Microsoft Azure,1292,1289,32,6,0.032,Software Developers (510); Computer Systems Engineers/Architects (174); Data Warehousing Specialists (121); Data Scientists (115); Database Architects (115)
+Amazon Web Services,1289,1283,36,8,0.042,Software Developers (511); Computer Systems Engineers/Architects (201); Data Warehousing Specialists (116); Data Scientists (113); Database Architects (98)
+DevOps,1282,1281,35,7,0.037,Software Developers (572); Computer Systems Engineers/Architects (287); Network and Computer Systems Administrators (95); Data Warehousing Specialists (59); Database Architects (48)
+Leadership,1127,1113,130,20,0.695,Software Developers (120); General and Operations Managers (83); Sales Managers (63); Financial Managers (59); Computer Systems Engineers/Architects (48)
+Git,1017,1017,39,9,0.033,Software Developers (571); Computer Systems Engineers/Architects (104); Web Developers (80); Data Scientists (52); Data Warehousing Specialists (49)
+Communication,1001,980,142,19,0.769,"Software Developers (89); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (62); Executive Secretaries and Executive Administrative Assistants (52); Customer Service Representatives (51); Marketing Managers (43)"
+Salesforce,910,893,88,9,0.822,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (219); Sales Managers (84); Marketing Managers (73); Customer Service Representatives (49); Market Research Analysts and Marketing Specialists (48)"
+Customer Service,763,746,103,12,0.802,"Customer Service Representatives (220); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (50); First-Line Supervisors of Retail Sales Workers (37); Software Developers (34); Computer User Support Specialists (34)"
+Docker,742,741,19,4,0.02,Software Developers (403); Computer Systems Engineers/Architects (147); Network and Computer Systems Administrators (40); Data Scientists (39); Web Developers (28)
+Software Testing,739,732,80,14,0.194,Software Developers (298); Software Quality Assurance Analysts and Testers (115); Web Developers (44); Computer Systems Engineers/Architects (33); Computer Systems Analysts (25)
+REST APIs,734,733,42,11,0.053,Software Developers (554); Web Developers (63); Computer Systems Engineers/Architects (20); Data Warehousing Specialists (15); Software Quality Assurance Analysts and Testers (14)
+Java,724,722,21,5,0.017,Software Developers (482); Computer Systems Engineers/Architects (75); Web Developers (30); Data Warehousing Specialists (27); Database Architects (24)
+Microservices,706,706,23,6,0.037,Software Developers (449); Computer Systems Engineers/Architects (87); Database Architects (37); Data Warehousing Specialists (36); Data Scientists (21)
+JavaScript,677,675,28,6,0.027,Software Developers (486); Web Developers (97); Computer Systems Engineers/Architects (23); Software Quality Assurance Analysts and Testers (13); Web and Digital Interface Designers (10)
+C#,654,651,29,9,0.041,Software Developers (517); Computer Systems Engineers/Architects (27); Web Developers (24); Data Warehousing Specialists (13); Database Architects (10)
+Data Science,645,631,68,10,0.157,Data Scientists (317); Business Intelligence Analysts (53); Data Warehousing Specialists (42); Database Architects (40); Software Developers (39)
+Google Cloud Platform,625,620,34,8,0.069,Software Developers (197); Computer Systems Engineers/Architects (91); Data Scientists (84); Database Architects (57); Data Warehousing Specialists (56)
+Kubernetes,622,621,19,4,0.039,Software Developers (288); Computer Systems Engineers/Architects (167); Network and Computer Systems Administrators (50); Data Scientists (28); Computer and Information Systems Managers (16)
+React,618,618,21,6,0.04,Software Developers (462); Web Developers (88); Computer Systems Engineers/Architects (11); Computer and Information Systems Managers (11); Marketing Managers (7)

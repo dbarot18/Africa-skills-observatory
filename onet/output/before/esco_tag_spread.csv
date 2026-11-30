@@ -1,0 +1,26 @@
+esco_skill,postings_tagged,of_which_mapped,distinct_onet_occupations,distinct_soc_major_groups,share_outside_computing,top_occupations
+SQL,2038,854,43,8,0.089,Database Architects (252); Software Developers (199); Data Scientists (96); Statisticians (75); Web Developers (26)
+Finance,1758,637,79,12,0.598,"Software Developers (78); Database Architects (72); Financial Managers (46); Marketing Managers (45); Managers, All Other (36)"
+Data Analysis,1613,731,64,12,0.287,Database Architects (223); Data Scientists (115); Statisticians (81); Marketing Managers (41); Software Developers (33)
+Python,1458,670,24,5,0.037,Database Architects (192); Software Developers (167); Data Scientists (130); Statisticians (56); Computer and Information Research Scientists (48)
+Computer technology,1398,467,71,13,0.396,"Software Developers (93); Database Architects (46); Computer Systems Analysts (24); Network and Computer Systems Administrators (21); Managers, All Other (20)"
+Agile,1356,471,48,10,0.259,Software Developers (173); Database Architects (55); Software Quality Assurance Analysts and Testers (25); Architectural and Engineering Managers (25); Web Developers (24)
+Microsoft Azure,1292,536,27,8,0.034,Software Developers (168); Database Architects (165); Data Scientists (57); Computer and Information Research Scientists (34); Web Developers (21)
+Amazon Web Services,1289,537,27,7,0.045,Software Developers (207); Database Architects (156); Data Scientists (47); Computer and Information Research Scientists (30); Web Developers (19)
+DevOps,1282,458,27,7,0.061,Software Developers (271); Database Architects (67); Software Quality Assurance Analysts and Testers (19); Computer Network Support Specialists (17); Web Developers (17)
+Leadership,1127,399,73,12,0.704,"Managers, All Other (47); Database Architects (40); Software Developers (33); General and Operations Managers (29); Financial Managers (21)"
+Git,1017,369,24,6,0.03,Software Developers (191); Database Architects (56); Computer and Information Research Scientists (22); Web Developers (21); Data Scientists (19)
+Communication,1001,363,85,14,0.824,"Executive Secretaries and Executive Administrative Assistants (32); Human Resources Specialists (28); Customer Service Representatives (24); Marketing Managers (19); Managers, All Other (19)"
+Salesforce,910,285,58,9,0.758,Market Research Analysts and Marketing Specialists (30); Marketing Managers (23); Sales Managers (20); Advertising and Promotions Managers (19); Software Developers (16)
+Customer Service,763,254,54,10,0.772,"Customer Service Representatives (62); First-Line Supervisors of Office and Administrative Support Workers (27); Software Developers (16); Database Architects (11); Managers, All Other (11)"
+Docker,742,279,13,4,0.025,Software Developers (169); Database Architects (31); Computer and Information Research Scientists (23); Web Developers (15); Data Scientists (10)
+Software Testing,739,240,44,13,0.263,Software Developers (72); Software Quality Assurance Analysts and Testers (40); Industrial Production Managers (12); Web Developers (11); Database Architects (11)
+REST APIs,734,184,20,6,0.06,Software Developers (86); Web Developers (24); Computer and Information Research Scientists (20); Computer Programmers (15); Database Architects (9)
+Java,724,235,18,5,0.03,Software Developers (103); Database Architects (46); Computer Programmers (33); Web Developers (16); Software Quality Assurance Analysts and Testers (10)
+Microservices,706,252,20,4,0.071,Software Developers (113); Database Architects (61); Web Developers (17); Computer Programmers (14); Computer and Information Research Scientists (9)
+JavaScript,677,160,17,4,0.05,Software Developers (92); Web Developers (26); Software Quality Assurance Analysts and Testers (13); Computer Programmers (6); Web and Digital Interface Designers (5)
+C#,654,168,12,4,0.024,Software Developers (111); Database Architects (19); Web Developers (17); Computer Systems Analysts (7); Software Quality Assurance Analysts and Testers (5)
+Data Science,645,336,27,6,0.095,"Data Scientists (161); Database Architects (59); Statisticians (49); Business Intelligence Analysts (13); Managers, All Other (12)"
+Google Cloud Platform,625,307,21,7,0.075,Software Developers (97); Database Architects (90); Data Scientists (46); Computer and Information Research Scientists (15); Web Developers (11)
+Kubernetes,622,287,17,5,0.052,Software Developers (185); Database Architects (27); Computer and Information Research Scientists (16); Web Developers (13); Computer Network Support Specialists (9)
+React,618,151,20,6,0.113,Software Developers (98); Web Developers (15); Marketing Managers (5); Computer Programmers (5); Computer and Information Research Scientists (4)

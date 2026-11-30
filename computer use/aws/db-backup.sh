@@ -31,6 +31,27 @@ REGION="${AWS_REGION:-us-east-1}"
 
 log() { logger -t "${PROJECT}-backup" -s "$*" 2>&1; }
 
+# Where the fingerprint of the last uploaded dump is kept.
+STATE_DIR="${STATE_DIR:-/var/lib/${PROJECT}}"
+FINGERPRINT_FILE="${STATE_DIR}/last-dump-fingerprint"
+
+# How much has been WRITTEN to the research schema, ever.
+#
+# Every checkpoint used to dump the whole database whether or not anything had
+# changed. With nothing running, an hourly watcher on a 4 GB database uploaded
+# 181 byte-identical 4.1 GB dumps - 738 GiB of S3, about $18/month, protecting
+# nothing that the first copy did not already protect.
+#
+# This counts inserts, updates and deletes from Postgres's own statistics. It
+# moves only when data is written: the UI polling the database is reads, and
+# reads do not move it. A server restart resets the counters, which costs at
+# most one redundant dump - the safe direction to be wrong in.
+fingerprint() {
+  docker exec "$PGC" psql -U "$PGUSER" -d "$PGDB" -At -c \
+    "SELECT COALESCE(sum(n_tup_ins + n_tup_upd + n_tup_del), 0) FROM pg_stat_user_tables WHERE schemaname = 'research'" \
+    2>/dev/null
+}
+
 instance_id() {
   local t
   t="$(curl -sf -X PUT http://169.254.169.254/latest/api/token \
@@ -81,6 +102,7 @@ dump() {
   if aws s3 cp "$file" "s3://${BUCKET}/${key}" --region "$REGION" --only-show-errors; then
     log "uploaded ${key} ($(( bytes / 1000000 )) MB)"
     rm -f "$file"
+    mkdir -p "$STATE_DIR" && printf '%s' "${DUMP_FINGERPRINT:-}" > "$FINGERPRINT_FILE"
     return 0
   fi
   log "upload FAILED for ${key}"
@@ -140,14 +162,19 @@ watch() {
     sleep "$interval"
     elapsed=$(( elapsed + interval ))
     if [ "$elapsed" -ge "$checkpoint_seconds" ]; then
-      dump checkpoint
       elapsed=0
+      local now; now="$(fingerprint)"
+      if [ -n "$now" ] && [ -f "$FINGERPRINT_FILE" ] && [ "$now" = "$(cat "$FINGERPRINT_FILE")" ]; then
+        log "checkpoint skipped: nothing written since the last dump"
+      else
+        DUMP_FINGERPRINT="$now" dump checkpoint
+      fi
     fi
   done
 }
 
 case "${1:-}" in
-  dump)    dump "${2:-checkpoint}" ;;
+  dump)    DUMP_FINGERPRINT="$(fingerprint)" dump "${2:-checkpoint}" ;;
   restore) restore ;;
   watch)   watch ;;
   *) echo "Usage: $0 dump [checkpoint|final] | restore | watch" >&2; exit 2 ;;

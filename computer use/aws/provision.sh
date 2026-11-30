@@ -19,11 +19,11 @@
 # shared password. Port forwarding removes that surface entirely, and AWS
 # authenticates the tunnel with the same IAM identity as everything else.
 #
-# ARM64 (GRAVITON), NOT x86. The image is built on an Apple Silicon Mac, so
-# arm64 builds natively in seconds while x86 would be emulated and slow. It is
-# also ~20% cheaper per vCPU-hour, and both instance roles below are then the
-# same architecture, so ONE image serves both. Debian's chromium has a
-# first-class arm64 build, which is the thing that would otherwise block this.
+# x86_64 (amd64) BY DEFAULT. The account is on the AWS Free Plan, which accepts
+# only free-tier-eligible instance types; the largest is m7i-flex.large, which
+# is Intel. ARCH here, PLATFORM in push-image.sh and the instance type in
+# launch.sh must agree, or the instance boots and dies with "exec format error".
+# Set ARCH=arm64 only together with a Graviton type and an arm64 image.
 set -euo pipefail
 
 PROFILE="${AWS_PROFILE_NAME:-asu-ev}"
@@ -287,7 +287,7 @@ SUBNET_ID="$(aws_ ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" \
 #
 #   ARCH=arm64   Graviton: t4g.*, c7g.*         (PLATFORM=linux/arm64)
 #   ARCH=amd64   Intel:    m7i-flex.*, t3.*     (PLATFORM=linux/amd64)
-ARCH="${ARCH:-arm64}"
+ARCH="${ARCH:-amd64}"
 AMI_ID="$(aws_ ssm get-parameter \
   --name "/aws/service/canonical/ubuntu/server/24.04/stable/current/${ARCH}/hvm/ebs-gp3/ami-id" \
   --query Parameter.Value --output text)"

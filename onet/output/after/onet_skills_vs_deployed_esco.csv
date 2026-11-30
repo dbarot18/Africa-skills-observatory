@@ -1,0 +1,36 @@
+onet_skill,mean_us_importance_over_demand,postings_with_rating,representable_in_deployed_esco
+Critical Thinking,3.81,9726,False
+Active Listening,3.79,9726,False
+Reading Comprehension,3.78,9726,False
+Speaking,3.68,9726,False
+Judgment and Decision Making,3.53,9726,False
+Complex Problem Solving,3.5,9726,False
+Writing,3.49,9726,False
+Active Learning,3.45,9726,False
+Monitoring,3.34,9726,False
+Time Management,3.26,9726,False
+Social Perceptiveness,3.25,9726,False
+Coordination,3.24,9726,False
+Systems Analysis,3.22,9726,False
+Systems Evaluation,3.17,9726,False
+Persuasion,3.1,9726,False
+Service Orientation,3.1,9726,False
+Negotiation,2.97,9726,False
+Instructing,2.96,9726,False
+Mathematics,2.87,9726,False
+Learning Strategies,2.86,9726,False
+Management of Personnel Resources,2.76,9726,False
+Programming,2.58,9726,False
+Operations Analysis,2.53,9726,False
+Operations Monitoring,2.22,9726,False
+Quality Control Analysis,2.21,9726,False
+Technology Design,2.19,9726,False
+Management of Financial Resources,2.17,9726,False
+Management of Material Resources,2.09,9726,False
+Science,1.77,9726,False
+Troubleshooting,1.76,9726,False
+Operation and Control,1.62,9726,False
+Equipment Selection,1.47,9726,False
+Installation,1.29,9726,False
+Equipment Maintenance,1.21,9726,False
+Repairing,1.18,9726,False

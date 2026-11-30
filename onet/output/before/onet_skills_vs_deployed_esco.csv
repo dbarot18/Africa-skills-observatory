@@ -1,0 +1,36 @@
+onet_skill,mean_us_importance_over_demand,postings_with_rating,representable_in_deployed_esco
+Critical Thinking,3.84,3381,False
+Reading Comprehension,3.82,3381,False
+Active Listening,3.79,3381,False
+Speaking,3.72,3381,False
+Judgment and Decision Making,3.6,3381,False
+Complex Problem Solving,3.59,3381,False
+Writing,3.49,3381,False
+Active Learning,3.45,3381,False
+Monitoring,3.34,3381,False
+Time Management,3.28,3381,False
+Social Perceptiveness,3.26,3381,False
+Coordination,3.26,3381,False
+Systems Analysis,3.22,3381,False
+Systems Evaluation,3.14,3381,False
+Persuasion,3.08,3381,False
+Service Orientation,3.06,3381,False
+Mathematics,2.99,3381,False
+Instructing,2.95,3381,False
+Negotiation,2.93,3381,False
+Learning Strategies,2.9,3381,False
+Management of Personnel Resources,2.78,3381,False
+Operations Analysis,2.57,3381,False
+Programming,2.57,3381,False
+Management of Financial Resources,2.21,3381,False
+Technology Design,2.19,3381,False
+Quality Control Analysis,2.18,3381,False
+Operations Monitoring,2.17,3381,False
+Management of Material Resources,2.13,3381,False
+Science,1.87,3381,False
+Troubleshooting,1.72,3381,False
+Operation and Control,1.59,3381,False
+Equipment Selection,1.42,3381,False
+Installation,1.27,3381,False
+Equipment Maintenance,1.16,3381,False
+Repairing,1.15,3381,False

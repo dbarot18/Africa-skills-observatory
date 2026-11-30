@@ -2,8 +2,11 @@
 #
 # Launch an instance.
 #
-#   ./aws/launch.sh backfill    spot c7g.2xlarge, 16 lanes, self-terminating
-#   ./aws/launch.sh ui          on-demand t4g.small, UI only, stays up
+#   ./aws/launch.sh backfill    m7i-flex.large, 6 lanes, self-terminating
+#   ./aws/launch.sh ui          m7i-flex.large, stays up -- NO idle alarm, terminate it yourself
+#
+# Both default to m7i-flex.large, the largest type the AWS Free Plan accepts.
+# It is x86_64: push-image.sh and provision.sh must build/select amd64 to match.
 #
 # This is the only script here that starts billing.
 set -euo pipefail

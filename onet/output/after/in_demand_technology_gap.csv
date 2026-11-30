@@ -1,0 +1,250 @@
+technology,expected_postings,observed_postings,gap,observed_share
+Microsoft Excel,6741,133,6608,0.02
+Microsoft Office software,6571,0,6571,0.0
+Microsoft PowerPoint,5216,1,5215,0.0
+Microsoft Outlook,3728,0,3728,0.0
+Atlassian JIRA,3378,188,3190,0.056
+Python,4286,1355,2931,0.316
+Microsoft Azure software,3997,1132,2865,0.283
+Structured query language SQL,4667,1893,2774,0.406
+Amazon Web Services AWS software,3852,1096,2756,0.285
+C++,2744,62,2682,0.023
+Linux,2927,413,2514,0.141
+Go,2348,40,2308,0.017
+GitHub,2498,249,2249,0.1
+Oracle Java,2787,633,2154,0.227
+Git,2934,841,2093,0.287
+Apache Kafka,2184,203,1981,0.093
+IBM Terraform,2238,261,1977,0.117
+JavaScript,2609,636,1973,0.244
+Kubernetes,2420,471,1949,0.195
+Spring Framework,1926,0,1926,0.0
+Spring Boot,1926,12,1914,0.006
+Node.js,1930,27,1903,0.014
+Hypertext markup language HTML,2174,324,1850,0.149
+NoSQL,1960,136,1824,0.069
+Cascading style sheets CSS,2172,371,1801,0.171
+Docker,2350,578,1772,0.246
+C,1756,12,1744,0.007
+PostgreSQL,1964,238,1726,0.121
+TypeScript,1999,347,1652,0.174
+Jenkins CI,2464,876,1588,0.356
+Google Angular,1995,429,1566,0.215
+Salesforce software,2025,487,1538,0.24
+C#,2069,549,1520,0.265
+React,1999,558,1441,0.279
+Tableau,1371,160,1211,0.117
+Microsoft Power BI,1476,362,1114,0.245
+RESTful API,2050,1055,995,0.515
+SAP software,1047,73,974,0.07
+Snowflake,869,64,805,0.074
+Microsoft Active Directory,788,43,745,0.055
+Firewall software,834,100,734,0.12
+R,686,3,683,0.004
+Microsoft PowerShell,707,56,651,0.079
+SAS,648,28,620,0.043
+Microsoft SharePoint,588,17,571,0.029
+Adobe Creative Cloud software,559,1,558,0.002
+Microsoft Word,547,0,547,0.0
+Apache Spark,680,139,541,0.204
+Bash,628,120,508,0.191
+Ansible software,590,86,504,0.146
+ServiceNow,479,14,465,0.029
+The MathWorks MATLAB,441,7,434,0.016
+Apache Hadoop,458,26,432,0.057
+NumPy,422,21,401,0.05
+pandas,424,40,384,0.094
+TensorFlow,424,43,381,0.101
+PyTorch,424,44,380,0.104
+Scikit-learn,424,78,346,0.184
+Canva,403,62,341,0.154
+Microsoft Access,341,0,341,0.0
+Oracle HRIS,309,0,309,0.0
+Adobe Photoshop,389,93,296,0.239
+Workday software,294,0,294,0.0
+Operational Data Store ODS software,284,0,284,0.0
+Applicant tracking software,284,0,284,0.0
+WordPress,287,20,267,0.07
+Microsoft Project,269,5,264,0.019
+TikTok,242,3,239,0.012
+UNIX,250,13,237,0.052
+Amazon Web Services AWS CloudFormation,416,196,220,0.471
+MongoDB,221,17,204,0.077
+Adobe InDesign,247,53,194,0.215
+MySQL,217,24,193,0.111
+Adobe Illustrator,267,82,185,0.307
+Web application software,185,1,184,0.005
+JavaScript framework software,183,0,183,0.0
+jQuery,183,6,177,0.033
+JavaScript Object Notation JSON,183,10,173,0.055
+GraphQL,183,11,172,0.06
+Red Hat Enterprise Linux,167,0,167,0.0
+Microsoft Windows Server,177,14,163,0.079
+Adobe Premiere Pro,191,30,161,0.157
+Intuit QuickBooks,160,0,160,0.0
+Vue.js,183,32,151,0.175
+PHP,185,38,147,0.205
+Microsoft Windows,145,3,142,0.021
+Apple macOS,145,7,138,0.048
+Enterprise application integration EAI software,131,0,131,0.0
+Apple iOS,135,4,131,0.03
+Adobe After Effects,144,14,130,0.097
+Google Analytics,234,106,128,0.453
+Google Workspace software,121,0,121,0.0
+Zoom,119,0,119,0.0
+Autodesk AutoCAD,156,38,118,0.244
+Microsoft Azure DevOps Services,120,4,116,0.033
+TestNG,120,5,115,0.042
+SAP Concur,116,2,114,0.017
+Figma,193,81,112,0.42
+Apache JMeter,120,10,110,0.083
+Appium,120,12,108,0.1
+REST Assured,120,14,106,0.117
+Postman,120,22,98,0.183
+Warehouse management system WMS,93,0,93,0.0
+Selenium,120,31,89,0.258
+Microsoft Visio,91,6,85,0.066
+Splunk Enterprise,85,0,85,0.0
+Microsoft Playwright,120,39,81,0.325
+Learning management system LMS,66,0,66,0.0
+MITRE ATT&CK software,64,0,64,0.0
+Adobe XD,69,10,59,0.145
+Autodesk Revit,97,40,57,0.412
+Atlassian Confluence,56,0,56,0.0
+Trimble SketchUp Pro,56,0,56,0.0
+Content management systems CMS,52,0,52,0.0
+Inventory management systems,51,0,51,0.0
+Tenable Nessus,49,0,49,0.0
+Ahrefs Site Explorer,48,0,48,0.0
+Bing Ads,48,0,48,0.0
+Purchasing software,45,0,45,0.0
+Chaos Enscape,45,0,45,0.0
+McNeel Rhinoceros 3D,44,0,44,0.0
+eMASS,42,0,42,0.0
+Google Looker Analytics,48,7,41,0.146
+Google Tag Manager,48,10,38,0.208
+Scala,36,0,36,0.0
+Semrush,48,14,34,0.292
+Amazon Redshift,34,0,34,0.0
+Apache Airflow,34,0,34,0.0
+Informatica software,34,0,34,0.0
+Microsoft Azure Data Factory,34,0,34,0.0
+PySpark,34,0,34,0.0
+Shell script,34,0,34,0.0
+Single sign-on SSO,36,2,34,0.056
+Relational database management system software,34,2,32,0.059
+Procore software,30,0,30,0.0
+Bentley MicroStation,30,0,30,0.0
+Oracle Database,34,8,26,0.235
+Google Ads,48,24,24,0.5
+Yardi software,24,0,24,0.0
+Dassault Systemes SolidWorks,23,0,23,0.0
+Autodesk AutoCAD Civil 3D,22,0,22,0.0
+Autodesk Navisworks,20,0,20,0.0
+Student information systems SIS software,18,0,18,0.0
+Moz search engine optimization SEO software,48,32,16,0.667
+Screaming Frog SEO Spider,48,32,16,0.667
+ESRI ArcGIS software,20,4,16,0.2
+Property management system PMS software,16,0,16,0.0
+Apple Final Cut Pro,16,0,16,0.0
+Video editing software,16,0,16,0.0
+DaVinci Resolve,15,0,15,0.0
+StataCorp Stata,14,0,14,0.0
+Adobe Analytics,48,35,13,0.729
+Microsoft SQL Server,46,33,13,0.717
+Extensible markup language XML,14,1,13,0.071
+Statistical software,12,0,12,0.0
+NavisWorks Jetstream,12,0,12,0.0
+ETAP,11,0,11,0.0
+SKM Systems Analysis Power Tools,11,0,11,0.0
+Google,48,38,10,0.792
+Microsoft Visual Studio,10,0,10,0.0
+Blackbaud The Raiser's Edge,10,0,10,0.0
+Microsoft Visual Basic for Applications VBA,10,1,9,0.1
+IBM SPSS Statistics,10,1,9,0.1
+PTC Creo Parametric,9,0,9,0.0
+Articulate Storyline,9,0,9,0.0
+TechSmith Camtasia,9,0,9,0.0
+Geographic information system GIS systems,14,6,8,0.429
+SAS JMP,8,0,8,0.0
+Epic Systems,8,0,8,0.0
+Sparta Systems TrackWise,8,0,8,0.0
+Kali Linux,7,0,7,0.0
+Portswigger BurP Suite,7,0,7,0.0
+Qualys Cloud Platform,7,0,7,0.0
+ADP Workforce Now,7,0,7,0.0
+Kronos Workforce Timekeeper,7,0,7,0.0
+Payroll software,7,0,7,0.0
+Apple Safari,6,0,6,0.0
+Microsoft Edge,6,0,6,0.0
+Mozilla Firefox,6,0,6,0.0
+Web browser software,6,0,6,0.0
+Shopify software,10,4,6,0.4
+Orion Law Management Systems Orion,6,0,6,0.0
+Thomson Reuters Westlaw,6,0,6,0.0
+Maxon Cinema 4D,6,0,6,0.0
+SideFX Houdini,6,0,6,0.0
+Unity Technologies Unity,6,0,6,0.0
+Unreal Technology Unreal Engine,6,0,6,0.0
+Inventory control system software,6,0,6,0.0
+Rust programming language,4,0,4,0.0
+Microsoft SQL Server Integration Services SSIS,34,30,4,0.882
+Oracle PL/SQL,34,30,4,0.882
+Transact-SQL,34,30,4,0.882
+Border Gateway Protocol BGP,5,1,4,0.2
+Nmap,7,3,4,0.429
+ConstructConnect PlanSwift,4,0,4,0.0
+On Center On-Screen Takeoff,4,0,4,0.0
+Autodesk Inventor,6,2,4,0.333
+Amadeus CRS,4,0,4,0.0
+Sabre Central Command,4,0,4,0.0
+Metasploit,7,4,3,0.571
+Henry Schein Dentrix,3,0,3,0.0
+Autodesk Maya,6,3,3,0.5
+ESRI ArcGIS ArcPy,3,0,3,0.0
+ESRI ArcGIS Survey 123,3,0,3,0.0
+RockWare ArcMap,3,0,3,0.0
+Microsoft Teams,3,0,3,0.0
+ESRI ArcView,3,0,3,0.0
+Lumion,3,0,3,0.0
+Solidity,4,2,2,0.5
+Amazon Web Services AWS SageMaker,2,0,2,0.0
+Grafana Labs Grafana Cloud,2,0,2,0.0
+Hugging Face,2,0,2,0.0
+LangChain,2,0,2,0.0
+Prometheus,2,0,2,0.0
+Vector database software,2,0,2,0.0
+Qualtrics Insight,2,0,2,0.0
+REDCap Research Electronic Data Capture,2,0,2,0.0
+Productivity software,2,0,2,0.0
+Reporting software,2,0,2,0.0
+Tax compliance property tax management software,2,0,2,0.0
+Tax software,2,0,2,0.0
+Drupal,2,0,2,0.0
+Microsoft Internet Information Services (IIS),2,0,2,0.0
+Microsoft Internet Information Services (IIS) Manager,2,0,2,0.0
+Software development tools,2,0,2,0.0
+Web application framework software,2,0,2,0.0
+Web server software,2,0,2,0.0
+Magellan Firmware,2,0,2,0.0
+PCI Express PCIe,2,0,2,0.0
+Perl,2,0,2,0.0
+Simulation program with integrated circuit emphasis SPICE,2,0,2,0.0
+SystemVerilog,2,0,2,0.0
+Tool command language Tcl,2,0,2,0.0
+Verilog,2,0,2,0.0
+Very high speed integrated circuit VHSIC hardware description language VHDL simulation software,2,0,2,0.0
+Google Meet,2,0,2,0.0
+ANSYS simulation software,2,0,2,0.0
+Embedded systems development software,2,0,2,0.0
+MathWorks Simulink,2,0,2,0.0
+Microsoft Power Platform software,2,0,2,0.0
+Order management software,2,1,1,0.5
+HEC-HMS,1,0,1,0.0
+HEC-RAS,1,0,1,0.0
+Clinical trial management software,2,1,1,0.5
+Alteryx software,1,0,1,0.0
+QGIS,3,2,1,0.667
+Intuit TurboTax,1,0,1,0.0
+Springshare LibGuides,1,0,1,0.0
+Geographic information system GIS software,3,3,0,1.0
