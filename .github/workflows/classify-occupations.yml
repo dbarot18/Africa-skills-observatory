@@ -7,10 +7,14 @@
 # row already in the database), so a sync that added nothing new costs nothing; only new
 # title + tag + skill combinations reach the models.
 #
-# A separate workflow rather than a step of the sync: the first run classifies the backlog
-# (about 25,000 postings, roughly an hour and a few dollars of API use), far beyond the
-# sync job's 30 minutes, and a classifier failure must never fail or roll back a sync.
-# A failed run leaves the unclassified postings for the next one; nothing is half-written.
+# A separate workflow rather than a step of the sync: the first run classifies the whole
+# backlog (36,024 postings on 30 November 2026; the 10,512 of the analysis need no model
+# call, each other new title + tag + skill combination is one Decisions API call of about
+# 700 input tokens), far beyond the sync job's 30 minutes, and a classifier failure must
+# never fail or roll back a sync. New items are written 500 at a time as they are decided,
+# so a run cut short keeps its work and the next run carries on; a posting is never
+# written without a decision. Without the model secrets the run still classifies every
+# posting the caches know, and warns how many it left.
 #
 # Required repository secrets:
 #   DATABASE_URL       the production Postgres connection string (already used by the sync)
@@ -34,7 +38,7 @@ jobs:
   classify:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
 
