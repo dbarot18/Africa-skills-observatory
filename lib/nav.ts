@@ -2,6 +2,7 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  GraduationCap,
   Building2,
   Download,
   DollarSign,
@@ -17,6 +18,9 @@ export const NAV_ITEMS = [
   { href: "/salary", label: "Salary Insights", icon: DollarSign },
   { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
+  // A static page (public/learning-paths, built by onet/scripts/learning_paths_page.py) behind a
+  // rewrite, not an app route: `external` makes the sidebar load it with a plain link.
+  { href: "/learning-paths", label: "Learning Paths", icon: GraduationCap, external: true },
   { href: "/atlas", label: "Spatial Atlas", icon: Layers },
   { href: "/insights", label: "Insights", icon: LineChart },
   { href: "/parser", label: "AI Job Parser", icon: Sparkles },
