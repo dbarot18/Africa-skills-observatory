@@ -15,6 +15,7 @@ import {
   ZAxis,
 } from "recharts";
 import { InfoTip } from "@/app/components/info-tip";
+import { SocioeconomicClusterPanel } from "@/app/components/socioeconomic-cluster-panel";
 import { useCountrySelection } from "@/lib/use-country-selection";
 import { AXIS, TOOLTIP, severityColor, severityRamp } from "@/app/components/insights-shared";
 import { SeverityLegend } from "@/app/components/severity-legend";
@@ -315,6 +316,9 @@ export function InsightsContent({ data }: { data: InsightsData }) {
 
       {/* ── ILOSTAT youth panel ── */}
       <IloPanel data={data} selected={selected} />
+
+      {/* ── Socio-economic clusters (k-means, computed offline in Python) ── */}
+      <SocioeconomicClusterPanel selected={selected} />
 
       {/* ── Skill composition ── */}
       <SkillMixPanel data={data} selected={selected} />

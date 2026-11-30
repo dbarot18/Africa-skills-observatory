@@ -126,6 +126,22 @@
      own alpha with rgb(var(--series-rgb) / a). A hex cannot carry alpha in
      plain CSS and color-mix() is not needed for something this simple. */
   --series-rgb: 148 188 227;
+
+  /* Categorical palette for the socio-economic cluster scatter.
+     NOT derived from the accent ramp: steps of one hue encode magnitude, and
+     these encode IDENTITY, which is the error the old skill-mix stack made.
+     Four Okabe-Ito hues plus a light neutral. The neutral is deliberate: it
+     goes to "Near the Average", the one cluster defined by having NO extreme,
+     so the colour says the same thing the name does.
+     Measured on this surface, all pairs: worst OKLab dE 17.5 normal vision
+     (floor 15), 9.6 protanopia, 8.5 tritanopia, 7.6 deuteranopia. That last
+     sits in the 6-8 band, permitted only alongside a second channel, so every
+     cluster also has its own marker SHAPE. Contrast 4.93:1 to 11.53:1. */
+  --cluster-1: #56b4e9;
+  --cluster-2: #e69f00;
+  --cluster-3: #009e73;
+  --cluster-4: #cc79a7;
+  --cluster-5: #d0d6de;
   --series-2: #cfe4f7;
   --cat-1: #cfe4f7;
   --cat-2: #749dc4;
@@ -219,6 +235,15 @@ html[data-theme="light"] {
 
   --series: #597ea3;
   --series-rgb: 89 126 163;
+  /* Same order, re-stepped for paper: the dark set's light tints drop under
+     3:1 on a white ground, and the light neutral would vanish entirely, so it
+     becomes charcoal. Passes every check outright — worst dE 17.4 normal,
+     9.1 protan, 8.8 deutan, 10.0 tritan; contrast 3.14:1 and up. */
+  --cluster-1: #0072b2;
+  --cluster-2: #d55e00;
+  --cluster-3: #009e73;
+  --cluster-4: #9e4f7c;
+  --cluster-5: #4a4a4a;
   --series-2: #b5d9fd;
   /* Same four ramp steps, ordered so the darkest sits against paper. */
   --cat-1: #2c455d;

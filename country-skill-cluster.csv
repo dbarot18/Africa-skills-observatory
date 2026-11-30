@@ -1,0 +1,1739 @@
+﻿country,cluster,fit_to_cluster,skill,tier1,mentions,pct_of_country
+Algeria,"Strong Health, Low Poverty",0.143,Amazon Web Services,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Computer technology,electronics and automation,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Data Analysis,data analysis and business intelligence,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,DevOps,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Docker,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Google Cloud Platform,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Kubernetes,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Linux,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Microsoft Azure,cloud and infrastructure,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Network Administration,network and systems administration,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Power BI,data analysis and business intelligence,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Python,software and applications development,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Salesforce,customer relationship management,1,7.143
+Algeria,"Strong Health, Low Poverty",0.143,Systems Administration,network and systems administration,1,7.143
+Angola,"High Fertility, Low Literacy",0.224,Agile,management and administration,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Alfresco Standard Network,Unclassified,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Amazon Web Services,cloud and infrastructure,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Assembly,computer programming,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Business intelligence,management and administration,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Cloud security and compliance,cloud technologies,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Computer technology,electronics and automation,10,15.385
+Angola,"High Fertility, Low Literacy",0.224,Consumer electronics,Unclassified,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Control engineering,electronics and automation,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,Cybersecurity,cybersecurity,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Data Analysis,data analysis and business intelligence,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Docker,cloud and infrastructure,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Electronic communication,electronics and automation,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,Electronics,electronics and automation,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Google Cloud Platform,cloud and infrastructure,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Graphic Design,design,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,Hardware testing methods,software and applications development and analysis,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Machine Learning,artificial intelligence,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Microsoft Azure,cloud and infrastructure,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,Microsoft Excel,data analysis and business intelligence,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,Network Administration,network and systems administration,9,13.846
+Angola,"High Fertility, Low Literacy",0.224,SAP Data Services,"data extraction, transformation and loading tools",6,9.231
+Angola,"High Fertility, Low Literacy",0.224,SQL,database management,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Salesforce,customer relationship management,7,10.769
+Angola,"High Fertility, Low Literacy",0.224,Software Testing,software quality assurance,3,4.615
+Angola,"High Fertility, Low Literacy",0.224,Swift,software and applications development,2,3.077
+Angola,"High Fertility, Low Literacy",0.224,System design,software and applications development and analysis,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,Systems Administration,network and systems administration,1,1.538
+Angola,"High Fertility, Low Literacy",0.224,TypeScript,software and applications development,1,1.538
+Benin,"High Fertility, Low Literacy",0.304,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,2,9.091
+Benin,"High Fertility, Low Literacy",0.304,Computer science,software and applications development and analysis,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,Computer technology,electronics and automation,4,18.182
+Benin,"High Fertility, Low Literacy",0.304,Control engineering,electronics and automation,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,Cybersecurity,cybersecurity,2,9.091
+Benin,"High Fertility, Low Literacy",0.304,Data Analysis,data analysis and business intelligence,3,13.636
+Benin,"High Fertility, Low Literacy",0.304,Data Science,data analysis and business intelligence,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,E-commerce systems,software and applications development,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,Microsoft Azure,cloud and infrastructure,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,Python,software and applications development,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,SAP Data Services,"data extraction, transformation and loading tools",2,9.091
+Benin,"High Fertility, Low Literacy",0.304,Salesforce,customer relationship management,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,TypeScript,software and applications development,1,4.545
+Benin,"High Fertility, Low Literacy",0.304,Vue.js,software and applications development,1,4.545
+Botswana,"Higher Income, Urban",0.245,Computer technology,electronics and automation,1,14.286
+Botswana,"Higher Income, Urban",0.245,Data Analysis,data analysis and business intelligence,2,28.571
+Botswana,"Higher Income, Urban",0.245,E-commerce systems,software and applications development,1,14.286
+Botswana,"Higher Income, Urban",0.245,Programmable logic controller,electronics and automation,1,14.286
+Botswana,"Higher Income, Urban",0.245,SPARK,software frameworks,1,14.286
+Botswana,"Higher Income, Urban",0.245,Software Testing,software quality assurance,1,14.286
+Burkina Faso,Near the Average,0.083,Android (mobile operating systems),software and applications development and analysis,2,8.696
+Burkina Faso,Near the Average,0.083,Computer technology,electronics and automation,2,8.696
+Burkina Faso,Near the Average,0.083,Data Analysis,data analysis and business intelligence,2,8.696
+Burkina Faso,Near the Average,0.083,Data Science,data analysis and business intelligence,1,4.348
+Burkina Faso,Near the Average,0.083,Linux,cloud and infrastructure,1,4.348
+Burkina Faso,Near the Average,0.083,Network Administration,network and systems administration,2,8.696
+Burkina Faso,Near the Average,0.083,Python,software and applications development,1,4.348
+Burkina Faso,Near the Average,0.083,SPARK,software frameworks,5,21.739
+Burkina Faso,Near the Average,0.083,SQL,database management,2,8.696
+Burkina Faso,Near the Average,0.083,Salesforce,customer relationship management,1,4.348
+Burkina Faso,Near the Average,0.083,Systems Administration,network and systems administration,1,4.348
+Burkina Faso,Near the Average,0.083,Transmission technology,database and network design and administration,1,4.348
+Burkina Faso,Near the Average,0.083,TypeScript,software and applications development,1,4.348
+Burkina Faso,Near the Average,0.083,iOS,software and applications development and analysis,1,4.348
+Burundi,(not clustered),,Android (mobile operating systems),software and applications development and analysis,1,12.500
+Burundi,(not clustered),,Network Administration,network and systems administration,1,12.500
+Burundi,(not clustered),,Software Testing,software quality assurance,1,12.500
+Burundi,(not clustered),,TypeScript,software and applications development,1,12.500
+Burundi,(not clustered),,Vue.js,software and applications development,4,50.000
+Cameroon,"High Fertility, Low Literacy",0.120,Agile development,Unclassified,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Agile,management and administration,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,Artificial Intelligence,artificial intelligence,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Augmented reality,information and communication technologies not elsewhere classified,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,Computer science,software and applications development and analysis,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Computer technology,electronics and automation,13,17.105
+Cameroon,"High Fertility, Low Literacy",0.120,Cybersecurity,cybersecurity,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,Data Analysis,data analysis and business intelligence,7,9.211
+Cameroon,"High Fertility, Low Literacy",0.120,Data Science,data analysis and business intelligence,5,6.579
+Cameroon,"High Fertility, Low Literacy",0.120,E-commerce systems,software and applications development,4,5.263
+Cameroon,"High Fertility, Low Literacy",0.120,Graphic Design,design,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,Linux,cloud and infrastructure,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Microsoft Excel,data analysis and business intelligence,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Network Administration,network and systems administration,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,Power BI,data analysis and business intelligence,7,9.211
+Cameroon,"High Fertility, Low Literacy",0.120,Python,software and applications development,4,5.263
+Cameroon,"High Fertility, Low Literacy",0.120,SAP Data Services,"data extraction, transformation and loading tools",3,3.947
+Cameroon,"High Fertility, Low Literacy",0.120,SPARK,software frameworks,2,2.632
+Cameroon,"High Fertility, Low Literacy",0.120,SQL,database management,4,5.263
+Cameroon,"High Fertility, Low Literacy",0.120,Salesforce,customer relationship management,4,5.263
+Cameroon,"High Fertility, Low Literacy",0.120,Service-oriented modelling,database and network design and administration,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Source (digital game creation systems),Unclassified,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Systems Administration,network and systems administration,1,1.316
+Cameroon,"High Fertility, Low Literacy",0.120,Tableau,data analysis and business intelligence,3,3.947
+Cameroon,"High Fertility, Low Literacy",0.120,TypeScript,software and applications development,2,2.632
+Central African Republic,Near the Average,0.164,C#,software and applications development,1,8.333
+Central African Republic,Near the Average,0.164,Data Analysis,data analysis and business intelligence,1,8.333
+Central African Republic,Near the Average,0.164,DevOps,cloud and infrastructure,1,8.333
+Central African Republic,Near the Average,0.164,Docker,cloud and infrastructure,1,8.333
+Central African Republic,Near the Average,0.164,E-commerce systems,software and applications development,1,8.333
+Central African Republic,Near the Average,0.164,Git,software and applications development,1,8.333
+Central African Republic,Near the Average,0.164,GraphQL,software and applications development,1,8.333
+Central African Republic,Near the Average,0.164,Kubernetes,cloud and infrastructure,1,8.333
+Central African Republic,Near the Average,0.164,Microsoft Azure,cloud and infrastructure,1,8.333
+Central African Republic,Near the Average,0.164,Network Administration,network and systems administration,1,8.333
+Central African Republic,Near the Average,0.164,React,software and applications development,1,8.333
+Central African Republic,Near the Average,0.164,TypeScript,software and applications development,1,8.333
+Chad,(not clustered),,Computer technology,electronics and automation,2,66.667
+Chad,(not clustered),,Power BI,data analysis and business intelligence,1,33.333
+Democratic Republic of the Congo,(not clustered),,Agile,management and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Alarm systems,Unclassified,1,1.493
+Democratic Republic of the Congo,(not clustered),,Amazon Web Services,cloud and infrastructure,1,1.493
+Democratic Republic of the Congo,(not clustered),,Artificial Intelligence,artificial intelligence,3,4.478
+Democratic Republic of the Congo,(not clustered),,C++,software and applications development,2,2.985
+Democratic Republic of the Congo,(not clustered),,Computer science,software and applications development and analysis,1,1.493
+Democratic Republic of the Congo,(not clustered),,Computer technology,electronics and automation,9,13.433
+Democratic Republic of the Congo,(not clustered),,Cybersecurity,cybersecurity,2,2.985
+Democratic Republic of the Congo,(not clustered),,Data Analysis,data analysis and business intelligence,3,4.478
+Democratic Republic of the Congo,(not clustered),,Data Science,data analysis and business intelligence,2,2.985
+Democratic Republic of the Congo,(not clustered),,"Data extraction, transformation and loading tools",database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Database,database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Disaster recovery,Unclassified,1,1.493
+Democratic Republic of the Congo,(not clustered),,Distributed directory information services,database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Docker,cloud and infrastructure,1,1.493
+Democratic Republic of the Congo,(not clustered),,Electronic communication,electronics and automation,1,1.493
+Democratic Republic of the Congo,(not clustered),,Git,software and applications development,1,1.493
+Democratic Republic of the Congo,(not clustered),,Information structure,database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Internet of Things,computer use,1,1.493
+Democratic Republic of the Congo,(not clustered),,JavaScript,software and applications development,1,1.493
+Democratic Republic of the Congo,(not clustered),,Kubernetes,cloud and infrastructure,1,1.493
+Democratic Republic of the Congo,(not clustered),,Machine Learning,artificial intelligence,2,2.985
+Democratic Republic of the Congo,(not clustered),,Microsoft Azure,cloud and infrastructure,1,1.493
+Democratic Republic of the Congo,(not clustered),,MongoDB,database management,1,1.493
+Democratic Republic of the Congo,(not clustered),,Network Administration,network and systems administration,4,5.970
+Democratic Republic of the Congo,(not clustered),,Operating systems,software and applications development and analysis,1,1.493
+Democratic Republic of the Congo,(not clustered),,Python,software and applications development,7,10.448
+Democratic Republic of the Congo,(not clustered),,React,software and applications development,2,2.985
+Democratic Republic of the Congo,(not clustered),,SAP Data Services,"data extraction, transformation and loading tools",1,1.493
+Democratic Republic of the Congo,(not clustered),,SPARK,software frameworks,1,1.493
+Democratic Republic of the Congo,(not clustered),,SQL,database management,3,4.478
+Democratic Republic of the Congo,(not clustered),,Sensors,Unclassified,1,1.493
+Democratic Republic of the Congo,(not clustered),,Service-oriented modelling,database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,Systems Administration,network and systems administration,2,2.985
+Democratic Republic of the Congo,(not clustered),,Transmission technology,database and network design and administration,1,1.493
+Democratic Republic of the Congo,(not clustered),,UI/UX Design,design,1,1.493
+Democratic Republic of the Congo,(not clustered),,Vue.js,software and applications development,2,2.985
+Djibouti,(not clustered),,E-commerce systems,software and applications development,1,12.500
+Djibouti,(not clustered),,Electronic communication,electronics and automation,1,12.500
+Djibouti,(not clustered),,Graphic Design,design,2,25.000
+Djibouti,(not clustered),,Internet of Things,computer use,1,12.500
+Djibouti,(not clustered),,Microsoft Excel,data analysis and business intelligence,1,12.500
+Djibouti,(not clustered),,SPARK,software frameworks,1,12.500
+Djibouti,(not clustered),,Salesforce,customer relationship management,1,12.500
+Egypt,"Higher Income, Urban",-0.010,ABAP,computer programming,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Agile,management and administration,34,11.075
+Egypt,"Higher Income, Urban",-0.010,Algorithms,Unclassified,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Amazon Web Services,cloud and infrastructure,7,2.280
+Egypt,"Higher Income, Urban",-0.010,Angular,software and applications development,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Artificial Intelligence,artificial intelligence,16,5.212
+Egypt,"Higher Income, Urban",-0.010,Augmented reality,information and communication technologies not elsewhere classified,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Building information modelling,building and civil engineering,2,0.651
+Egypt,"Higher Income, Urban",-0.010,C#,software and applications development,3,0.977
+Egypt,"Higher Income, Urban",-0.010,CSS,software and applications development,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Computer programming,software and applications development and analysis,4,1.303
+Egypt,"Higher Income, Urban",-0.010,Computer technology,electronics and automation,18,5.863
+Egypt,"Higher Income, Urban",-0.010,Cybersecurity,cybersecurity,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Data Analysis,data analysis and business intelligence,15,4.886
+Egypt,"Higher Income, Urban",-0.010,Data Science,data analysis and business intelligence,3,0.977
+Egypt,"Higher Income, Urban",-0.010,Data engineering,computer use,2,0.651
+Egypt,"Higher Income, Urban",-0.010,"Data extraction, transformation and loading tools",database and network design and administration,4,1.303
+Egypt,"Higher Income, Urban",-0.010,Data mining,database and network design and administration,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Data models,Unclassified,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Data protection,database and network design and administration,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Database,database and network design and administration,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Design process,Unclassified,1,0.326
+Egypt,"Higher Income, Urban",-0.010,DevOps,cloud and infrastructure,9,2.932
+Egypt,"Higher Income, Urban",-0.010,Docker,cloud and infrastructure,5,1.629
+Egypt,"Higher Income, Urban",-0.010,E-commerce systems,software and applications development,9,2.932
+Egypt,"Higher Income, Urban",-0.010,Elasticsearch,database management,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Git,software and applications development,7,2.280
+Egypt,"Higher Income, Urban",-0.010,Google Cloud Platform,cloud and infrastructure,6,1.954
+Egypt,"Higher Income, Urban",-0.010,Graphic Design,design,4,1.303
+Egypt,"Higher Income, Urban",-0.010,HTML,software and applications development,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Hadoop,software frameworks,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Hardware testing methods,software and applications development and analysis,2,0.651
+Egypt,"Higher Income, Urban",-0.010,ICT system integration,Unclassified,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Java,software and applications development,3,0.977
+Egypt,"Higher Income, Urban",-0.010,JavaScript,software and applications development,2,0.651
+Egypt,"Higher Income, Urban",-0.010,Kubernetes,cloud and infrastructure,7,2.280
+Egypt,"Higher Income, Urban",-0.010,Linux,cloud and infrastructure,5,1.629
+Egypt,"Higher Income, Urban",-0.010,Machine Learning,artificial intelligence,3,0.977
+Egypt,"Higher Income, Urban",-0.010,Microservices,software architecture,3,0.977
+Egypt,"Higher Income, Urban",-0.010,Microsoft Azure,cloud and infrastructure,11,3.583
+Egypt,"Higher Income, Urban",-0.010,Network Administration,network and systems administration,6,1.954
+Egypt,"Higher Income, Urban",-0.010,Power BI,data analysis and business intelligence,10,3.257
+Egypt,"Higher Income, Urban",-0.010,Programmable logic controller,electronics and automation,7,2.280
+Egypt,"Higher Income, Urban",-0.010,Python,software and applications development,12,3.909
+Egypt,"Higher Income, Urban",-0.010,REST APIs,software and applications development,1,0.326
+Egypt,"Higher Income, Urban",-0.010,React,software and applications development,3,0.977
+Egypt,"Higher Income, Urban",-0.010,SAP Data Services,"data extraction, transformation and loading tools",18,5.863
+Egypt,"Higher Income, Urban",-0.010,SPARK,software frameworks,7,2.280
+Egypt,"Higher Income, Urban",-0.010,SQL,database management,13,4.235
+Egypt,"Higher Income, Urban",-0.010,Salesforce,customer relationship management,6,1.954
+Egypt,"Higher Income, Urban",-0.010,Service-oriented modelling,database and network design and administration,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Software Testing,software quality assurance,5,1.629
+Egypt,"Higher Income, Urban",-0.010,Swift,software and applications development,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Systems Administration,network and systems administration,4,1.303
+Egypt,"Higher Income, Urban",-0.010,Tableau,data analysis and business intelligence,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Teradata Database,Unclassified,1,0.326
+Egypt,"Higher Income, Urban",-0.010,Transmission technology,database and network design and administration,1,0.326
+Egypt,"Higher Income, Urban",-0.010,TypeScript,software and applications development,1,0.326
+Egypt,"Higher Income, Urban",-0.010,UI/UX Design,design,4,1.303
+Equatorial Guinea,"Higher Income, Urban",0.193,SAP Data Services,"data extraction, transformation and loading tools",1,100.000
+Eswatini,"Net Emigration, Slow Growth",0.352,Computer technology,electronics and automation,5,41.667
+Eswatini,"Net Emigration, Slow Growth",0.352,Data Analysis,data analysis and business intelligence,2,16.667
+Eswatini,"Net Emigration, Slow Growth",0.352,E-commerce systems,software and applications development,1,8.333
+Eswatini,"Net Emigration, Slow Growth",0.352,Software Testing,software quality assurance,1,8.333
+Eswatini,"Net Emigration, Slow Growth",0.352,Systems Administration,network and systems administration,3,25.000
+Ethiopia,Near the Average,0.219,Agile,management and administration,6,1.325
+Ethiopia,Near the Average,0.219,Amazon Web Services,cloud and infrastructure,4,0.883
+Ethiopia,Near the Average,0.219,Android (mobile operating systems),software and applications development and analysis,3,0.662
+Ethiopia,Near the Average,0.219,Angular,software and applications development,1,0.221
+Ethiopia,Near the Average,0.219,Artificial Intelligence,artificial intelligence,9,1.987
+Ethiopia,Near the Average,0.219,Assembly,computer programming,1,0.221
+Ethiopia,Near the Average,0.219,Augmented reality,information and communication technologies not elsewhere classified,5,1.104
+Ethiopia,Near the Average,0.219,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,1,0.221
+Ethiopia,Near the Average,0.219,Blockchain,emerging technologies,1,0.221
+Ethiopia,Near the Average,0.219,Business intelligence,management and administration,3,0.662
+Ethiopia,Near the Average,0.219,C#,software and applications development,44,9.713
+Ethiopia,Near the Average,0.219,CSS,software and applications development,4,0.883
+Ethiopia,Near the Average,0.219,Computer engineering,Unclassified,1,0.221
+Ethiopia,Near the Average,0.219,Computer programming,software and applications development and analysis,8,1.766
+Ethiopia,Near the Average,0.219,Computer science,software and applications development and analysis,7,1.545
+Ethiopia,Near the Average,0.219,Computer technology,electronics and automation,37,8.168
+Ethiopia,Near the Average,0.219,Cybersecurity,cybersecurity,3,0.662
+Ethiopia,Near the Average,0.219,Data Analysis,data analysis and business intelligence,30,6.623
+Ethiopia,Near the Average,0.219,Data Science,data analysis and business intelligence,25,5.519
+Ethiopia,Near the Average,0.219,Data engineering,computer use,1,0.221
+Ethiopia,Near the Average,0.219,"Data extraction, transformation and loading tools",database and network design and administration,1,0.221
+Ethiopia,Near the Average,0.219,Data protection,database and network design and administration,1,0.221
+Ethiopia,Near the Average,0.219,Database,database and network design and administration,7,1.545
+Ethiopia,Near the Average,0.219,Desktop publishing,computer use,1,0.221
+Ethiopia,Near the Average,0.219,DevOps,cloud and infrastructure,4,0.883
+Ethiopia,Near the Average,0.219,Docker,cloud and infrastructure,6,1.325
+Ethiopia,Near the Average,0.219,E-agriculture,Unclassified,1,0.221
+Ethiopia,Near the Average,0.219,E-commerce systems,software and applications development,1,0.221
+Ethiopia,Near the Average,0.219,E-learning,Unclassified,1,0.221
+Ethiopia,Near the Average,0.219,Electronic communication,electronics and automation,4,0.883
+Ethiopia,Near the Average,0.219,Erlang,computer programming,1,0.221
+Ethiopia,Near the Average,0.219,GDPR,Unclassified,1,0.221
+Ethiopia,Near the Average,0.219,Gather data,"organise information, objects and resources",1,0.221
+Ethiopia,Near the Average,0.219,Git,software and applications development,8,1.766
+Ethiopia,Near the Average,0.219,Google Cloud Platform,cloud and infrastructure,2,0.442
+Ethiopia,Near the Average,0.219,Graphic Design,design,7,1.545
+Ethiopia,Near the Average,0.219,HTML,software and applications development,9,1.987
+Ethiopia,Near the Average,0.219,Hardware testing methods,software and applications development and analysis,3,0.662
+Ethiopia,Near the Average,0.219,ICT encryption,database and network design and administration,2,0.442
+Ethiopia,Near the Average,0.219,Java,software and applications development,4,0.883
+Ethiopia,Near the Average,0.219,JavaScript,software and applications development,6,1.325
+Ethiopia,Near the Average,0.219,Kubernetes,cloud and infrastructure,6,1.325
+Ethiopia,Near the Average,0.219,LESS,Unclassified,3,0.662
+Ethiopia,Near the Average,0.219,Linux,cloud and infrastructure,7,1.545
+Ethiopia,Near the Average,0.219,Machine Learning,artificial intelligence,2,0.442
+Ethiopia,Near the Average,0.219,Microservices,software architecture,3,0.662
+Ethiopia,Near the Average,0.219,Microsoft Azure,cloud and infrastructure,1,0.221
+Ethiopia,Near the Average,0.219,Microsoft Excel,data analysis and business intelligence,11,2.428
+Ethiopia,Near the Average,0.219,MongoDB,database management,1,0.221
+Ethiopia,Near the Average,0.219,Network Administration,network and systems administration,15,3.311
+Ethiopia,Near the Average,0.219,Outsourcing model,Unclassified,5,1.104
+Ethiopia,Near the Average,0.219,PHP,software and applications development,3,0.662
+Ethiopia,Near the Average,0.219,Power BI,data analysis and business intelligence,13,2.870
+Ethiopia,Near the Average,0.219,Programmable logic controller,electronics and automation,2,0.442
+Ethiopia,Near the Average,0.219,Python,software and applications development,9,1.987
+Ethiopia,Near the Average,0.219,REST APIs,software and applications development,1,0.221
+Ethiopia,Near the Average,0.219,React,software and applications development,10,2.208
+Ethiopia,Near the Average,0.219,Ruby,software and applications development,1,0.221
+Ethiopia,Near the Average,0.219,SAP Data Services,"data extraction, transformation and loading tools",4,0.883
+Ethiopia,Near the Average,0.219,SQL,database management,11,2.428
+Ethiopia,Near the Average,0.219,Salesforce,customer relationship management,14,3.091
+Ethiopia,Near the Average,0.219,Service-oriented modelling,database and network design and administration,3,0.662
+Ethiopia,Near the Average,0.219,Software Testing,software quality assurance,9,1.987
+Ethiopia,Near the Average,0.219,Swift,software and applications development,3,0.662
+Ethiopia,Near the Average,0.219,System design,software and applications development and analysis,1,0.221
+Ethiopia,Near the Average,0.219,Systems Administration,network and systems administration,7,1.545
+Ethiopia,Near the Average,0.219,Tableau,data analysis and business intelligence,2,0.442
+Ethiopia,Near the Average,0.219,Tools for software configuration management,software and applications development and analysis,1,0.221
+Ethiopia,Near the Average,0.219,Transmission technology,database and network design and administration,5,1.104
+Ethiopia,Near the Average,0.219,TypeScript,software and applications development,8,1.766
+Ethiopia,Near the Average,0.219,UI/UX Design,design,15,3.311
+Ethiopia,Near the Average,0.219,Unity (digital game creation systems),digital game creation systems,3,0.662
+Ethiopia,Near the Average,0.219,Video Production,media production,2,0.442
+Ethiopia,Near the Average,0.219,Vue.js,software and applications development,2,0.442
+Ethiopia,Near the Average,0.219,iOS,software and applications development and analysis,5,1.104
+Gabon,"Higher Income, Urban",0.226,Agile,management and administration,1,5.882
+Gabon,"Higher Income, Urban",0.226,Amazon Web Services,cloud and infrastructure,1,5.882
+Gabon,"Higher Income, Urban",0.226,Artificial Intelligence,artificial intelligence,1,5.882
+Gabon,"Higher Income, Urban",0.226,Computer programming,software and applications development and analysis,1,5.882
+Gabon,"Higher Income, Urban",0.226,Computer technology,electronics and automation,1,5.882
+Gabon,"Higher Income, Urban",0.226,Cybersecurity,cybersecurity,1,5.882
+Gabon,"Higher Income, Urban",0.226,Data Analysis,data analysis and business intelligence,2,11.765
+Gabon,"Higher Income, Urban",0.226,Data Science,data analysis and business intelligence,1,5.882
+Gabon,"Higher Income, Urban",0.226,"Data extraction, transformation and loading tools",database and network design and administration,1,5.882
+Gabon,"Higher Income, Urban",0.226,DevOps,cloud and infrastructure,1,5.882
+Gabon,"Higher Income, Urban",0.226,Power BI,data analysis and business intelligence,1,5.882
+Gabon,"Higher Income, Urban",0.226,Python,software and applications development,1,5.882
+Gabon,"Higher Income, Urban",0.226,SQL,database management,2,11.765
+Gabon,"Higher Income, Urban",0.226,Salesforce,customer relationship management,1,5.882
+Gabon,"Higher Income, Urban",0.226,Service-oriented modelling,database and network design and administration,1,5.882
+Gambia,(not clustered),,Cybersecurity,cybersecurity,1,14.286
+Gambia,(not clustered),,Java,software and applications development,1,14.286
+Gambia,(not clustered),,Network Administration,network and systems administration,1,14.286
+Gambia,(not clustered),,Programmable logic controller,electronics and automation,2,28.571
+Gambia,(not clustered),,SPARK,software frameworks,1,14.286
+Gambia,(not clustered),,Salesforce,customer relationship management,1,14.286
+Ghana,(not clustered),,Agile development,Unclassified,7,0.812
+Ghana,(not clustered),,Agile,management and administration,37,4.292
+Ghana,(not clustered),,Amazon Web Services,cloud and infrastructure,18,2.088
+Ghana,(not clustered),,Android (mobile operating systems),software and applications development and analysis,6,0.696
+Ghana,(not clustered),,Angular,software and applications development,4,0.464
+Ghana,(not clustered),,Artificial Intelligence,artificial intelligence,11,1.276
+Ghana,(not clustered),,Assembly,computer programming,3,0.348
+Ghana,(not clustered),,Augmented reality,information and communication technologies not elsewhere classified,2,0.232
+Ghana,(not clustered),,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,2,0.232
+Ghana,(not clustered),,Blockchain,emerging technologies,5,0.580
+Ghana,(not clustered),,Business intelligence,management and administration,5,0.580
+Ghana,(not clustered),,C#,software and applications development,5,0.580
+Ghana,(not clustered),,C++,software and applications development,1,0.116
+Ghana,(not clustered),,CSS,software and applications development,6,0.696
+Ghana,(not clustered),,Cloud technologies,Unclassified,1,0.116
+Ghana,(not clustered),,Computer engineering,Unclassified,2,0.232
+Ghana,(not clustered),,Computer programming,software and applications development and analysis,4,0.464
+Ghana,(not clustered),,Computer science,software and applications development and analysis,8,0.928
+Ghana,(not clustered),,Computer technology,electronics and automation,46,5.336
+Ghana,(not clustered),,Computer vision,information and communication technologies not elsewhere classified,2,0.232
+Ghana,(not clustered),,Content Writing,Unclassified,3,0.348
+Ghana,(not clustered),,Control systems,electronics and automation,1,0.116
+Ghana,(not clustered),,Cybersecurity,cybersecurity,18,2.088
+Ghana,(not clustered),,Data Analysis,data analysis and business intelligence,64,7.425
+Ghana,(not clustered),,Data Science,data analysis and business intelligence,17,1.972
+Ghana,(not clustered),,Data engineering,computer use,2,0.232
+Ghana,(not clustered),,"Data extraction, transformation and loading tools",database and network design and administration,4,0.464
+Ghana,(not clustered),,Data protection,database and network design and administration,2,0.232
+Ghana,(not clustered),,Database management systems,database and network design and administration,1,0.116
+Ghana,(not clustered),,Database,database and network design and administration,7,0.812
+Ghana,(not clustered),,DevOps,cloud and infrastructure,15,1.740
+Ghana,(not clustered),,Digitization,Unclassified,1,0.116
+Ghana,(not clustered),,Distributed directory information services,database and network design and administration,1,0.116
+Ghana,(not clustered),,Docker,cloud and infrastructure,12,1.392
+Ghana,(not clustered),,E-commerce systems,software and applications development,31,3.596
+Ghana,(not clustered),,Elasticsearch,database management,4,0.464
+Ghana,(not clustered),,Electronic communication,electronics and automation,7,0.812
+Ghana,(not clustered),,Firmware,software and applications development and analysis,1,0.116
+Ghana,(not clustered),,GDPR,Unclassified,1,0.116
+Ghana,(not clustered),,Git,software and applications development,20,2.320
+Ghana,(not clustered),,Google Cloud Platform,cloud and infrastructure,13,1.508
+Ghana,(not clustered),,GraphQL,software and applications development,3,0.348
+Ghana,(not clustered),,Graphic Design,design,17,1.972
+Ghana,(not clustered),,HTML,software and applications development,7,0.812
+Ghana,(not clustered),,Hadoop,software frameworks,3,0.348
+Ghana,(not clustered),,Hardware testing methods,software and applications development and analysis,2,0.232
+Ghana,(not clustered),,Java,software and applications development,15,1.740
+Ghana,(not clustered),,JavaScript,software and applications development,15,1.740
+Ghana,(not clustered),,Kotlin,software and applications development,5,0.580
+Ghana,(not clustered),,Kubernetes,cloud and infrastructure,12,1.392
+Ghana,(not clustered),,LDAP,query languages,1,0.116
+Ghana,(not clustered),,Linux,cloud and infrastructure,7,0.812
+Ghana,(not clustered),,Machine Learning,artificial intelligence,5,0.580
+Ghana,(not clustered),,Microservices,software architecture,10,1.160
+Ghana,(not clustered),,Microsoft Azure,cloud and infrastructure,14,1.624
+Ghana,(not clustered),,Microsoft Excel,data analysis and business intelligence,24,2.784
+Ghana,(not clustered),,MongoDB,database management,8,0.928
+Ghana,(not clustered),,Network Administration,network and systems administration,34,3.944
+Ghana,(not clustered),,Objective-C,computer programming,1,0.116
+Ghana,(not clustered),,PHP,software and applications development,5,0.580
+Ghana,(not clustered),,Power BI,data analysis and business intelligence,14,1.624
+Ghana,(not clustered),,Python,software and applications development,23,2.668
+Ghana,(not clustered),,REST APIs,software and applications development,10,1.160
+Ghana,(not clustered),,React,software and applications development,9,1.044
+Ghana,(not clustered),,Redis,database management,4,0.464
+Ghana,(not clustered),,Robotics,electronics and automation,1,0.116
+Ghana,(not clustered),,Ruby,software and applications development,2,0.232
+Ghana,(not clustered),,SAP Data Services,"data extraction, transformation and loading tools",12,1.392
+Ghana,(not clustered),,SPARK,software frameworks,5,0.580
+Ghana,(not clustered),,SQL,database management,36,4.176
+Ghana,(not clustered),,Salesforce,customer relationship management,55,6.381
+Ghana,(not clustered),,Scala,software and applications development and analysis,1,0.116
+Ghana,(not clustered),,Service-oriented modelling,database and network design and administration,15,1.740
+Ghana,(not clustered),,Software Testing,software quality assurance,19,2.204
+Ghana,(not clustered),,Software anomalies,Unclassified,1,0.116
+Ghana,(not clustered),,Source (digital game creation systems),Unclassified,1,0.116
+Ghana,(not clustered),,Swift,software and applications development,5,0.580
+Ghana,(not clustered),,Systems Administration,network and systems administration,9,1.044
+Ghana,(not clustered),,Tableau,data analysis and business intelligence,10,1.160
+Ghana,(not clustered),,Transmission technology,database and network design and administration,1,0.116
+Ghana,(not clustered),,TypeScript,software and applications development,14,1.624
+Ghana,(not clustered),,UI/UX Design,design,14,1.624
+Ghana,(not clustered),,Video Production,media production,1,0.116
+Ghana,(not clustered),,Vue.js,software and applications development,4,0.464
+Ghana,(not clustered),,WorkStraight,use communication and collaboration software,1,0.116
+Ghana,(not clustered),,iOS,software and applications development and analysis,7,0.812
+Guinea,"High Fertility, Low Literacy",0.233,Data Analysis,data analysis and business intelligence,2,10.000
+Guinea,"High Fertility, Low Literacy",0.233,Database management systems,database and network design and administration,1,5.000
+Guinea,"High Fertility, Low Literacy",0.233,Network Administration,network and systems administration,1,5.000
+Guinea,"High Fertility, Low Literacy",0.233,SAP Data Services,"data extraction, transformation and loading tools",3,15.000
+Guinea,"High Fertility, Low Literacy",0.233,SQL,database management,3,15.000
+Guinea,"High Fertility, Low Literacy",0.233,Salesforce,customer relationship management,1,5.000
+Guinea,"High Fertility, Low Literacy",0.233,Tableau,data analysis and business intelligence,1,5.000
+Guinea,"High Fertility, Low Literacy",0.233,TypeScript,software and applications development,8,40.000
+Guinea-Bissau,(not clustered),,"Data extraction, transformation and loading tools",database and network design and administration,1,20.000
+Guinea-Bissau,(not clustered),,JavaScript,software and applications development,1,20.000
+Guinea-Bissau,(not clustered),,Python,software and applications development,1,20.000
+Guinea-Bissau,(not clustered),,SQL,database management,1,20.000
+Guinea-Bissau,(not clustered),,UI/UX Design,design,1,20.000
+Ivory Coast,(not clustered),,Agile,management and administration,12,5.195
+Ivory Coast,(not clustered),,Amazon Web Services,cloud and infrastructure,4,1.732
+Ivory Coast,(not clustered),,Android (mobile operating systems),software and applications development and analysis,2,0.866
+Ivory Coast,(not clustered),,Artificial Intelligence,artificial intelligence,5,2.165
+Ivory Coast,(not clustered),,Assembly,computer programming,1,0.433
+Ivory Coast,(not clustered),,Blockchain,emerging technologies,1,0.433
+Ivory Coast,(not clustered),,Business intelligence,management and administration,1,0.433
+Ivory Coast,(not clustered),,CSS,software and applications development,3,1.299
+Ivory Coast,(not clustered),,Computer programming,software and applications development and analysis,1,0.433
+Ivory Coast,(not clustered),,Computer technology,electronics and automation,21,9.091
+Ivory Coast,(not clustered),,Control engineering,electronics and automation,1,0.433
+Ivory Coast,(not clustered),,Control systems,electronics and automation,1,0.433
+Ivory Coast,(not clustered),,Cybersecurity,cybersecurity,3,1.299
+Ivory Coast,(not clustered),,Data Analysis,data analysis and business intelligence,21,9.091
+Ivory Coast,(not clustered),,Data Science,data analysis and business intelligence,3,1.299
+Ivory Coast,(not clustered),,Data engineering,computer use,1,0.433
+Ivory Coast,(not clustered),,"Data extraction, transformation and loading tools",database and network design and administration,2,0.866
+Ivory Coast,(not clustered),,Design process,Unclassified,1,0.433
+Ivory Coast,(not clustered),,DevOps,cloud and infrastructure,5,2.165
+Ivory Coast,(not clustered),,Docker,cloud and infrastructure,1,0.433
+Ivory Coast,(not clustered),,E-commerce systems,software and applications development,7,3.030
+Ivory Coast,(not clustered),,Git,software and applications development,1,0.433
+Ivory Coast,(not clustered),,Google Cloud Platform,cloud and infrastructure,4,1.732
+Ivory Coast,(not clustered),,GraphQL,software and applications development,2,0.866
+Ivory Coast,(not clustered),,Graphic Design,design,6,2.597
+Ivory Coast,(not clustered),,HTML,software and applications development,2,0.866
+Ivory Coast,(not clustered),,Hadoop,software frameworks,1,0.433
+Ivory Coast,(not clustered),,Java,software and applications development,2,0.866
+Ivory Coast,(not clustered),,JavaScript,software and applications development,3,1.299
+Ivory Coast,(not clustered),,Kotlin,software and applications development,1,0.433
+Ivory Coast,(not clustered),,Kubernetes,cloud and infrastructure,1,0.433
+Ivory Coast,(not clustered),,Linux,cloud and infrastructure,1,0.433
+Ivory Coast,(not clustered),,Machine Learning,artificial intelligence,1,0.433
+Ivory Coast,(not clustered),,Microservices,software architecture,3,1.299
+Ivory Coast,(not clustered),,Microsoft Azure,cloud and infrastructure,3,1.299
+Ivory Coast,(not clustered),,MongoDB,database management,1,0.433
+Ivory Coast,(not clustered),,Nessus,software and applications development and analysis,1,0.433
+Ivory Coast,(not clustered),,Network Administration,network and systems administration,7,3.030
+Ivory Coast,(not clustered),,PHP,software and applications development,1,0.433
+Ivory Coast,(not clustered),,Power BI,data analysis and business intelligence,2,0.866
+Ivory Coast,(not clustered),,Python,software and applications development,7,3.030
+Ivory Coast,(not clustered),,REST APIs,software and applications development,1,0.433
+Ivory Coast,(not clustered),,React,software and applications development,3,1.299
+Ivory Coast,(not clustered),,Redis,database management,1,0.433
+Ivory Coast,(not clustered),,Ruby,software and applications development,1,0.433
+Ivory Coast,(not clustered),,SAP Data Services,"data extraction, transformation and loading tools",3,1.299
+Ivory Coast,(not clustered),,SPARK,software frameworks,4,1.732
+Ivory Coast,(not clustered),,SQL,database management,11,4.762
+Ivory Coast,(not clustered),,Salesforce,customer relationship management,14,6.061
+Ivory Coast,(not clustered),,Scala,software and applications development and analysis,2,0.866
+Ivory Coast,(not clustered),,Service-oriented modelling,database and network design and administration,2,0.866
+Ivory Coast,(not clustered),,Software Testing,software quality assurance,2,0.866
+Ivory Coast,(not clustered),,Swift,software and applications development,2,0.866
+Ivory Coast,(not clustered),,Systems Administration,network and systems administration,4,1.732
+Ivory Coast,(not clustered),,Tableau,data analysis and business intelligence,2,0.866
+Ivory Coast,(not clustered),,Transmission technology,database and network design and administration,2,0.866
+Ivory Coast,(not clustered),,TypeScript,software and applications development,19,8.225
+Ivory Coast,(not clustered),,UI/UX Design,design,3,1.299
+Ivory Coast,(not clustered),,Unmanned air systems,electronics and automation,2,0.866
+Ivory Coast,(not clustered),,Vue.js,software and applications development,3,1.299
+Ivory Coast,(not clustered),,WorkStraight,use communication and collaboration software,1,0.433
+Ivory Coast,(not clustered),,iOS,software and applications development and analysis,2,0.866
+Kenya,Near the Average,0.179,AJAX,computer programming,1,0.036
+Kenya,Near the Average,0.179,Absorb (learning management systems),Unclassified,1,0.036
+Kenya,Near the Average,0.179,Administer data,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Agile,management and administration,112,4.003
+Kenya,Near the Average,0.179,Alfresco Standard Network,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Amazon Web Services,cloud and infrastructure,70,2.502
+Kenya,Near the Average,0.179,Android (mobile operating systems),software and applications development and analysis,18,0.643
+Kenya,Near the Average,0.179,Angular,software and applications development,6,0.214
+Kenya,Near the Average,0.179,Artificial Intelligence,artificial intelligence,58,2.073
+Kenya,Near the Average,0.179,Assembly,computer programming,17,0.608
+Kenya,Near the Average,0.179,Augmented reality,information and communication technologies not elsewhere classified,6,0.214
+Kenya,Near the Average,0.179,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,7,0.250
+Kenya,Near the Average,0.179,Blockchain,emerging technologies,11,0.393
+Kenya,Near the Average,0.179,Building information modelling,building and civil engineering,1,0.036
+Kenya,Near the Average,0.179,Business intelligence,management and administration,25,0.893
+Kenya,Near the Average,0.179,C#,software and applications development,25,0.893
+Kenya,Near the Average,0.179,C++,software and applications development,9,0.322
+Kenya,Near the Average,0.179,CSS,software and applications development,23,0.822
+Kenya,Near the Average,0.179,Computer programming,software and applications development and analysis,10,0.357
+Kenya,Near the Average,0.179,Computer science,software and applications development and analysis,10,0.357
+Kenya,Near the Average,0.179,Computer technology,electronics and automation,184,6.576
+Kenya,Near the Average,0.179,Computer vision,information and communication technologies not elsewhere classified,1,0.036
+Kenya,Near the Average,0.179,Concepts of telecommunications,electronics and automation,3,0.107
+Kenya,Near the Average,0.179,Content Writing,Unclassified,3,0.107
+Kenya,Near the Average,0.179,Control engineering,electronics and automation,1,0.036
+Kenya,Near the Average,0.179,Control systems,electronics and automation,1,0.036
+Kenya,Near the Average,0.179,Cryptocurrency,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Cybersecurity,cybersecurity,46,1.644
+Kenya,Near the Average,0.179,Data Analysis,data analysis and business intelligence,207,7.398
+Kenya,Near the Average,0.179,Data Science,data analysis and business intelligence,79,2.823
+Kenya,Near the Average,0.179,Data engineering,computer use,7,0.250
+Kenya,Near the Average,0.179,"Data extraction, transformation and loading tools",database and network design and administration,23,0.822
+Kenya,Near the Average,0.179,Data protection,database and network design and administration,8,0.286
+Kenya,Near the Average,0.179,Data storage,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Data warehouse,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Database management systems,database and network design and administration,1,0.036
+Kenya,Near the Average,0.179,Database,database and network design and administration,12,0.429
+Kenya,Near the Average,0.179,Design process,Unclassified,2,0.071
+Kenya,Near the Average,0.179,DevOps,cloud and infrastructure,76,2.716
+Kenya,Near the Average,0.179,Develop digital content,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Diagnose technical problems,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Digital journalism,journalism,1,0.036
+Kenya,Near the Average,0.179,Distributed computing,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Distributed directory information services,database and network design and administration,1,0.036
+Kenya,Near the Average,0.179,Docker,cloud and infrastructure,49,1.751
+Kenya,Near the Average,0.179,E-commerce systems,software and applications development,50,1.787
+Kenya,Near the Average,0.179,Edit photographs,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Elasticsearch,database management,14,0.500
+Kenya,Near the Average,0.179,Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),1,0.036
+Kenya,Near the Average,0.179,Electronic communication,electronics and automation,30,1.072
+Kenya,Near the Average,0.179,Firmware,software and applications development and analysis,1,0.036
+Kenya,Near the Average,0.179,GDPR,Unclassified,6,0.214
+Kenya,Near the Average,0.179,Gather data,"organise information, objects and resources",3,0.107
+Kenya,Near the Average,0.179,Git,software and applications development,70,2.502
+Kenya,Near the Average,0.179,Google Cloud Platform,cloud and infrastructure,50,1.787
+Kenya,Near the Average,0.179,Google Docs,Unclassified,4,0.143
+Kenya,Near the Average,0.179,GraphQL,software and applications development,7,0.250
+Kenya,Near the Average,0.179,Graphic Design,design,58,2.073
+Kenya,Near the Average,0.179,Groovy,computer programming,1,0.036
+Kenya,Near the Average,0.179,HTML,software and applications development,21,0.751
+Kenya,Near the Average,0.179,Hadoop,software frameworks,2,0.071
+Kenya,Near the Average,0.179,Hardware testing methods,software and applications development and analysis,2,0.071
+Kenya,Near the Average,0.179,ICT encryption,database and network design and administration,3,0.107
+Kenya,Near the Average,0.179,ICT infrastructure,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Information structure,database and network design and administration,1,0.036
+Kenya,Near the Average,0.179,Internet of Things,computer use,1,0.036
+Kenya,Near the Average,0.179,Java,software and applications development,42,1.501
+Kenya,Near the Average,0.179,JavaScript,software and applications development,39,1.394
+Kenya,Near the Average,0.179,Kotlin,software and applications development,6,0.214
+Kenya,Near the Average,0.179,Kubernetes,cloud and infrastructure,41,1.465
+Kenya,Near the Average,0.179,LDAP,query languages,3,0.107
+Kenya,Near the Average,0.179,LESS,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Linux,cloud and infrastructure,33,1.179
+Kenya,Near the Average,0.179,Machine Learning,artificial intelligence,27,0.965
+Kenya,Near the Average,0.179,Metasploit,software and applications development and analysis,1,0.036
+Kenya,Near the Average,0.179,Microservices,software architecture,40,1.430
+Kenya,Near the Average,0.179,Microsoft Azure,cloud and infrastructure,70,2.502
+Kenya,Near the Average,0.179,Microsoft Excel,data analysis and business intelligence,3,0.107
+Kenya,Near the Average,0.179,MongoDB,database management,14,0.500
+Kenya,Near the Average,0.179,Nessus,software and applications development and analysis,1,0.036
+Kenya,Near the Average,0.179,Network Administration,network and systems administration,88,3.145
+Kenya,Near the Average,0.179,PHP,software and applications development,20,0.715
+Kenya,Near the Average,0.179,Penetration testing tool,software and applications development and analysis,1,0.036
+Kenya,Near the Average,0.179,Power BI,data analysis and business intelligence,46,1.644
+Kenya,Near the Average,0.179,Programmable logic controller,electronics and automation,2,0.071
+Kenya,Near the Average,0.179,Property management software,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Python,software and applications development,96,3.431
+Kenya,Near the Average,0.179,REST APIs,software and applications development,28,1.001
+Kenya,Near the Average,0.179,React,software and applications development,26,0.929
+Kenya,Near the Average,0.179,Redis,database management,5,0.179
+Kenya,Near the Average,0.179,Robotics,electronics and automation,1,0.036
+Kenya,Near the Average,0.179,Ruby,software and applications development,8,0.286
+Kenya,Near the Average,0.179,Rust,software and applications development,1,0.036
+Kenya,Near the Average,0.179,SAP Data Services,"data extraction, transformation and loading tools",48,1.716
+Kenya,Near the Average,0.179,SPARK,software frameworks,27,0.965
+Kenya,Near the Average,0.179,SQL Server Integration Services,"data extraction, transformation and loading tools",6,0.214
+Kenya,Near the Average,0.179,SQL,database management,130,4.646
+Kenya,Near the Average,0.179,Salesforce,customer relationship management,167,5.969
+Kenya,Near the Average,0.179,Scala,software and applications development and analysis,1,0.036
+Kenya,Near the Average,0.179,Scratch,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Search engines,Unclassified,1,0.036
+Kenya,Near the Average,0.179,Service-oriented modelling,database and network design and administration,65,2.323
+Kenya,Near the Average,0.179,Software Testing,software quality assurance,73,2.609
+Kenya,Near the Average,0.179,Source (digital game creation systems),Unclassified,4,0.143
+Kenya,Near the Average,0.179,Staff support,Unclassified,4,0.143
+Kenya,Near the Average,0.179,Swift,software and applications development,4,0.143
+Kenya,Near the Average,0.179,System design,software and applications development and analysis,3,0.107
+Kenya,Near the Average,0.179,Systems Administration,network and systems administration,32,1.144
+Kenya,Near the Average,0.179,Tableau,data analysis and business intelligence,25,0.893
+Kenya,Near the Average,0.179,Technical drawings,Unclassified,2,0.071
+Kenya,Near the Average,0.179,Tools for software configuration management,software and applications development and analysis,2,0.071
+Kenya,Near the Average,0.179,Transmission technology,database and network design and administration,5,0.179
+Kenya,Near the Average,0.179,TypeScript,software and applications development,27,0.965
+Kenya,Near the Average,0.179,UI/UX Design,design,31,1.108
+Kenya,Near the Average,0.179,Unified modelling language,software architecture models,1,0.036
+Kenya,Near the Average,0.179,Unity (digital game creation systems),digital game creation systems,2,0.071
+Kenya,Near the Average,0.179,Video Production,media production,4,0.143
+Kenya,Near the Average,0.179,Video surveillance,accessing and analysing digital data,7,0.250
+Kenya,Near the Average,0.179,Vue.js,software and applications development,12,0.429
+Kenya,Near the Average,0.179,Wireshark,software and applications development and analysis,2,0.071
+Kenya,Near the Average,0.179,iOS,software and applications development and analysis,11,0.393
+Lesotho,"Net Emigration, Slow Growth",0.312,Agile,management and administration,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,Angular,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,C#,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,CSS,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,DevOps,cloud and infrastructure,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,Docker,cloud and infrastructure,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,E-commerce systems,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,HTML,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,JavaScript,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,REST APIs,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,React,software and applications development,1,8.333
+Lesotho,"Net Emigration, Slow Growth",0.312,SQL,database management,1,8.333
+Liberia,"High Fertility, Low Literacy",0.160,Assembly,computer programming,8,44.444
+Liberia,"High Fertility, Low Literacy",0.160,Control systems,electronics and automation,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,Cybersecurity,cybersecurity,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,Data Analysis,data analysis and business intelligence,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,ICT encryption,database and network design and administration,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,SAP Data Services,"data extraction, transformation and loading tools",2,11.111
+Liberia,"High Fertility, Low Literacy",0.160,Salesforce,customer relationship management,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,Service-oriented modelling,database and network design and administration,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,Software Testing,software quality assurance,1,5.556
+Liberia,"High Fertility, Low Literacy",0.160,Video surveillance,accessing and analysing digital data,1,5.556
+Libya,"Strong Health, Low Poverty",0.078,Amazon Web Services,cloud and infrastructure,1,100.000
+Madagascar,Near the Average,0.144,Artificial Intelligence,artificial intelligence,1,3.571
+Madagascar,Near the Average,0.144,Computer technology,electronics and automation,4,14.286
+Madagascar,Near the Average,0.144,Computer vision,information and communication technologies not elsewhere classified,1,3.571
+Madagascar,Near the Average,0.144,Cybersecurity,cybersecurity,1,3.571
+Madagascar,Near the Average,0.144,Data Analysis,data analysis and business intelligence,1,3.571
+Madagascar,Near the Average,0.144,Data Science,data analysis and business intelligence,1,3.571
+Madagascar,Near the Average,0.144,DevOps,cloud and infrastructure,1,3.571
+Madagascar,Near the Average,0.144,Docker,cloud and infrastructure,1,3.571
+Madagascar,Near the Average,0.144,Elasticsearch,database management,1,3.571
+Madagascar,Near the Average,0.144,Electronic communication,electronics and automation,1,3.571
+Madagascar,Near the Average,0.144,Git,software and applications development,1,3.571
+Madagascar,Near the Average,0.144,Google Cloud Platform,cloud and infrastructure,1,3.571
+Madagascar,Near the Average,0.144,Kubernetes,cloud and infrastructure,1,3.571
+Madagascar,Near the Average,0.144,Linux,cloud and infrastructure,1,3.571
+Madagascar,Near the Average,0.144,Python,software and applications development,1,3.571
+Madagascar,Near the Average,0.144,SAP Data Services,"data extraction, transformation and loading tools",1,3.571
+Madagascar,Near the Average,0.144,SQL,database management,1,3.571
+Madagascar,Near the Average,0.144,Salesforce,customer relationship management,1,3.571
+Madagascar,Near the Average,0.144,Service-oriented modelling,database and network design and administration,1,3.571
+Madagascar,Near the Average,0.144,Tableau,data analysis and business intelligence,1,3.571
+Madagascar,Near the Average,0.144,TypeScript,software and applications development,4,14.286
+Madagascar,Near the Average,0.144,Video Production,media production,1,3.571
+Malawi,Near the Average,0.020,Agile,management and administration,2,3.774
+Malawi,Near the Average,0.020,Amazon Web Services,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Artificial Intelligence,artificial intelligence,2,3.774
+Malawi,Near the Average,0.020,Computer programming,software and applications development and analysis,2,3.774
+Malawi,Near the Average,0.020,Computer technology,electronics and automation,4,7.547
+Malawi,Near the Average,0.020,Cybersecurity,cybersecurity,2,3.774
+Malawi,Near the Average,0.020,Data Analysis,data analysis and business intelligence,1,1.887
+Malawi,Near the Average,0.020,Data Science,data analysis and business intelligence,1,1.887
+Malawi,Near the Average,0.020,"Data extraction, transformation and loading tools",database and network design and administration,2,3.774
+Malawi,Near the Average,0.020,DevOps,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Docker,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Git,software and applications development,1,1.887
+Malawi,Near the Average,0.020,Google Cloud Platform,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Graphic Design,design,2,3.774
+Malawi,Near the Average,0.020,JavaScript,software and applications development,2,3.774
+Malawi,Near the Average,0.020,Kubernetes,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Linux,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Microsoft Azure,cloud and infrastructure,1,1.887
+Malawi,Near the Average,0.020,Network Administration,network and systems administration,2,3.774
+Malawi,Near the Average,0.020,Power BI,data analysis and business intelligence,1,1.887
+Malawi,Near the Average,0.020,Property management software,Unclassified,1,1.887
+Malawi,Near the Average,0.020,Python,software and applications development,6,11.321
+Malawi,Near the Average,0.020,React,software and applications development,1,1.887
+Malawi,Near the Average,0.020,SAP Data Services,"data extraction, transformation and loading tools",1,1.887
+Malawi,Near the Average,0.020,SPARK,software frameworks,6,11.321
+Malawi,Near the Average,0.020,SQL,database management,4,7.547
+Malawi,Near the Average,0.020,Salesforce,customer relationship management,1,1.887
+Malawi,Near the Average,0.020,Software Testing,software quality assurance,1,1.887
+Malawi,Near the Average,0.020,Systems Administration,network and systems administration,1,1.887
+Mali,"High Fertility, Low Literacy",0.339,Assembly,computer programming,2,18.182
+Mali,"High Fertility, Low Literacy",0.339,Computer technology,electronics and automation,1,9.091
+Mali,"High Fertility, Low Literacy",0.339,Machine Learning,artificial intelligence,1,9.091
+Mali,"High Fertility, Low Literacy",0.339,Network Administration,network and systems administration,1,9.091
+Mali,"High Fertility, Low Literacy",0.339,SAP Data Services,"data extraction, transformation and loading tools",1,9.091
+Mali,"High Fertility, Low Literacy",0.339,SPARK,software frameworks,1,9.091
+Mali,"High Fertility, Low Literacy",0.339,SQL,database management,2,18.182
+Mali,"High Fertility, Low Literacy",0.339,Tools for software configuration management,software and applications development and analysis,1,9.091
+Mali,"High Fertility, Low Literacy",0.339,Vue.js,software and applications development,1,9.091
+Mauritania,Near the Average,-0.073,Cybersecurity,cybersecurity,1,33.333
+Mauritania,Near the Average,-0.073,TypeScript,software and applications development,1,33.333
+Mauritania,Near the Average,-0.073,Video surveillance,accessing and analysing digital data,1,33.333
+Mauritius,"Strong Health, Low Poverty",0.144,AJAX,computer programming,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Agile,management and administration,58,6.164
+Mauritius,"Strong Health, Low Poverty",0.144,Amazon Web Services,cloud and infrastructure,23,2.444
+Mauritius,"Strong Health, Low Poverty",0.144,Android (mobile operating systems),software and applications development and analysis,6,0.638
+Mauritius,"Strong Health, Low Poverty",0.144,Angular,software and applications development,16,1.700
+Mauritius,"Strong Health, Low Poverty",0.144,Apache Tomcat,software and applications development and analysis,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Artificial Intelligence,artificial intelligence,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,Augmented reality,information and communication technologies not elsewhere classified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Business intelligence,management and administration,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,C#,software and applications development,11,1.169
+Mauritius,"Strong Health, Low Poverty",0.144,C++,software and applications development,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,CSS,software and applications development,23,2.444
+Mauritius,"Strong Health, Low Poverty",0.144,Cloud security and compliance,cloud technologies,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Computer programming,software and applications development and analysis,12,1.275
+Mauritius,"Strong Health, Low Poverty",0.144,Computer science,software and applications development and analysis,8,0.850
+Mauritius,"Strong Health, Low Poverty",0.144,Computer technology,electronics and automation,47,4.995
+Mauritius,"Strong Health, Low Poverty",0.144,Computer vision,information and communication technologies not elsewhere classified,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Control systems,electronics and automation,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Cyber security,Unclassified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Cybersecurity,cybersecurity,35,3.719
+Mauritius,"Strong Health, Low Poverty",0.144,Data Analysis,data analysis and business intelligence,36,3.826
+Mauritius,"Strong Health, Low Poverty",0.144,Data Science,data analysis and business intelligence,9,0.956
+Mauritius,"Strong Health, Low Poverty",0.144,Data engineering,computer use,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,"Data extraction, transformation and loading tools",database and network design and administration,10,1.063
+Mauritius,"Strong Health, Low Poverty",0.144,Data protection,database and network design and administration,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,Data warehouse,Unclassified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Database management systems,database and network design and administration,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Database,database and network design and administration,7,0.744
+Mauritius,"Strong Health, Low Poverty",0.144,Debug software,Unclassified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,DevOps,cloud and infrastructure,25,2.657
+Mauritius,"Strong Health, Low Poverty",0.144,Docker,cloud and infrastructure,7,0.744
+Mauritius,"Strong Health, Low Poverty",0.144,E-commerce systems,software and applications development,12,1.275
+Mauritius,"Strong Health, Low Poverty",0.144,Elasticsearch,database management,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,Electronic communication,electronics and automation,12,1.275
+Mauritius,"Strong Health, Low Poverty",0.144,Firmware,software and applications development and analysis,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,GDPR,Unclassified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Gather data,"organise information, objects and resources",1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Git,software and applications development,26,2.763
+Mauritius,"Strong Health, Low Poverty",0.144,Google Cloud Platform,cloud and infrastructure,15,1.594
+Mauritius,"Strong Health, Low Poverty",0.144,GraphQL,software and applications development,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,Graphic Design,design,10,1.063
+Mauritius,"Strong Health, Low Poverty",0.144,HTML,software and applications development,23,2.444
+Mauritius,"Strong Health, Low Poverty",0.144,ICT encryption,database and network design and administration,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Internet of Things,computer use,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Java,software and applications development,20,2.125
+Mauritius,"Strong Health, Low Poverty",0.144,JavaScript,software and applications development,24,2.550
+Mauritius,"Strong Health, Low Poverty",0.144,Kotlin,software and applications development,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,Kubernetes,cloud and infrastructure,5,0.531
+Mauritius,"Strong Health, Low Poverty",0.144,Linux,cloud and infrastructure,23,2.444
+Mauritius,"Strong Health, Low Poverty",0.144,Machine Learning,artificial intelligence,12,1.275
+Mauritius,"Strong Health, Low Poverty",0.144,Metasploit,software and applications development and analysis,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Microservices,software architecture,6,0.638
+Mauritius,"Strong Health, Low Poverty",0.144,Microsoft Azure,cloud and infrastructure,33,3.507
+Mauritius,"Strong Health, Low Poverty",0.144,Microsoft Excel,data analysis and business intelligence,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,MongoDB,database management,8,0.850
+Mauritius,"Strong Health, Low Poverty",0.144,Nessus,software and applications development and analysis,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Network Administration,network and systems administration,45,4.782
+Mauritius,"Strong Health, Low Poverty",0.144,Operating systems,software and applications development and analysis,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,PHP,software and applications development,10,1.063
+Mauritius,"Strong Health, Low Poverty",0.144,Penetration testing tool,software and applications development and analysis,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Power BI,data analysis and business intelligence,16,1.700
+Mauritius,"Strong Health, Low Poverty",0.144,Programmable logic controller,electronics and automation,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Python,software and applications development,24,2.550
+Mauritius,"Strong Health, Low Poverty",0.144,REST APIs,software and applications development,16,1.700
+Mauritius,"Strong Health, Low Poverty",0.144,React,software and applications development,13,1.382
+Mauritius,"Strong Health, Low Poverty",0.144,Ruby,software and applications development,4,0.425
+Mauritius,"Strong Health, Low Poverty",0.144,Rust,software and applications development,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,SAP Data Services,"data extraction, transformation and loading tools",8,0.850
+Mauritius,"Strong Health, Low Poverty",0.144,SPARK,software frameworks,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,SQL,database management,48,5.101
+Mauritius,"Strong Health, Low Poverty",0.144,Salesforce,customer relationship management,24,2.550
+Mauritius,"Strong Health, Low Poverty",0.144,Scratch,Unclassified,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Service-oriented modelling,database and network design and administration,9,0.956
+Mauritius,"Strong Health, Low Poverty",0.144,Software Testing,software quality assurance,24,2.550
+Mauritius,"Strong Health, Low Poverty",0.144,Source (digital game creation systems),Unclassified,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,Swift,software and applications development,5,0.531
+Mauritius,"Strong Health, Low Poverty",0.144,Systems Administration,network and systems administration,12,1.275
+Mauritius,"Strong Health, Low Poverty",0.144,Tableau,data analysis and business intelligence,7,0.744
+Mauritius,"Strong Health, Low Poverty",0.144,Tools for software configuration management,software and applications development and analysis,2,0.213
+Mauritius,"Strong Health, Low Poverty",0.144,Transmission technology,database and network design and administration,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,TypeScript,software and applications development,15,1.594
+Mauritius,"Strong Health, Low Poverty",0.144,UI/UX Design,design,8,0.850
+Mauritius,"Strong Health, Low Poverty",0.144,Video Production,media production,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Video surveillance,accessing and analysing digital data,1,0.106
+Mauritius,"Strong Health, Low Poverty",0.144,Vue.js,software and applications development,9,0.956
+Mauritius,"Strong Health, Low Poverty",0.144,Wireshark,software and applications development and analysis,3,0.319
+Mauritius,"Strong Health, Low Poverty",0.144,iOS,software and applications development and analysis,6,0.638
+Morocco,"Strong Health, Low Poverty",0.050,Agile,management and administration,9,7.895
+Morocco,"Strong Health, Low Poverty",0.050,Amazon Web Services,cloud and infrastructure,4,3.509
+Morocco,"Strong Health, Low Poverty",0.050,Angular,software and applications development,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Artificial Intelligence,artificial intelligence,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Business intelligence,management and administration,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,C#,software and applications development,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,CSS,software and applications development,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Computer programming,software and applications development and analysis,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Computer technology,electronics and automation,3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,Computer vision,information and communication technologies not elsewhere classified,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Cybersecurity,cybersecurity,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Data Analysis,data analysis and business intelligence,5,4.386
+Morocco,"Strong Health, Low Poverty",0.050,Data Science,data analysis and business intelligence,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,"Data extraction, transformation and loading tools",database and network design and administration,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,DevOps,cloud and infrastructure,5,4.386
+Morocco,"Strong Health, Low Poverty",0.050,Docker,cloud and infrastructure,5,4.386
+Morocco,"Strong Health, Low Poverty",0.050,Elasticsearch,database management,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Git,software and applications development,5,4.386
+Morocco,"Strong Health, Low Poverty",0.050,Google Cloud Platform,cloud and infrastructure,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Graphic Design,design,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,HTML,software and applications development,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Integrated development environment software,Unclassified,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Java,software and applications development,3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,JavaScript,software and applications development,4,3.509
+Morocco,"Strong Health, Low Poverty",0.050,Kubernetes,cloud and infrastructure,5,4.386
+Morocco,"Strong Health, Low Poverty",0.050,Linux,cloud and infrastructure,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Machine Learning,artificial intelligence,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Microservices,software architecture,3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,Microsoft Azure,cloud and infrastructure,3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,MongoDB,database management,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Network Administration,network and systems administration,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Power BI,data analysis and business intelligence,4,3.509
+Morocco,"Strong Health, Low Poverty",0.050,Programmable logic controller,electronics and automation,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Python,software and applications development,4,3.509
+Morocco,"Strong Health, Low Poverty",0.050,REST APIs,software and applications development,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Ruby,software and applications development,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,SAP Data Services,"data extraction, transformation and loading tools",3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,SPARK,software frameworks,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,SQL,database management,6,5.263
+Morocco,"Strong Health, Low Poverty",0.050,Salesforce,customer relationship management,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Software Testing,software quality assurance,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Systems Administration,network and systems administration,2,1.754
+Morocco,"Strong Health, Low Poverty",0.050,Transmission technology,database and network design and administration,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,TypeScript,software and applications development,3,2.632
+Morocco,"Strong Health, Low Poverty",0.050,UI/UX Design,design,1,0.877
+Morocco,"Strong Health, Low Poverty",0.050,Vue.js,software and applications development,2,1.754
+Mozambique,"High Fertility, Low Literacy",0.220,Agile,management and administration,18,5.788
+Mozambique,"High Fertility, Low Literacy",0.220,Amazon Web Services,cloud and infrastructure,8,2.572
+Mozambique,"High Fertility, Low Literacy",0.220,Angular,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Artificial Intelligence,artificial intelligence,7,2.251
+Mozambique,"High Fertility, Low Literacy",0.220,Assembly,computer programming,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Blockchain,emerging technologies,4,1.286
+Mozambique,"High Fertility, Low Literacy",0.220,Business intelligence,management and administration,6,1.929
+Mozambique,"High Fertility, Low Literacy",0.220,C#,software and applications development,5,1.608
+Mozambique,"High Fertility, Low Literacy",0.220,C++,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Computer programming,software and applications development and analysis,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Computer technology,electronics and automation,22,7.074
+Mozambique,"High Fertility, Low Literacy",0.220,Content Writing,Unclassified,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Cybersecurity,cybersecurity,8,2.572
+Mozambique,"High Fertility, Low Literacy",0.220,Data Analysis,data analysis and business intelligence,15,4.823
+Mozambique,"High Fertility, Low Literacy",0.220,Data Science,data analysis and business intelligence,7,2.251
+Mozambique,"High Fertility, Low Literacy",0.220,"Data extraction, transformation and loading tools",database and network design and administration,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Database,database and network design and administration,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,DevOps,cloud and infrastructure,9,2.894
+Mozambique,"High Fertility, Low Literacy",0.220,Docker,cloud and infrastructure,3,0.965
+Mozambique,"High Fertility, Low Literacy",0.220,E-commerce systems,software and applications development,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Elasticsearch,database management,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Electronic communication,electronics and automation,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,GDPR,Unclassified,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Git,software and applications development,6,1.929
+Mozambique,"High Fertility, Low Literacy",0.220,Go,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Google Cloud Platform,cloud and infrastructure,6,1.929
+Mozambique,"High Fertility, Low Literacy",0.220,GraphQL,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Graphic Design,design,3,0.965
+Mozambique,"High Fertility, Low Literacy",0.220,HTML,software and applications development,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Have computer literacy,Unclassified,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Java,software and applications development,6,1.929
+Mozambique,"High Fertility, Low Literacy",0.220,JavaScript,software and applications development,11,3.537
+Mozambique,"High Fertility, Low Literacy",0.220,Kotlin,software and applications development,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Kubernetes,cloud and infrastructure,3,0.965
+Mozambique,"High Fertility, Low Literacy",0.220,Linux,cloud and infrastructure,7,2.251
+Mozambique,"High Fertility, Low Literacy",0.220,Machine Learning,artificial intelligence,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Microservices,software architecture,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Microsoft Azure,cloud and infrastructure,10,3.215
+Mozambique,"High Fertility, Low Literacy",0.220,Microsoft Excel,data analysis and business intelligence,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,MongoDB,database management,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Network Administration,network and systems administration,7,2.251
+Mozambique,"High Fertility, Low Literacy",0.220,Operating systems,software and applications development and analysis,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,PHP,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Power BI,data analysis and business intelligence,9,2.894
+Mozambique,"High Fertility, Low Literacy",0.220,Python,software and applications development,11,3.537
+Mozambique,"High Fertility, Low Literacy",0.220,REST APIs,software and applications development,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,React,software and applications development,8,2.572
+Mozambique,"High Fertility, Low Literacy",0.220,Redis,database management,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Ruby,software and applications development,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Rust,software and applications development,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,SAP Data Services,"data extraction, transformation and loading tools",4,1.286
+Mozambique,"High Fertility, Low Literacy",0.220,SPARK,software frameworks,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,SQL Server Integration Services,"data extraction, transformation and loading tools",2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,SQL,database management,15,4.823
+Mozambique,"High Fertility, Low Literacy",0.220,Salesforce,customer relationship management,16,5.145
+Mozambique,"High Fertility, Low Literacy",0.220,Scala,software and applications development and analysis,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,Service-oriented modelling,database and network design and administration,12,3.859
+Mozambique,"High Fertility, Low Literacy",0.220,Software Testing,software quality assurance,8,2.572
+Mozambique,"High Fertility, Low Literacy",0.220,System design,software and applications development and analysis,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Systems Administration,network and systems administration,3,0.965
+Mozambique,"High Fertility, Low Literacy",0.220,Tableau,data analysis and business intelligence,2,0.643
+Mozambique,"High Fertility, Low Literacy",0.220,TypeScript,software and applications development,6,1.929
+Mozambique,"High Fertility, Low Literacy",0.220,UI/UX Design,design,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Unmanned air systems,electronics and automation,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Video surveillance,accessing and analysing digital data,1,0.322
+Mozambique,"High Fertility, Low Literacy",0.220,Vue.js,software and applications development,1,0.322
+Namibia,"Higher Income, Urban",0.152,Agile,management and administration,2,8.000
+Namibia,"Higher Income, Urban",0.152,Amazon Web Services,cloud and infrastructure,1,4.000
+Namibia,"Higher Income, Urban",0.152,Artificial Intelligence,artificial intelligence,1,4.000
+Namibia,"Higher Income, Urban",0.152,Assembly,computer programming,1,4.000
+Namibia,"Higher Income, Urban",0.152,Computer technology,electronics and automation,1,4.000
+Namibia,"Higher Income, Urban",0.152,Data Analysis,data analysis and business intelligence,1,4.000
+Namibia,"Higher Income, Urban",0.152,Data Science,data analysis and business intelligence,1,4.000
+Namibia,"Higher Income, Urban",0.152,Database,database and network design and administration,1,4.000
+Namibia,"Higher Income, Urban",0.152,Electronics,electronics and automation,1,4.000
+Namibia,"Higher Income, Urban",0.152,Google Cloud Platform,cloud and infrastructure,1,4.000
+Namibia,"Higher Income, Urban",0.152,Kubernetes,cloud and infrastructure,1,4.000
+Namibia,"Higher Income, Urban",0.152,Microsoft Azure,cloud and infrastructure,1,4.000
+Namibia,"Higher Income, Urban",0.152,PHP,software and applications development,1,4.000
+Namibia,"Higher Income, Urban",0.152,Python,software and applications development,1,4.000
+Namibia,"Higher Income, Urban",0.152,SPARK,software frameworks,2,8.000
+Namibia,"Higher Income, Urban",0.152,SQL,database management,1,4.000
+Namibia,"Higher Income, Urban",0.152,Service-oriented modelling,database and network design and administration,1,4.000
+Namibia,"Higher Income, Urban",0.152,Software Testing,software quality assurance,5,20.000
+Namibia,"Higher Income, Urban",0.152,Video surveillance,accessing and analysing digital data,1,4.000
+Niger,"High Fertility, Low Literacy",0.304,Computer technology,electronics and automation,1,16.667
+Niger,"High Fertility, Low Literacy",0.304,Data Analysis,data analysis and business intelligence,1,16.667
+Niger,"High Fertility, Low Literacy",0.304,Data Science,data analysis and business intelligence,1,16.667
+Niger,"High Fertility, Low Literacy",0.304,Network Administration,network and systems administration,1,16.667
+Niger,"High Fertility, Low Literacy",0.304,SPARK,software frameworks,1,16.667
+Niger,"High Fertility, Low Literacy",0.304,Transmission technology,database and network design and administration,1,16.667
+Nigeria,"High Fertility, Low Literacy",0.198,3D modelling,mathematics,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,AJAX,computer programming,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Absorb (learning management systems),Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Administer data,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Adobe creative suite,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Agile development,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Agile,management and administration,178,2.838
+Nigeria,"High Fertility, Low Literacy",0.198,Alarm systems,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Alfresco Standard Network,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Algorithms,Unclassified,5,0.080
+Nigeria,"High Fertility, Low Literacy",0.198,Amazon Web Services,cloud and infrastructure,152,2.424
+Nigeria,"High Fertility, Low Literacy",0.198,Android (mobile operating systems),software and applications development and analysis,59,0.941
+Nigeria,"High Fertility, Low Literacy",0.198,Angular,software and applications development,23,0.367
+Nigeria,"High Fertility, Low Literacy",0.198,Artificial Intelligence,artificial intelligence,104,1.658
+Nigeria,"High Fertility, Low Literacy",0.198,Assembly,computer programming,13,0.207
+Nigeria,"High Fertility, Low Literacy",0.198,Audit techniques,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Augmented reality,information and communication technologies not elsewhere classified,10,0.159
+Nigeria,"High Fertility, Low Literacy",0.198,Automotive engineering,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Blockchain applications,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Blockchain architecture,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,123,1.961
+Nigeria,"High Fertility, Low Literacy",0.198,Blockchain,emerging technologies,20,0.319
+Nigeria,"High Fertility, Low Literacy",0.198,Building automation,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Building information modelling,building and civil engineering,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Building systems monitoring technology,Unclassified,19,0.303
+Nigeria,"High Fertility, Low Literacy",0.198,Business intelligence,management and administration,38,0.606
+Nigeria,"High Fertility, Low Literacy",0.198,C#,software and applications development,35,0.558
+Nigeria,"High Fertility, Low Literacy",0.198,C++,software and applications development,10,0.159
+Nigeria,"High Fertility, Low Literacy",0.198,CSS,software and applications development,58,0.925
+Nigeria,"High Fertility, Low Literacy",0.198,Canvas (learning management systems),Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Cloud security and compliance,cloud technologies,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Cloud technologies,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Compare survey computations,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Complete data cleansing,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Computational fluid dynamics,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Computer engineering,Unclassified,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Computer programming,software and applications development and analysis,52,0.829
+Nigeria,"High Fertility, Low Literacy",0.198,Computer science,software and applications development and analysis,55,0.877
+Nigeria,"High Fertility, Low Literacy",0.198,Computer technology,electronics and automation,366,5.836
+Nigeria,"High Fertility, Low Literacy",0.198,Computer vision,information and communication technologies not elsewhere classified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Concepts of telecommunications,electronics and automation,6,0.096
+Nigeria,"High Fertility, Low Literacy",0.198,Consumer electronics,Unclassified,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Content Writing,Unclassified,49,0.781
+Nigeria,"High Fertility, Low Literacy",0.198,Control engineering,electronics and automation,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Control objectives for information and related technology,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Control systems,electronics and automation,14,0.223
+Nigeria,"High Fertility, Low Literacy",0.198,Core banking software,computer use,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Cryptocurrency,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Cyber security,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Cybersecurity,cybersecurity,160,2.551
+Nigeria,"High Fertility, Low Literacy",0.198,Data Analysis,data analysis and business intelligence,403,6.426
+Nigeria,"High Fertility, Low Literacy",0.198,Data Science,data analysis and business intelligence,97,1.547
+Nigeria,"High Fertility, Low Literacy",0.198,Data engineering,computer use,9,0.144
+Nigeria,"High Fertility, Low Literacy",0.198,"Data extraction, transformation and loading tools",database and network design and administration,15,0.239
+Nigeria,"High Fertility, Low Literacy",0.198,Data mining,database and network design and administration,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Data processing,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Data protection,database and network design and administration,22,0.351
+Nigeria,"High Fertility, Low Literacy",0.198,Data storage,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Data warehouse,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Database development tools,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Database,database and network design and administration,50,0.797
+Nigeria,"High Fertility, Low Literacy",0.198,Design hardware,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Design process,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,DevOps,cloud and infrastructure,107,1.706
+Nigeria,"High Fertility, Low Literacy",0.198,Develop blockchain technology,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Diagnose system problems,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Diagnose technical problems,Unclassified,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Disaster recovery,Unclassified,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Distributed directory information services,database and network design and administration,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Docker,cloud and infrastructure,85,1.355
+Nigeria,"High Fertility, Low Literacy",0.198,E-commerce systems,software and applications development,71,1.132
+Nigeria,"High Fertility, Low Literacy",0.198,E-learning,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Elasticsearch,database management,20,0.319
+Nigeria,"High Fertility, Low Literacy",0.198,Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Electronic communication,electronics and automation,167,2.663
+Nigeria,"High Fertility, Low Literacy",0.198,Electronics,electronics and automation,22,0.351
+Nigeria,"High Fertility, Low Literacy",0.198,Embedded systems,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Fibre optics,physics,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Field-programmable gate arrays,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,File documents,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Firmware,software and applications development and analysis,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,GDPR,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Gather data,"organise information, objects and resources",4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Git,software and applications development,105,1.674
+Nigeria,"High Fertility, Low Literacy",0.198,Go,software and applications development,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Google Cloud Platform,cloud and infrastructure,83,1.324
+Nigeria,"High Fertility, Low Literacy",0.198,Google Docs,Unclassified,8,0.128
+Nigeria,"High Fertility, Low Literacy",0.198,GraphQL,software and applications development,16,0.255
+Nigeria,"High Fertility, Low Literacy",0.198,Graphic Design,design,162,2.583
+Nigeria,"High Fertility, Low Literacy",0.198,Groovy,computer programming,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,HTML,software and applications development,56,0.893
+Nigeria,"High Fertility, Low Literacy",0.198,Hadoop,software frameworks,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Hardware components,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Hardware testing methods,software and applications development and analysis,7,0.112
+Nigeria,"High Fertility, Low Literacy",0.198,ICT encryption,database and network design and administration,10,0.159
+Nigeria,"High Fertility, Low Literacy",0.198,ICT infrastructure,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Information architecture,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Information confidentiality,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Information structure,database and network design and administration,7,0.112
+Nigeria,"High Fertility, Low Literacy",0.198,Instrumentation engineering,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Integrated development environment software,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Internet of Things,computer use,7,0.112
+Nigeria,"High Fertility, Low Literacy",0.198,Java,software and applications development,74,1.180
+Nigeria,"High Fertility, Low Literacy",0.198,JavaScript,software and applications development,121,1.930
+Nigeria,"High Fertility, Low Literacy",0.198,Joomla,WebCMS,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Kingsoft Office Presentation,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Knowledge base,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Kotlin,software and applications development,16,0.255
+Nigeria,"High Fertility, Low Literacy",0.198,Kubernetes,cloud and infrastructure,73,1.164
+Nigeria,"High Fertility, Low Literacy",0.198,LDAP,query languages,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,LESS,Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Linux,cloud and infrastructure,57,0.909
+Nigeria,"High Fertility, Low Literacy",0.198,ML,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Machine Learning,artificial intelligence,48,0.765
+Nigeria,"High Fertility, Low Literacy",0.198,Managing a website,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Metasploit,software and applications development and analysis,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Microservices,software architecture,77,1.228
+Nigeria,"High Fertility, Low Literacy",0.198,Microsoft Azure,cloud and infrastructure,96,1.531
+Nigeria,"High Fertility, Low Literacy",0.198,Microsoft Excel,data analysis and business intelligence,88,1.403
+Nigeria,"High Fertility, Low Literacy",0.198,MongoDB,database management,51,0.813
+Nigeria,"High Fertility, Low Literacy",0.198,Moodle,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Nessus,software and applications development and analysis,5,0.080
+Nigeria,"High Fertility, Low Literacy",0.198,Network Administration,network and systems administration,219,3.492
+Nigeria,"High Fertility, Low Literacy",0.198,Objective-C,computer programming,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Operating systems,software and applications development and analysis,7,0.112
+Nigeria,"High Fertility, Low Literacy",0.198,Oracle Data Integrator,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Outsourcing model,Unclassified,14,0.223
+Nigeria,"High Fertility, Low Literacy",0.198,PHP,software and applications development,50,0.797
+Nigeria,"High Fertility, Low Literacy",0.198,Penetration testing tool,software and applications development and analysis,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Perl,computer programming,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Power BI,data analysis and business intelligence,88,1.403
+Nigeria,"High Fertility, Low Literacy",0.198,Printed circuit boards,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Programmable logic controller,electronics and automation,13,0.207
+Nigeria,"High Fertility, Low Literacy",0.198,Publishing strategy,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Puppet (tools for software configuration management),Unclassified,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Python,software and applications development,144,2.296
+Nigeria,"High Fertility, Low Literacy",0.198,Quality control systems,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,RAGE (digital game creation systems),Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,REST APIs,software and applications development,105,1.674
+Nigeria,"High Fertility, Low Literacy",0.198,React,software and applications development,83,1.324
+Nigeria,"High Fertility, Low Literacy",0.198,Redis,database management,28,0.446
+Nigeria,"High Fertility, Low Literacy",0.198,Repair computer hardware,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Repair database,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Robotics,electronics and automation,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Ruby,software and applications development,20,0.319
+Nigeria,"High Fertility, Low Literacy",0.198,Rust,software and applications development,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,SAP Data Services,"data extraction, transformation and loading tools",59,0.941
+Nigeria,"High Fertility, Low Literacy",0.198,SPARK,software frameworks,13,0.207
+Nigeria,"High Fertility, Low Literacy",0.198,SQL Server Integration Services,"data extraction, transformation and loading tools",1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,SQL,database management,234,3.731
+Nigeria,"High Fertility, Low Literacy",0.198,Salesforce,customer relationship management,346,5.517
+Nigeria,"High Fertility, Low Literacy",0.198,Scala,software and applications development and analysis,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Scratch,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Search engines,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Sensors,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Service-oriented modelling,database and network design and administration,120,1.914
+Nigeria,"High Fertility, Low Literacy",0.198,Software Testing,software quality assurance,185,2.950
+Nigeria,"High Fertility, Low Literacy",0.198,Software anomalies,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Software interaction design,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Source (digital game creation systems),Unclassified,27,0.431
+Nigeria,"High Fertility, Low Literacy",0.198,Swift,software and applications development,28,0.446
+Nigeria,"High Fertility, Low Literacy",0.198,System design,software and applications development and analysis,5,0.080
+Nigeria,"High Fertility, Low Literacy",0.198,Systems Administration,network and systems administration,100,1.595
+Nigeria,"High Fertility, Low Literacy",0.198,Tableau,data analysis and business intelligence,47,0.749
+Nigeria,"High Fertility, Low Literacy",0.198,Technical drawings,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Tools for software configuration management,software and applications development and analysis,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Transmission technology,database and network design and administration,9,0.144
+Nigeria,"High Fertility, Low Literacy",0.198,TypeScript,software and applications development,90,1.435
+Nigeria,"High Fertility, Low Literacy",0.198,UI/UX Design,design,132,2.105
+Nigeria,"High Fertility, Low Literacy",0.198,Unified modelling language,software architecture models,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,Unity (digital game creation systems),digital game creation systems,3,0.048
+Nigeria,"High Fertility, Low Literacy",0.198,Unmanned air systems,electronics and automation,4,0.064
+Nigeria,"High Fertility, Low Literacy",0.198,Unstructured data,database and network design and administration,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Video Production,media production,49,0.781
+Nigeria,"High Fertility, Low Literacy",0.198,Video surveillance,accessing and analysing digital data,12,0.191
+Nigeria,"High Fertility, Low Literacy",0.198,Vue.js,software and applications development,20,0.319
+Nigeria,"High Fertility, Low Literacy",0.198,Web services,Unclassified,2,0.032
+Nigeria,"High Fertility, Low Literacy",0.198,WebEx,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,Wireshark,software and applications development and analysis,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,develop ICT test suite,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,iOS,software and applications development and analysis,50,0.797
+Nigeria,"High Fertility, Low Literacy",0.198,possess proficiency in MS office,Unclassified,1,0.016
+Nigeria,"High Fertility, Low Literacy",0.198,procurement of ICT network equipment,Unclassified,1,0.016
+Republic of the Congo,Near the Average,-0.008,Computer technology,electronics and automation,1,16.667
+Republic of the Congo,Near the Average,-0.008,Data Science,data analysis and business intelligence,1,16.667
+Republic of the Congo,Near the Average,-0.008,Gather data,"organise information, objects and resources",1,16.667
+Republic of the Congo,Near the Average,-0.008,Power BI,data analysis and business intelligence,1,16.667
+Republic of the Congo,Near the Average,-0.008,TypeScript,software and applications development,1,16.667
+Republic of the Congo,Near the Average,-0.008,Vue.js,software and applications development,1,16.667
+Rwanda,Near the Average,0.118,Agile,management and administration,9,3.041
+Rwanda,Near the Average,0.118,Amazon Web Services,cloud and infrastructure,6,2.027
+Rwanda,Near the Average,0.118,Android (mobile operating systems),software and applications development and analysis,1,0.338
+Rwanda,Near the Average,0.118,Angular,software and applications development,1,0.338
+Rwanda,Near the Average,0.118,Artificial Intelligence,artificial intelligence,3,1.014
+Rwanda,Near the Average,0.118,Assembly,computer programming,3,1.014
+Rwanda,Near the Average,0.118,Blockchain,emerging technologies,1,0.338
+Rwanda,Near the Average,0.118,CSS,software and applications development,4,1.351
+Rwanda,Near the Average,0.118,Computer programming,software and applications development and analysis,3,1.014
+Rwanda,Near the Average,0.118,Computer technology,electronics and automation,20,6.757
+Rwanda,Near the Average,0.118,Cybersecurity,cybersecurity,10,3.378
+Rwanda,Near the Average,0.118,Data Analysis,data analysis and business intelligence,23,7.770
+Rwanda,Near the Average,0.118,Data Science,data analysis and business intelligence,11,3.716
+Rwanda,Near the Average,0.118,Data engineering,computer use,3,1.014
+Rwanda,Near the Average,0.118,"Data extraction, transformation and loading tools",database and network design and administration,4,1.351
+Rwanda,Near the Average,0.118,Data protection,database and network design and administration,2,0.676
+Rwanda,Near the Average,0.118,Database,database and network design and administration,2,0.676
+Rwanda,Near the Average,0.118,DevOps,cloud and infrastructure,7,2.365
+Rwanda,Near the Average,0.118,Digitization,Unclassified,1,0.338
+Rwanda,Near the Average,0.118,Docker,cloud and infrastructure,3,1.014
+Rwanda,Near the Average,0.118,E-commerce systems,software and applications development,8,2.703
+Rwanda,Near the Average,0.118,Elasticsearch,database management,1,0.338
+Rwanda,Near the Average,0.118,Firmware,software and applications development and analysis,1,0.338
+Rwanda,Near the Average,0.118,GDPR,Unclassified,1,0.338
+Rwanda,Near the Average,0.118,Git,software and applications development,10,3.378
+Rwanda,Near the Average,0.118,Google Cloud Platform,cloud and infrastructure,3,1.014
+Rwanda,Near the Average,0.118,Graphic Design,design,6,2.027
+Rwanda,Near the Average,0.118,HTML,software and applications development,4,1.351
+Rwanda,Near the Average,0.118,Hardware testing methods,software and applications development and analysis,1,0.338
+Rwanda,Near the Average,0.118,ICT encryption,database and network design and administration,1,0.338
+Rwanda,Near the Average,0.118,Java,software and applications development,3,1.014
+Rwanda,Near the Average,0.118,JavaScript,software and applications development,6,2.027
+Rwanda,Near the Average,0.118,Kotlin,software and applications development,1,0.338
+Rwanda,Near the Average,0.118,Kubernetes,cloud and infrastructure,3,1.014
+Rwanda,Near the Average,0.118,LESS,Unclassified,1,0.338
+Rwanda,Near the Average,0.118,Linux,cloud and infrastructure,8,2.703
+Rwanda,Near the Average,0.118,Machine Learning,artificial intelligence,5,1.689
+Rwanda,Near the Average,0.118,Microservices,software architecture,4,1.351
+Rwanda,Near the Average,0.118,Microsoft Azure,cloud and infrastructure,5,1.689
+Rwanda,Near the Average,0.118,Microsoft Excel,data analysis and business intelligence,2,0.676
+Rwanda,Near the Average,0.118,MongoDB,database management,4,1.351
+Rwanda,Near the Average,0.118,Network Administration,network and systems administration,14,4.730
+Rwanda,Near the Average,0.118,Power BI,data analysis and business intelligence,6,2.027
+Rwanda,Near the Average,0.118,Python,software and applications development,16,5.405
+Rwanda,Near the Average,0.118,REST APIs,software and applications development,2,0.676
+Rwanda,Near the Average,0.118,React,software and applications development,4,1.351
+Rwanda,Near the Average,0.118,Redis,database management,1,0.338
+Rwanda,Near the Average,0.118,Ruby,software and applications development,1,0.338
+Rwanda,Near the Average,0.118,Rust,software and applications development,2,0.676
+Rwanda,Near the Average,0.118,SAP Data Services,"data extraction, transformation and loading tools",4,1.351
+Rwanda,Near the Average,0.118,SPARK,software frameworks,4,1.351
+Rwanda,Near the Average,0.118,SQL,database management,11,3.716
+Rwanda,Near the Average,0.118,Salesforce,customer relationship management,4,1.351
+Rwanda,Near the Average,0.118,Service-oriented modelling,database and network design and administration,2,0.676
+Rwanda,Near the Average,0.118,Software Testing,software quality assurance,9,3.041
+Rwanda,Near the Average,0.118,Systems Administration,network and systems administration,5,1.689
+Rwanda,Near the Average,0.118,Tableau,data analysis and business intelligence,5,1.689
+Rwanda,Near the Average,0.118,TypeScript,software and applications development,2,0.676
+Rwanda,Near the Average,0.118,UI/UX Design,design,3,1.014
+Rwanda,Near the Average,0.118,Unmanned air systems,electronics and automation,4,1.351
+Rwanda,Near the Average,0.118,Vue.js,software and applications development,1,0.338
+Rwanda,Near the Average,0.118,iOS,software and applications development and analysis,1,0.338
+Senegal,Near the Average,0.148,AJAX,computer programming,2,0.522
+Senegal,Near the Average,0.148,Agile,management and administration,26,6.789
+Senegal,Near the Average,0.148,Amazon Web Services,cloud and infrastructure,5,1.305
+Senegal,Near the Average,0.148,Android (mobile operating systems),software and applications development and analysis,2,0.522
+Senegal,Near the Average,0.148,Angular,software and applications development,6,1.567
+Senegal,Near the Average,0.148,Artificial Intelligence,artificial intelligence,5,1.305
+Senegal,Near the Average,0.148,Assembly,computer programming,6,1.567
+Senegal,Near the Average,0.148,Blockchain,emerging technologies,1,0.261
+Senegal,Near the Average,0.148,Business intelligence,management and administration,2,0.522
+Senegal,Near the Average,0.148,C#,software and applications development,1,0.261
+Senegal,Near the Average,0.148,CSS,software and applications development,5,1.305
+Senegal,Near the Average,0.148,Computer programming,software and applications development and analysis,1,0.261
+Senegal,Near the Average,0.148,Computer technology,electronics and automation,16,4.178
+Senegal,Near the Average,0.148,Cybersecurity,cybersecurity,1,0.261
+Senegal,Near the Average,0.148,Data Analysis,data analysis and business intelligence,6,1.567
+Senegal,Near the Average,0.148,Data Science,data analysis and business intelligence,5,1.305
+Senegal,Near the Average,0.148,"Data extraction, transformation and loading tools",database and network design and administration,3,0.783
+Senegal,Near the Average,0.148,DevOps,cloud and infrastructure,17,4.439
+Senegal,Near the Average,0.148,Docker,cloud and infrastructure,12,3.133
+Senegal,Near the Average,0.148,E-commerce systems,software and applications development,8,2.089
+Senegal,Near the Average,0.148,Elasticsearch,database management,1,0.261
+Senegal,Near the Average,0.148,Electronic communication,electronics and automation,1,0.261
+Senegal,Near the Average,0.148,GDPR,Unclassified,1,0.261
+Senegal,Near the Average,0.148,Git,software and applications development,25,6.527
+Senegal,Near the Average,0.148,Google Cloud Platform,cloud and infrastructure,11,2.872
+Senegal,Near the Average,0.148,GraphQL,software and applications development,3,0.783
+Senegal,Near the Average,0.148,Graphic Design,design,1,0.261
+Senegal,Near the Average,0.148,HTML,software and applications development,2,0.522
+Senegal,Near the Average,0.148,Java,software and applications development,15,3.916
+Senegal,Near the Average,0.148,JavaScript,software and applications development,8,2.089
+Senegal,Near the Average,0.148,Kubernetes,cloud and infrastructure,14,3.655
+Senegal,Near the Average,0.148,Linux,cloud and infrastructure,7,1.828
+Senegal,Near the Average,0.148,Machine Learning,artificial intelligence,2,0.522
+Senegal,Near the Average,0.148,Microservices,software architecture,14,3.655
+Senegal,Near the Average,0.148,Microsoft Azure,cloud and infrastructure,8,2.089
+Senegal,Near the Average,0.148,MongoDB,database management,13,3.394
+Senegal,Near the Average,0.148,Network Administration,network and systems administration,5,1.305
+Senegal,Near the Average,0.148,PHP,software and applications development,2,0.522
+Senegal,Near the Average,0.148,Power BI,data analysis and business intelligence,5,1.305
+Senegal,Near the Average,0.148,Python,software and applications development,6,1.567
+Senegal,Near the Average,0.148,REST APIs,software and applications development,5,1.305
+Senegal,Near the Average,0.148,React,software and applications development,8,2.089
+Senegal,Near the Average,0.148,Redis,database management,2,0.522
+Senegal,Near the Average,0.148,SAP Data Services,"data extraction, transformation and loading tools",1,0.261
+Senegal,Near the Average,0.148,SPARK,software frameworks,3,0.783
+Senegal,Near the Average,0.148,SQL,database management,24,6.266
+Senegal,Near the Average,0.148,Salesforce,customer relationship management,11,2.872
+Senegal,Near the Average,0.148,Scala,software and applications development and analysis,1,0.261
+Senegal,Near the Average,0.148,Service-oriented modelling,database and network design and administration,3,0.783
+Senegal,Near the Average,0.148,Software Testing,software quality assurance,9,2.350
+Senegal,Near the Average,0.148,Tableau,data analysis and business intelligence,7,1.828
+Senegal,Near the Average,0.148,Transmission technology,database and network design and administration,2,0.522
+Senegal,Near the Average,0.148,TypeScript,software and applications development,10,2.611
+Senegal,Near the Average,0.148,UI/UX Design,design,3,0.783
+Senegal,Near the Average,0.148,Vue.js,software and applications development,12,3.133
+Senegal,Near the Average,0.148,WorkStraight,use communication and collaboration software,6,1.567
+Senegal,Near the Average,0.148,iOS,software and applications development and analysis,2,0.522
+Sierra Leone,"High Fertility, Low Literacy",0.240,Alarm systems,Unclassified,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Android (mobile operating systems),software and applications development and analysis,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Data Analysis,data analysis and business intelligence,2,15.385
+Sierra Leone,"High Fertility, Low Literacy",0.240,Data Science,data analysis and business intelligence,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Electronic communication,electronics and automation,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Firmware,software and applications development and analysis,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Java,software and applications development,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Kotlin,software and applications development,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Linux,cloud and infrastructure,1,7.692
+Sierra Leone,"High Fertility, Low Literacy",0.240,Network Administration,network and systems administration,2,15.385
+Sierra Leone,"High Fertility, Low Literacy",0.240,Systems Administration,network and systems administration,1,7.692
+Somalia,(not clustered),,Computer programming,software and applications development and analysis,1,20.000
+Somalia,(not clustered),,Computer technology,electronics and automation,2,40.000
+Somalia,(not clustered),,Software Testing,software quality assurance,2,40.000
+South Africa,"Higher Income, Urban",0.204,3D modelling,mathematics,2,0.003
+South Africa,"Higher Income, Urban",0.204,ABAP,computer programming,13,0.023
+South Africa,"Higher Income, Urban",0.204,AJAX,computer programming,21,0.037
+South Africa,"Higher Income, Urban",0.204,Absorb (learning management systems),Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Administer data,Unclassified,15,0.026
+South Africa,"Higher Income, Urban",0.204,Adobe creative suite,Unclassified,7,0.012
+South Africa,"Higher Income, Urban",0.204,Agile development,Unclassified,35,0.061
+South Africa,"Higher Income, Urban",0.204,Agile,management and administration,2328,4.068
+South Africa,"Higher Income, Urban",0.204,Alarm systems,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Alfresco Standard Network,Unclassified,13,0.023
+South Africa,"Higher Income, Urban",0.204,Algorithms,Unclassified,35,0.061
+South Africa,"Higher Income, Urban",0.204,Amazon Web Services,cloud and infrastructure,2243,3.919
+South Africa,"Higher Income, Urban",0.204,Analyse data performance,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Android (mobile operating systems),software and applications development and analysis,143,0.250
+South Africa,"Higher Income, Urban",0.204,Angular,software and applications development,830,1.450
+South Africa,"Higher Income, Urban",0.204,Apache Tomcat,software and applications development and analysis,24,0.042
+South Africa,"Higher Income, Urban",0.204,Artificial Intelligence,artificial intelligence,784,1.370
+South Africa,"Higher Income, Urban",0.204,Artificial neural networks,Unclassified,4,0.007
+South Africa,"Higher Income, Urban",0.204,Assembly,computer programming,55,0.096
+South Africa,"Higher Income, Urban",0.204,Attack vectors,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Augmented reality,information and communication technologies not elsewhere classified,71,0.124
+South Africa,"Higher Income, Urban",0.204,Automation technology,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Automotive engineering,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Blockchain applications,Unclassified,4,0.007
+South Africa,"Higher Income, Urban",0.204,Blockchain components,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,66,0.115
+South Africa,"Higher Income, Urban",0.204,Blockchain,emerging technologies,143,0.250
+South Africa,"Higher Income, Urban",0.204,Building automation,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Building information modelling,building and civil engineering,31,0.054
+South Africa,"Higher Income, Urban",0.204,Business intelligence,management and administration,501,0.875
+South Africa,"Higher Income, Urban",0.204,C#,software and applications development,1128,1.971
+South Africa,"Higher Income, Urban",0.204,C++,software and applications development,159,0.278
+South Africa,"Higher Income, Urban",0.204,CAD software,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,COBOL,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,CSS,software and applications development,691,1.207
+South Africa,"Higher Income, Urban",0.204,Cloud security and compliance,cloud technologies,34,0.059
+South Africa,"Higher Income, Urban",0.204,Cloud technologies,Unclassified,58,0.101
+South Africa,"Higher Income, Urban",0.204,Compare survey computations,Unclassified,6,0.010
+South Africa,"Higher Income, Urban",0.204,Complete data cleansing,Unclassified,4,0.007
+South Africa,"Higher Income, Urban",0.204,Computational biology,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Computer engineering,Unclassified,22,0.038
+South Africa,"Higher Income, Urban",0.204,Computer equipment,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Computer programming,software and applications development and analysis,385,0.673
+South Africa,"Higher Income, Urban",0.204,Computer science,software and applications development and analysis,460,0.804
+South Africa,"Higher Income, Urban",0.204,Computer technology,electronics and automation,2282,3.988
+South Africa,"Higher Income, Urban",0.204,Computer vision,information and communication technologies not elsewhere classified,17,0.030
+South Africa,"Higher Income, Urban",0.204,Concepts of telecommunications,electronics and automation,5,0.009
+South Africa,"Higher Income, Urban",0.204,Consumer electronics,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Content Writing,Unclassified,56,0.098
+South Africa,"Higher Income, Urban",0.204,Control engineering,electronics and automation,5,0.009
+South Africa,"Higher Income, Urban",0.204,Control objectives for information and related technology,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Control systems,electronics and automation,21,0.037
+South Africa,"Higher Income, Urban",0.204,Cryptocurrency,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Cyber security,Unclassified,12,0.021
+South Africa,"Higher Income, Urban",0.204,Cybersecurity,cybersecurity,668,1.167
+South Africa,"Higher Income, Urban",0.204,DB2,database management systems,39,0.068
+South Africa,"Higher Income, Urban",0.204,Data Analysis,data analysis and business intelligence,2580,4.508
+South Africa,"Higher Income, Urban",0.204,Data Science,data analysis and business intelligence,903,1.578
+South Africa,"Higher Income, Urban",0.204,Data engineering,computer use,478,0.835
+South Africa,"Higher Income, Urban",0.204,"Data extraction, transformation and loading tools",database and network design and administration,771,1.347
+South Africa,"Higher Income, Urban",0.204,Data mining,database and network design and administration,23,0.040
+South Africa,"Higher Income, Urban",0.204,Data models,Unclassified,104,0.182
+South Africa,"Higher Income, Urban",0.204,Data processing,Unclassified,49,0.086
+South Africa,"Higher Income, Urban",0.204,Data protection,database and network design and administration,53,0.093
+South Africa,"Higher Income, Urban",0.204,Data security principles,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Data storage,Unclassified,6,0.010
+South Africa,"Higher Income, Urban",0.204,Data warehouse,Unclassified,37,0.065
+South Africa,"Higher Income, Urban",0.204,Database development tools,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Database management systems,database and network design and administration,28,0.049
+South Africa,"Higher Income, Urban",0.204,Database,database and network design and administration,534,0.933
+South Africa,"Higher Income, Urban",0.204,Debug software,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Deploy cloud resource,Unclassified,10,0.017
+South Africa,"Higher Income, Urban",0.204,Design hardware,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Design process,Unclassified,12,0.021
+South Africa,"Higher Income, Urban",0.204,Design user interface,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Desktop publishing,computer use,3,0.005
+South Africa,"Higher Income, Urban",0.204,DevOps,cloud and infrastructure,2288,3.998
+South Africa,"Higher Income, Urban",0.204,Develop blockchain technology,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Diagnose system problems,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Diagnose technical problems,Unclassified,16,0.028
+South Africa,"Higher Income, Urban",0.204,Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),11,0.019
+South Africa,"Higher Income, Urban",0.204,Digitization,Unclassified,8,0.014
+South Africa,"Higher Income, Urban",0.204,Disaster recovery,Unclassified,12,0.021
+South Africa,"Higher Income, Urban",0.204,Distributed computing,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Distributed directory information services,database and network design and administration,25,0.044
+South Africa,"Higher Income, Urban",0.204,Distributed ledger technology,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Docker,cloud and infrastructure,1338,2.338
+South Africa,"Higher Income, Urban",0.204,Drupal,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,E-agriculture,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,E-commerce systems,software and applications development,689,1.204
+South Africa,"Higher Income, Urban",0.204,E-learning,Unclassified,11,0.019
+South Africa,"Higher Income, Urban",0.204,Eclipse (integrated development environment software),Unclassified,10,0.017
+South Africa,"Higher Income, Urban",0.204,Elasticsearch,database management,180,0.315
+South Africa,"Higher Income, Urban",0.204,Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),4,0.007
+South Africa,"Higher Income, Urban",0.204,Electronic communication,electronics and automation,263,0.460
+South Africa,"Higher Income, Urban",0.204,Electronics,electronics and automation,28,0.049
+South Africa,"Higher Income, Urban",0.204,Embedded systems,Unclassified,10,0.017
+South Africa,"Higher Income, Urban",0.204,Erlang,computer programming,4,0.007
+South Africa,"Higher Income, Urban",0.204,Field-programmable gate arrays,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Firmware,software and applications development and analysis,22,0.038
+South Africa,"Higher Income, Urban",0.204,GDPR,Unclassified,97,0.170
+South Africa,"Higher Income, Urban",0.204,Gather data,"organise information, objects and resources",42,0.073
+South Africa,"Higher Income, Urban",0.204,Git,software and applications development,1679,2.934
+South Africa,"Higher Income, Urban",0.204,Go,software and applications development,27,0.047
+South Africa,"Higher Income, Urban",0.204,Google Cloud Platform,cloud and infrastructure,1081,1.889
+South Africa,"Higher Income, Urban",0.204,Google Docs,Unclassified,8,0.014
+South Africa,"Higher Income, Urban",0.204,GraphQL,software and applications development,113,0.197
+South Africa,"Higher Income, Urban",0.204,Graphic Design,design,312,0.545
+South Africa,"Higher Income, Urban",0.204,Groovy,computer programming,7,0.012
+South Africa,"Higher Income, Urban",0.204,HTML,software and applications development,674,1.178
+South Africa,"Higher Income, Urban",0.204,Hadoop,software frameworks,159,0.278
+South Africa,"Higher Income, Urban",0.204,Hardware platforms,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Hardware testing methods,software and applications development and analysis,5,0.009
+South Africa,"Higher Income, Urban",0.204,Haskell,computer programming,1,0.002
+South Africa,"Higher Income, Urban",0.204,Have computer literacy,Unclassified,23,0.040
+South Africa,"Higher Income, Urban",0.204,Human-computer interaction,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Hybrid model,Unclassified,8,0.014
+South Africa,"Higher Income, Urban",0.204,IBM WebSphere,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,ICT encryption,database and network design and administration,70,0.122
+South Africa,"Higher Income, Urban",0.204,ICT security standards,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,ICT system integration,Unclassified,18,0.031
+South Africa,"Higher Income, Urban",0.204,Industrial software,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Information architecture,Unclassified,45,0.079
+South Africa,"Higher Income, Urban",0.204,Information security strategy,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Information structure,database and network design and administration,95,0.166
+South Africa,"Higher Income, Urban",0.204,Inspect data,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Integrated development environment software,Unclassified,9,0.016
+South Africa,"Higher Income, Urban",0.204,Internet of Things,computer use,45,0.079
+South Africa,"Higher Income, Urban",0.204,Java,software and applications development,1634,2.855
+South Africa,"Higher Income, Urban",0.204,JavaScript Framework,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,JavaScript,software and applications development,1242,2.170
+South Africa,"Higher Income, Urban",0.204,Joomla,WebCMS,3,0.005
+South Africa,"Higher Income, Urban",0.204,Kali Linux,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Knowledge base,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Kotlin,software and applications development,157,0.274
+South Africa,"Higher Income, Urban",0.204,Kubernetes,cloud and infrastructure,1105,1.931
+South Africa,"Higher Income, Urban",0.204,LDAP,query languages,29,0.051
+South Africa,"Higher Income, Urban",0.204,LESS,Unclassified,22,0.038
+South Africa,"Higher Income, Urban",0.204,LINQ,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Learning technologies,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Linux,cloud and infrastructure,820,1.433
+South Africa,"Higher Income, Urban",0.204,Machine Learning,artificial intelligence,688,1.202
+South Africa,"Higher Income, Urban",0.204,Metasploit,software and applications development and analysis,6,0.010
+South Africa,"Higher Income, Urban",0.204,Microservices,software architecture,1205,2.106
+South Africa,"Higher Income, Urban",0.204,Microsoft Access,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Microsoft Azure,cloud and infrastructure,2338,4.085
+South Africa,"Higher Income, Urban",0.204,Microsoft Excel,data analysis and business intelligence,192,0.336
+South Africa,"Higher Income, Urban",0.204,Mobile device management,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,MongoDB,database management,507,0.886
+South Africa,"Higher Income, Urban",0.204,Nessus,software and applications development and analysis,8,0.014
+South Africa,"Higher Income, Urban",0.204,Network Administration,network and systems administration,994,1.737
+South Africa,"Higher Income, Urban",0.204,Network engineering,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Network standards,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Normalise data,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,OWASP ZAP,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Objective-C,computer programming,19,0.033
+South Africa,"Higher Income, Urban",0.204,Online analytical processing,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Online gambling,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Operate private branch exchange,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Operate relational database management system,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Operating systems,software and applications development and analysis,31,0.054
+South Africa,"Higher Income, Urban",0.204,Oracle Application Development Framework,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,PHP,software and applications development,350,0.612
+South Africa,"Higher Income, Urban",0.204,Parallel computing,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Penetration testing tool,software and applications development and analysis,5,0.009
+South Africa,"Higher Income, Urban",0.204,Perl,computer programming,33,0.058
+South Africa,"Higher Income, Urban",0.204,Power BI,data analysis and business intelligence,706,1.234
+South Africa,"Higher Income, Urban",0.204,Predictive maintenance,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Printed circuit boards,Unclassified,6,0.010
+South Africa,"Higher Income, Urban",0.204,Programmable logic controller,electronics and automation,14,0.024
+South Africa,"Higher Income, Urban",0.204,Property management software,Unclassified,7,0.012
+South Africa,"Higher Income, Urban",0.204,Puppet (tools for software configuration management),Unclassified,13,0.023
+South Africa,"Higher Income, Urban",0.204,Python,software and applications development,2492,4.355
+South Africa,"Higher Income, Urban",0.204,Quality control systems,Unclassified,4,0.007
+South Africa,"Higher Income, Urban",0.204,Quantitative analysis,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,R,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,RAGE (digital game creation systems),Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,REST APIs,software and applications development,1252,2.188
+South Africa,"Higher Income, Urban",0.204,React,software and applications development,1128,1.971
+South Africa,"Higher Income, Urban",0.204,Redis,database management,246,0.430
+South Africa,"Higher Income, Urban",0.204,Repair database,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Robotics,electronics and automation,21,0.037
+South Africa,"Higher Income, Urban",0.204,Ruby,software and applications development,134,0.234
+South Africa,"Higher Income, Urban",0.204,Rust,software and applications development,48,0.084
+South Africa,"Higher Income, Urban",0.204,SAP Data Services,"data extraction, transformation and loading tools",419,0.732
+South Africa,"Higher Income, Urban",0.204,SAP R3,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,SPARK,software frameworks,561,0.980
+South Africa,"Higher Income, Urban",0.204,SQL Server Integration Services,"data extraction, transformation and loading tools",117,0.204
+South Africa,"Higher Income, Urban",0.204,SQL Server,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,SQL,database management,3457,6.041
+South Africa,"Higher Income, Urban",0.204,Salesforce,customer relationship management,1377,2.406
+South Africa,"Higher Income, Urban",0.204,Salt (tools for software configuration management),tools for software configuration management,14,0.024
+South Africa,"Higher Income, Urban",0.204,Scala,software and applications development and analysis,168,0.294
+South Africa,"Higher Income, Urban",0.204,Scratch,Unclassified,6,0.010
+South Africa,"Higher Income, Urban",0.204,Search engines,Unclassified,9,0.016
+South Africa,"Higher Income, Urban",0.204,Sensors,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Service-oriented modelling,database and network design and administration,686,1.199
+South Africa,"Higher Income, Urban",0.204,Signal processing,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Smart contract,Unclassified,5,0.009
+South Africa,"Higher Income, Urban",0.204,Software Testing,software quality assurance,1264,2.209
+South Africa,"Higher Income, Urban",0.204,Software anomalies,Unclassified,10,0.017
+South Africa,"Higher Income, Urban",0.204,Software interaction design,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Source (digital game creation systems),Unclassified,109,0.190
+South Africa,"Higher Income, Urban",0.204,Stay up to date with social media,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Swift,software and applications development,151,0.264
+South Africa,"Higher Income, Urban",0.204,System design,software and applications development and analysis,78,0.136
+South Africa,"Higher Income, Urban",0.204,Systems Administration,network and systems administration,358,0.626
+South Africa,"Higher Income, Urban",0.204,Systems thinking,Unclassified,4,0.007
+South Africa,"Higher Income, Urban",0.204,THC Hydra,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,Tableau,data analysis and business intelligence,297,0.519
+South Africa,"Higher Income, Urban",0.204,Technical drawings,Unclassified,3,0.005
+South Africa,"Higher Income, Urban",0.204,Telecommunications engineering,electronics and automation,1,0.002
+South Africa,"Higher Income, Urban",0.204,Teradata Database,Unclassified,6,0.010
+South Africa,"Higher Income, Urban",0.204,Tools for software configuration management,software and applications development and analysis,6,0.010
+South Africa,"Higher Income, Urban",0.204,Trading software,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Transmission technology,database and network design and administration,98,0.171
+South Africa,"Higher Income, Urban",0.204,TypeScript,software and applications development,605,1.057
+South Africa,"Higher Income, Urban",0.204,UI/UX Design,design,628,1.097
+South Africa,"Higher Income, Urban",0.204,Unified modelling language,software architecture models,68,0.119
+South Africa,"Higher Income, Urban",0.204,Unity (digital game creation systems),digital game creation systems,28,0.049
+South Africa,"Higher Income, Urban",0.204,Unmanned air systems,electronics and automation,3,0.005
+South Africa,"Higher Income, Urban",0.204,Unstructured data,database and network design and administration,19,0.033
+South Africa,"Higher Income, Urban",0.204,Video Production,media production,21,0.037
+South Africa,"Higher Income, Urban",0.204,Video surveillance,accessing and analysing digital data,12,0.021
+South Africa,"Higher Income, Urban",0.204,Visual Basic,Unclassified,10,0.017
+South Africa,"Higher Income, Urban",0.204,Visualise data,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Vue.js,software and applications development,425,0.743
+South Africa,"Higher Income, Urban",0.204,Web analytics,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,Web services,Unclassified,18,0.031
+South Africa,"Higher Income, Urban",0.204,WebEx,Unclassified,1,0.002
+South Africa,"Higher Income, Urban",0.204,WildFly,Unclassified,7,0.012
+South Africa,"Higher Income, Urban",0.204,Wireshark,software and applications development and analysis,7,0.012
+South Africa,"Higher Income, Urban",0.204,WorkStraight,use communication and collaboration software,8,0.014
+South Africa,"Higher Income, Urban",0.204,iOS,software and applications development and analysis,116,0.203
+South Africa,"Higher Income, Urban",0.204,procurement of ICT network equipment,Unclassified,2,0.003
+South Africa,"Higher Income, Urban",0.204,tools for ICT test automation,Unclassified,1,0.002
+South Sudan,(not clustered),,Data Science,data analysis and business intelligence,4,44.444
+South Sudan,(not clustered),,Graphic Design,design,1,11.111
+South Sudan,(not clustered),,HTML,software and applications development,1,11.111
+South Sudan,(not clustered),,Network Administration,network and systems administration,2,22.222
+South Sudan,(not clustered),,Power BI,data analysis and business intelligence,1,11.111
+Sudan,Near the Average,0.164,Computer programming,software and applications development and analysis,1,14.286
+Sudan,Near the Average,0.164,Computer technology,electronics and automation,1,14.286
+Sudan,Near the Average,0.164,Cybersecurity,cybersecurity,2,28.571
+Sudan,Near the Average,0.164,SAP Data Services,"data extraction, transformation and loading tools",1,14.286
+Sudan,Near the Average,0.164,iOS,software and applications development and analysis,2,28.571
+Tanzania,Near the Average,0.084,Agile,management and administration,16,2.873
+Tanzania,Near the Average,0.084,Amazon Web Services,cloud and infrastructure,13,2.334
+Tanzania,Near the Average,0.084,Android (mobile operating systems),software and applications development and analysis,3,0.539
+Tanzania,Near the Average,0.084,Angular,software and applications development,2,0.359
+Tanzania,Near the Average,0.084,Artificial Intelligence,artificial intelligence,1,0.180
+Tanzania,Near the Average,0.084,Assembly,computer programming,3,0.539
+Tanzania,Near the Average,0.084,Business intelligence,management and administration,2,0.359
+Tanzania,Near the Average,0.084,C#,software and applications development,7,1.257
+Tanzania,Near the Average,0.084,C++,software and applications development,7,1.257
+Tanzania,Near the Average,0.084,CSS,software and applications development,1,0.180
+Tanzania,Near the Average,0.084,Computer programming,software and applications development and analysis,5,0.898
+Tanzania,Near the Average,0.084,Computer science,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,Computer technology,electronics and automation,44,7.899
+Tanzania,Near the Average,0.084,Concepts of telecommunications,electronics and automation,1,0.180
+Tanzania,Near the Average,0.084,Content Writing,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Control systems,electronics and automation,3,0.539
+Tanzania,Near the Average,0.084,Cybersecurity,cybersecurity,14,2.513
+Tanzania,Near the Average,0.084,Data Analysis,data analysis and business intelligence,42,7.540
+Tanzania,Near the Average,0.084,Data Science,data analysis and business intelligence,17,3.052
+Tanzania,Near the Average,0.084,"Data extraction, transformation and loading tools",database and network design and administration,2,0.359
+Tanzania,Near the Average,0.084,Data processing,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Data protection,database and network design and administration,4,0.718
+Tanzania,Near the Average,0.084,Database management systems,database and network design and administration,2,0.359
+Tanzania,Near the Average,0.084,Database,database and network design and administration,9,1.616
+Tanzania,Near the Average,0.084,Design process,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,DevOps,cloud and infrastructure,9,1.616
+Tanzania,Near the Average,0.084,Disaster recovery,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Docker,cloud and infrastructure,9,1.616
+Tanzania,Near the Average,0.084,E-commerce systems,software and applications development,8,1.436
+Tanzania,Near the Average,0.084,Elasticsearch,database management,4,0.718
+Tanzania,Near the Average,0.084,Electronic communication,electronics and automation,5,0.898
+Tanzania,Near the Average,0.084,GDPR,Unclassified,3,0.539
+Tanzania,Near the Average,0.084,Git,software and applications development,7,1.257
+Tanzania,Near the Average,0.084,Google Cloud Platform,cloud and infrastructure,9,1.616
+Tanzania,Near the Average,0.084,Graphic Design,design,6,1.077
+Tanzania,Near the Average,0.084,HTML,software and applications development,1,0.180
+Tanzania,Near the Average,0.084,Hadoop,software frameworks,2,0.359
+Tanzania,Near the Average,0.084,Hardware testing methods,software and applications development and analysis,2,0.359
+Tanzania,Near the Average,0.084,Internet of Things,computer use,1,0.180
+Tanzania,Near the Average,0.084,Java,software and applications development,10,1.795
+Tanzania,Near the Average,0.084,JavaScript,software and applications development,6,1.077
+Tanzania,Near the Average,0.084,Knowledge base,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Kubernetes,cloud and infrastructure,8,1.436
+Tanzania,Near the Average,0.084,LDAP,query languages,1,0.180
+Tanzania,Near the Average,0.084,Linux,cloud and infrastructure,21,3.770
+Tanzania,Near the Average,0.084,Machine Learning,artificial intelligence,4,0.718
+Tanzania,Near the Average,0.084,Microservices,software architecture,10,1.795
+Tanzania,Near the Average,0.084,Microsoft Azure,cloud and infrastructure,14,2.513
+Tanzania,Near the Average,0.084,Microsoft Excel,data analysis and business intelligence,5,0.898
+Tanzania,Near the Average,0.084,MongoDB,database management,8,1.436
+Tanzania,Near the Average,0.084,Network Administration,network and systems administration,26,4.668
+Tanzania,Near the Average,0.084,Normalise data,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Operating systems,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,PHP,software and applications development,3,0.539
+Tanzania,Near the Average,0.084,Power BI,data analysis and business intelligence,10,1.795
+Tanzania,Near the Average,0.084,Programmable logic controller,electronics and automation,1,0.180
+Tanzania,Near the Average,0.084,Python,software and applications development,22,3.950
+Tanzania,Near the Average,0.084,REST APIs,software and applications development,10,1.795
+Tanzania,Near the Average,0.084,React,software and applications development,3,0.539
+Tanzania,Near the Average,0.084,Redis,database management,1,0.180
+Tanzania,Near the Average,0.084,Repair database,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Ruby,software and applications development,3,0.539
+Tanzania,Near the Average,0.084,SAP Data Services,"data extraction, transformation and loading tools",11,1.975
+Tanzania,Near the Average,0.084,SPARK,software frameworks,4,0.718
+Tanzania,Near the Average,0.084,SQL,database management,28,5.027
+Tanzania,Near the Average,0.084,Salesforce,customer relationship management,21,3.770
+Tanzania,Near the Average,0.084,Scala,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,Service-oriented modelling,database and network design and administration,2,0.359
+Tanzania,Near the Average,0.084,Software Testing,software quality assurance,12,2.154
+Tanzania,Near the Average,0.084,Software anomalies,Unclassified,1,0.180
+Tanzania,Near the Average,0.084,Source (digital game creation systems),Unclassified,2,0.359
+Tanzania,Near the Average,0.084,Swift,software and applications development,4,0.718
+Tanzania,Near the Average,0.084,System design,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,Systems Administration,network and systems administration,11,1.975
+Tanzania,Near the Average,0.084,Tableau,data analysis and business intelligence,2,0.359
+Tanzania,Near the Average,0.084,Tools for software configuration management,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,Transmission technology,database and network design and administration,2,0.359
+Tanzania,Near the Average,0.084,TypeScript,software and applications development,4,0.718
+Tanzania,Near the Average,0.084,UI/UX Design,design,4,0.718
+Tanzania,Near the Average,0.084,Video surveillance,accessing and analysing digital data,2,0.359
+Tanzania,Near the Average,0.084,Wireshark,software and applications development and analysis,1,0.180
+Tanzania,Near the Average,0.084,iOS,software and applications development and analysis,4,0.718
+Togo,Near the Average,0.146,Agile,management and administration,1,25.000
+Togo,Near the Average,0.146,Git,software and applications development,1,25.000
+Togo,Near the Average,0.146,Python,software and applications development,1,25.000
+Togo,Near the Average,0.146,Vue.js,software and applications development,1,25.000
+Tunisia,"Strong Health, Low Poverty",0.147,Android (mobile operating systems),software and applications development and analysis,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Computer technology,electronics and automation,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Data Analysis,data analysis and business intelligence,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Docker,cloud and infrastructure,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,E-commerce systems,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Google Cloud Platform,cloud and infrastructure,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,JavaScript,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Kotlin,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Microservices,software architecture,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Python,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,REST APIs,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,React,software and applications development,2,10.000
+Tunisia,"Strong Health, Low Poverty",0.147,Redis,database management,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,SQL,database management,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Software Testing,software quality assurance,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Swift,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,Systems Administration,network and systems administration,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,TypeScript,software and applications development,1,5.000
+Tunisia,"Strong Health, Low Poverty",0.147,iOS,software and applications development and analysis,1,5.000
+Uganda,Near the Average,0.096,ABAP,computer programming,1,0.372
+Uganda,Near the Average,0.096,Agile,management and administration,9,3.346
+Uganda,Near the Average,0.096,Amazon Web Services,cloud and infrastructure,3,1.115
+Uganda,Near the Average,0.096,Artificial Intelligence,artificial intelligence,3,1.115
+Uganda,Near the Average,0.096,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,1,0.372
+Uganda,Near the Average,0.096,Business intelligence,management and administration,3,1.115
+Uganda,Near the Average,0.096,Computer programming,software and applications development and analysis,1,0.372
+Uganda,Near the Average,0.096,Computer technology,electronics and automation,30,11.152
+Uganda,Near the Average,0.096,Concepts of telecommunications,electronics and automation,1,0.372
+Uganda,Near the Average,0.096,Cybersecurity,cybersecurity,7,2.602
+Uganda,Near the Average,0.096,Data Analysis,data analysis and business intelligence,32,11.896
+Uganda,Near the Average,0.096,Data Science,data analysis and business intelligence,23,8.550
+Uganda,Near the Average,0.096,"Data extraction, transformation and loading tools",database and network design and administration,2,0.743
+Uganda,Near the Average,0.096,Database,database and network design and administration,1,0.372
+Uganda,Near the Average,0.096,DevOps,cloud and infrastructure,3,1.115
+Uganda,Near the Average,0.096,Docker,cloud and infrastructure,1,0.372
+Uganda,Near the Average,0.096,E-commerce systems,software and applications development,5,1.859
+Uganda,Near the Average,0.096,Electronic communication,electronics and automation,1,0.372
+Uganda,Near the Average,0.096,Git,software and applications development,3,1.115
+Uganda,Near the Average,0.096,Google Cloud Platform,cloud and infrastructure,3,1.115
+Uganda,Near the Average,0.096,Graphic Design,design,3,1.115
+Uganda,Near the Average,0.096,Hardware testing methods,software and applications development and analysis,1,0.372
+Uganda,Near the Average,0.096,JavaScript,software and applications development,2,0.743
+Uganda,Near the Average,0.096,Kubernetes,cloud and infrastructure,2,0.743
+Uganda,Near the Average,0.096,Linux,cloud and infrastructure,4,1.487
+Uganda,Near the Average,0.096,Microsoft Azure,cloud and infrastructure,1,0.372
+Uganda,Near the Average,0.096,Microsoft Excel,data analysis and business intelligence,2,0.743
+Uganda,Near the Average,0.096,Network Administration,network and systems administration,17,6.320
+Uganda,Near the Average,0.096,Operating systems,software and applications development and analysis,1,0.372
+Uganda,Near the Average,0.096,Outsourcing model,Unclassified,1,0.372
+Uganda,Near the Average,0.096,PHP,software and applications development,2,0.743
+Uganda,Near the Average,0.096,Power BI,data analysis and business intelligence,16,5.948
+Uganda,Near the Average,0.096,Python,software and applications development,13,4.833
+Uganda,Near the Average,0.096,REST APIs,software and applications development,2,0.743
+Uganda,Near the Average,0.096,SAP Data Services,"data extraction, transformation and loading tools",5,1.859
+Uganda,Near the Average,0.096,SPARK,software frameworks,1,0.372
+Uganda,Near the Average,0.096,SQL,database management,8,2.974
+Uganda,Near the Average,0.096,Salesforce,customer relationship management,15,5.576
+Uganda,Near the Average,0.096,Service-oriented modelling,database and network design and administration,1,0.372
+Uganda,Near the Average,0.096,Software Testing,software quality assurance,13,4.833
+Uganda,Near the Average,0.096,Source (digital game creation systems),Unclassified,2,0.743
+Uganda,Near the Average,0.096,Swift,software and applications development,2,0.743
+Uganda,Near the Average,0.096,Systems Administration,network and systems administration,4,1.487
+Uganda,Near the Average,0.096,Tableau,data analysis and business intelligence,6,2.230
+Uganda,Near the Average,0.096,TypeScript,software and applications development,6,2.230
+Uganda,Near the Average,0.096,UI/UX Design,design,5,1.859
+Uganda,Near the Average,0.096,Unity (digital game creation systems),digital game creation systems,1,0.372
+Zambia,"High Fertility, Low Literacy",0.186,Agile,management and administration,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Amazon Web Services,cloud and infrastructure,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Android (mobile operating systems),software and applications development and analysis,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Artificial Intelligence,artificial intelligence,8,5.096
+Zambia,"High Fertility, Low Literacy",0.186,Assembly,computer programming,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Augmented reality,information and communication technologies not elsewhere classified,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Blockchain,emerging technologies,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,C++,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Computer programming,software and applications development and analysis,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Computer technology,electronics and automation,20,12.739
+Zambia,"High Fertility, Low Literacy",0.186,Control systems,electronics and automation,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Cybersecurity,cybersecurity,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Data Analysis,data analysis and business intelligence,17,10.828
+Zambia,"High Fertility, Low Literacy",0.186,Data Science,data analysis and business intelligence,9,5.732
+Zambia,"High Fertility, Low Literacy",0.186,"Data extraction, transformation and loading tools",database and network design and administration,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Database,database and network design and administration,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,DevOps,cloud and infrastructure,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Docker,cloud and infrastructure,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,E-commerce systems,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Gather data,"organise information, objects and resources",1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Git,software and applications development,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Google Cloud Platform,cloud and infrastructure,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,JavaScript,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Kubernetes,cloud and infrastructure,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Linux,cloud and infrastructure,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Machine Learning,artificial intelligence,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Microsoft Azure,cloud and infrastructure,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Network Administration,network and systems administration,6,3.822
+Zambia,"High Fertility, Low Literacy",0.186,Power BI,data analysis and business intelligence,4,2.548
+Zambia,"High Fertility, Low Literacy",0.186,Programmable logic controller,electronics and automation,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Python,software and applications development,12,7.643
+Zambia,"High Fertility, Low Literacy",0.186,REST APIs,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,React,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,Ruby,software and applications development,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,SAP Data Services,"data extraction, transformation and loading tools",6,3.822
+Zambia,"High Fertility, Low Literacy",0.186,SPARK,software frameworks,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,SQL,database management,8,5.096
+Zambia,"High Fertility, Low Literacy",0.186,Salesforce,customer relationship management,4,2.548
+Zambia,"High Fertility, Low Literacy",0.186,Sensors,Unclassified,6,3.822
+Zambia,"High Fertility, Low Literacy",0.186,Service-oriented modelling,database and network design and administration,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,Software Testing,software quality assurance,3,1.911
+Zambia,"High Fertility, Low Literacy",0.186,Systems Administration,network and systems administration,4,2.548
+Zambia,"High Fertility, Low Literacy",0.186,Tableau,data analysis and business intelligence,3,1.911
+Zambia,"High Fertility, Low Literacy",0.186,Transmission technology,database and network design and administration,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,TypeScript,software and applications development,2,1.274
+Zambia,"High Fertility, Low Literacy",0.186,UI/UX Design,design,1,0.637
+Zambia,"High Fertility, Low Literacy",0.186,iOS,software and applications development and analysis,1,0.637
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Agile,management and administration,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Amazon Web Services,cloud and infrastructure,3,2.632
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Artificial Intelligence,artificial intelligence,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Assembly,computer programming,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,4,3.509
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Business intelligence,management and administration,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,C#,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,C++,software and applications development,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Computer programming,software and applications development and analysis,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Computer technology,electronics and automation,10,8.772
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Content Writing,Unclassified,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Cybersecurity,cybersecurity,3,2.632
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Data Analysis,data analysis and business intelligence,6,5.263
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Data Science,data analysis and business intelligence,5,4.386
+Zimbabwe,"Net Emigration, Slow Growth",0.003,"Data extraction, transformation and loading tools",database and network design and administration,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Database,database and network design and administration,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,DevOps,cloud and infrastructure,4,3.509
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Docker,cloud and infrastructure,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,E-commerce systems,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Electronic communication,electronics and automation,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Git,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Google Cloud Platform,cloud and infrastructure,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Graphic Design,design,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,HTML,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Information security strategy,Unclassified,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Java,software and applications development,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,JavaScript,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Kubernetes,cloud and infrastructure,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,LDAP,query languages,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Linux,cloud and infrastructure,3,2.632
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Microsoft Azure,cloud and infrastructure,4,3.509
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Network Administration,network and systems administration,8,7.018
+Zimbabwe,"Net Emigration, Slow Growth",0.003,PHP,software and applications development,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Power BI,data analysis and business intelligence,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Python,software and applications development,7,6.140
+Zimbabwe,"Net Emigration, Slow Growth",0.003,REST APIs,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,SPARK,software frameworks,5,4.386
+Zimbabwe,"Net Emigration, Slow Growth",0.003,SQL Server Integration Services,"data extraction, transformation and loading tools",1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,SQL,database management,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Salesforce,customer relationship management,7,6.140
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Service-oriented modelling,database and network design and administration,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Software Testing,software quality assurance,2,1.754
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Source (digital game creation systems),Unclassified,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Swift,software and applications development,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Systems Administration,network and systems administration,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,Tableau,data analysis and business intelligence,1,0.877
+Zimbabwe,"Net Emigration, Slow Growth",0.003,TypeScript,software and applications development,2,1.754

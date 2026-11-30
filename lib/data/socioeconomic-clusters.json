@@ -1,0 +1,1831 @@
+{
+  "generatedAt": "2026-10-17T19:52:39Z",
+  "generatedBy": "scripts/kmeans_socioeconomic_clusters.py",
+  "source": {
+    "title": "Layer: Africa All Data",
+    "caveat": "A schools teaching layer, not a statistical release: figures are transcribed from CIA World Factbook and World Bank at dates the layer does not state. Newest values are 2019 population and 2021 GDP growth."
+  },
+  "method": {
+    "algorithm": "k-means (scikit-learn), features standardised",
+    "k": 5,
+    "kChosenBy": "elbow — point furthest from the chord joining the inertia curve's endpoints",
+    "silhouetteAtK": 0.161,
+    "silhouettePeakK": 2,
+    "silhouettePeak": 0.312,
+    "nInit": 50,
+    "randomState": 42
+  },
+  "features": [
+    {
+      "id": "unemploymentPct",
+      "label": "Unemployment %"
+    },
+    {
+      "id": "belowPovertyPct",
+      "label": "Below poverty %"
+    },
+    {
+      "id": "literacyPct",
+      "label": "Literacy %"
+    },
+    {
+      "id": "gdpPerCapitaPpp",
+      "label": "GDP/capita PPP"
+    },
+    {
+      "id": "gdpGrowth2021",
+      "label": "GDP growth %"
+    },
+    {
+      "id": "growthRate",
+      "label": "Pop. growth %"
+    },
+    {
+      "id": "urbanPct",
+      "label": "Urban %"
+    },
+    {
+      "id": "densitySqMi",
+      "label": "Density /mi²"
+    },
+    {
+      "id": "lifeExpectancy",
+      "label": "Life expectancy"
+    },
+    {
+      "id": "infantMortality",
+      "label": "Infant mortality"
+    },
+    {
+      "id": "maternalMortality",
+      "label": "Maternal mortality"
+    },
+    {
+      "id": "physiciansPer1000",
+      "label": "Physicians /1k"
+    },
+    {
+      "id": "birthRate",
+      "label": "Birth rate"
+    },
+    {
+      "id": "deathRate",
+      "label": "Death rate"
+    },
+    {
+      "id": "fertilityRate",
+      "label": "Fertility rate"
+    },
+    {
+      "id": "netMigration",
+      "label": "Net migration"
+    }
+  ],
+  "overallMean": {
+    "unemploymentPct": 16.97,
+    "belowPovertyPct": 38.29,
+    "literacyPct": 69.55,
+    "gdpPerCapitaPpp": 6639.02,
+    "gdpGrowth2021": 4.99,
+    "growthRate": 2.19,
+    "urbanPct": 46.32,
+    "densitySqMi": 283.19,
+    "lifeExpectancy": 65.07,
+    "infantMortality": 40.97,
+    "maternalMortality": 373.07,
+    "physiciansPer1000": 0.4,
+    "birthRate": 30.89,
+    "deathRate": 7.7,
+    "fertilityRate": 4.03,
+    "netMigration": -1.3
+  },
+  "nameWarnings": [],
+  "droppedFeatures": [
+    {
+      "id": "population",
+      "reason": "rule 1 — raw count"
+    },
+    {
+      "id": "gdpTotalUsdM",
+      "reason": "rule 1 — raw count"
+    },
+    {
+      "id": "areaSqKm",
+      "reason": "rule 1 — raw count"
+    },
+    {
+      "id": "literacyMalePct",
+      "reason": "rule 2 — duplicate of literacyPct (51 vs 53 covered)"
+    },
+    {
+      "id": "literacyFemalePct",
+      "reason": "rule 2 — duplicate of literacyPct (51 vs 53 covered)"
+    },
+    {
+      "id": "gdpPerCapitaWb",
+      "reason": "rule 2 — duplicate of gdpPerCapitaPpp (52 vs 53 covered)"
+    }
+  ],
+  "droppedCountries": [
+    "Burundi",
+    "Cabo Verde",
+    "Chad",
+    "Democratic Republic of the Congo",
+    "Djibouti",
+    "Gambia",
+    "Ghana",
+    "Guinea-Bissau",
+    "Ivory Coast",
+    "Sao Tome and Principe",
+    "Seychelles",
+    "Somalia",
+    "South Sudan"
+  ],
+  "sweep": [
+    {
+      "k": 1,
+      "inertia": 656.0,
+      "silhouette": null
+    },
+    {
+      "k": 2,
+      "inertia": 457.385,
+      "silhouette": 0.312
+    },
+    {
+      "k": 3,
+      "inertia": 389.627,
+      "silhouette": 0.25
+    },
+    {
+      "k": 4,
+      "inertia": 343.11,
+      "silhouette": 0.231
+    },
+    {
+      "k": 5,
+      "inertia": 303.448,
+      "silhouette": 0.161
+    },
+    {
+      "k": 6,
+      "inertia": 272.204,
+      "silhouette": 0.179
+    },
+    {
+      "k": 7,
+      "inertia": 243.229,
+      "silhouette": 0.187
+    },
+    {
+      "k": 8,
+      "inertia": 217.636,
+      "silhouette": 0.183
+    },
+    {
+      "k": 9,
+      "inertia": 193.4,
+      "silhouette": 0.185
+    },
+    {
+      "k": 10,
+      "inertia": 178.089,
+      "silhouette": 0.183
+    },
+    {
+      "k": 11,
+      "inertia": 157.031,
+      "silhouette": 0.185
+    },
+    {
+      "k": 12,
+      "inertia": 144.046,
+      "silhouette": 0.179
+    },
+    {
+      "k": 13,
+      "inertia": 133.824,
+      "silhouette": 0.184
+    },
+    {
+      "k": 14,
+      "inertia": 122.965,
+      "silhouette": 0.186
+    },
+    {
+      "k": 15,
+      "inertia": 109.338,
+      "silhouette": 0.186
+    }
+  ],
+  "pca": {
+    "explained": [
+      0.4063,
+      0.1358
+    ],
+    "pc1": [
+      {
+        "feature": "birthRate",
+        "weight": 0.3515
+      },
+      {
+        "feature": "infantMortality",
+        "weight": 0.345
+      },
+      {
+        "feature": "fertilityRate",
+        "weight": 0.3341
+      },
+      {
+        "feature": "physiciansPer1000",
+        "weight": -0.3282
+      },
+      {
+        "feature": "lifeExpectancy",
+        "weight": -0.3157
+      },
+      {
+        "feature": "growthRate",
+        "weight": 0.2712
+      },
+      {
+        "feature": "literacyPct",
+        "weight": -0.2686
+      },
+      {
+        "feature": "maternalMortality",
+        "weight": 0.2549
+      },
+      {
+        "feature": "gdpPerCapitaPpp",
+        "weight": -0.2497
+      },
+      {
+        "feature": "belowPovertyPct",
+        "weight": 0.2373
+      },
+      {
+        "feature": "urbanPct",
+        "weight": -0.1918
+      },
+      {
+        "feature": "deathRate",
+        "weight": 0.1902
+      },
+      {
+        "feature": "gdpGrowth2021",
+        "weight": -0.1438
+      },
+      {
+        "feature": "densitySqMi",
+        "weight": -0.108
+      },
+      {
+        "feature": "netMigration",
+        "weight": -0.0515
+      },
+      {
+        "feature": "unemploymentPct",
+        "weight": -0.0331
+      }
+    ],
+    "pc2": [
+      {
+        "feature": "growthRate",
+        "weight": 0.4673
+      },
+      {
+        "feature": "netMigration",
+        "weight": 0.4631
+      },
+      {
+        "feature": "deathRate",
+        "weight": -0.4046
+      },
+      {
+        "feature": "fertilityRate",
+        "weight": 0.2911
+      },
+      {
+        "feature": "lifeExpectancy",
+        "weight": 0.276
+      },
+      {
+        "feature": "birthRate",
+        "weight": 0.2331
+      },
+      {
+        "feature": "belowPovertyPct",
+        "weight": -0.2323
+      },
+      {
+        "feature": "urbanPct",
+        "weight": 0.2277
+      },
+      {
+        "feature": "literacyPct",
+        "weight": -0.1489
+      },
+      {
+        "feature": "densitySqMi",
+        "weight": -0.1358
+      },
+      {
+        "feature": "unemploymentPct",
+        "weight": -0.1223
+      },
+      {
+        "feature": "physiciansPer1000",
+        "weight": 0.1092
+      },
+      {
+        "feature": "gdpPerCapitaPpp",
+        "weight": 0.0929
+      },
+      {
+        "feature": "maternalMortality",
+        "weight": -0.0744
+      },
+      {
+        "feature": "gdpGrowth2021",
+        "weight": -0.0247
+      },
+      {
+        "feature": "infantMortality",
+        "weight": -0.0099
+      }
+    ]
+  },
+  "influence": [
+    {
+      "feature": "growthRate",
+      "score": 0.738
+    },
+    {
+      "feature": "fertilityRate",
+      "score": 0.625
+    },
+    {
+      "feature": "deathRate",
+      "score": 0.595
+    },
+    {
+      "feature": "lifeExpectancy",
+      "score": 0.592
+    },
+    {
+      "feature": "birthRate",
+      "score": 0.585
+    },
+    {
+      "feature": "netMigration",
+      "score": 0.515
+    },
+    {
+      "feature": "belowPovertyPct",
+      "score": 0.47
+    },
+    {
+      "feature": "physiciansPer1000",
+      "score": 0.437
+    },
+    {
+      "feature": "urbanPct",
+      "score": 0.419
+    },
+    {
+      "feature": "literacyPct",
+      "score": 0.418
+    },
+    {
+      "feature": "infantMortality",
+      "score": 0.355
+    },
+    {
+      "feature": "gdpPerCapitaPpp",
+      "score": 0.343
+    },
+    {
+      "feature": "maternalMortality",
+      "score": 0.329
+    },
+    {
+      "feature": "densitySqMi",
+      "score": 0.244
+    },
+    {
+      "feature": "gdpGrowth2021",
+      "score": 0.168
+    },
+    {
+      "feature": "unemploymentPct",
+      "score": 0.155
+    }
+  ],
+  "clusters": [
+    {
+      "id": 0,
+      "size": 5,
+      "members": [
+        "Algeria",
+        "Libya",
+        "Mauritius",
+        "Morocco",
+        "Tunisia"
+      ],
+      "centre": {
+        "unemploymentPct": 14.62,
+        "belowPovertyPct": 13.76,
+        "literacyPct": 83.86,
+        "gdpPerCapitaPpp": 13520.0,
+        "gdpGrowth2021": 10.16,
+        "growthRate": 1.13,
+        "urbanPct": 66.0,
+        "densitySqMi": 560.81,
+        "lifeExpectancy": 76.05,
+        "infantMortality": 13.45,
+        "maternalMortality": 71.6,
+        "physiciansPer1000": 1.68,
+        "birthRate": 17.86,
+        "deathRate": 5.61,
+        "fertilityRate": 2.37,
+        "netMigration": -0.95
+      },
+      "centreZ": {
+        "unemploymentPct": -0.158,
+        "belowPovertyPct": -1.677,
+        "literacyPct": 0.82,
+        "gdpPerCapitaPpp": 0.953,
+        "gdpGrowth2021": 1.012,
+        "growthRate": -1.267,
+        "urbanPct": 1.071,
+        "densitySqMi": 0.583,
+        "lifeExpectancy": 1.932,
+        "infantMortality": -1.731,
+        "maternalMortality": -1.314,
+        "physiciansPer1000": 2.309,
+        "birthRate": -1.629,
+        "deathRate": -0.969,
+        "fertilityRate": -1.388,
+        "netMigration": 0.138
+      },
+      "distinguishing": [
+        {
+          "feature": "physiciansPer1000",
+          "z": 2.31
+        },
+        {
+          "feature": "lifeExpectancy",
+          "z": 1.93
+        },
+        {
+          "feature": "infantMortality",
+          "z": -1.73
+        }
+      ],
+      "meanSilhouette": 0.112,
+      "name": "Strong Health, Low Poverty",
+      "evidence": [
+        {
+          "feature": "lifeExpectancy",
+          "z": 1.93
+        },
+        {
+          "feature": "belowPovertyPct",
+          "z": -1.68
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "size": 11,
+      "members": [
+        "Angola",
+        "Benin",
+        "Cameroon",
+        "Guinea",
+        "Liberia",
+        "Mali",
+        "Mozambique",
+        "Niger",
+        "Nigeria",
+        "Sierra Leone",
+        "Zambia"
+      ],
+      "centre": {
+        "unemploymentPct": 8.78,
+        "belowPovertyPct": 43.97,
+        "literacyPct": 54.7,
+        "gdpPerCapitaPpp": 2954.55,
+        "gdpGrowth2021": 3.64,
+        "growthRate": 2.92,
+        "urbanPct": 45.91,
+        "densitySqMi": 166.76,
+        "lifeExpectancy": 60.31,
+        "infantMortality": 58.93,
+        "maternalMortality": 546.73,
+        "physiciansPer1000": 0.14,
+        "birthRate": 39.37,
+        "deathRate": 9.18,
+        "fertilityRate": 5.32,
+        "netMigration": -0.98
+      },
+      "centreZ": {
+        "unemploymentPct": -0.549,
+        "belowPovertyPct": 0.389,
+        "literacyPct": -0.85,
+        "gdpPerCapitaPpp": -0.51,
+        "gdpGrowth2021": -0.265,
+        "growthRate": 0.871,
+        "urbanPct": -0.022,
+        "densitySqMi": -0.245,
+        "lifeExpectancy": -0.838,
+        "infantMortality": 1.13,
+        "maternalMortality": 0.757,
+        "physiciansPer1000": -0.468,
+        "birthRate": 1.06,
+        "deathRate": 0.693,
+        "fertilityRate": 1.081,
+        "netMigration": 0.124
+      },
+      "distinguishing": [
+        {
+          "feature": "infantMortality",
+          "z": 1.13
+        },
+        {
+          "feature": "fertilityRate",
+          "z": 1.08
+        },
+        {
+          "feature": "birthRate",
+          "z": 1.06
+        }
+      ],
+      "meanSilhouette": 0.23,
+      "name": "High Fertility, Low Literacy",
+      "evidence": [
+        {
+          "feature": "fertilityRate",
+          "z": 1.08
+        },
+        {
+          "feature": "literacyPct",
+          "z": -0.85
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "size": 6,
+      "members": [
+        "Botswana",
+        "Egypt",
+        "Equatorial Guinea",
+        "Gabon",
+        "Namibia",
+        "South Africa"
+      ],
+      "centre": {
+        "unemploymentPct": 21.16,
+        "belowPovertyPct": 33.68,
+        "literacyPct": 87.7,
+        "gdpPerCapitaPpp": 18333.33,
+        "gdpGrowth2021": 3.82,
+        "growthRate": 1.88,
+        "urbanPct": 66.83,
+        "densitySqMi": 92.52,
+        "lifeExpectancy": 67.21,
+        "infantMortality": 32.18,
+        "maternalMortality": 232.17,
+        "physiciansPer1000": 0.58,
+        "birthRate": 25.0,
+        "deathRate": 7.23,
+        "fertilityRate": 3.09,
+        "netMigration": 1.03
+      },
+      "centreZ": {
+        "unemploymentPct": 0.281,
+        "belowPovertyPct": -0.315,
+        "literacyPct": 1.04,
+        "gdpPerCapitaPpp": 1.62,
+        "gdpGrowth2021": -0.23,
+        "growthRate": -0.369,
+        "urbanPct": 1.117,
+        "densitySqMi": -0.401,
+        "lifeExpectancy": 0.375,
+        "infantMortality": -0.553,
+        "maternalMortality": -0.614,
+        "physiciansPer1000": 0.332,
+        "birthRate": -0.737,
+        "deathRate": -0.215,
+        "fertilityRate": -0.785,
+        "netMigration": 0.916
+      },
+      "distinguishing": [
+        {
+          "feature": "gdpPerCapitaPpp",
+          "z": 1.62
+        },
+        {
+          "feature": "urbanPct",
+          "z": 1.12
+        },
+        {
+          "feature": "literacyPct",
+          "z": 1.04
+        }
+      ],
+      "meanSilhouette": 0.168,
+      "name": "Higher Income, Urban",
+      "evidence": [
+        {
+          "feature": "gdpPerCapitaPpp",
+          "z": 1.62
+        },
+        {
+          "feature": "urbanPct",
+          "z": 1.12
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "size": 4,
+      "members": [
+        "Eritrea",
+        "Eswatini",
+        "Lesotho",
+        "Zimbabwe"
+      ],
+      "centre": {
+        "unemploymentPct": 18.3,
+        "belowPovertyPct": 49.23,
+        "literacyPct": 82.72,
+        "gdpPerCapitaPpp": 4325.0,
+        "gdpGrowth2021": 6.6,
+        "growthRate": 0.95,
+        "urbanPct": 31.75,
+        "densitySqMi": 144.56,
+        "lifeExpectancy": 60.02,
+        "infantMortality": 39.49,
+        "maternalMortality": 479.75,
+        "physiciansPer1000": 0.13,
+        "birthRate": 27.28,
+        "deathRate": 10.42,
+        "fertilityRate": 3.17,
+        "netMigration": -7.37
+      },
+      "centreZ": {
+        "unemploymentPct": 0.089,
+        "belowPovertyPct": 0.748,
+        "literacyPct": 0.755,
+        "gdpPerCapitaPpp": -0.321,
+        "gdpGrowth2021": 0.315,
+        "growthRate": -1.482,
+        "urbanPct": -0.793,
+        "densitySqMi": -0.291,
+        "lifeExpectancy": -0.89,
+        "infantMortality": -0.093,
+        "maternalMortality": 0.465,
+        "physiciansPer1000": -0.492,
+        "birthRate": -0.452,
+        "deathRate": 1.269,
+        "fertilityRate": -0.719,
+        "netMigration": -2.391
+      },
+      "distinguishing": [
+        {
+          "feature": "netMigration",
+          "z": -2.39
+        },
+        {
+          "feature": "growthRate",
+          "z": -1.48
+        },
+        {
+          "feature": "deathRate",
+          "z": 1.27
+        }
+      ],
+      "meanSilhouette": 0.223,
+      "name": "Net Emigration, Slow Growth",
+      "evidence": [
+        {
+          "feature": "netMigration",
+          "z": -2.39
+        },
+        {
+          "feature": "growthRate",
+          "z": -1.48
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "size": 15,
+      "members": [
+        "Burkina Faso",
+        "Central African Republic",
+        "Comoros",
+        "Ethiopia",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Mauritania",
+        "Republic of the Congo",
+        "Rwanda",
+        "Senegal",
+        "Sudan",
+        "Tanzania",
+        "Togo",
+        "Uganda"
+      ],
+      "centre": {
+        "unemploymentPct": 21.73,
+        "belowPovertyPct": 41.22,
+        "literacyPct": 64.89,
+        "gdpPerCapitaPpp": 2986.67,
+        "gdpGrowth2021": 4.3,
+        "growthRate": 2.46,
+        "urbanPct": 35.73,
+        "densitySqMi": 389.28,
+        "lifeExpectancy": 65.4,
+        "infantMortality": 40.88,
+        "maternalMortality": 374.13,
+        "physiciansPer1000": 0.16,
+        "birthRate": 32.34,
+        "deathRate": 6.76,
+        "fertilityRate": 4.24,
+        "netMigration": -0.96
+      },
+      "centreZ": {
+        "unemploymentPct": 0.319,
+        "belowPovertyPct": 0.2,
+        "literacyPct": -0.267,
+        "gdpPerCapitaPpp": -0.506,
+        "gdpGrowth2021": -0.135,
+        "growthRate": 0.326,
+        "urbanPct": -0.576,
+        "densitySqMi": 0.223,
+        "lifeExpectancy": 0.058,
+        "infantMortality": -0.006,
+        "maternalMortality": 0.005,
+        "physiciansPer1000": -0.428,
+        "birthRate": 0.181,
+        "deathRate": -0.437,
+        "fertilityRate": 0.176,
+        "netMigration": 0.134
+      },
+      "distinguishing": [
+        {
+          "feature": "urbanPct",
+          "z": -0.58
+        },
+        {
+          "feature": "gdpPerCapitaPpp",
+          "z": -0.51
+        },
+        {
+          "feature": "deathRate",
+          "z": -0.44
+        }
+      ],
+      "meanSilhouette": 0.108,
+      "name": "Near the Average",
+      "evidence": [
+        {
+          "feature": "__max_abs_z__",
+          "z": 0.58
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "country": "Algeria",
+      "cluster": 0,
+      "pc1": -4.9207,
+      "pc2": 1.6147,
+      "silhouette": 0.143,
+      "values": {
+        "unemploymentPct": 11.7,
+        "belowPovertyPct": 5.5,
+        "literacyPct": 81.4,
+        "gdpPerCapitaPpp": 15200.0,
+        "gdpGrowth2021": 3.5,
+        "growthRate": 1.48,
+        "urbanPct": 74.0,
+        "densitySqMi": 47.99,
+        "lifeExpectancy": 77.54,
+        "infantMortality": 17.57,
+        "maternalMortality": 112.0,
+        "physiciansPer1000": 1.79,
+        "birthRate": 19.99,
+        "deathRate": 4.35,
+        "fertilityRate": 2.59,
+        "netMigration": -0.85
+      }
+    },
+    {
+      "country": "Angola",
+      "cluster": 1,
+      "pc1": 1.9859,
+      "pc2": 1.8466,
+      "silhouette": 0.224,
+      "values": {
+        "unemploymentPct": 6.6,
+        "belowPovertyPct": 32.8,
+        "literacyPct": 71.1,
+        "gdpPerCapitaPpp": 6800.0,
+        "gdpGrowth2021": 1.1,
+        "growthRate": 3.4,
+        "urbanPct": 67.0,
+        "densitySqMi": 65.79,
+        "lifeExpectancy": 61.29,
+        "infantMortality": 62.34,
+        "maternalMortality": 241.0,
+        "physiciansPer1000": 0.21,
+        "birthRate": 42.69,
+        "deathRate": 8.49,
+        "fertilityRate": 5.96,
+        "netMigration": -0.21
+      }
+    },
+    {
+      "country": "Benin",
+      "cluster": 1,
+      "pc1": 2.6458,
+      "pc2": 1.5878,
+      "silhouette": 0.304,
+      "values": {
+        "unemploymentPct": 1.0,
+        "belowPovertyPct": 38.5,
+        "literacyPct": 42.4,
+        "gdpPerCapitaPpp": 2300.0,
+        "gdpGrowth2021": 7.2,
+        "growthRate": 3.39,
+        "urbanPct": 49.0,
+        "densitySqMi": 257.91,
+        "lifeExpectancy": 61.42,
+        "infantMortality": 58.73,
+        "maternalMortality": 397.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 42.05,
+        "deathRate": 8.42,
+        "fertilityRate": 5.53,
+        "netMigration": 0.26
+      }
+    },
+    {
+      "country": "Botswana",
+      "cluster": 2,
+      "pc1": -2.9089,
+      "pc2": 0.0607,
+      "silhouette": 0.245,
+      "values": {
+        "unemploymentPct": 20.0,
+        "belowPovertyPct": 19.3,
+        "literacyPct": 88.5,
+        "gdpPerCapitaPpp": 17000.0,
+        "gdpGrowth2021": 11.4,
+        "growthRate": 1.46,
+        "urbanPct": 72.0,
+        "densitySqMi": 10.29,
+        "lifeExpectancy": 64.82,
+        "infantMortality": 26.78,
+        "maternalMortality": 144.0,
+        "physiciansPer1000": 0.3,
+        "birthRate": 20.93,
+        "deathRate": 9.21,
+        "fertilityRate": 2.45,
+        "netMigration": 2.89
+      }
+    },
+    {
+      "country": "Burkina Faso",
+      "cluster": 4,
+      "pc1": 1.6247,
+      "pc2": -0.1797,
+      "silhouette": 0.083,
+      "values": {
+        "unemploymentPct": 77.0,
+        "belowPovertyPct": 41.4,
+        "literacyPct": 41.2,
+        "gdpPerCapitaPpp": 1900.0,
+        "gdpGrowth2021": 6.9,
+        "growthRate": 2.63,
+        "urbanPct": 31.0,
+        "densitySqMi": 192.05,
+        "lifeExpectancy": 62.66,
+        "infantMortality": 52.03,
+        "maternalMortality": 320.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 35.1,
+        "deathRate": 8.15,
+        "fertilityRate": 4.51,
+        "netMigration": -0.64
+      }
+    },
+    {
+      "country": "Cameroon",
+      "cluster": 1,
+      "pc1": 1.3061,
+      "pc2": 0.6911,
+      "silhouette": 0.12,
+      "values": {
+        "unemploymentPct": 4.3,
+        "belowPovertyPct": 37.5,
+        "literacyPct": 77.1,
+        "gdpPerCapitaPpp": 3700.0,
+        "gdpGrowth2021": 3.6,
+        "growthRate": 2.78,
+        "urbanPct": 58.0,
+        "densitySqMi": 143.7,
+        "lifeExpectancy": 62.3,
+        "infantMortality": 51.49,
+        "maternalMortality": 529.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 36.3,
+        "deathRate": 8.13,
+        "fertilityRate": 4.66,
+        "netMigration": -0.33
+      }
+    },
+    {
+      "country": "Central African Republic",
+      "cluster": 4,
+      "pc1": 0.9652,
+      "pc2": 0.8654,
+      "silhouette": 0.164,
+      "values": {
+        "unemploymentPct": 19.6,
+        "belowPovertyPct": 46.5,
+        "literacyPct": 60.7,
+        "gdpPerCapitaPpp": 4300.0,
+        "gdpGrowth2021": -1.9,
+        "growthRate": 2.69,
+        "urbanPct": 36.0,
+        "densitySqMi": 44.42,
+        "lifeExpectancy": 66.5,
+        "infantMortality": 41.75,
+        "maternalMortality": 295.0,
+        "physiciansPer1000": 0.3,
+        "birthRate": 33.8,
+        "deathRate": 6.45,
+        "fertilityRate": 4.72,
+        "netMigration": -0.44
+      }
+    },
+    {
+      "country": "Comoros",
+      "cluster": 4,
+      "pc1": -0.38,
+      "pc2": -1.5248,
+      "silhouette": 0.132,
+      "values": {
+        "unemploymentPct": 6.5,
+        "belowPovertyPct": 42.4,
+        "literacyPct": 58.8,
+        "gdpPerCapitaPpp": 1600.0,
+        "gdpGrowth2021": 2.1,
+        "growthRate": 1.44,
+        "urbanPct": 30.0,
+        "densitySqMi": 1970.19,
+        "lifeExpectancy": 65.65,
+        "infantMortality": 55.04,
+        "maternalMortality": 273.0,
+        "physiciansPer1000": 0.27,
+        "birthRate": 23.6,
+        "deathRate": 6.88,
+        "fertilityRate": 2.95,
+        "netMigration": -2.33
+      }
+    },
+    {
+      "country": "Republic of the Congo",
+      "cluster": 4,
+      "pc1": 0.5355,
+      "pc2": -0.119,
+      "silhouette": -0.008,
+      "values": {
+        "unemploymentPct": 36.0,
+        "belowPovertyPct": 40.9,
+        "literacyPct": 80.3,
+        "gdpPerCapitaPpp": 6800.0,
+        "gdpGrowth2021": 6.2,
+        "growthRate": 2.29,
+        "urbanPct": 68.0,
+        "densitySqMi": 40.34,
+        "lifeExpectancy": 61.27,
+        "infantMortality": 50.67,
+        "maternalMortality": 378.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 32.57,
+        "deathRate": 8.74,
+        "fertilityRate": 4.45,
+        "netMigration": -0.88
+      }
+    },
+    {
+      "country": "Egypt",
+      "cluster": 2,
+      "pc1": -2.4416,
+      "pc2": 1.3585,
+      "silhouette": -0.01,
+      "values": {
+        "unemploymentPct": 7.86,
+        "belowPovertyPct": 32.5,
+        "literacyPct": 71.2,
+        "gdpPerCapitaPpp": 12700.0,
+        "gdpGrowth2021": 3.3,
+        "growthRate": 2.25,
+        "urbanPct": 44.0,
+        "densitySqMi": 259.76,
+        "lifeExpectancy": 73.74,
+        "infantMortality": 17.05,
+        "maternalMortality": 37.0,
+        "physiciansPer1000": 0.7,
+        "birthRate": 27.22,
+        "deathRate": 4.42,
+        "fertilityRate": 3.29,
+        "netMigration": -0.34
+      }
+    },
+    {
+      "country": "Equatorial Guinea",
+      "cluster": 2,
+      "pc1": -1.1452,
+      "pc2": 1.0169,
+      "silhouette": 0.193,
+      "values": {
+        "unemploymentPct": 8.6,
+        "belowPovertyPct": 44.0,
+        "literacyPct": 95.3,
+        "gdpPerCapitaPpp": 37400.0,
+        "gdpGrowth2021": -0.9,
+        "growthRate": 2.34,
+        "urbanPct": 74.0,
+        "densitySqMi": 131.57,
+        "lifeExpectancy": 65.65,
+        "infantMortality": 59.68,
+        "maternalMortality": 301.0,
+        "physiciansPer1000": 0.4,
+        "birthRate": 30.65,
+        "deathRate": 7.3,
+        "fertilityRate": 4.11,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Eritrea",
+      "cluster": 3,
+      "pc1": 0.0594,
+      "pc2": -2.8756,
+      "silhouette": 0.226,
+      "values": {
+        "unemploymentPct": 5.8,
+        "belowPovertyPct": 50.0,
+        "literacyPct": 76.6,
+        "gdpPerCapitaPpp": 1600.0,
+        "gdpGrowth2021": 8.7,
+        "growthRate": 0.94,
+        "urbanPct": 42.0,
+        "densitySqMi": 131.36,
+        "lifeExpectancy": 66.17,
+        "infantMortality": 43.3,
+        "maternalMortality": 480.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 27.93,
+        "deathRate": 6.89,
+        "fertilityRate": 3.73,
+        "netMigration": -11.61
+      }
+    },
+    {
+      "country": "Eswatini",
+      "cluster": 3,
+      "pc1": -0.1177,
+      "pc2": -3.9953,
+      "silhouette": 0.352,
+      "values": {
+        "unemploymentPct": 28.0,
+        "belowPovertyPct": 58.9,
+        "literacyPct": 88.4,
+        "gdpPerCapitaPpp": 10100.0,
+        "gdpGrowth2021": 7.9,
+        "growthRate": 0.76,
+        "urbanPct": 24.0,
+        "densitySqMi": 171.26,
+        "lifeExpectancy": 58.56,
+        "infantMortality": 42.83,
+        "maternalMortality": 437.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 24.45,
+        "deathRate": 10.12,
+        "fertilityRate": 2.52,
+        "netMigration": -6.75
+      }
+    },
+    {
+      "country": "Ethiopia",
+      "cluster": 4,
+      "pc1": 0.3752,
+      "pc2": 0.8648,
+      "silhouette": 0.219,
+      "values": {
+        "unemploymentPct": 17.5,
+        "belowPovertyPct": 23.5,
+        "literacyPct": 51.8,
+        "gdpPerCapitaPpp": 2200.0,
+        "gdpGrowth2021": 5.9,
+        "growthRate": 2.55,
+        "urbanPct": 22.0,
+        "densitySqMi": 255.95,
+        "lifeExpectancy": 67.54,
+        "infantMortality": 35.76,
+        "maternalMortality": 401.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 31.57,
+        "deathRate": 5.92,
+        "fertilityRate": 4.14,
+        "netMigration": -0.2
+      }
+    },
+    {
+      "country": "Gabon",
+      "cluster": 2,
+      "pc1": -1.9761,
+      "pc2": 1.9569,
+      "silhouette": 0.226,
+      "values": {
+        "unemploymentPct": 28.0,
+        "belowPovertyPct": 33.4,
+        "literacyPct": 84.7,
+        "gdpPerCapitaPpp": 18100.0,
+        "gdpGrowth2021": 1.5,
+        "growthRate": 2.43,
+        "urbanPct": 90.0,
+        "densitySqMi": 21.4,
+        "lifeExpectancy": 69.03,
+        "infantMortality": 30.37,
+        "maternalMortality": 597.0,
+        "physiciansPer1000": 0.7,
+        "birthRate": 26.27,
+        "deathRate": 5.86,
+        "fertilityRate": 3.41,
+        "netMigration": 3.85
+      }
+    },
+    {
+      "country": "Guinea",
+      "cluster": 1,
+      "pc1": 2.3525,
+      "pc2": 0.7198,
+      "silhouette": 0.233,
+      "values": {
+        "unemploymentPct": 2.7,
+        "belowPovertyPct": 43.7,
+        "literacyPct": 39.6,
+        "gdpPerCapitaPpp": 2200.0,
+        "gdpGrowth2021": 3.9,
+        "growthRate": 2.76,
+        "urbanPct": 37.0,
+        "densitySqMi": 134.73,
+        "lifeExpectancy": 63.15,
+        "infantMortality": 52.37,
+        "maternalMortality": 576.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 36.06,
+        "deathRate": 8.44,
+        "fertilityRate": 4.92,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Kenya",
+      "cluster": 4,
+      "pc1": -0.9844,
+      "pc2": 0.0592,
+      "silhouette": 0.179,
+      "values": {
+        "unemploymentPct": 40.0,
+        "belowPovertyPct": 36.1,
+        "literacyPct": 81.5,
+        "gdpPerCapitaPpp": 3500.0,
+        "gdpGrowth2021": 7.5,
+        "growthRate": 2.18,
+        "urbanPct": 28.0,
+        "densitySqMi": 232.89,
+        "lifeExpectancy": 68.95,
+        "infantMortality": 29.79,
+        "maternalMortality": 342.0,
+        "physiciansPer1000": 0.2,
+        "birthRate": 27.18,
+        "deathRate": 5.18,
+        "fertilityRate": 3.43,
+        "netMigration": -0.2
+      }
+    },
+    {
+      "country": "Lesotho",
+      "cluster": 3,
+      "pc1": 0.837,
+      "pc2": -5.3162,
+      "silhouette": 0.312,
+      "values": {
+        "unemploymentPct": 28.1,
+        "belowPovertyPct": 49.7,
+        "literacyPct": 79.4,
+        "gdpPerCapitaPpp": 3300.0,
+        "gdpGrowth2021": 1.3,
+        "growthRate": 0.17,
+        "urbanPct": 29.0,
+        "densitySqMi": 178.71,
+        "lifeExpectancy": 53.01,
+        "infantMortality": 41.5,
+        "maternalMortality": 544.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 23.17,
+        "deathRate": 15.39,
+        "fertilityRate": 2.5,
+        "netMigration": -6.09
+      }
+    },
+    {
+      "country": "Liberia",
+      "cluster": 1,
+      "pc1": 2.0835,
+      "pc2": 0.5224,
+      "silhouette": 0.16,
+      "values": {
+        "unemploymentPct": 2.8,
+        "belowPovertyPct": 50.9,
+        "literacyPct": 48.3,
+        "gdpPerCapitaPpp": 1300.0,
+        "gdpGrowth2021": 5.0,
+        "growthRate": 2.74,
+        "urbanPct": 53.0,
+        "densitySqMi": 133.68,
+        "lifeExpectancy": 64.74,
+        "infantMortality": 47.44,
+        "maternalMortality": 661.0,
+        "physiciansPer1000": 0.02,
+        "birthRate": 37.29,
+        "deathRate": 6.95,
+        "fertilityRate": 4.9,
+        "netMigration": -2.89
+      }
+    },
+    {
+      "country": "Libya",
+      "cluster": 0,
+      "pc1": -5.2898,
+      "pc2": 1.5199,
+      "silhouette": 0.078,
+      "values": {
+        "unemploymentPct": 30.0,
+        "belowPovertyPct": 33.0,
+        "literacyPct": 91.0,
+        "gdpPerCapitaPpp": 9600.0,
+        "gdpGrowth2021": 31.4,
+        "growthRate": 1.88,
+        "urbanPct": 81.0,
+        "densitySqMi": 10.79,
+        "lifeExpectancy": 76.68,
+        "infantMortality": 11.49,
+        "maternalMortality": 72.0,
+        "physiciansPer1000": 2.1,
+        "birthRate": 22.95,
+        "deathRate": 3.47,
+        "fertilityRate": 3.17,
+        "netMigration": -0.68
+      }
+    },
+    {
+      "country": "Madagascar",
+      "cluster": 4,
+      "pc1": 0.4218,
+      "pc2": 0.0604,
+      "silhouette": 0.144,
+      "values": {
+        "unemploymentPct": 1.8,
+        "belowPovertyPct": 70.7,
+        "literacyPct": 76.7,
+        "gdpPerCapitaPpp": 1600.0,
+        "gdpGrowth2021": 4.4,
+        "growthRate": 2.37,
+        "urbanPct": 39.0,
+        "densitySqMi": 118.05,
+        "lifeExpectancy": 67.28,
+        "infantMortality": 37.83,
+        "maternalMortality": 335.0,
+        "physiciansPer1000": 0.2,
+        "birthRate": 29.89,
+        "deathRate": 6.17,
+        "fertilityRate": 3.78,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Malawi",
+      "cluster": 4,
+      "pc1": 2.1693,
+      "pc2": 0.7428,
+      "silhouette": 0.02,
+      "values": {
+        "unemploymentPct": 20.4,
+        "belowPovertyPct": 51.5,
+        "literacyPct": 62.1,
+        "gdpPerCapitaPpp": 1200.0,
+        "gdpGrowth2021": 2.8,
+        "growthRate": 3.29,
+        "urbanPct": 18.0,
+        "densitySqMi": 410.83,
+        "lifeExpectancy": 63.21,
+        "infantMortality": 39.5,
+        "maternalMortality": 349.0,
+        "physiciansPer1000": 0.0,
+        "birthRate": 40.12,
+        "deathRate": 7.21,
+        "fertilityRate": 5.31,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Mali",
+      "cluster": 1,
+      "pc1": 3.3139,
+      "pc2": 0.4533,
+      "silhouette": 0.339,
+      "values": {
+        "unemploymentPct": 7.9,
+        "belowPovertyPct": 42.1,
+        "literacyPct": 35.5,
+        "gdpPerCapitaPpp": 2200.0,
+        "gdpGrowth2021": 3.1,
+        "growthRate": 2.93,
+        "urbanPct": 45.0,
+        "densitySqMi": 40.47,
+        "lifeExpectancy": 61.6,
+        "infantMortality": 64.02,
+        "maternalMortality": 562.0,
+        "physiciansPer1000": 0.14,
+        "birthRate": 42.15,
+        "deathRate": 9.01,
+        "fertilityRate": 5.72,
+        "netMigration": -3.86
+      }
+    },
+    {
+      "country": "Mauritania",
+      "cluster": 4,
+      "pc1": 0.7323,
+      "pc2": 0.2081,
+      "silhouette": -0.073,
+      "values": {
+        "unemploymentPct": 10.2,
+        "belowPovertyPct": 31.0,
+        "literacyPct": 53.5,
+        "gdpPerCapitaPpp": 4500.0,
+        "gdpGrowth2021": 2.4,
+        "growthRate": 2.07,
+        "urbanPct": 56.0,
+        "densitySqMi": 11.29,
+        "lifeExpectancy": 64.5,
+        "infantMortality": 47.91,
+        "maternalMortality": 766.0,
+        "physiciansPer1000": 0.2,
+        "birthRate": 28.97,
+        "deathRate": 7.53,
+        "fertilityRate": 3.65,
+        "netMigration": -0.75
+      }
+    },
+    {
+      "country": "Mauritius",
+      "cluster": 0,
+      "pc1": -6.6346,
+      "pc2": -0.7213,
+      "silhouette": 0.144,
+      "values": {
+        "unemploymentPct": 6.65,
+        "belowPovertyPct": 10.3,
+        "literacyPct": 91.3,
+        "gdpPerCapitaPpp": 22300.0,
+        "gdpGrowth2021": 3.7,
+        "growthRate": 0.53,
+        "urbanPct": 41.0,
+        "densitySqMi": 2319.51,
+        "lifeExpectancy": 76.45,
+        "infantMortality": 9.04,
+        "maternalMortality": 61.0,
+        "physiciansPer1000": 2.5,
+        "birthRate": 12.6,
+        "deathRate": 7.31,
+        "fertilityRate": 1.73,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Morocco",
+      "cluster": 0,
+      "pc1": -3.9416,
+      "pc2": 0.0027,
+      "silhouette": 0.05,
+      "values": {
+        "unemploymentPct": 9.23,
+        "belowPovertyPct": 4.8,
+        "literacyPct": 73.8,
+        "gdpPerCapitaPpp": 8600.0,
+        "gdpGrowth2021": 7.9,
+        "growthRate": 0.95,
+        "urbanPct": 64.0,
+        "densitySqMi": 232.41,
+        "lifeExpectancy": 73.29,
+        "infantMortality": 18.22,
+        "maternalMortality": 70.0,
+        "physiciansPer1000": 0.73,
+        "birthRate": 17.88,
+        "deathRate": 6.55,
+        "fertilityRate": 2.31,
+        "netMigration": -1.86
+      }
+    },
+    {
+      "country": "Mozambique",
+      "cluster": 1,
+      "pc1": 2.7742,
+      "pc2": -0.7051,
+      "silhouette": 0.22,
+      "values": {
+        "unemploymentPct": 24.5,
+        "belowPovertyPct": 46.1,
+        "literacyPct": 60.7,
+        "gdpPerCapitaPpp": 1300.0,
+        "gdpGrowth2021": 2.4,
+        "growthRate": 2.6,
+        "urbanPct": 38.0,
+        "densitySqMi": 99.06,
+        "lifeExpectancy": 55.87,
+        "infantMortality": 64.72,
+        "maternalMortality": 289.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 38.63,
+        "deathRate": 10.95,
+        "fertilityRate": 4.97,
+        "netMigration": -1.66
+      }
+    },
+    {
+      "country": "Namibia",
+      "cluster": 2,
+      "pc1": -2.0202,
+      "pc2": 0.0747,
+      "silhouette": 0.152,
+      "values": {
+        "unemploymentPct": 34.0,
+        "belowPovertyPct": 17.4,
+        "literacyPct": 91.5,
+        "gdpPerCapitaPpp": 11200.0,
+        "gdpGrowth2021": 2.7,
+        "growthRate": 1.84,
+        "urbanPct": 53.0,
+        "densitySqMi": 7.8,
+        "lifeExpectancy": 65.26,
+        "infantMortality": 31.38,
+        "maternalMortality": 195.0,
+        "physiciansPer1000": 0.6,
+        "birthRate": 25.69,
+        "deathRate": 7.32,
+        "fertilityRate": 3.07,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Niger",
+      "cluster": 1,
+      "pc1": 4.7671,
+      "pc2": 1.3008,
+      "silhouette": 0.304,
+      "values": {
+        "unemploymentPct": 0.3,
+        "belowPovertyPct": 40.8,
+        "literacyPct": 35.1,
+        "gdpPerCapitaPpp": 1200.0,
+        "gdpGrowth2021": 1.4,
+        "growthRate": 3.66,
+        "urbanPct": 17.0,
+        "densitySqMi": 50.98,
+        "lifeExpectancy": 59.3,
+        "infantMortality": 67.72,
+        "maternalMortality": 509.0,
+        "physiciansPer1000": 0.04,
+        "birthRate": 47.51,
+        "deathRate": 10.19,
+        "fertilityRate": 7.0,
+        "netMigration": -0.69
+      }
+    },
+    {
+      "country": "Nigeria",
+      "cluster": 1,
+      "pc1": 1.8871,
+      "pc2": 0.035,
+      "silhouette": 0.198,
+      "values": {
+        "unemploymentPct": 16.5,
+        "belowPovertyPct": 40.1,
+        "literacyPct": 62.0,
+        "gdpPerCapitaPpp": 5900.0,
+        "gdpGrowth2021": 3.6,
+        "growthRate": 2.53,
+        "urbanPct": 53.0,
+        "densitySqMi": 569.85,
+        "lifeExpectancy": 60.4,
+        "infantMortality": 59.82,
+        "maternalMortality": 917.0,
+        "physiciansPer1000": 0.45,
+        "birthRate": 34.59,
+        "deathRate": 9.09,
+        "fertilityRate": 4.72,
+        "netMigration": -0.21
+      }
+    },
+    {
+      "country": "Rwanda",
+      "cluster": 4,
+      "pc1": -0.7307,
+      "pc2": -1.1094,
+      "silhouette": 0.118,
+      "values": {
+        "unemploymentPct": 2.7,
+        "belowPovertyPct": 38.2,
+        "literacyPct": 73.2,
+        "gdpPerCapitaPpp": 2100.0,
+        "gdpGrowth2021": 10.9,
+        "growthRate": 1.85,
+        "urbanPct": 18.0,
+        "densitySqMi": 1306.26,
+        "lifeExpectancy": 65.11,
+        "infantMortality": 27.96,
+        "maternalMortality": 248.0,
+        "physiciansPer1000": 0.14,
+        "birthRate": 27.87,
+        "deathRate": 6.07,
+        "fertilityRate": 3.52,
+        "netMigration": -3.33
+      }
+    },
+    {
+      "country": "Senegal",
+      "cluster": 4,
+      "pc1": 0.7912,
+      "pc2": -0.2568,
+      "silhouette": 0.148,
+      "values": {
+        "unemploymentPct": 48.0,
+        "belowPovertyPct": 46.7,
+        "literacyPct": 51.9,
+        "gdpPerCapitaPpp": 3500.0,
+        "gdpGrowth2021": 6.1,
+        "growthRate": 2.29,
+        "urbanPct": 49.0,
+        "densitySqMi": 213.82,
+        "lifeExpectancy": 63.21,
+        "infantMortality": 45.74,
+        "maternalMortality": 315.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 31.82,
+        "deathRate": 7.61,
+        "fertilityRate": 4.04,
+        "netMigration": -1.27
+      }
+    },
+    {
+      "country": "Sierra Leone",
+      "cluster": 1,
+      "pc1": 3.3637,
+      "pc2": -0.688,
+      "silhouette": 0.24,
+      "values": {
+        "unemploymentPct": 15.0,
+        "belowPovertyPct": 56.8,
+        "literacyPct": 43.2,
+        "gdpPerCapitaPpp": 1600.0,
+        "gdpGrowth2021": 4.1,
+        "growthRate": 2.44,
+        "urbanPct": 43.0,
+        "densitySqMi": 276.78,
+        "lifeExpectancy": 59.78,
+        "infantMortality": 63.61,
+        "maternalMortality": 1120.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 35.39,
+        "deathRate": 9.77,
+        "fertilityRate": 4.62,
+        "netMigration": -1.23
+      }
+    },
+    {
+      "country": "South Africa",
+      "cluster": 2,
+      "pc1": -2.6477,
+      "pc2": -1.5974,
+      "silhouette": 0.204,
+      "values": {
+        "unemploymentPct": 28.53,
+        "belowPovertyPct": 55.5,
+        "literacyPct": 95.0,
+        "gdpPerCapitaPpp": 13600.0,
+        "gdpGrowth2021": 4.9,
+        "growthRate": 0.97,
+        "urbanPct": 68.0,
+        "densitySqMi": 124.32,
+        "lifeExpectancy": 64.75,
+        "infantMortality": 27.81,
+        "maternalMortality": 119.0,
+        "physiciansPer1000": 0.8,
+        "birthRate": 19.23,
+        "deathRate": 9.29,
+        "fertilityRate": 2.22,
+        "netMigration": -0.24
+      }
+    },
+    {
+      "country": "Sudan",
+      "cluster": 4,
+      "pc1": 0.9652,
+      "pc2": 0.8654,
+      "silhouette": 0.164,
+      "values": {
+        "unemploymentPct": 19.6,
+        "belowPovertyPct": 46.5,
+        "literacyPct": 60.7,
+        "gdpPerCapitaPpp": 4300.0,
+        "gdpGrowth2021": -1.9,
+        "growthRate": 2.69,
+        "urbanPct": 36.0,
+        "densitySqMi": 44.42,
+        "lifeExpectancy": 66.5,
+        "infantMortality": 41.75,
+        "maternalMortality": 295.0,
+        "physiciansPer1000": 0.3,
+        "birthRate": 33.8,
+        "deathRate": 6.45,
+        "fertilityRate": 4.72,
+        "netMigration": -0.44
+      }
+    },
+    {
+      "country": "Tanzania",
+      "cluster": 4,
+      "pc1": 0.6974,
+      "pc2": 0.6839,
+      "silhouette": 0.084,
+      "values": {
+        "unemploymentPct": 10.3,
+        "belowPovertyPct": 26.4,
+        "literacyPct": 77.9,
+        "gdpPerCapitaPpp": 3200.0,
+        "gdpGrowth2021": 4.3,
+        "growthRate": 2.71,
+        "urbanPct": 36.0,
+        "densitySqMi": 159.39,
+        "lifeExpectancy": 63.92,
+        "infantMortality": 36.43,
+        "maternalMortality": 524.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 34.6,
+        "deathRate": 7.13,
+        "fertilityRate": 4.59,
+        "netMigration": -0.4
+      }
+    },
+    {
+      "country": "Togo",
+      "cluster": 4,
+      "pc1": 0.6709,
+      "pc2": 0.4546,
+      "silhouette": 0.146,
+      "values": {
+        "unemploymentPct": 6.9,
+        "belowPovertyPct": 55.1,
+        "literacyPct": 66.5,
+        "gdpPerCapitaPpp": 1700.0,
+        "gdpGrowth2021": 5.3,
+        "growthRate": 2.55,
+        "urbanPct": 43.0,
+        "densitySqMi": 372.56,
+        "lifeExpectancy": 66.55,
+        "infantMortality": 38.46,
+        "maternalMortality": 396.0,
+        "physiciansPer1000": 0.1,
+        "birthRate": 31.97,
+        "deathRate": 6.52,
+        "fertilityRate": 4.22,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Tunisia",
+      "cluster": 0,
+      "pc1": -4.8955,
+      "pc2": 0.0609,
+      "silhouette": 0.147,
+      "values": {
+        "unemploymentPct": 15.5,
+        "belowPovertyPct": 15.2,
+        "literacyPct": 81.8,
+        "gdpPerCapitaPpp": 11900.0,
+        "gdpGrowth2021": 4.3,
+        "growthRate": 0.81,
+        "urbanPct": 70.0,
+        "densitySqMi": 193.33,
+        "lifeExpectancy": 76.31,
+        "infantMortality": 10.95,
+        "maternalMortality": 43.0,
+        "physiciansPer1000": 1.3,
+        "birthRate": 15.89,
+        "deathRate": 6.39,
+        "fertilityRate": 2.06,
+        "netMigration": -1.35
+      }
+    },
+    {
+      "country": "Uganda",
+      "cluster": 4,
+      "pc1": 0.8919,
+      "pc2": 1.4325,
+      "silhouette": 0.096,
+      "values": {
+        "unemploymentPct": 9.4,
+        "belowPovertyPct": 21.4,
+        "literacyPct": 76.5,
+        "gdpPerCapitaPpp": 2400.0,
+        "gdpGrowth2021": 3.5,
+        "growthRate": 3.35,
+        "urbanPct": 26.0,
+        "densitySqMi": 466.79,
+        "lifeExpectancy": 68.2,
+        "infantMortality": 32.56,
+        "maternalMortality": 375.0,
+        "physiciansPer1000": 0.2,
+        "birthRate": 42.27,
+        "deathRate": 5.33,
+        "fertilityRate": 5.54,
+        "netMigration": -3.48
+      }
+    },
+    {
+      "country": "Zambia",
+      "cluster": 1,
+      "pc1": 2.4676,
+      "pc2": -0.412,
+      "silhouette": 0.186,
+      "values": {
+        "unemploymentPct": 15.0,
+        "belowPovertyPct": 54.4,
+        "literacyPct": 86.7,
+        "gdpPerCapitaPpp": 4000.0,
+        "gdpGrowth2021": 4.6,
+        "growthRate": 2.88,
+        "urbanPct": 45.0,
+        "densitySqMi": 61.36,
+        "lifeExpectancy": 53.55,
+        "infantMortality": 55.97,
+        "maternalMortality": 213.0,
+        "physiciansPer1000": 0.16,
+        "birthRate": 40.43,
+        "deathRate": 11.59,
+        "fertilityRate": 5.49,
+        "netMigration": 0.0
+      }
+    },
+    {
+      "country": "Zimbabwe",
+      "cluster": 3,
+      "pc1": 0.3503,
+      "pc2": -1.559,
+      "silhouette": 0.003,
+      "values": {
+        "unemploymentPct": 11.3,
+        "belowPovertyPct": 38.3,
+        "literacyPct": 86.5,
+        "gdpPerCapitaPpp": 2300.0,
+        "gdpGrowth2021": 8.5,
+        "growthRate": 1.93,
+        "urbanPct": 32.0,
+        "densitySqMi": 96.9,
+        "lifeExpectancy": 62.33,
+        "infantMortality": 30.32,
+        "maternalMortality": 458.0,
+        "physiciansPer1000": 0.2,
+        "birthRate": 33.57,
+        "deathRate": 9.29,
+        "fertilityRate": 3.93,
+        "netMigration": -5.02
+      }
+    }
+  ]
+}

@@ -1,0 +1,701 @@
+﻿cluster,skill,tier1,mentions,pct_of_cluster
+"Higher Income, Urban",SQL,database management,3473,6.031
+"Higher Income, Urban",Data Analysis,data analysis and business intelligence,2600,4.515
+"Higher Income, Urban",Python,software and applications development,2506,4.352
+"Higher Income, Urban",Agile,management and administration,2365,4.107
+"Higher Income, Urban",Microsoft Azure,cloud and infrastructure,2350,4.081
+"Higher Income, Urban",Computer technology,electronics and automation,2303,3.999
+"Higher Income, Urban",DevOps,cloud and infrastructure,2298,3.991
+"Higher Income, Urban",Amazon Web Services,cloud and infrastructure,2252,3.911
+"Higher Income, Urban",Git,software and applications development,1686,2.928
+"Higher Income, Urban",Java,software and applications development,1637,2.843
+"Higher Income, Urban",Salesforce,customer relationship management,1384,2.403
+"Higher Income, Urban",Docker,cloud and infrastructure,1343,2.332
+"Higher Income, Urban",Software Testing,software quality assurance,1275,2.214
+"Higher Income, Urban",REST APIs,software and applications development,1253,2.176
+"Higher Income, Urban",JavaScript,software and applications development,1244,2.160
+"Higher Income, Urban",Microservices,software architecture,1208,2.098
+"Higher Income, Urban",C#,software and applications development,1131,1.964
+"Higher Income, Urban",React,software and applications development,1131,1.964
+"Higher Income, Urban",Kubernetes,cloud and infrastructure,1113,1.933
+"Higher Income, Urban",Google Cloud Platform,cloud and infrastructure,1088,1.889
+"Higher Income, Urban",Network Administration,network and systems administration,1000,1.737
+"Higher Income, Urban",Data Science,data analysis and business intelligence,908,1.577
+"Higher Income, Urban",Angular,software and applications development,831,1.443
+"Higher Income, Urban",Linux,cloud and infrastructure,825,1.433
+"Higher Income, Urban",Artificial Intelligence,artificial intelligence,802,1.393
+"Higher Income, Urban","Data extraction, transformation and loading tools",database and network design and administration,776,1.348
+"Higher Income, Urban",Power BI,data analysis and business intelligence,717,1.245
+"Higher Income, Urban",E-commerce systems,software and applications development,699,1.214
+"Higher Income, Urban",CSS,software and applications development,693,1.203
+"Higher Income, Urban",Machine Learning,artificial intelligence,691,1.200
+"Higher Income, Urban",Service-oriented modelling,database and network design and administration,689,1.197
+"Higher Income, Urban",HTML,software and applications development,676,1.174
+"Higher Income, Urban",Cybersecurity,cybersecurity,671,1.165
+"Higher Income, Urban",UI/UX Design,design,632,1.098
+"Higher Income, Urban",TypeScript,software and applications development,606,1.052
+"Higher Income, Urban",SPARK,software frameworks,571,0.992
+"Higher Income, Urban",Database,database and network design and administration,536,0.931
+"Higher Income, Urban",MongoDB,database management,507,0.880
+"Higher Income, Urban",Business intelligence,management and administration,501,0.870
+"Higher Income, Urban",Data engineering,computer use,480,0.834
+"Higher Income, Urban",Computer science,software and applications development and analysis,460,0.799
+"High Fertility, Low Literacy",Data Analysis,data analysis and business intelligence,452,6.485
+"Higher Income, Urban",SAP Data Services,"data extraction, transformation and loading tools",438,0.761
+"High Fertility, Low Literacy",Computer technology,electronics and automation,437,6.270
+"Higher Income, Urban",Vue.js,software and applications development,425,0.738
+"Higher Income, Urban",Computer programming,software and applications development and analysis,390,0.677
+"High Fertility, Low Literacy",Salesforce,customer relationship management,380,5.452
+"Higher Income, Urban",Systems Administration,network and systems administration,362,0.629
+"Higher Income, Urban",PHP,software and applications development,351,0.610
+Near the Average,Data Analysis,data analysis and business intelligence,345,7.052
+Near the Average,Computer technology,electronics and automation,343,7.011
+"Higher Income, Urban",Graphic Design,design,316,0.549
+"Higher Income, Urban",Tableau,data analysis and business intelligence,298,0.518
+"High Fertility, Low Literacy",SQL,database management,267,3.831
+"Higher Income, Urban",Electronic communication,electronics and automation,263,0.457
+"High Fertility, Low Literacy",Network Administration,network and systems administration,248,3.558
+"Higher Income, Urban",Redis,database management,246,0.427
+Near the Average,Salesforce,customer relationship management,235,4.804
+Near the Average,SQL,database management,219,4.477
+"High Fertility, Low Literacy",Agile,management and administration,201,2.884
+"High Fertility, Low Literacy",Software Testing,software quality assurance,200,2.869
+"Higher Income, Urban",Microsoft Excel,data analysis and business intelligence,192,0.333
+"Higher Income, Urban",Elasticsearch,database management,181,0.314
+Near the Average,Agile,management and administration,181,3.700
+"High Fertility, Low Literacy",Cybersecurity,cybersecurity,176,2.525
+"High Fertility, Low Literacy",Python,software and applications development,172,2.468
+"High Fertility, Low Literacy",Electronic communication,electronics and automation,171,2.453
+Near the Average,Python,software and applications development,171,3.496
+Near the Average,Network Administration,network and systems administration,170,3.475
+"High Fertility, Low Literacy",Graphic Design,design,169,2.425
+"Higher Income, Urban",Scala,software and applications development and analysis,168,0.292
+Near the Average,Data Science,data analysis and business intelligence,164,3.352
+"High Fertility, Low Literacy",Amazon Web Services,cloud and infrastructure,163,2.339
+"Higher Income, Urban",Hadoop,software frameworks,160,0.278
+"Higher Income, Urban",C++,software and applications development,159,0.276
+"Higher Income, Urban",Kotlin,software and applications development,157,0.273
+"Higher Income, Urban",Swift,software and applications development,152,0.264
+"Higher Income, Urban",Blockchain,emerging technologies,143,0.248
+"Higher Income, Urban",Android (mobile operating systems),software and applications development and analysis,143,0.248
+"High Fertility, Low Literacy",Service-oriented modelling,database and network design and administration,136,1.951
+"High Fertility, Low Literacy",UI/UX Design,design,134,1.923
+"Higher Income, Urban",Ruby,software and applications development,134,0.233
+"High Fertility, Low Literacy",JavaScript,software and applications development,133,1.908
+"High Fertility, Low Literacy",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,128,1.836
+Near the Average,Git,software and applications development,127,2.596
+Near the Average,Software Testing,software quality assurance,126,2.576
+"High Fertility, Low Literacy",Data Science,data analysis and business intelligence,121,1.736
+"High Fertility, Low Literacy",Artificial Intelligence,artificial intelligence,120,1.722
+Near the Average,DevOps,cloud and infrastructure,119,2.433
+"High Fertility, Low Literacy",DevOps,cloud and infrastructure,117,1.679
+"Higher Income, Urban",SQL Server Integration Services,"data extraction, transformation and loading tools",117,0.203
+"Higher Income, Urban",iOS,software and applications development and analysis,116,0.201
+"High Fertility, Low Literacy",Git,software and applications development,113,1.621
+"Higher Income, Urban",GraphQL,software and applications development,113,0.196
+"High Fertility, Low Literacy",Systems Administration,network and systems administration,110,1.578
+"High Fertility, Low Literacy",TypeScript,software and applications development,110,1.578
+"High Fertility, Low Literacy",Microsoft Azure,cloud and infrastructure,110,1.578
+"Higher Income, Urban",Source (digital game creation systems),Unclassified,109,0.189
+"High Fertility, Low Literacy",REST APIs,software and applications development,108,1.549
+"High Fertility, Low Literacy",Power BI,data analysis and business intelligence,108,1.549
+"Higher Income, Urban",Data models,Unclassified,106,0.184
+Near the Average,Amazon Web Services,cloud and infrastructure,102,2.085
+Near the Average,Microsoft Azure,cloud and infrastructure,101,2.065
+"Higher Income, Urban",Transmission technology,database and network design and administration,99,0.172
+Near the Average,Power BI,data analysis and business intelligence,98,2.003
+"Higher Income, Urban",GDPR,Unclassified,97,0.168
+"Higher Income, Urban",Information structure,database and network design and administration,95,0.165
+"High Fertility, Low Literacy",Microsoft Excel,data analysis and business intelligence,93,1.334
+"High Fertility, Low Literacy",React,software and applications development,92,1.320
+"High Fertility, Low Literacy",Docker,cloud and infrastructure,91,1.306
+"High Fertility, Low Literacy",Google Cloud Platform,cloud and infrastructure,91,1.306
+Near the Average,Cybersecurity,cybersecurity,87,1.778
+"High Fertility, Low Literacy",SAP Data Services,"data extraction, transformation and loading tools",86,1.234
+Near the Average,Graphic Design,design,83,1.697
+Near the Average,Linux,cloud and infrastructure,83,1.697
+Near the Average,Docker,cloud and infrastructure,83,1.697
+Near the Average,Artificial Intelligence,artificial intelligence,82,1.676
+"High Fertility, Low Literacy",Java,software and applications development,81,1.162
+Near the Average,E-commerce systems,software and applications development,81,1.656
+Near the Average,Google Cloud Platform,cloud and infrastructure,80,1.635
+"High Fertility, Low Literacy",E-commerce systems,software and applications development,79,1.133
+"High Fertility, Low Literacy",Microservices,software architecture,78,1.119
+"Higher Income, Urban",System design,software and applications development and analysis,78,0.135
+Near the Average,C#,software and applications development,78,1.594
+Near the Average,Service-oriented modelling,database and network design and administration,77,1.574
+"High Fertility, Low Literacy",Kubernetes,cloud and infrastructure,77,1.105
+Near the Average,Kubernetes,cloud and infrastructure,77,1.574
+Near the Average,SAP Data Services,"data extraction, transformation and loading tools",76,1.554
+Near the Average,Java,software and applications development,74,1.513
+"Higher Income, Urban",Augmented reality,information and communication technologies not elsewhere classified,73,0.127
+Near the Average,Microservices,software architecture,71,1.451
+"Higher Income, Urban",ICT encryption,database and network design and administration,70,0.122
+Near the Average,JavaScript,software and applications development,69,1.410
+"Higher Income, Urban",Unified modelling language,software architecture models,68,0.118
+"Higher Income, Urban",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,67,0.116
+"Strong Health, Low Poverty",Agile,management and administration,67,6.147
+"High Fertility, Low Literacy",Linux,cloud and infrastructure,67,0.961
+Near the Average,TypeScript,software and applications development,65,1.329
+Near the Average,Systems Administration,network and systems administration,61,1.247
+"High Fertility, Low Literacy",Android (mobile operating systems),software and applications development and analysis,61,0.875
+Near the Average,UI/UX Design,design,61,1.247
+"High Fertility, Low Literacy",HTML,software and applications development,58,0.832
+"High Fertility, Low Literacy",CSS,software and applications development,58,0.832
+"Higher Income, Urban",Cloud technologies,Unclassified,58,0.101
+"High Fertility, Low Literacy",Computer science,software and applications development and analysis,57,0.818
+"Higher Income, Urban",Assembly,computer programming,56,0.097
+"Higher Income, Urban",Content Writing,Unclassified,56,0.097
+"High Fertility, Low Literacy",Tableau,data analysis and business intelligence,56,0.803
+"Strong Health, Low Poverty",SQL,database management,55,5.046
+"Higher Income, Urban",Data protection,database and network design and administration,54,0.094
+"High Fertility, Low Literacy",Computer programming,software and applications development and analysis,54,0.775
+"High Fertility, Low Literacy",Machine Learning,artificial intelligence,54,0.775
+Near the Average,React,software and applications development,53,1.083
+"High Fertility, Low Literacy",MongoDB,database management,53,0.760
+"High Fertility, Low Literacy",Database,database and network design and administration,52,0.746
+"Strong Health, Low Poverty",Computer technology,electronics and automation,52,4.771
+"High Fertility, Low Literacy",PHP,software and applications development,51,0.732
+"High Fertility, Low Literacy",iOS,software and applications development and analysis,51,0.732
+Near the Average,SPARK,software frameworks,50,1.022
+"High Fertility, Low Literacy",Content Writing,Unclassified,50,0.717
+"High Fertility, Low Literacy",Video Production,media production,49,0.703
+"Higher Income, Urban",Data processing,Unclassified,49,0.085
+"Higher Income, Urban",Rust,software and applications development,48,0.083
+Near the Average,REST APIs,software and applications development,48,0.981
+Near the Average,Tableau,data analysis and business intelligence,48,0.981
+"Strong Health, Low Poverty",Network Administration,network and systems administration,47,4.312
+"Higher Income, Urban",Internet of Things,computer use,45,0.078
+"Higher Income, Urban",Information architecture,Unclassified,45,0.078
+"High Fertility, Low Literacy",Business intelligence,management and administration,45,0.646
+"Strong Health, Low Poverty",Data Analysis,data analysis and business intelligence,43,3.945
+Near the Average,Electronic communication,electronics and automation,42,0.859
+"Higher Income, Urban",Gather data,"organise information, objects and resources",42,0.073
+"High Fertility, Low Literacy",C#,software and applications development,40,0.574
+Near the Average,MongoDB,database management,40,0.818
+Near the Average,Machine Learning,artificial intelligence,40,0.818
+"Higher Income, Urban",DB2,database management systems,39,0.068
+"Higher Income, Urban",Data warehouse,Unclassified,37,0.064
+"Strong Health, Low Poverty",Cybersecurity,cybersecurity,37,3.394
+Near the Average,"Data extraction, transformation and loading tools",database and network design and administration,37,0.756
+"Strong Health, Low Poverty",Microsoft Azure,cloud and infrastructure,37,3.394
+Near the Average,HTML,software and applications development,37,0.756
+Near the Average,CSS,software and applications development,37,0.756
+"Higher Income, Urban",Algorithms,Unclassified,36,0.063
+Near the Average,Business intelligence,management and administration,35,0.715
+"Higher Income, Urban",Agile development,Unclassified,35,0.061
+"Higher Income, Urban",Cloud security and compliance,cloud technologies,34,0.059
+"Higher Income, Urban",Building information modelling,building and civil engineering,33,0.057
+"Higher Income, Urban",Perl,computer programming,33,0.057
+"Higher Income, Urban",Operating systems,software and applications development and analysis,31,0.054
+"Strong Health, Low Poverty",DevOps,cloud and infrastructure,31,2.844
+"Strong Health, Low Poverty",Git,software and applications development,31,2.844
+Near the Average,Computer programming,software and applications development and analysis,31,0.634
+Near the Average,Database,database and network design and administration,31,0.634
+Near the Average,Assembly,computer programming,30,0.613
+"Strong Health, Low Poverty",Python,software and applications development,30,2.752
+Near the Average,PHP,software and applications development,30,0.613
+"High Fertility, Low Literacy",Swift,software and applications development,30,0.430
+"High Fertility, Low Literacy",Redis,database management,29,0.416
+Near the Average,Vue.js,software and applications development,29,0.593
+"Strong Health, Low Poverty",Amazon Web Services,cloud and infrastructure,29,2.661
+"Strong Health, Low Poverty",JavaScript,software and applications development,29,2.661
+"Higher Income, Urban",LDAP,query languages,29,0.050
+"Higher Income, Urban",Electronics,electronics and automation,29,0.050
+Near the Average,Android (mobile operating systems),software and applications development and analysis,29,0.593
+"Higher Income, Urban",Database management systems,database and network design and administration,28,0.049
+"High Fertility, Low Literacy",Source (digital game creation systems),Unclassified,28,0.402
+"Higher Income, Urban",Unity (digital game creation systems),digital game creation systems,28,0.049
+"Strong Health, Low Poverty",Software Testing,software quality assurance,27,2.477
+"High Fertility, Low Literacy",Assembly,computer programming,27,0.387
+"Higher Income, Urban",Go,software and applications development,27,0.047
+"Strong Health, Low Poverty",Salesforce,customer relationship management,27,2.477
+Near the Average,iOS,software and applications development and analysis,26,0.531
+"High Fertility, Low Literacy",Blockchain,emerging technologies,26,0.373
+"Strong Health, Low Poverty",Linux,cloud and infrastructure,25,2.294
+"Higher Income, Urban",Distributed directory information services,database and network design and administration,25,0.043
+"Strong Health, Low Poverty",CSS,software and applications development,25,2.294
+"Strong Health, Low Poverty",HTML,software and applications development,25,2.294
+"Higher Income, Urban",Data mining,database and network design and administration,24,0.042
+"Higher Income, Urban",Apache Tomcat,software and applications development and analysis,24,0.042
+"High Fertility, Low Literacy",Angular,software and applications development,24,0.344
+"High Fertility, Low Literacy",Ruby,software and applications development,23,0.330
+Near the Average,Microsoft Excel,data analysis and business intelligence,23,0.470
+"High Fertility, Low Literacy",Vue.js,software and applications development,23,0.330
+"Higher Income, Urban",Have computer literacy,Unclassified,23,0.040
+"Strong Health, Low Poverty",Java,software and applications development,23,2.110
+"High Fertility, Low Literacy",Electronics,electronics and automation,23,0.330
+"Higher Income, Urban",Firmware,software and applications development and analysis,22,0.038
+"High Fertility, Low Literacy",Data protection,database and network design and administration,22,0.316
+"Higher Income, Urban",LESS,Unclassified,22,0.038
+"Higher Income, Urban",Programmable logic controller,electronics and automation,22,0.038
+"Higher Income, Urban",Computer engineering,Unclassified,22,0.038
+"Higher Income, Urban",Video Production,media production,21,0.036
+"Higher Income, Urban",AJAX,computer programming,21,0.036
+"High Fertility, Low Literacy",Elasticsearch,database management,21,0.301
+"Higher Income, Urban",Robotics,electronics and automation,21,0.036
+"Higher Income, Urban",Control systems,electronics and automation,21,0.036
+"Strong Health, Low Poverty",Power BI,data analysis and business intelligence,21,1.927
+Near the Average,Elasticsearch,database management,21,0.429
+"Strong Health, Low Poverty",REST APIs,software and applications development,19,1.743
+"Strong Health, Low Poverty",TypeScript,software and applications development,19,1.743
+"High Fertility, Low Literacy",SPARK,software frameworks,19,0.273
+"Higher Income, Urban",Objective-C,computer programming,19,0.033
+"High Fertility, Low Literacy",Kotlin,software and applications development,19,0.273
+"Higher Income, Urban",ICT system integration,Unclassified,19,0.033
+"Higher Income, Urban",Unstructured data,database and network design and administration,19,0.033
+"High Fertility, Low Literacy",Building systems monitoring technology,Unclassified,19,0.273
+Near the Average,Computer science,software and applications development and analysis,18,0.368
+"Strong Health, Low Poverty",Google Cloud Platform,cloud and infrastructure,18,1.651
+"Higher Income, Urban",Web services,Unclassified,18,0.031
+"Higher Income, Urban",Computer vision,information and communication technologies not elsewhere classified,17,0.030
+"High Fertility, Low Literacy","Data extraction, transformation and loading tools",database and network design and administration,17,0.244
+"High Fertility, Low Literacy",GraphQL,software and applications development,17,0.244
+"Strong Health, Low Poverty",Angular,software and applications development,17,1.560
+"Strong Health, Low Poverty",Systems Administration,network and systems administration,16,1.468
+"Higher Income, Urban",Diagnose technical problems,Unclassified,16,0.028
+"High Fertility, Low Literacy",Control systems,electronics and automation,16,0.230
+Near the Average,Angular,software and applications development,16,0.327
+Near the Average,C++,software and applications development,16,0.327
+"Strong Health, Low Poverty",React,software and applications development,15,1.376
+"Higher Income, Urban",Administer data,Unclassified,15,0.026
+Near the Average,Transmission technology,database and network design and administration,15,0.307
+Near the Average,Data protection,database and network design and administration,15,0.307
+"High Fertility, Low Literacy",Programmable logic controller,electronics and automation,15,0.215
+"Net Emigration, Slow Growth",Computer technology,electronics and automation,15,10.870
+"High Fertility, Low Literacy",Video surveillance,accessing and analysing digital data,14,0.201
+"Higher Income, Urban",ABAP,computer programming,14,0.024
+"High Fertility, Low Literacy",Outsourcing model,Unclassified,14,0.201
+Near the Average,Blockchain,emerging technologies,14,0.286
+"Strong Health, Low Poverty",Docker,cloud and infrastructure,14,1.284
+"Higher Income, Urban",Salt (tools for software configuration management),tools for software configuration management,14,0.024
+Near the Average,Swift,software and applications development,13,0.266
+"Higher Income, Urban",Design process,Unclassified,13,0.023
+"Higher Income, Urban",Video surveillance,accessing and analysing digital data,13,0.023
+Near the Average,Ruby,software and applications development,13,0.266
+"Strong Health, Low Poverty",Machine Learning,artificial intelligence,13,1.193
+"High Fertility, Low Literacy",Augmented reality,information and communication technologies not elsewhere classified,13,0.187
+"Strong Health, Low Poverty",E-commerce systems,software and applications development,13,1.193
+"Strong Health, Low Poverty",Computer programming,software and applications development and analysis,13,1.193
+"Higher Income, Urban",Alfresco Standard Network,Unclassified,13,0.023
+"Higher Income, Urban",Puppet (tools for software configuration management),Unclassified,13,0.023
+"Strong Health, Low Poverty",Electronic communication,electronics and automation,12,1.101
+"High Fertility, Low Literacy",C++,software and applications development,12,0.172
+"Higher Income, Urban",Disaster recovery,Unclassified,12,0.021
+"Strong Health, Low Poverty",C#,software and applications development,12,1.101
+Near the Average,GDPR,Unclassified,12,0.245
+"Higher Income, Urban",Cyber security,Unclassified,12,0.021
+"Strong Health, Low Poverty",Vue.js,software and applications development,11,1.009
+"Strong Health, Low Poverty",Graphic Design,design,11,1.009
+"High Fertility, Low Literacy",Transmission technology,database and network design and administration,11,0.158
+"Higher Income, Urban",Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),11,0.019
+Near the Average,Augmented reality,information and communication technologies not elsewhere classified,11,0.225
+"Strong Health, Low Poverty",Kubernetes,cloud and infrastructure,11,1.009
+"Strong Health, Low Poverty",SAP Data Services,"data extraction, transformation and loading tools",11,1.009
+Near the Average,Data engineering,computer use,11,0.225
+"Strong Health, Low Poverty","Data extraction, transformation and loading tools",database and network design and administration,11,1.009
+"High Fertility, Low Literacy",ICT encryption,database and network design and administration,11,0.158
+"Higher Income, Urban",E-learning,Unclassified,11,0.019
+Near the Average,GraphQL,software and applications development,11,0.225
+"Higher Income, Urban",Embedded systems,Unclassified,10,0.017
+"Higher Income, Urban",Deploy cloud resource,Unclassified,10,0.017
+"Higher Income, Urban",Software anomalies,Unclassified,10,0.017
+"Strong Health, Low Poverty",PHP,software and applications development,10,0.917
+"Strong Health, Low Poverty",Data Science,data analysis and business intelligence,10,0.917
+Near the Average,Video surveillance,accessing and analysing digital data,10,0.204
+"Strong Health, Low Poverty",Microservices,software architecture,10,0.917
+"Higher Income, Urban",Eclipse (integrated development environment software),Unclassified,10,0.017
+"Higher Income, Urban",Visual Basic,Unclassified,10,0.017
+"Strong Health, Low Poverty",UI/UX Design,design,9,0.826
+Near the Average,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,9,0.184
+"High Fertility, Low Literacy",Operating systems,software and applications development and analysis,9,0.129
+Near the Average,Redis,database management,9,0.184
+"Strong Health, Low Poverty",Service-oriented modelling,database and network design and administration,9,0.826
+"Strong Health, Low Poverty",MongoDB,database management,9,0.826
+"High Fertility, Low Literacy",Data engineering,computer use,9,0.129
+"Higher Income, Urban",Integrated development environment software,Unclassified,9,0.016
+"Higher Income, Urban",Search engines,Unclassified,9,0.016
+Near the Average,Hardware testing methods,software and applications development and analysis,9,0.184
+"Net Emigration, Slow Growth",Data Analysis,data analysis and business intelligence,8,5.797
+"High Fertility, Low Literacy",Hardware testing methods,software and applications development and analysis,8,0.115
+Near the Average,Source (digital game creation systems),Unclassified,8,0.164
+"Higher Income, Urban",Hybrid model,Unclassified,8,0.014
+"Higher Income, Urban",Google Docs,Unclassified,8,0.014
+"Higher Income, Urban",Nessus,software and applications development and analysis,8,0.014
+"Higher Income, Urban",WorkStraight,use communication and collaboration software,8,0.014
+"High Fertility, Low Literacy",Google Docs,Unclassified,8,0.115
+"Higher Income, Urban",Digitization,Unclassified,8,0.014
+"Strong Health, Low Poverty",Computer science,software and applications development and analysis,8,0.734
+"Net Emigration, Slow Growth",Network Administration,network and systems administration,8,5.797
+"Strong Health, Low Poverty",Tableau,data analysis and business intelligence,7,0.642
+"Net Emigration, Slow Growth",Salesforce,customer relationship management,7,5.072
+"Strong Health, Low Poverty",Android (mobile operating systems),software and applications development and analysis,7,0.642
+"Strong Health, Low Poverty",iOS,software and applications development and analysis,7,0.642
+"High Fertility, Low Literacy",System design,software and applications development and analysis,7,0.100
+Near the Average,Video Production,media production,7,0.143
+Near the Average,Kotlin,software and applications development,7,0.143
+"Higher Income, Urban",Hardware testing methods,software and applications development and analysis,7,0.012
+"High Fertility, Low Literacy",Information structure,database and network design and administration,7,0.100
+"Higher Income, Urban",Groovy,computer programming,7,0.012
+"Higher Income, Urban",Wireshark,software and applications development and analysis,7,0.012
+"Higher Income, Urban",WildFly,Unclassified,7,0.012
+"Higher Income, Urban",Adobe creative suite,Unclassified,7,0.012
+"Higher Income, Urban",Teradata Database,Unclassified,7,0.012
+"Strong Health, Low Poverty",Database,database and network design and administration,7,0.642
+"Net Emigration, Slow Growth",Python,software and applications development,7,5.072
+"High Fertility, Low Literacy",Sensors,Unclassified,7,0.100
+"High Fertility, Low Literacy",Internet of Things,computer use,7,0.100
+"Higher Income, Urban",Property management software,Unclassified,7,0.012
+"High Fertility, Low Literacy",Control engineering,electronics and automation,6,0.086
+"Strong Health, Low Poverty",Swift,software and applications development,6,0.550
+Near the Average,WorkStraight,use communication and collaboration software,6,0.123
+Near the Average,Outsourcing model,Unclassified,6,0.123
+Near the Average,Unity (digital game creation systems),digital game creation systems,6,0.123
+"Higher Income, Urban",Metasploit,software and applications development and analysis,6,0.010
+"Strong Health, Low Poverty",Artificial Intelligence,artificial intelligence,6,0.550
+Near the Average,ICT encryption,database and network design and administration,6,0.123
+Near the Average,SQL Server Integration Services,"data extraction, transformation and loading tools",6,0.123
+"Higher Income, Urban",Compare survey computations,Unclassified,6,0.010
+Near the Average,LESS,Unclassified,6,0.123
+"Higher Income, Urban",Data storage,Unclassified,6,0.010
+"Higher Income, Urban",Scratch,Unclassified,6,0.010
+"Higher Income, Urban",Printed circuit boards,Unclassified,6,0.010
+"Higher Income, Urban",Tools for software configuration management,software and applications development and analysis,6,0.010
+"High Fertility, Low Literacy",Concepts of telecommunications,electronics and automation,6,0.086
+Near the Average,Programmable logic controller,electronics and automation,5,0.102
+"High Fertility, Low Literacy",Gather data,"organise information, objects and resources",5,0.072
+"High Fertility, Low Literacy",Rust,software and applications development,5,0.072
+"Strong Health, Low Poverty",Kotlin,software and applications development,5,0.459
+Near the Average,System design,software and applications development and analysis,5,0.102
+"Net Emigration, Slow Growth",Data Science,data analysis and business intelligence,5,3.623
+"Higher Income, Urban",SQL Server,Unclassified,5,0.009
+"Strong Health, Low Poverty",Ruby,software and applications development,5,0.459
+"Strong Health, Low Poverty",Elasticsearch,database management,5,0.459
+"High Fertility, Low Literacy",Nessus,software and applications development and analysis,5,0.072
+"Higher Income, Urban",Penetration testing tool,software and applications development and analysis,5,0.009
+"Higher Income, Urban",Knowledge base,Unclassified,5,0.009
+"Higher Income, Urban",Repair database,Unclassified,5,0.009
+Near the Average,Gather data,"organise information, objects and resources",5,0.102
+"High Fertility, Low Literacy",Consumer electronics,Unclassified,5,0.072
+"High Fertility, Low Literacy",Algorithms,Unclassified,5,0.072
+"Higher Income, Urban",Database development tools,Unclassified,5,0.009
+"Higher Income, Urban",Concepts of telecommunications,electronics and automation,5,0.009
+"Net Emigration, Slow Growth",DevOps,cloud and infrastructure,5,3.623
+Near the Average,Concepts of telecommunications,electronics and automation,5,0.102
+"Higher Income, Urban",Smart contract,Unclassified,5,0.009
+"Higher Income, Urban",Consumer electronics,Unclassified,5,0.009
+"High Fertility, Low Literacy",Unmanned air systems,electronics and automation,5,0.072
+"High Fertility, Low Literacy",Cloud security and compliance,cloud technologies,5,0.072
+"Higher Income, Urban",Control engineering,electronics and automation,5,0.009
+"Higher Income, Urban",Automotive engineering,Unclassified,5,0.009
+"Higher Income, Urban",Industrial software,Unclassified,5,0.009
+"Net Emigration, Slow Growth",SPARK,software frameworks,5,3.623
+Near the Average,Control systems,electronics and automation,4,0.082
+"High Fertility, Low Literacy",Data mining,database and network design and administration,4,0.057
+"Higher Income, Urban",Systems thinking,Unclassified,4,0.007
+"Higher Income, Urban",Erlang,computer programming,4,0.007
+"High Fertility, Low Literacy",Robotics,electronics and automation,4,0.057
+Near the Average,Google Docs,Unclassified,4,0.082
+"High Fertility, Low Literacy",Firmware,software and applications development and analysis,4,0.057
+"High Fertility, Low Literacy",Scala,software and applications development and analysis,4,0.057
+"High Fertility, Low Literacy",Alarm systems,Unclassified,4,0.057
+Near the Average,Tools for software configuration management,software and applications development and analysis,4,0.082
+"Strong Health, Low Poverty",Computer vision,information and communication technologies not elsewhere classified,4,0.367
+Near the Average,Content Writing,Unclassified,4,0.082
+"High Fertility, Low Literacy",Diagnose technical problems,Unclassified,4,0.057
+Near the Average,Staff support,Unclassified,4,0.082
+Near the Average,LDAP,query languages,4,0.082
+"High Fertility, Low Literacy",Tools for software configuration management,software and applications development and analysis,4,0.057
+"Higher Income, Urban",Complete data cleansing,Unclassified,4,0.007
+"High Fertility, Low Literacy",3D modelling,mathematics,4,0.057
+"Net Emigration, Slow Growth",Microsoft Azure,cloud and infrastructure,4,2.899
+"High Fertility, Low Literacy",Distributed directory information services,database and network design and administration,4,0.057
+"High Fertility, Low Literacy",Disaster recovery,Unclassified,4,0.057
+"Net Emigration, Slow Growth",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,4,2.899
+"Strong Health, Low Poverty",Microsoft Excel,data analysis and business intelligence,4,0.367
+"High Fertility, Low Literacy",Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),4,0.057
+Near the Average,Unmanned air systems,electronics and automation,4,0.082
+Near the Average,Hadoop,software frameworks,4,0.082
+"Net Emigration, Slow Growth",Systems Administration,network and systems administration,4,2.899
+"Higher Income, Urban",Blockchain applications,Unclassified,4,0.007
+"Higher Income, Urban",Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),4,0.007
+"High Fertility, Low Literacy",Computer engineering,Unclassified,4,0.057
+"Higher Income, Urban",Artificial neural networks,Unclassified,4,0.007
+"Higher Income, Urban",Quality control systems,Unclassified,4,0.007
+"Strong Health, Low Poverty",Transmission technology,database and network design and administration,4,0.367
+"Strong Health, Low Poverty",Operating systems,software and applications development and analysis,4,0.367
+"Strong Health, Low Poverty",GraphQL,software and applications development,4,0.367
+"High Fertility, Low Literacy",LESS,Unclassified,3,0.043
+"Strong Health, Low Poverty",Wireshark,software and applications development and analysis,3,0.275
+"High Fertility, Low Literacy",Building information modelling,building and civil engineering,3,0.043
+"Higher Income, Urban",ICT security standards,Unclassified,3,0.005
+"High Fertility, Low Literacy",SQL Server Integration Services,"data extraction, transformation and loading tools",3,0.043
+Near the Average,Scala,software and applications development and analysis,3,0.061
+"High Fertility, Low Literacy",Go,software and applications development,3,0.043
+"High Fertility, Low Literacy",Cyber security,Unclassified,3,0.043
+"Higher Income, Urban",Joomla,WebCMS,3,0.005
+Near the Average,Wireshark,software and applications development and analysis,3,0.061
+"Net Emigration, Slow Growth",E-commerce systems,software and applications development,3,2.174
+Near the Average,Rust,software and applications development,3,0.061
+"High Fertility, Low Literacy",Hadoop,software frameworks,3,0.043
+Near the Average,AJAX,computer programming,3,0.061
+"High Fertility, Low Literacy",Core banking software,computer use,3,0.043
+"Higher Income, Urban",Building automation,Unclassified,3,0.005
+"High Fertility, Low Literacy",Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),3,0.043
+"High Fertility, Low Literacy",Metasploit,software and applications development and analysis,3,0.043
+"Strong Health, Low Poverty",Data protection,database and network design and administration,3,0.275
+"Higher Income, Urban",LINQ,Unclassified,3,0.005
+"High Fertility, Low Literacy",Knowledge base,Unclassified,3,0.043
+"High Fertility, Low Literacy",Penetration testing tool,software and applications development and analysis,3,0.043
+Near the Average,Design process,Unclassified,3,0.061
+"Higher Income, Urban",Alarm systems,Unclassified,3,0.005
+"High Fertility, Low Literacy",Agile development,Unclassified,3,0.043
+"High Fertility, Low Literacy",GDPR,Unclassified,3,0.043
+"High Fertility, Low Literacy",Adobe creative suite,Unclassified,3,0.043
+"Higher Income, Urban",Distributed computing,Unclassified,3,0.005
+"Strong Health, Low Poverty",Business intelligence,management and administration,3,0.275
+"Higher Income, Urban",Online analytical processing,Unclassified,3,0.005
+"Higher Income, Urban",Desktop publishing,computer use,3,0.005
+"Higher Income, Urban",COBOL,Unclassified,3,0.005
+"Higher Income, Urban",Unmanned air systems,electronics and automation,3,0.005
+"Net Emigration, Slow Growth",Software Testing,software quality assurance,3,2.174
+"Net Emigration, Slow Growth",SQL,database management,3,2.174
+"Net Emigration, Slow Growth",Amazon Web Services,cloud and infrastructure,3,2.174
+"Higher Income, Urban",Field-programmable gate arrays,Unclassified,3,0.005
+"High Fertility, Low Literacy",Administer data,Unclassified,3,0.043
+"Net Emigration, Slow Growth",Linux,cloud and infrastructure,3,2.174
+Near the Average,Database management systems,database and network design and administration,3,0.061
+"High Fertility, Low Literacy",Puppet (tools for software configuration management),Unclassified,3,0.043
+"High Fertility, Low Literacy",Unity (digital game creation systems),digital game creation systems,3,0.043
+"Higher Income, Urban",Debug software,Unclassified,3,0.005
+"Strong Health, Low Poverty",Data engineering,computer use,3,0.275
+"Higher Income, Urban",Hardware platforms,Unclassified,3,0.005
+"Net Emigration, Slow Growth",Cybersecurity,cybersecurity,3,2.174
+"Higher Income, Urban",Learning technologies,Unclassified,3,0.005
+"Higher Income, Urban",Technical drawings,Unclassified,3,0.005
+"Strong Health, Low Poverty",Rust,software and applications development,3,0.275
+"Higher Income, Urban",Automation technology,Unclassified,3,0.005
+"Higher Income, Urban",Predictive maintenance,Unclassified,3,0.005
+"Strong Health, Low Poverty",Source (digital game creation systems),Unclassified,3,0.275
+"Strong Health, Low Poverty",SPARK,software frameworks,3,0.275
+"High Fertility, Low Literacy",Data processing,Unclassified,3,0.043
+"Higher Income, Urban",Attack vectors,Unclassified,3,0.005
+"Higher Income, Urban",Analyse data performance,Unclassified,2,0.003
+"Strong Health, Low Poverty",Tools for software configuration management,software and applications development and analysis,2,0.183
+"Higher Income, Urban",JavaScript Framework,Unclassified,2,0.003
+"Net Emigration, Slow Growth",PHP,software and applications development,2,1.449
+"Higher Income, Urban",Absorb (learning management systems),Unclassified,2,0.003
+Near the Average,Cryptocurrency,Unclassified,2,0.041
+Near the Average,Property management software,Unclassified,2,0.041
+"High Fertility, Low Literacy",Computer vision,information and communication technologies not elsewhere classified,2,0.029
+"Strong Health, Low Poverty",Internet of Things,computer use,2,0.183
+"Strong Health, Low Poverty",ICT encryption,database and network design and administration,2,0.183
+"Higher Income, Urban",3D modelling,mathematics,2,0.003
+"High Fertility, Low Literacy",Fibre optics,physics,2,0.029
+Near the Average,Administer data,Unclassified,2,0.041
+"High Fertility, Low Literacy",Absorb (learning management systems),Unclassified,2,0.029
+"Higher Income, Urban",Sensors,Unclassified,2,0.003
+"High Fertility, Low Literacy",Technical drawings,Unclassified,2,0.029
+"Higher Income, Urban",RAGE (digital game creation systems),Unclassified,2,0.003
+Near the Average,Alfresco Standard Network,Unclassified,2,0.041
+"High Fertility, Low Literacy",Quality control systems,Unclassified,2,0.029
+Near the Average,Distributed computing,Unclassified,2,0.041
+Near the Average,Data storage,Unclassified,2,0.041
+"Higher Income, Urban",Network engineering,Unclassified,2,0.003
+"Higher Income, Urban",procurement of ICT network equipment,Unclassified,2,0.003
+"Higher Income, Urban",Diagnose system problems,Unclassified,2,0.003
+"Higher Income, Urban",Network standards,Unclassified,2,0.003
+Near the Average,Computer vision,information and communication technologies not elsewhere classified,2,0.041
+"Higher Income, Urban",Online gambling,Unclassified,2,0.003
+"Net Emigration, Slow Growth",C++,software and applications development,2,1.449
+"Net Emigration, Slow Growth","Data extraction, transformation and loading tools",database and network design and administration,2,1.449
+"Net Emigration, Slow Growth",Agile,management and administration,2,1.449
+"Net Emigration, Slow Growth",Business intelligence,management and administration,2,1.449
+"Net Emigration, Slow Growth",Docker,cloud and infrastructure,2,1.449
+"Net Emigration, Slow Growth",HTML,software and applications development,2,1.449
+"Net Emigration, Slow Growth",REST APIs,software and applications development,2,1.449
+"Net Emigration, Slow Growth",Java,software and applications development,2,1.449
+"Net Emigration, Slow Growth",C#,software and applications development,2,1.449
+"Higher Income, Urban",Computer equipment,Unclassified,2,0.003
+"Net Emigration, Slow Growth",Database,database and network design and administration,2,1.449
+"Net Emigration, Slow Growth",TypeScript,software and applications development,2,1.449
+Near the Average,Scratch,Unclassified,2,0.041
+"Higher Income, Urban",Software interaction design,Unclassified,2,0.003
+Near the Average,Internet of Things,computer use,2,0.041
+"High Fertility, Low Literacy",Cryptocurrency,Unclassified,2,0.029
+"High Fertility, Low Literacy",Alfresco Standard Network,Unclassified,2,0.029
+"Net Emigration, Slow Growth",JavaScript,software and applications development,2,1.449
+Near the Average,Operating systems,software and applications development and analysis,2,0.041
+"High Fertility, Low Literacy",Software anomalies,Unclassified,2,0.029
+Near the Average,Technical drawings,Unclassified,2,0.041
+"High Fertility, Low Literacy",Canvas (learning management systems),Unclassified,2,0.029
+"High Fertility, Low Literacy",Unified modelling language,software architecture models,2,0.029
+Near the Average,Firmware,software and applications development and analysis,2,0.041
+"Higher Income, Urban",Inspect data,Unclassified,2,0.003
+"Higher Income, Urban",Operate relational database management system,Unclassified,2,0.003
+"Higher Income, Urban",Signal processing,Unclassified,2,0.003
+"High Fertility, Low Literacy",Managing a website,Unclassified,2,0.029
+"Net Emigration, Slow Growth",Computer programming,software and applications development and analysis,2,1.449
+"High Fertility, Low Literacy",Web services,Unclassified,2,0.029
+"Strong Health, Low Poverty",Programmable logic controller,electronics and automation,2,0.183
+"High Fertility, Low Literacy",Objective-C,computer programming,2,0.029
+"Strong Health, Low Poverty",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,2,0.183
+"Strong Health, Low Poverty",Nessus,software and applications development and analysis,2,0.183
+"Net Emigration, Slow Growth",Google Cloud Platform,cloud and infrastructure,2,1.449
+"Higher Income, Urban",THC Hydra,Unclassified,2,0.003
+Near the Average,Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),1,0.020
+"Higher Income, Urban",Kali Linux,Unclassified,1,0.002
+"Net Emigration, Slow Growth",Graphic Design,design,1,0.725
+"Net Emigration, Slow Growth",Assembly,computer programming,1,0.725
+"Higher Income, Urban",Operate private branch exchange,Unclassified,1,0.002
+"High Fertility, Low Literacy",AJAX,computer programming,1,0.014
+Near the Average,Information structure,database and network design and administration,1,0.020
+"Higher Income, Urban",Computational biology,Unclassified,1,0.002
+"Higher Income, Urban",Design user interface,Unclassified,1,0.002
+"High Fertility, Low Literacy",Software interaction design,Unclassified,1,0.014
+"Strong Health, Low Poverty",Augmented reality,information and communication technologies not elsewhere classified,1,0.092
+"High Fertility, Low Literacy",Have computer literacy,Unclassified,1,0.014
+Near the Average,Search engines,Unclassified,1,0.020
+"High Fertility, Low Literacy",Wireshark,software and applications development and analysis,1,0.014
+"Higher Income, Urban",Haskell,computer programming,1,0.002
+Near the Average,Digital journalism,journalism,1,0.020
+"Higher Income, Urban",Parallel computing,Unclassified,1,0.002
+"High Fertility, Low Literacy",Computational fluid dynamics,Unclassified,1,0.014
+"High Fertility, Low Literacy",procurement of ICT network equipment,Unclassified,1,0.014
+Near the Average,Data warehouse,Unclassified,1,0.020
+"Strong Health, Low Poverty",Penetration testing tool,software and applications development and analysis,1,0.092
+"Strong Health, Low Poverty",Metasploit,software and applications development and analysis,1,0.092
+"Strong Health, Low Poverty",Cloud security and compliance,cloud technologies,1,0.092
+"Higher Income, Urban",E-agriculture,Unclassified,1,0.002
+"Higher Income, Urban",Visualise data,Unclassified,1,0.002
+"High Fertility, Low Literacy",Diagnose system problems,Unclassified,1,0.014
+"High Fertility, Low Literacy",Control objectives for information and related technology,Unclassified,1,0.014
+"Higher Income, Urban",Distributed ledger technology,Unclassified,1,0.002
+"High Fertility, Low Literacy",Oracle Data Integrator,Unclassified,1,0.014
+"High Fertility, Low Literacy",ML,Unclassified,1,0.014
+Near the Average,Absorb (learning management systems),Unclassified,1,0.020
+"Net Emigration, Slow Growth",Content Writing,Unclassified,1,0.725
+"High Fertility, Low Literacy",Design process,Unclassified,1,0.014
+"High Fertility, Low Literacy",Scratch,Unclassified,1,0.014
+"High Fertility, Low Literacy",File documents,Unclassified,1,0.014
+Near the Average,Normalise data,Unclassified,1,0.020
+Near the Average,Software anomalies,Unclassified,1,0.020
+"Strong Health, Low Poverty",Debug software,Unclassified,1,0.092
+"Higher Income, Urban",Human-computer interaction,Unclassified,1,0.002
+"Higher Income, Urban",tools for ICT test automation,Unclassified,1,0.002
+"Higher Income, Urban",Oracle Application Development Framework,Unclassified,1,0.002
+"Higher Income, Urban",Data security principles,Unclassified,1,0.002
+"Higher Income, Urban",Mobile device management,Unclassified,1,0.002
+"Higher Income, Urban",Control objectives for information and related technology,Unclassified,1,0.002
+"Higher Income, Urban",OWASP ZAP,Unclassified,1,0.002
+"Higher Income, Urban",SAP R3,Unclassified,1,0.002
+"Higher Income, Urban",Quantitative analysis,Unclassified,1,0.002
+"Higher Income, Urban",WebEx,Unclassified,1,0.002
+"Higher Income, Urban",Information security strategy,Unclassified,1,0.002
+"Strong Health, Low Poverty",Database management systems,database and network design and administration,1,0.092
+"Net Emigration, Slow Growth",SQL Server Integration Services,"data extraction, transformation and loading tools",1,0.725
+"Net Emigration, Slow Growth",Tableau,data analysis and business intelligence,1,0.725
+"Net Emigration, Slow Growth",Power BI,data analysis and business intelligence,1,0.725
+"Net Emigration, Slow Growth",Git,software and applications development,1,0.725
+"Net Emigration, Slow Growth",Kubernetes,cloud and infrastructure,1,0.725
+"Strong Health, Low Poverty",AJAX,computer programming,1,0.092
+"Strong Health, Low Poverty",Apache Tomcat,software and applications development and analysis,1,0.092
+"High Fertility, Low Literacy",Database management systems,database and network design and administration,1,0.014
+Near the Average,Building information modelling,building and civil engineering,1,0.020
+"Higher Income, Urban",Stay up to date with social media,Unclassified,1,0.002
+Near the Average,Unified modelling language,software architecture models,1,0.020
+Near the Average,Desktop publishing,computer use,1,0.020
+"High Fertility, Low Literacy",Joomla,WebCMS,1,0.014
+"Higher Income, Urban",Drupal,Unclassified,1,0.002
+"High Fertility, Low Literacy",Information architecture,Unclassified,1,0.014
+"Net Emigration, Slow Growth",Service-oriented modelling,database and network design and administration,1,0.725
+Near the Average,Robotics,electronics and automation,1,0.020
+"Net Emigration, Slow Growth",Swift,software and applications development,1,0.725
+"Higher Income, Urban",Trading software,Unclassified,1,0.002
+"High Fertility, Low Literacy",Unstructured data,database and network design and administration,1,0.014
+"Net Emigration, Slow Growth",Angular,software and applications development,1,0.725
+"Net Emigration, Slow Growth",React,software and applications development,1,0.725
+"Net Emigration, Slow Growth",CSS,software and applications development,1,0.725
+"High Fertility, Low Literacy",Groovy,computer programming,1,0.014
+"High Fertility, Low Literacy",Perl,computer programming,1,0.014
+Near the Average,Develop digital content,Unclassified,1,0.020
+Near the Average,Digitization,Unclassified,1,0.020
+"Higher Income, Urban",R,Unclassified,1,0.002
+Near the Average,ABAP,computer programming,1,0.020
+"High Fertility, Low Literacy",Integrated development environment software,Unclassified,1,0.014
+"Higher Income, Urban",Design hardware,Unclassified,1,0.002
+Near the Average,Computer engineering,Unclassified,1,0.020
+Near the Average,E-learning,Unclassified,1,0.020
+"Higher Income, Urban",Telecommunications engineering,electronics and automation,1,0.002
+"High Fertility, Low Literacy",Embedded systems,Unclassified,1,0.014
+"Higher Income, Urban",Normalise data,Unclassified,1,0.002
+"High Fertility, Low Literacy",Publishing strategy,Unclassified,1,0.014
+"Strong Health, Low Poverty",Scratch,Unclassified,1,0.092
+"High Fertility, Low Literacy",develop ICT test suite,Unclassified,1,0.014
+Near the Average,Knowledge base,Unclassified,1,0.020
+"High Fertility, Low Literacy",Hardware components,Unclassified,1,0.014
+"High Fertility, Low Literacy",Database development tools,Unclassified,1,0.014
+"High Fertility, Low Literacy",Design hardware,Unclassified,1,0.014
+"High Fertility, Low Literacy",Printed circuit boards,Unclassified,1,0.014
+"High Fertility, Low Literacy",Field-programmable gate arrays,Unclassified,1,0.014
+"High Fertility, Low Literacy",Cloud technologies,Unclassified,1,0.014
+"High Fertility, Low Literacy",Instrumentation engineering,Unclassified,1,0.014
+"High Fertility, Low Literacy",Search engines,Unclassified,1,0.014
+Near the Average,Repair database,Unclassified,1,0.020
+Near the Average,Data processing,Unclassified,1,0.020
+"High Fertility, Low Literacy",ICT infrastructure,Unclassified,1,0.014
+"High Fertility, Low Literacy",WebEx,Unclassified,1,0.014
+"High Fertility, Low Literacy",Develop blockchain technology,Unclassified,1,0.014
+"High Fertility, Low Literacy",Blockchain architecture,Unclassified,1,0.014
+"High Fertility, Low Literacy",Blockchain applications,Unclassified,1,0.014
+"High Fertility, Low Literacy",E-learning,Unclassified,1,0.014
+"High Fertility, Low Literacy",Data storage,Unclassified,1,0.014
+Near the Average,Disaster recovery,Unclassified,1,0.020
+"Strong Health, Low Poverty",Cyber security,Unclassified,1,0.092
+Near the Average,Diagnose technical problems,Unclassified,1,0.020
+"High Fertility, Low Literacy",Compare survey computations,Unclassified,1,0.014
+"High Fertility, Low Literacy",Repair computer hardware,Unclassified,1,0.014
+"High Fertility, Low Literacy",Building automation,Unclassified,1,0.014
+"Higher Income, Urban",Web analytics,Unclassified,1,0.002
+"Higher Income, Urban",CAD software,Unclassified,1,0.002
+"Higher Income, Urban",Blockchain components,Unclassified,1,0.002
+"Higher Income, Urban",Cryptocurrency,Unclassified,1,0.002
+"Higher Income, Urban",Microsoft Access,Unclassified,1,0.002
+"Higher Income, Urban",Develop blockchain technology,Unclassified,1,0.002
+Near the Average,ICT infrastructure,Unclassified,1,0.020
+"High Fertility, Low Literacy",Kingsoft Office Presentation,Unclassified,1,0.014
+"High Fertility, Low Literacy",Moodle,Unclassified,1,0.014
+"Strong Health, Low Poverty",Redis,database management,1,0.092
+"High Fertility, Low Literacy",Repair database,Unclassified,1,0.014
+Near the Average,E-agriculture,Unclassified,1,0.020
+"High Fertility, Low Literacy",Audit techniques,Unclassified,1,0.014
+"High Fertility, Low Literacy",Information confidentiality,Unclassified,1,0.014
+"Strong Health, Low Poverty",C++,software and applications development,1,0.092
+"Net Emigration, Slow Growth",Artificial Intelligence,artificial intelligence,1,0.725
+"Net Emigration, Slow Growth",Information security strategy,Unclassified,1,0.725
+Near the Average,Erlang,computer programming,1,0.020
+"High Fertility, Low Literacy",possess proficiency in MS office,Unclassified,1,0.014
+"Net Emigration, Slow Growth",LDAP,query languages,1,0.725
+"High Fertility, Low Literacy",LDAP,query languages,1,0.014
+"Strong Health, Low Poverty",Data warehouse,Unclassified,1,0.092
+"High Fertility, Low Literacy",Data warehouse,Unclassified,1,0.014
+Near the Average,Metasploit,software and applications development and analysis,1,0.020
+Near the Average,Nessus,software and applications development and analysis,1,0.020
+Near the Average,Penetration testing tool,software and applications development and analysis,1,0.020
+"Strong Health, Low Poverty",Integrated development environment software,Unclassified,1,0.092
+"Strong Health, Low Poverty",Firmware,software and applications development and analysis,1,0.092
+"Strong Health, Low Poverty",Video surveillance,accessing and analysing digital data,1,0.092
+"Strong Health, Low Poverty",Control systems,electronics and automation,1,0.092
+"Strong Health, Low Poverty",Video Production,media production,1,0.092
+"Strong Health, Low Poverty",Gather data,"organise information, objects and resources",1,0.092
+Near the Average,Distributed directory information services,database and network design and administration,1,0.020
+Near the Average,Control engineering,electronics and automation,1,0.020
+"Net Emigration, Slow Growth",Source (digital game creation systems),Unclassified,1,0.725
+"Net Emigration, Slow Growth",Electronic communication,electronics and automation,1,0.725
+"Strong Health, Low Poverty",GDPR,Unclassified,1,0.092
+"High Fertility, Low Literacy",Complete data cleansing,Unclassified,1,0.014
+"Higher Income, Urban",IBM WebSphere,Unclassified,1,0.002
+"High Fertility, Low Literacy",Automotive engineering,Unclassified,1,0.014
+Near the Average,Edit photographs,Unclassified,1,0.020
+"High Fertility, Low Literacy",RAGE (digital game creation systems),Unclassified,1,0.014
+Near the Average,Groovy,computer programming,1,0.020

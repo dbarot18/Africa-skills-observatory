@@ -1,0 +1,696 @@
+﻿cluster,skill,tier1,balanced_pct,contributing_countries,countries_list
+"Strong Health, Low Poverty",Agile,management and administration,7.029,2,Mauritius | Morocco
+"Strong Health, Low Poverty",SQL,database management,5.182,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Data Analysis,data analysis and business intelligence,4.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Computer technology,electronics and automation,3.813,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Git,software and applications development,3.574,2,Mauritius | Morocco
+"Strong Health, Low Poverty",DevOps,cloud and infrastructure,3.521,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Microsoft Azure,cloud and infrastructure,3.069,2,Mauritius | Morocco
+"Strong Health, Low Poverty",JavaScript,software and applications development,3.030,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Python,software and applications development,3.030,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Amazon Web Services,cloud and infrastructure,2.976,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Network Administration,network and systems administration,2.830,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Cybersecurity,cybersecurity,2.737,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Power BI,data analysis and business intelligence,2.605,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Docker,cloud and infrastructure,2.565,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Kubernetes,cloud and infrastructure,2.459,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Java,software and applications development,2.378,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Software Testing,software quality assurance,2.152,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Salesforce,customer relationship management,2.152,2,Mauritius | Morocco
+"Strong Health, Low Poverty",TypeScript,software and applications development,2.113,2,Mauritius | Morocco
+"Strong Health, Low Poverty",CSS,software and applications development,2.099,2,Mauritius | Morocco
+"Strong Health, Low Poverty",HTML,software and applications development,2.099,2,Mauritius | Morocco
+"Strong Health, Low Poverty",SAP Data Services,"data extraction, transformation and loading tools",1.741,2,Mauritius | Morocco
+"Strong Health, Low Poverty",REST APIs,software and applications development,1.727,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Linux,cloud and infrastructure,1.661,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Microservices,software architecture,1.635,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Systems Administration,network and systems administration,1.515,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Vue.js,software and applications development,1.355,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Angular,software and applications development,1.289,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Google Cloud Platform,cloud and infrastructure,1.236,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Artificial Intelligence,artificial intelligence,1.090,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Machine Learning,artificial intelligence,1.076,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Computer programming,software and applications development and analysis,1.076,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Elasticsearch,database management,1.037,2,Mauritius | Morocco
+"Strong Health, Low Poverty",C#,software and applications development,1.023,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Computer vision,information and communication technologies not elsewhere classified,0.983,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Graphic Design,design,0.970,2,Mauritius | Morocco
+"Strong Health, Low Poverty","Data extraction, transformation and loading tools",database and network design and administration,0.970,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Data Science,data analysis and business intelligence,0.917,2,Mauritius | Morocco
+"Strong Health, Low Poverty",UI/UX Design,design,0.864,2,Mauritius | Morocco
+"Strong Health, Low Poverty",MongoDB,database management,0.864,2,Mauritius | Morocco
+"Strong Health, Low Poverty",React,software and applications development,0.691,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Ruby,software and applications development,0.651,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Electronic communication,electronics and automation,0.638,2,Mauritius | Morocco
+"Strong Health, Low Poverty",E-commerce systems,software and applications development,0.638,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Transmission technology,database and network design and administration,0.598,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Business intelligence,management and administration,0.545,2,Mauritius | Morocco
+"Strong Health, Low Poverty",SPARK,software frameworks,0.545,2,Mauritius | Morocco
+"Strong Health, Low Poverty",PHP,software and applications development,0.531,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Programmable logic controller,electronics and automation,0.492,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Service-oriented modelling,database and network design and administration,0.478,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Integrated development environment software,Unclassified,0.439,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Computer science,software and applications development and analysis,0.425,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Tableau,data analysis and business intelligence,0.372,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Database,database and network design and administration,0.372,2,Mauritius | Morocco
+"Strong Health, Low Poverty",iOS,software and applications development and analysis,0.319,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Android (mobile operating systems),software and applications development and analysis,0.319,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Swift,software and applications development,0.266,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Microsoft Excel,data analysis and business intelligence,0.213,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Operating systems,software and applications development and analysis,0.213,2,Mauritius | Morocco
+"Strong Health, Low Poverty",GraphQL,software and applications development,0.213,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Kotlin,software and applications development,0.213,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Wireshark,software and applications development and analysis,0.159,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Data protection,database and network design and administration,0.159,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Data engineering,computer use,0.159,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Rust,software and applications development,0.159,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Source (digital game creation systems),Unclassified,0.159,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Tools for software configuration management,software and applications development and analysis,0.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Internet of Things,computer use,0.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",ICT encryption,database and network design and administration,0.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,0.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Nessus,software and applications development and analysis,0.106,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Augmented reality,information and communication technologies not elsewhere classified,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Penetration testing tool,software and applications development and analysis,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Metasploit,software and applications development and analysis,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Cloud security and compliance,cloud technologies,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Debug software,Unclassified,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Database management systems,database and network design and administration,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",AJAX,computer programming,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Apache Tomcat,software and applications development and analysis,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Scratch,Unclassified,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Cyber security,Unclassified,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",C++,software and applications development,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Data warehouse,Unclassified,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Firmware,software and applications development and analysis,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Video surveillance,accessing and analysing digital data,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Control systems,electronics and automation,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Video Production,media production,0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",Gather data,"organise information, objects and resources",0.053,2,Mauritius | Morocco
+"Strong Health, Low Poverty",GDPR,Unclassified,0.053,2,Mauritius | Morocco
+"High Fertility, Low Literacy",Computer technology,electronics and automation,11.628,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data Analysis,data analysis and business intelligence,6.565,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Salesforce,customer relationship management,5.848,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Network Administration,network and systems administration,5.208,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",SQL,database management,4.090,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",SAP Data Services,"data extraction, transformation and loading tools",3.845,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Python,software and applications development,3.748,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data Science,data analysis and business intelligence,3.222,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Power BI,data analysis and business intelligence,3.211,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Agile,management and administration,2.814,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Software Testing,software quality assurance,2.410,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Cybersecurity,cybersecurity,2.114,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Artificial Intelligence,artificial intelligence,2.064,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Graphic Design,design,1.851,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",TypeScript,software and applications development,1.762,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Microsoft Azure,cloud and infrastructure,1.692,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Service-oriented modelling,database and network design and administration,1.672,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Systems Administration,network and systems administration,1.592,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Amazon Web Services,cloud and infrastructure,1.562,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",E-commerce systems,software and applications development,1.535,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Tableau,data analysis and business intelligence,1.450,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Microsoft Excel,data analysis and business intelligence,1.288,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",JavaScript,software and applications development,1.221,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Electronic communication,electronics and automation,1.212,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Google Cloud Platform,cloud and infrastructure,1.086,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",DevOps,cloud and infrastructure,1.047,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Docker,cloud and infrastructure,1.026,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Linux,cloud and infrastructure,1.022,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Git,software and applications development,0.976,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",React,software and applications development,0.907,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Machine Learning,artificial intelligence,0.844,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Business intelligence,management and administration,0.815,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Sensors,Unclassified,0.768,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",SPARK,software frameworks,0.759,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,0.711,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Swift,software and applications development,0.705,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Augmented reality,information and communication technologies not elsewhere classified,0.686,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Assembly,computer programming,0.668,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Control engineering,electronics and automation,0.625,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Java,software and applications development,0.622,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",UI/UX Design,design,0.613,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",REST APIs,software and applications development,0.591,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Blockchain,emerging technologies,0.576,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Kubernetes,cloud and infrastructure,0.553,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Computer science,software and applications development and analysis,0.439,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",C#,software and applications development,0.433,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",System design,software and applications development and analysis,0.388,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Electronics,electronics and automation,0.378,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Computer programming,software and applications development and analysis,0.358,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Database,database and network design and administration,0.351,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Source (digital game creation systems),Unclassified,0.349,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Hardware testing methods,software and applications development and analysis,0.330,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Consumer electronics,Unclassified,0.320,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Cloud security and compliance,cloud technologies,0.320,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Ruby,software and applications development,0.320,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Android (mobile operating systems),software and applications development and analysis,0.316,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Alfresco Standard Network,Unclassified,0.311,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Microservices,software architecture,0.310,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",HTML,software and applications development,0.307,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Programmable logic controller,electronics and automation,0.296,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",MongoDB,database management,0.291,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",iOS,software and applications development and analysis,0.287,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Agile development,Unclassified,0.270,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy","Data extraction, transformation and loading tools",database and network design and administration,0.240,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",PHP,software and applications development,0.224,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",C++,software and applications development,0.224,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Content Writing,Unclassified,0.221,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",CSS,software and applications development,0.185,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Kotlin,software and applications development,0.180,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Control systems,electronics and automation,0.172,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Video Production,media production,0.156,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Transmission technology,database and network design and administration,0.156,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Redis,database management,0.154,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Operating systems,software and applications development and analysis,0.151,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Gather data,"organise information, objects and resources",0.140,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Angular,software and applications development,0.138,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),0.137,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Scala,software and applications development and analysis,0.135,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",SQL Server Integration Services,"data extraction, transformation and loading tools",0.132,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Elasticsearch,database management,0.128,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Vue.js,software and applications development,0.128,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",GraphQL,software and applications development,0.115,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Video surveillance,accessing and analysing digital data,0.103,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Rust,software and applications development,0.077,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Unmanned air systems,electronics and automation,0.077,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Go,software and applications development,0.071,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",GDPR,Unclassified,0.071,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data protection,database and network design and administration,0.070,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Have computer literacy,Unclassified,0.064,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Building systems monitoring technology,Unclassified,0.061,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Outsourcing model,Unclassified,0.045,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",ICT encryption,database and network design and administration,0.032,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data engineering,computer use,0.029,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Google Docs,Unclassified,0.026,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Information structure,database and network design and administration,0.022,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Internet of Things,computer use,0.022,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Concepts of telecommunications,electronics and automation,0.019,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Nessus,software and applications development and analysis,0.016,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Algorithms,Unclassified,0.016,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data mining,database and network design and administration,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Robotics,electronics and automation,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Diagnose technical problems,Unclassified,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",3D modelling,mathematics,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Distributed directory information services,database and network design and administration,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Disaster recovery,Unclassified,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Computer engineering,Unclassified,0.013,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",LESS,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Building information modelling,building and civil engineering,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Cyber security,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Firmware,software and applications development and analysis,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Hadoop,software frameworks,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Core banking software,computer use,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Metasploit,software and applications development and analysis,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Tools for software configuration management,software and applications development and analysis,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Knowledge base,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Penetration testing tool,software and applications development and analysis,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Adobe creative suite,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Administer data,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Puppet (tools for software configuration management),Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Unity (digital game creation systems),digital game creation systems,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Alarm systems,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data processing,Unclassified,0.010,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Computer vision,information and communication technologies not elsewhere classified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Fibre optics,physics,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Absorb (learning management systems),Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Technical drawings,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Quality control systems,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Cryptocurrency,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Software anomalies,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Canvas (learning management systems),Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Unified modelling language,software architecture models,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Managing a website,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Web services,Unclassified,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Objective-C,computer programming,0.006,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",AJAX,computer programming,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Software interaction design,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Wireshark,software and applications development and analysis,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Computational fluid dynamics,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",procurement of ICT network equipment,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Diagnose system problems,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Control objectives for information and related technology,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Oracle Data Integrator,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",ML,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Design process,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Scratch,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",File documents,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Joomla,WebCMS,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Information architecture,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Unstructured data,database and network design and administration,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Groovy,computer programming,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Perl,computer programming,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Integrated development environment software,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Embedded systems,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Publishing strategy,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",develop ICT test suite,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Hardware components,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Database development tools,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Design hardware,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Printed circuit boards,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Field-programmable gate arrays,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Cloud technologies,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Instrumentation engineering,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Search engines,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",ICT infrastructure,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",WebEx,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Develop blockchain technology,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Blockchain architecture,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Blockchain applications,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",E-learning,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data storage,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Compare survey computations,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Repair computer hardware,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Building automation,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Kingsoft Office Presentation,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Moodle,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Repair database,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Audit techniques,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Information confidentiality,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",possess proficiency in MS office,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",LDAP,query languages,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Data warehouse,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Complete data cleansing,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",Automotive engineering,Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"High Fertility, Low Literacy",RAGE (digital game creation systems),Unclassified,0.003,5,Angola | Cameroon | Mozambique | Nigeria | Zambia
+"Higher Income, Urban",Agile,management and administration,7.571,2,Egypt | South Africa
+"Higher Income, Urban",SQL,database management,5.138,2,Egypt | South Africa
+"Higher Income, Urban",Computer technology,electronics and automation,4.925,2,Egypt | South Africa
+"Higher Income, Urban",Data Analysis,data analysis and business intelligence,4.697,2,Egypt | South Africa
+"Higher Income, Urban",Python,software and applications development,4.132,2,Egypt | South Africa
+"Higher Income, Urban",Microsoft Azure,cloud and infrastructure,3.834,2,Egypt | South Africa
+"Higher Income, Urban",DevOps,cloud and infrastructure,3.465,2,Egypt | South Africa
+"Higher Income, Urban",SAP Data Services,"data extraction, transformation and loading tools",3.298,2,Egypt | South Africa
+"Higher Income, Urban",Artificial Intelligence,artificial intelligence,3.291,2,Egypt | South Africa
+"Higher Income, Urban",Amazon Web Services,cloud and infrastructure,3.100,2,Egypt | South Africa
+"Higher Income, Urban",Git,software and applications development,2.607,2,Egypt | South Africa
+"Higher Income, Urban",Power BI,data analysis and business intelligence,2.246,2,Egypt | South Africa
+"Higher Income, Urban",Salesforce,customer relationship management,2.180,2,Egypt | South Africa
+"Higher Income, Urban",Kubernetes,cloud and infrastructure,2.106,2,Egypt | South Africa
+"Higher Income, Urban",E-commerce systems,software and applications development,2.068,2,Egypt | South Africa
+"Higher Income, Urban",Docker,cloud and infrastructure,1.983,2,Egypt | South Africa
+"Higher Income, Urban",Google Cloud Platform,cloud and infrastructure,1.922,2,Egypt | South Africa
+"Higher Income, Urban",Software Testing,software quality assurance,1.919,2,Egypt | South Africa
+"Higher Income, Urban",Java,software and applications development,1.916,2,Egypt | South Africa
+"Higher Income, Urban",Network Administration,network and systems administration,1.846,2,Egypt | South Africa
+"Higher Income, Urban",SPARK,software frameworks,1.630,2,Egypt | South Africa
+"Higher Income, Urban",Microservices,software architecture,1.541,2,Egypt | South Africa
+"Higher Income, Urban",Linux,cloud and infrastructure,1.531,2,Egypt | South Africa
+"Higher Income, Urban",React,software and applications development,1.474,2,Egypt | South Africa
+"Higher Income, Urban",C#,software and applications development,1.474,2,Egypt | South Africa
+"Higher Income, Urban",JavaScript,software and applications development,1.411,2,Egypt | South Africa
+"Higher Income, Urban","Data extraction, transformation and loading tools",database and network design and administration,1.325,2,Egypt | South Africa
+"Higher Income, Urban",Data Science,data analysis and business intelligence,1.278,2,Egypt | South Africa
+"Higher Income, Urban",REST APIs,software and applications development,1.257,2,Egypt | South Africa
+"Higher Income, Urban",UI/UX Design,design,1.200,2,Egypt | South Africa
+"Higher Income, Urban",Programmable logic controller,electronics and automation,1.152,2,Egypt | South Africa
+"Higher Income, Urban",Machine Learning,artificial intelligence,1.090,2,Egypt | South Africa
+"Higher Income, Urban",Computer programming,software and applications development and analysis,0.988,2,Egypt | South Africa
+"Higher Income, Urban",Systems Administration,network and systems administration,0.964,2,Egypt | South Africa
+"Higher Income, Urban",CSS,software and applications development,0.929,2,Egypt | South Africa
+"Higher Income, Urban",Graphic Design,design,0.924,2,Egypt | South Africa
+"Higher Income, Urban",HTML,software and applications development,0.915,2,Egypt | South Africa
+"Higher Income, Urban",Cybersecurity,cybersecurity,0.909,2,Egypt | South Africa
+"Higher Income, Urban",Angular,software and applications development,0.888,2,Egypt | South Africa
+"Higher Income, Urban",Service-oriented modelling,database and network design and administration,0.762,2,Egypt | South Africa
+"Higher Income, Urban",Data engineering,computer use,0.743,2,Egypt | South Africa
+"Higher Income, Urban",TypeScript,software and applications development,0.691,2,Egypt | South Africa
+"Higher Income, Urban",Database,database and network design and administration,0.629,2,Egypt | South Africa
+"Higher Income, Urban",MongoDB,database management,0.443,2,Egypt | South Africa
+"Higher Income, Urban",Business intelligence,management and administration,0.438,2,Egypt | South Africa
+"Higher Income, Urban",Tableau,data analysis and business intelligence,0.422,2,Egypt | South Africa
+"Higher Income, Urban",Data models,Unclassified,0.417,2,Egypt | South Africa
+"Higher Income, Urban",Computer science,software and applications development and analysis,0.402,2,Egypt | South Africa
+"Higher Income, Urban",Augmented reality,information and communication technologies not elsewhere classified,0.388,2,Egypt | South Africa
+"Higher Income, Urban",Vue.js,software and applications development,0.371,2,Egypt | South Africa
+"Higher Income, Urban",Building information modelling,building and civil engineering,0.353,2,Egypt | South Africa
+"Higher Income, Urban",Hardware testing methods,software and applications development and analysis,0.330,2,Egypt | South Africa
+"Higher Income, Urban",Elasticsearch,database management,0.320,2,Egypt | South Africa
+"Higher Income, Urban",PHP,software and applications development,0.306,2,Egypt | South Africa
+"Higher Income, Urban",Hadoop,software frameworks,0.302,2,Egypt | South Africa
+"Higher Income, Urban",Swift,software and applications development,0.295,2,Egypt | South Africa
+"Higher Income, Urban",Transmission technology,database and network design and administration,0.248,2,Egypt | South Africa
+"Higher Income, Urban",Electronic communication,electronics and automation,0.230,2,Egypt | South Africa
+"Higher Income, Urban",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,0.221,2,Egypt | South Africa
+"Higher Income, Urban",Redis,database management,0.215,2,Egypt | South Africa
+"Higher Income, Urban",Data protection,database and network design and administration,0.209,2,Egypt | South Africa
+"Higher Income, Urban",Algorithms,Unclassified,0.193,2,Egypt | South Africa
+"Higher Income, Urban",Data mining,database and network design and administration,0.183,2,Egypt | South Africa
+"Higher Income, Urban",ICT system integration,Unclassified,0.179,2,Egypt | South Africa
+"Higher Income, Urban",ABAP,computer programming,0.174,2,Egypt | South Africa
+"Higher Income, Urban",Design process,Unclassified,0.173,2,Egypt | South Africa
+"Higher Income, Urban",Teradata Database,Unclassified,0.168,2,Egypt | South Africa
+"Higher Income, Urban",Microsoft Excel,data analysis and business intelligence,0.168,2,Egypt | South Africa
+"Higher Income, Urban",Scala,software and applications development and analysis,0.147,2,Egypt | South Africa
+"Higher Income, Urban",C++,software and applications development,0.139,2,Egypt | South Africa
+"Higher Income, Urban",Kotlin,software and applications development,0.137,2,Egypt | South Africa
+"Higher Income, Urban",Blockchain,emerging technologies,0.125,2,Egypt | South Africa
+"Higher Income, Urban",Android (mobile operating systems),software and applications development and analysis,0.125,2,Egypt | South Africa
+"Higher Income, Urban",Ruby,software and applications development,0.117,2,Egypt | South Africa
+"Higher Income, Urban",SQL Server Integration Services,"data extraction, transformation and loading tools",0.102,2,Egypt | South Africa
+"Higher Income, Urban",iOS,software and applications development and analysis,0.101,2,Egypt | South Africa
+"Higher Income, Urban",GraphQL,software and applications development,0.099,2,Egypt | South Africa
+"Higher Income, Urban",Source (digital game creation systems),Unclassified,0.095,2,Egypt | South Africa
+"Higher Income, Urban",GDPR,Unclassified,0.085,2,Egypt | South Africa
+"Higher Income, Urban",Information structure,database and network design and administration,0.083,2,Egypt | South Africa
+"Higher Income, Urban",System design,software and applications development and analysis,0.068,2,Egypt | South Africa
+"Higher Income, Urban",ICT encryption,database and network design and administration,0.061,2,Egypt | South Africa
+"Higher Income, Urban",Unified modelling language,software architecture models,0.059,2,Egypt | South Africa
+"Higher Income, Urban",Cloud technologies,Unclassified,0.051,2,Egypt | South Africa
+"Higher Income, Urban",Content Writing,Unclassified,0.049,2,Egypt | South Africa
+"Higher Income, Urban",Assembly,computer programming,0.048,2,Egypt | South Africa
+"Higher Income, Urban",Data processing,Unclassified,0.043,2,Egypt | South Africa
+"Higher Income, Urban",Rust,software and applications development,0.042,2,Egypt | South Africa
+"Higher Income, Urban",Internet of Things,computer use,0.039,2,Egypt | South Africa
+"Higher Income, Urban",Information architecture,Unclassified,0.039,2,Egypt | South Africa
+"Higher Income, Urban",Gather data,"organise information, objects and resources",0.037,2,Egypt | South Africa
+"Higher Income, Urban",DB2,database management systems,0.034,2,Egypt | South Africa
+"Higher Income, Urban",Data warehouse,Unclassified,0.032,2,Egypt | South Africa
+"Higher Income, Urban",Agile development,Unclassified,0.031,2,Egypt | South Africa
+"Higher Income, Urban",Cloud security and compliance,cloud technologies,0.030,2,Egypt | South Africa
+"Higher Income, Urban",Perl,computer programming,0.029,2,Egypt | South Africa
+"Higher Income, Urban",Operating systems,software and applications development and analysis,0.027,2,Egypt | South Africa
+"Higher Income, Urban",LDAP,query languages,0.025,2,Egypt | South Africa
+"Higher Income, Urban",Database management systems,database and network design and administration,0.024,2,Egypt | South Africa
+"Higher Income, Urban",Electronics,electronics and automation,0.024,2,Egypt | South Africa
+"Higher Income, Urban",Unity (digital game creation systems),digital game creation systems,0.024,2,Egypt | South Africa
+"Higher Income, Urban",Go,software and applications development,0.024,2,Egypt | South Africa
+"Higher Income, Urban",Distributed directory information services,database and network design and administration,0.022,2,Egypt | South Africa
+"Higher Income, Urban",Apache Tomcat,software and applications development and analysis,0.021,2,Egypt | South Africa
+"Higher Income, Urban",Have computer literacy,Unclassified,0.020,2,Egypt | South Africa
+"Higher Income, Urban",Firmware,software and applications development and analysis,0.019,2,Egypt | South Africa
+"Higher Income, Urban",LESS,Unclassified,0.019,2,Egypt | South Africa
+"Higher Income, Urban",Computer engineering,Unclassified,0.019,2,Egypt | South Africa
+"Higher Income, Urban",Video Production,media production,0.018,2,Egypt | South Africa
+"Higher Income, Urban",AJAX,computer programming,0.018,2,Egypt | South Africa
+"Higher Income, Urban",Robotics,electronics and automation,0.018,2,Egypt | South Africa
+"Higher Income, Urban",Control systems,electronics and automation,0.018,2,Egypt | South Africa
+"Higher Income, Urban",Objective-C,computer programming,0.017,2,Egypt | South Africa
+"Higher Income, Urban",Unstructured data,database and network design and administration,0.017,2,Egypt | South Africa
+"Higher Income, Urban",Web services,Unclassified,0.016,2,Egypt | South Africa
+"Higher Income, Urban",Computer vision,information and communication technologies not elsewhere classified,0.015,2,Egypt | South Africa
+"Higher Income, Urban",Diagnose technical problems,Unclassified,0.014,2,Egypt | South Africa
+"Higher Income, Urban",Administer data,Unclassified,0.013,2,Egypt | South Africa
+"Higher Income, Urban",Salt (tools for software configuration management),tools for software configuration management,0.012,2,Egypt | South Africa
+"Higher Income, Urban",Alfresco Standard Network,Unclassified,0.011,2,Egypt | South Africa
+"Higher Income, Urban",Puppet (tools for software configuration management),Unclassified,0.011,2,Egypt | South Africa
+"Higher Income, Urban",Video surveillance,accessing and analysing digital data,0.010,2,Egypt | South Africa
+"Higher Income, Urban",Disaster recovery,Unclassified,0.010,2,Egypt | South Africa
+"Higher Income, Urban",Cyber security,Unclassified,0.010,2,Egypt | South Africa
+"Higher Income, Urban",Digital systems,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),0.010,2,Egypt | South Africa
+"Higher Income, Urban",E-learning,Unclassified,0.010,2,Egypt | South Africa
+"Higher Income, Urban",Embedded systems,Unclassified,0.009,2,Egypt | South Africa
+"Higher Income, Urban",Deploy cloud resource,Unclassified,0.009,2,Egypt | South Africa
+"Higher Income, Urban",Software anomalies,Unclassified,0.009,2,Egypt | South Africa
+"Higher Income, Urban",Eclipse (integrated development environment software),Unclassified,0.009,2,Egypt | South Africa
+"Higher Income, Urban",Visual Basic,Unclassified,0.009,2,Egypt | South Africa
+"Higher Income, Urban",Integrated development environment software,Unclassified,0.008,2,Egypt | South Africa
+"Higher Income, Urban",Search engines,Unclassified,0.008,2,Egypt | South Africa
+"Higher Income, Urban",Hybrid model,Unclassified,0.007,2,Egypt | South Africa
+"Higher Income, Urban",Google Docs,Unclassified,0.007,2,Egypt | South Africa
+"Higher Income, Urban",Nessus,software and applications development and analysis,0.007,2,Egypt | South Africa
+"Higher Income, Urban",WorkStraight,use communication and collaboration software,0.007,2,Egypt | South Africa
+"Higher Income, Urban",Digitization,Unclassified,0.007,2,Egypt | South Africa
+"Higher Income, Urban",Groovy,computer programming,0.006,2,Egypt | South Africa
+"Higher Income, Urban",Wireshark,software and applications development and analysis,0.006,2,Egypt | South Africa
+"Higher Income, Urban",WildFly,Unclassified,0.006,2,Egypt | South Africa
+"Higher Income, Urban",Adobe creative suite,Unclassified,0.006,2,Egypt | South Africa
+"Higher Income, Urban",Property management software,Unclassified,0.006,2,Egypt | South Africa
+"Higher Income, Urban",Metasploit,software and applications development and analysis,0.005,2,Egypt | South Africa
+"Higher Income, Urban",Compare survey computations,Unclassified,0.005,2,Egypt | South Africa
+"Higher Income, Urban",Data storage,Unclassified,0.005,2,Egypt | South Africa
+"Higher Income, Urban",Scratch,Unclassified,0.005,2,Egypt | South Africa
+"Higher Income, Urban",Printed circuit boards,Unclassified,0.005,2,Egypt | South Africa
+"Higher Income, Urban",Tools for software configuration management,software and applications development and analysis,0.005,2,Egypt | South Africa
+"Higher Income, Urban",SQL Server,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Penetration testing tool,software and applications development and analysis,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Knowledge base,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Repair database,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Database development tools,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Concepts of telecommunications,electronics and automation,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Smart contract,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Consumer electronics,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Control engineering,electronics and automation,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Automotive engineering,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Industrial software,Unclassified,0.004,2,Egypt | South Africa
+"Higher Income, Urban",Systems thinking,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Erlang,computer programming,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Complete data cleansing,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Blockchain applications,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),0.003,2,Egypt | South Africa
+"Higher Income, Urban",Artificial neural networks,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Quality control systems,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",ICT security standards,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Joomla,WebCMS,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Building automation,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",LINQ,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Alarm systems,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Distributed computing,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Online analytical processing,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Desktop publishing,computer use,0.003,2,Egypt | South Africa
+"Higher Income, Urban",COBOL,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Unmanned air systems,electronics and automation,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Field-programmable gate arrays,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Debug software,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Hardware platforms,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Learning technologies,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Technical drawings,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Automation technology,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Predictive maintenance,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Attack vectors,Unclassified,0.003,2,Egypt | South Africa
+"Higher Income, Urban",Analyse data performance,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",JavaScript Framework,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Absorb (learning management systems),Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",3D modelling,mathematics,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Sensors,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",RAGE (digital game creation systems),Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Network engineering,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",procurement of ICT network equipment,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Diagnose system problems,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Network standards,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Online gambling,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Computer equipment,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Software interaction design,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Inspect data,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Operate relational database management system,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Signal processing,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",THC Hydra,Unclassified,0.002,2,Egypt | South Africa
+"Higher Income, Urban",Kali Linux,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Operate private branch exchange,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Computational biology,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Design user interface,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Haskell,computer programming,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Parallel computing,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",E-agriculture,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Visualise data,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Distributed ledger technology,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Human-computer interaction,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",tools for ICT test automation,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Oracle Application Development Framework,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Data security principles,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Mobile device management,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Control objectives for information and related technology,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",OWASP ZAP,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",SAP R3,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Quantitative analysis,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",WebEx,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Information security strategy,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Stay up to date with social media,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Drupal,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Trading software,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",R,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Design hardware,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Telecommunications engineering,electronics and automation,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Normalise data,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Web analytics,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",CAD software,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Blockchain components,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Cryptocurrency,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Microsoft Access,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",Develop blockchain technology,Unclassified,0.001,2,Egypt | South Africa
+"Higher Income, Urban",IBM WebSphere,Unclassified,0.001,2,Egypt | South Africa
+"Net Emigration, Slow Growth",Computer technology,electronics and automation,8.772,1,Zimbabwe
+"Net Emigration, Slow Growth",Network Administration,network and systems administration,7.018,1,Zimbabwe
+"Net Emigration, Slow Growth",Salesforce,customer relationship management,6.140,1,Zimbabwe
+"Net Emigration, Slow Growth",Python,software and applications development,6.140,1,Zimbabwe
+"Net Emigration, Slow Growth",Data Analysis,data analysis and business intelligence,5.263,1,Zimbabwe
+"Net Emigration, Slow Growth",Data Science,data analysis and business intelligence,4.386,1,Zimbabwe
+"Net Emigration, Slow Growth",SPARK,software frameworks,4.386,1,Zimbabwe
+"Net Emigration, Slow Growth",Microsoft Azure,cloud and infrastructure,3.509,1,Zimbabwe
+"Net Emigration, Slow Growth",DevOps,cloud and infrastructure,3.509,1,Zimbabwe
+"Net Emigration, Slow Growth",Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,3.509,1,Zimbabwe
+"Net Emigration, Slow Growth",Amazon Web Services,cloud and infrastructure,2.632,1,Zimbabwe
+"Net Emigration, Slow Growth",Linux,cloud and infrastructure,2.632,1,Zimbabwe
+"Net Emigration, Slow Growth",Cybersecurity,cybersecurity,2.632,1,Zimbabwe
+"Net Emigration, Slow Growth",PHP,software and applications development,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",C++,software and applications development,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Software Testing,software quality assurance,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth","Data extraction, transformation and loading tools",database and network design and administration,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",SQL,database management,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Business intelligence,management and administration,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Java,software and applications development,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Database,database and network design and administration,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",TypeScript,software and applications development,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Computer programming,software and applications development and analysis,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Google Cloud Platform,cloud and infrastructure,1.754,1,Zimbabwe
+"Net Emigration, Slow Growth",Graphic Design,design,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Assembly,computer programming,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",E-commerce systems,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Content Writing,Unclassified,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",SQL Server Integration Services,"data extraction, transformation and loading tools",0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Agile,management and administration,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Tableau,data analysis and business intelligence,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Power BI,data analysis and business intelligence,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Git,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Kubernetes,cloud and infrastructure,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Docker,cloud and infrastructure,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",HTML,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",REST APIs,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",C#,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Service-oriented modelling,database and network design and administration,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Swift,software and applications development,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Artificial Intelligence,artificial intelligence,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Information security strategy,Unclassified,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",LDAP,query languages,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Systems Administration,network and systems administration,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Source (digital game creation systems),Unclassified,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",Electronic communication,electronics and automation,0.877,1,Zimbabwe
+"Net Emigration, Slow Growth",JavaScript,software and applications development,0.877,1,Zimbabwe
+Near the Average,Computer technology,electronics and automation,7.468,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data Analysis,data analysis and business intelligence,6.383,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,SQL,database management,4.658,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Python,software and applications development,4.642,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Network Administration,network and systems administration,3.893,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data Science,data analysis and business intelligence,3.836,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Agile,management and administration,3.593,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Salesforce,customer relationship management,3.502,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Software Testing,software quality assurance,2.694,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Git,software and applications development,2.633,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Power BI,data analysis and business intelligence,2.497,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,SPARK,software frameworks,2.216,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,DevOps,cloud and infrastructure,2.146,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Cybersecurity,cybersecurity,2.119,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Linux,cloud and infrastructure,2.057,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,JavaScript,software and applications development,1.775,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,C#,software and applications development,1.732,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Amazon Web Services,cloud and infrastructure,1.722,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Graphic Design,design,1.696,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Kubernetes,cloud and infrastructure,1.646,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Artificial Intelligence,artificial intelligence,1.635,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Microsoft Azure,cloud and infrastructure,1.610,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Docker,cloud and infrastructure,1.585,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Google Cloud Platform,cloud and infrastructure,1.533,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,E-commerce systems,software and applications development,1.442,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,SAP Data Services,"data extraction, transformation and loading tools",1.419,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Systems Administration,network and systems administration,1.390,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Java,software and applications development,1.301,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,React,software and applications development,1.286,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,TypeScript,software and applications development,1.281,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Microservices,software architecture,1.271,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,UI/UX Design,design,1.256,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Computer programming,software and applications development and analysis,1.206,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,"Data extraction, transformation and loading tools",database and network design and administration,1.151,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Tableau,data analysis and business intelligence,1.063,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,MongoDB,database management,0.986,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,REST APIs,software and applications development,0.820,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Service-oriented modelling,database and network design and administration,0.739,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Microsoft Excel,data analysis and business intelligence,0.693,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,HTML,software and applications development,0.684,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Database,database and network design and administration,0.662,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,CSS,software and applications development,0.649,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Vue.js,software and applications development,0.620,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Machine Learning,artificial intelligence,0.619,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Assembly,computer programming,0.564,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Business intelligence,management and administration,0.507,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Electronic communication,electronics and automation,0.498,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,PHP,software and applications development,0.454,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,iOS,software and applications development and analysis,0.439,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Android (mobile operating systems),software and applications development and analysis,0.386,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Angular,software and applications development,0.386,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Swift,software and applications development,0.324,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Transmission technology,database and network design and administration,0.309,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Computer science,software and applications development and analysis,0.297,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Property management software,Unclassified,0.275,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data protection,database and network design and administration,0.271,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Elasticsearch,database management,0.260,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Hardware testing methods,software and applications development and analysis,0.257,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,C++,software and applications development,0.225,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,GDPR,Unclassified,0.225,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,WorkStraight,use communication and collaboration software,0.224,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data engineering,computer use,0.212,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Outsourcing model,Unclassified,0.211,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Ruby,software and applications development,0.198,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Unmanned air systems,electronics and automation,0.193,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Augmented reality,information and communication technologies not elsewhere classified,0.188,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Source (digital game creation systems),Unclassified,0.178,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Redis,database management,0.174,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Blockchain,emerging technologies,0.173,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Unity (digital game creation systems),digital game creation systems,0.158,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,LESS,Unclassified,0.153,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,GraphQL,software and applications development,0.148,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,ICT encryption,database and network design and administration,0.127,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Blockchain consensus mechanisms,information and communication technologies not elsewhere classified,0.120,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Rust,software and applications development,0.102,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Programmable logic controller,electronics and automation,0.099,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Concepts of telecommunications,electronics and automation,0.094,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Video surveillance,accessing and analysing digital data,0.087,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Video Production,media production,0.083,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Control systems,electronics and automation,0.082,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,AJAX,computer programming,0.080,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Kotlin,software and applications development,0.079,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Operating systems,software and applications development and analysis,0.079,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,System design,software and applications development and analysis,0.073,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Scala,software and applications development and analysis,0.068,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Tools for software configuration management,software and applications development and analysis,0.067,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Hadoop,software frameworks,0.062,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Database management systems,database and network design and administration,0.056,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Firmware,software and applications development and analysis,0.053,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,ABAP,computer programming,0.053,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Digitization,Unclassified,0.048,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Gather data,"organise information, objects and resources",0.047,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Content Writing,Unclassified,0.041,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,LDAP,query languages,0.041,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Wireshark,software and applications development and analysis,0.036,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Design process,Unclassified,0.036,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Desktop publishing,computer use,0.032,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Computer engineering,Unclassified,0.032,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,E-learning,Unclassified,0.032,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,E-agriculture,Unclassified,0.032,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Erlang,computer programming,0.032,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Internet of Things,computer use,0.031,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,SQL Server Integration Services,"data extraction, transformation and loading tools",0.031,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Normalise data,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Software anomalies,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Knowledge base,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Repair database,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data processing,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Disaster recovery,Unclassified,0.026,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Google Docs,Unclassified,0.020,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Staff support,Unclassified,0.020,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Cryptocurrency,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Administer data,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Alfresco Standard Network,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Distributed computing,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data storage,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Scratch,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Technical drawings,Unclassified,0.010,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Electronic business,inter-disciplinary programmes and qualifications involving information and communication technologies (icts),0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Information structure,database and network design and administration,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Search engines,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Digital journalism,journalism,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Data warehouse,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Absorb (learning management systems),Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Computer vision,information and communication technologies not elsewhere classified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Building information modelling,building and civil engineering,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Unified modelling language,software architecture models,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Robotics,electronics and automation,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Develop digital content,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Diagnose technical problems,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,ICT infrastructure,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Metasploit,software and applications development and analysis,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Nessus,software and applications development and analysis,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Penetration testing tool,software and applications development and analysis,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Distributed directory information services,database and network design and administration,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Control engineering,electronics and automation,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Edit photographs,Unclassified,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
+Near the Average,Groovy,computer programming,0.005,7,Ethiopia | Kenya | Malawi | Rwanda | Senegal | Tanzania | Uganda
