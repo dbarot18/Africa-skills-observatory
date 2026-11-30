@@ -11,21 +11,23 @@ from learning_paths_content.py). Writes:
   learning_paths_print.html  the print edition, opened by learning_paths_pdf.py
 
 No library; the data is embedded. The AYCE typeface (FF Mark Pro) is a licensed
-font: the page uses it when it is installed locally or placed in
-output/learning_paths/fonts/, and otherwise falls back to Figtree, the closest
-open alternative, then Arial.
+font and is never shipped with the page: it is used where the reader has it
+installed, and otherwise the page falls back to Figtree, the closest open
+alternative, then Arial.
 """
 from __future__ import annotations
 
+import csv
 import json
 import random
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "learning_paths"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from learning_paths import AREA_COLOURS  # noqa: E402
+from learning_paths import AREA_COLOURS, SUBPATHS, in_path  # noqa: E402
 M = json.load(open(OUT / "mix.json"))
 CT = json.load(open(OUT / "content.json"))
 
@@ -42,8 +44,21 @@ def lift(hex_: str, k: float = 0.42) -> str:
     return "#%02X%02X%02X" % tuple(round(v + (255 - v) * k) for v in (r, g, b))
 
 
+def area_postings() -> Counter:
+    """Postings in at least one path of each career area, in the analysis. A posting that fits two paths of
+    one area counts once in the area, as /api/learning-paths counts the live postings: the sum of the
+    area's path counts would count it twice."""
+    assign = {r["posting_id"]: r["onet_code"] for r in csv.DictReader(open(ROOT / "output" / "after" / "posting_assignments.csv"))}
+    out = Counter()
+    for r in csv.DictReader(open(ROOT / "data" / "postings.csv")):
+        out.update({sp["area"] for sp in SUBPATHS if in_path(sp, assign.get(r["id"]), r["title"])})
+    return out
+
+
+AREA_POSTINGS = area_postings()
 AREAS = [{**a, "fill": AREA_COLOURS[a["key"]][0], "fg": AREA_COLOURS[a["key"]][1],
-          "line": AREA_COLOURS[a["key"]][0] if AREA_COLOURS[a["key"]][1] != "#FFFFFF" else lift(AREA_COLOURS[a["key"]][0])}
+          "line": AREA_COLOURS[a["key"]][0] if AREA_COLOURS[a["key"]][1] != "#FFFFFF" else lift(AREA_COLOURS[a["key"]][0]),
+          "postings": AREA_POSTINGS[a["key"]]}
          for a in M["areas"]]
 
 data = {
@@ -111,9 +126,9 @@ HTML = r"""<title>TEC Learning Paths</title>
 /* AYCE Digital design language (aycedigital.asu.edu): FF Mark Pro; ASU gold #FFC627, orange #FF671B,
    maroon #8C1D40; deep green #0F2A23 for the network canvas; teal #2DD4BF; 1px #D0D0D0 card rules;
    999px pills; square tier labels. A single light theme, as on the AYCE site. */
-@font-face{font-family:"AYCE Mark Pro";font-weight:300 400;src:local("Mark Pro"),local("MarkPro"),local("FF Mark Pro"),local("MarkPro-Regular"),url("fonts/FontFont_FF.Mark.Pro.otf") format("opentype")}
-@font-face{font-family:"AYCE Mark Pro";font-weight:500 600;src:local("Mark Pro Medium"),local("MarkPro-Medium"),local("FF Mark Pro Medium"),url("fonts/FontFont_FF.Mark.Pro.Medium.otf") format("opentype")}
-@font-face{font-family:"AYCE Mark Pro";font-weight:700 900;src:local("Mark Pro Bold"),local("MarkPro-Bold"),local("FF Mark Pro Bold"),url("fonts/FontFont_FF.Mark.Pro.Bold.otf") format("opentype")}
+@font-face{font-family:"AYCE Mark Pro";font-weight:300 400;src:local("Mark Pro"),local("MarkPro"),local("FF Mark Pro"),local("MarkPro-Regular")}
+@font-face{font-family:"AYCE Mark Pro";font-weight:500 600;src:local("Mark Pro Medium"),local("MarkPro-Medium"),local("FF Mark Pro Medium")}
+@font-face{font-family:"AYCE Mark Pro";font-weight:700 900;src:local("Mark Pro Bold"),local("MarkPro-Bold"),local("FF Mark Pro Bold")}
 :root{
   --gold:#FFC627; --gold-soft:#FFF4D1; --orange:#FF671B; --maroon:#8C1D40; --teal:#2DD4BF; --teal-ink:#0B6B60;
   --green:#0F2A23; --green-2:#142A25; --green-3:#1E3932; --mint:#CAE0D9; --mint-2:#E6F3F1; --cream:#FFF8EC;
@@ -307,18 +322,7 @@ section.band.alt{background:var(--bg-2)}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;color:var(--ink-2)}
 .crumbs button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .linkish{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px;font-weight:600}
-/* O*NET profile and live counts */
-.oz{display:grid;gap:10px}
-.oz h4{font:700 13px/18px var(--font);margin:6px 0 0;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
-.zbar{display:flex;height:12px;border:1px solid var(--line);overflow:hidden}.zbar i{display:block;height:100%}
-.zleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2)}.zleg span{display:inline-flex;gap:6px;align-items:center}.zleg i{width:10px;height:10px;display:inline-block}
-.olist{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.olist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid var(--line-2);font-size:13.5px;line-height:19px}
-.olist li:first-child{border-top:0}
-.olist .v{font:700 13px/19px var(--font);font-variant-numeric:tabular-nums;color:var(--ink)}
-.olist small{display:block;color:var(--ink-2);font-size:12px}
-.tasks li{grid-template-columns:auto minmax(0,1fr)}
-.tasks .imp{font:700 13px/19px var(--font);min-width:28px;text-align:right}
+/* live counts */
 .livebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-size:13.5px;line-height:20px;color:var(--ink-2)}
 .livebar .dot{width:9px;height:9px;border-radius:50%;background:var(--elect);display:inline-block}
 .livebar.on .dot{background:#1DA65A;box-shadow:0 0 0 3px rgba(29,166,90,.18)}
@@ -543,6 +547,8 @@ const docName = f => (f || "").split("/").pop().replace(/\.txt$/, "");
 /* ---------- live job counts (from the dashboard, when the page is served by it) ---------- */
 let LIVE = null;
 const postingsOf = p => (LIVE && LIVE.paths && LIVE.paths[p.key] != null) ? LIVE.paths[p.key] : p.postings;
+/* An area counts each posting once, though a posting can fit two of its paths: never the sum of the paths. */
+const areaPostingsOf = a => (LIVE && LIVE.areas && LIVE.areas[a.key] != null) ? LIVE.areas[a.key] : a.postings;
 const when = iso => { try { return new Date(iso).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}); } catch (e) { return iso; } };
 
 /* ---------- selection state (per viewer, stored in this browser only) ---------- */
@@ -807,7 +813,7 @@ function buildRoot() {
   return {id: "root", kind: "root", label: "TEC Learning Paths", sub: `${D.paths.length} paths · ${D.areas.length} career areas`, open: true, data: {root: true},
     children: D.areas.map(a => {
       const ps = D.paths.filter(p => p.area === a.key);
-      return {id: `a:${a.key}`, kind: "area", fill: a.fill, fg: a.fg, line: a.line, label: a.name, sub: `${ps.length} path${ps.length > 1 ? "s" : ""} · ${fmt(ps.reduce((s, p) => s + postingsOf(p), 0))} postings`,
+      return {id: `a:${a.key}`, kind: "area", fill: a.fill, fg: a.fg, line: a.line, label: a.name, sub: `${ps.length} path${ps.length > 1 ? "s" : ""} · ${fmt(areaPostingsOf(a))} postings`,
         data: {area: a.key}, children: ps.map(pathNode)};
     })};
 }
@@ -936,7 +942,7 @@ function showFor(n) {
   } else if (d.area) {
     const ps = D.paths.filter(p => p.area === d.area);
     head("Career area", areaName[d.area], n);
-    pb.innerHTML = `<div class="rows">${ps.map(p => `<div class="row2"><span></span><span><button class="linkish" type="button" data-go="p:${p.key}">${esc(p.name)}</button><small>Skill coverage ${covText(coverage(p, picksOf(p)))}${p.weak ? " · limited certification match" : ""}</small></span><span class="v num">${fmt(postingsOf(p))}</span></div>`).join("")}</div><div class="muted">Right-hand figures are job postings classified to each path${LIVE ? ", live from the dashboard" : ""}.</div>`;
+    pb.innerHTML = `<div class="rows">${ps.map(p => `<div class="row2"><span></span><span><button class="linkish" type="button" data-go="p:${p.key}">${esc(p.name)}</button><small>Skill coverage ${covText(coverage(p, picksOf(p)))}${p.weak ? " · limited certification match" : ""}</small></span><span class="v num">${fmt(postingsOf(p))}</span></div>`).join("")}</div><div class="muted">Right-hand figures are job postings classified to each path${LIVE ? ", live from the dashboard" : ""}. The area holds ${fmt(areaPostingsOf(D.areas.find(a => a.key === d.area)))} postings: one that fits two of its paths is counted in each path, but once in the area.</div>`;
   } else if (n.kind === "path") { head("Learning path · " + areaName[byKey[d.path].area], byKey[d.path].name, n); pathPanel(byKey[d.path]); }
   else if (n.kind === "tier") { head("Learning path · " + byKey[d.path].name, n.label, n); tierPanel(n); }
   else if (n.kind === "course" || n.kind === "cert") { head((d.tier === "0" ? "Start here" : d.tier === "3" ? "Tier 3" : "Tier " + d.tier + " course") + " · " + byKey[d.path].name, d.name, n); coursePanel(n); }
@@ -1043,7 +1049,9 @@ function renderFacts() {
       : `<span class="dot" aria-hidden="true"></span><span><b>Analysis snapshot</b>: ${fmt(D.postings)} job postings (${esc(D.live.snapshot)}). Opened from the dashboard, this page shows the dashboard's live job counts.</span>`;
   }
   const n1 = (D.paths[0].picks["1"] || []).length;
-  document.getElementById("herop").textContent = `${D.paths.length} learning paths built from the TEC course folders. Each path starts with the AYCE Digital orientation and selects ${n1} Tier 1 courses, up to twelve Tier 2 courses and a Tier 3 certification, chosen from the evidence in ${LIVE ? fmt(LIVE.totalJobs) : fmt(D.postings)} job postings across Africa and the O*NET profiles of their occupations.`;
+  const word = n => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || fmt(n);
+  // The courses were chosen from the analysis snapshot; the dashboard's live total is a separate, newer figure.
+  document.getElementById("herop").textContent = `${D.paths.length} learning paths built from the TEC course folders. Each path starts with the AYCE Digital orientation and selects ${word(n1)} Tier 1 courses, up to twelve Tier 2 courses and a Tier 3 certification, chosen from the evidence in ${fmt(D.postings)} job postings across Africa and the O*NET profiles of their occupations.${LIVE && LIVE.totalJobs !== D.postings ? ` The dashboard now holds ${fmt(LIVE.totalJobs)} postings, and the job counts below are live.` : ""}`;
   document.getElementById("foot").innerHTML = `<b>TEC Learning Paths.</b> Demand evidence: ${fmt(D.postings)} job postings analyzed from the Africa Skills Observatory${LIVE ? ` (${fmt(LIVE.totalJobs)} on the dashboard now)` : ""}, classified to O*NET occupations. Course evidence: the TEC course folders. Occupational profiles: ${esc(D.onetSource)}.`;
 }
 const tip = document.getElementById("tip");
@@ -1079,7 +1087,7 @@ const FAQ = () => {
   const kinds = {}; for (const c of D.catalog) kinds[c.kind] = (kinds[c.kind] || 0) + 1;
   const t1 = D.catalog.filter(c => c.tier === 1).length, t2 = D.catalog.filter(c => c.tier === 2).length;
   return [
-  ["What do the learning paths show?", `<p>Each learning path is a complete TEC program for one career: the AYCE Digital orientation, six Tier 1 courses, up to twelve Tier 2 courses and a Tier 3 certification, with the O*NET profile of the occupations the path prepares for. The ${D.paths.length} paths are grouped into ${D.areas.length} career areas and together cover every job posting that could be classified to an occupation.</p><p>The catalogue is exactly the TEC course folders: ${t1} Tier 1 courses, ${t2} Tier 2 courses, ${kinds.certificate} Tier 3 certificates and ${kinds.t3course} standalone Tier 3 courses. Every one of them appears in at least one path.</p>`],
+  ["What do the learning paths show?", `<p>Each learning path is a complete TEC program for one career: the AYCE Digital orientation, six Tier 1 courses, up to twelve Tier 2 courses and a Tier 3 certification, chosen for the occupations the path prepares for. The ${D.paths.length} paths are grouped into ${D.areas.length} career areas and together cover every job posting that could be classified to an occupation.</p><p>The catalogue is exactly the TEC course folders: ${t1} Tier 1 courses, ${t2} Tier 2 courses, ${kinds.certificate} Tier 3 certificates and ${kinds.t3course} standalone Tier 3 courses. Every one of them appears in at least one path.</p>`],
   ["Where does the demand evidence come from?", `<p>From ${fmt(D.postings)} job postings across Africa in the Africa Skills Observatory. Each posting was classified to one of the 1,016 occupation categories defined by O*NET; ${fmt(D.mapped)} received an occupation and the rest were withheld as unidentifiable. Candidate occupations were retrieved with an embedding model (Qwen3-Embedding-8B) and the final classification was made by a constrained decision model (OpenAI Decisions API). In blind validation, 92–100% of classifications were judged acceptable.</p><p>Each path covers a defined group of occupations. The posting figures on the paths add up to ${fmt(s.in_paths + s.counted_twice)} because ${fmt(s.counted_twice)} postings fit two paths and count on both; nearly all are developer postings whose titles match two software specialisms.</p>`],
   ["Are the job numbers live?", `<p>Yes, when the page is opened from the dashboard. The dashboard classifies every job posting it holds to an O*NET occupation with the same method, and classifies new postings each time it syncs; the page then counts each path's postings from the dashboard's database when it loads. Opened anywhere else, the page shows the ${fmt(D.postings)}-posting analysis snapshot (${esc(D.live.snapshot)}) and says so.</p><p>The course selection, the relevance scores and skill coverage are computed from the analysis snapshot, so that the paths stay stable and reproducible as new postings arrive.</p>`],
   ["How is each course chosen?", `<p>Every course receives a <b>relevance score between 0 and 1</b> for every path, from the evidence suited to its content:</p><ul><li><b>Technical courses:</b> the share of the path's postings that explicitly request the skill (for example Python, SQL or Salesforce).</li><li><b>Microsoft Office courses, ServiceNow and Workday:</b> the share of the path's roles for which O*NET identifies the tool as in demand, discounted to 0.8, since these tools are seldom named in the postings.</li><li><b>Interpersonal, cognitive and economics courses:</b> the O*NET importance rating of a skill, knowledge area or ability for the path's occupations.</li><li><b>Career-readiness courses</b> cannot be evaluated from job postings: three occupy the employability places in Tier 2 and the other four are listed as optional, by program design, with a fixed score of 0.35.</li></ul><p><b>Career-specific</b> places go to the courses whose relevance to the path most exceeds their average across all paths; <b>foundation</b> places go to the highest-scoring remaining courses. Both require a relevance of at least ${r.min_career}, so a tier can hold fewer courses than its slots. Each path has <b>one Excel course</b>, at intermediate level.</p><p>In Tier 3, the <b>certification</b> is the program with the highest relevance, and an <b>alternative</b> is offered when a second also reaches ${r.min_career}; programs with equal relevance are ordered by the path's O*NET Job Zone. A standalone <b>Tier 3 course</b> is added only where it is clearly distinctive (relevance at least 0.20 above its average). The <b>AI in Business Certificate</b> is the trending pick in every path whose main certification is not already that program. Finally, any course no path selected is added as an <b>elective</b> to the path where it is most distinctive, so that every course in the folders is used.</p>`],
@@ -1128,7 +1136,7 @@ async function loadLive() {
   for (const a of D.areas) {
     const node = map.byId.get(`a:${a.key}`); if (!node) continue;
     const ps = D.paths.filter(p => p.area === a.key);
-    node.sub = `${ps.length} path${ps.length > 1 ? "s" : ""} · ${fmt(ps.reduce((s, p) => s + postingsOf(p), 0))} postings`;
+    node.sub = `${ps.length} path${ps.length > 1 ? "s" : ""} · ${fmt(areaPostingsOf(a))} postings`;
   }
   for (const p of D.paths) refreshPath(p.key);
   if (map.sel) showFor(map.byId.get(map.sel));
@@ -1245,7 +1253,7 @@ body.print .ptab .slot { width: 10px; height: 10px; vertical-align: -1px; }
 body.print .pnotes { display: grid; gap: 8px; }
 body.print .otab { margin-top: 2px; }
 body.print .psub { font: 700 13px/18px var(--font); margin: 6px 0 0; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
-/* each path is a two-page spread: the map and O*NET profile, then the course table and notes */
+/* each path is a two-page spread: the map and notes, then the course table */
 body.print .pcourses { break-before: page; margin-top: 0; }
 body.print .otab td { font-size: 10.5px; }
 body.print .livebar { display: none; }
@@ -1273,16 +1281,24 @@ for k, v in ICONS.items():
     page = page.replace(k, v)
 page = page.replace("__SQUIGGLE__", SQUIGGLE)
 (OUT / "learning_paths.html").write_text(page)
-SKELETON = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>'
-(OUT / "index.html").write_text(SKELETON + page + "</body></html>")
+HEAD = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+
+
+def document(fragment: str) -> str:
+    """A complete HTML document: the fragment's leading title, meta, link and style elements go in <head>."""
+    cut = fragment.index("</style>") + len("</style>")
+    return HEAD + fragment[:cut] + "</head><body>" + fragment[cut:] + "</body></html>"
+
+
+(OUT / "index.html").write_text(document(page))
 # The dashboard serves the same page at /learning-paths (next.config.ts rewrite), where /api/learning-paths
 # gives it live job counts. Written beside the dashboard's other static files.
 PUBLIC = ROOT.parent / "public" / "learning-paths"
 PUBLIC.mkdir(parents=True, exist_ok=True)
-(PUBLIC / "index.html").write_text(SKELETON + page + "</body></html>")
+(PUBLIC / "index.html").write_text(document(page))
 # The career-area appendix belongs to the report only: it is added to the print edition, never to the website.
 from learning_paths_appendix import appendix_html  # noqa: E402
 APPENDIX = appendix_html().replace("__SQUIGGLE__", SQUIGGLE)
 print_page = page.replace("</main>", APPENDIX + "</main>", 1)
-(OUT / "learning_paths_print.html").write_text(SKELETON + print_page.replace("<script>\nconst D =", PRINT_CSS + "<script>\nconst D =", 1) + "</body></html>")
+(OUT / "learning_paths_print.html").write_text(document(print_page.replace("<script>\nconst D =", PRINT_CSS + "<script>\nconst D =", 1)))
 print("wrote", OUT / "index.html", (OUT / "index.html").stat().st_size // 1024, "KB")

@@ -207,7 +207,7 @@ def appendix_html() -> str:
     <li><b>Outliers.</b> {f(out_n)} postings ({share(out_n, n_all, 1)}) have a skill count more than three interquartile ranges above the upper quartile (above {O['skill_count_outlier_threshold']:.0f}); the largest is {O['skill_count_max']}. Most are in {', '.join(f'{NAME[a]} ({n})' for a, n in out_top)}. They are plausible long tag lists and are kept; the analyses below use rank-based tests that they do not distort.</li>
     <li><b>Sampling and collection.</b> {pc(top_src_n / n_all)} of postings come from one aggregator ({top_src}), {pc(sa / n_all)} from South Africa and {pc(ng / n_all)} from Nigeria, across {O['countries']} countries. Online, English-language postings from formal employers are over-represented relative to the labour force. Skills are read from titles and tags only; the dataset has no job descriptions.</li>
     <li><b>Completeness.</b> {pc(O['usable_share'])} of records are usable for the area analysis (95% CI {ci(O['classified_ci'])}); {pc(O['usable_with_skills'] / n_all)} are usable and also carry at least one skill.</li>
-    <li><b>Data-quality flags.</b> (a) The area totals displayed on the website add to {f(O['site_total'])}, not {f(n_cls)}: {f(double)} developer postings whose titles fit two software paths are counted in both, so Software Development shows {f(sw_shown)} postings against {f(sw_unique)} unique (+{pc(double / sw_unique, 0)}); a further {other_double} postings are counted in two other areas (see b). The figures in this appendix count each posting once. (b) {two_txt}</li>
+    <li><b>Data-quality flags.</b> (a) Path counts overlap: {f(double)} developer postings whose titles fit two software paths are counted in both, so the software paths' counts add to {f(sw_shown)} against {f(sw_unique)} unique postings (+{pc(double / sw_unique, 0)}), and {other_double} postings fit paths in two areas (see b). The website's area totals count each posting once within an area; the figures in this appendix count each posting once overall. (b) {two_txt}</li>
   </ul>
 
   <h3>2. Key statistics</h3>
@@ -250,8 +250,8 @@ def appendix_html() -> str:
   <div class="ins"><b class="t">4. The data reflects South African, aggregator-sourced demand most closely.</b>
     <p>{share(sa, n_all, 1)} of postings are South African and {pc(top_src_n / n_all, 1)} come from one aggregator, and the mix of areas differs by country (Cramér's V = {KS['area_by_country']['cramers_v']:.2f}, small to medium; {pv(KS['area_by_country']['p'])}). Area shares describe this sample; continental or national estimates require reweighting by country.</p>
     <span class="conf">Confidence: high (descriptive counts; the country effect is significant but modest).</span></div>
-  <div class="ins"><b class="t">5. Displayed area totals overstate Software Development by {pc(double / sw_unique, 0)}.</b>
-    <p>The website's area totals sum path counts, so {f(double)} postings that fit two software paths are counted twice ({f(sw_shown)} shown against {f(sw_unique)} unique).</p>
+  <div class="ins"><b class="t">5. {f(double)} developer postings fit two software paths, so software path counts overlap by {pc(double / sw_unique, 0)}.</b>
+    <p>Their titles match two of the four software paths and each path counts them, so the software paths' counts add to {f(sw_shown)} against {f(sw_unique)} unique postings. Path counts should therefore not be added across paths. The website's area totals count each posting once (Software Development: {f(sw_unique)}), and each area's panel notes that a posting can fit two of its paths.</p>
     <span class="conf">Confidence: high (an exact count from the site's own data; no sampling uncertainty).</span></div>
 
   <h3>5. Recommendations</h3>
@@ -264,10 +264,10 @@ def appendix_html() -> str:
       <span><i>Evidence and confidence:</i> Insight 2; medium ({label[general]} is {pc(gen_dom / wa[general], 0)} one area; single-start stability ARI {KM['stability_ari_mean']:.2f}).</span>
       <span><i>Expected impact:</i> one foundation serves the {f(size[general])} postings of the shared cluster ({pc(size[general] / n_clu)} of all postings).</span>
       <span><i>Timeline and validation:</i> one curriculum review cycle; validate by re-running the clustering with job descriptions once they are collected.</span></li>
-    <li><b>Show unique postings in the area totals</b> on the website, with path counts noting that a posting can fit two software paths.
+    <li><b>Show unique postings in the area totals</b> on the website, with path counts noting that a posting can fit two software paths. <i>Implemented on 30 November 2026.</i>
       <span><i>Evidence and confidence:</i> Insight 5; high (exact count).</span>
       <span><i>Expected impact:</i> removes a {pc(double / sw_unique, 0)} overstatement for Software Development ({pc(sw_unique / n_cls)} of classified demand).</span>
-      <span><i>Timeline and validation:</i> one day; validate by checking that the displayed area totals sum to {f(n_cls)}.</span></li>
+      <span><i>Timeline and validation:</i> done; the displayed area totals add to {f(n_cls + other_double)}: each of the {f(n_cls)} classified postings once, plus the {other_double} that fit paths in two areas.</span></li>
     <li><b>Strengthen the data:</b> add posting dates to the export, collect job descriptions, and add sources outside South Africa and outside the main aggregator.
       <span><i>Evidence and confidence:</i> section 1 (no date field; {pc(top_src_n / n_all)} of postings from one aggregator; titles and tags only); high.</span>
       <span><i>Expected impact:</i> all postings; enables trend analysis, measurement of responsibilities and interpersonal skills, and national estimates.</span>
