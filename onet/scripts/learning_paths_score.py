@@ -20,11 +20,14 @@ Request (JSON on stdin):
   uploads   courses faculty already added (each: name, cacheKey, tier, kind, desc, level,
             evidence [[kind, keys]], tools, unit {summary, modules, skills})
   paths     paths faculty added and have not retired (each: key, area, name, occ, title)
+  edited    generated paths whose jobs faculty changed (each: key, occ, title); their rules are changed in
+            place, so fallbacks and title exclusions follow them as the dashboard's live counts do
   retired   keys of retired paths, left out of the course means
   course    course mode: the course to score (as an upload)
   replace   course mode: the course is a new structure for a course already in the catalogue (same name);
             it is scored in that course's place
-  path      path mode: the path to add (key, area, name, occ [O*NET code prefixes], title regex or null)
+  path      path mode: the path to add (key, area, name, occ [O*NET code prefixes], title regex or null);
+            with "edit": true, new jobs for a path that exists, scored in its own place
   taskFit   ask the Decisions API for missing core-task pairs (default true)
 
 Progress goes to stderr as JSON lines {"stage", "done", "total"}; the result to stdout.
@@ -129,6 +132,17 @@ def main() -> None:
     has_codes = set(ctx["occ"])
     vocab = ctx["vocab"]
     retired = set(req.get("retired") or [])
+    edits = {e["key"]: e for e in req.get("edited") or []}
+    if mode == "path" and req["path"].get("edit"):
+        edits[req["path"]["key"]] = req["path"]
+    for i, sp in enumerate(SUBPATHS):
+        e = edits.get(sp["key"])
+        if not e:
+            continue
+        if sp.get("fallback"):
+            fail(f"{sp['name']} takes the jobs no other path takes; its jobs follow from the other paths")
+        r = path_rule({**e, "area": sp["area"], "name": sp["name"]}, has_codes)
+        SUBPATHS[i] = {**sp, "occ": r["occ"], "title": r["title"]}
 
     uploads, notes = [], []
     for u in req.get("uploads") or []:
@@ -155,9 +169,19 @@ def main() -> None:
     uploads = [u for u in by_name.values() if u is not new_course]
     added_rules = [path_rule(p, has_codes) for p in req.get("paths") or [] if p.get("key") not in retired]
     new_rule = path_rule(req["path"], has_codes) if mode == "path" else None
-    if new_rule and new_rule["key"] in {r["key"] for r in added_rules}:
+    if new_rule and req["path"].get("edit"):
+        # new jobs for a path that exists: scored in its own place (a generated rule was changed in place above)
+        if new_rule["key"] in retired:
+            fail(f"{new_rule['name']} is retired; reinstate it before changing its jobs")
+        if new_rule["key"] in {sp["key"] for sp in SUBPATHS}:
+            new_rule = next(sp for sp in SUBPATHS if sp["key"] == new_rule["key"])
+        elif new_rule["key"] in {r["key"] for r in added_rules}:
+            added_rules = [new_rule if r["key"] == new_rule["key"] else r for r in added_rules]
+        else:
+            fail(f"there is no path {new_rule['key']!r} to change")
+    elif new_rule and new_rule["key"] in {r["key"] for r in added_rules}:
         fail(f"a path with key {new_rule['key']!r} already exists")
-    if new_rule and new_rule["key"] in {sp["key"] for sp in SUBPATHS}:
+    elif new_rule and new_rule["key"] in {sp["key"] for sp in SUBPATHS}:
         # re-scoring a generated path (the check that this reproduces mix.json): its own rule, with its fallback and
         # title exclusions, in its own place
         new_rule = next(sp for sp in SUBPATHS if sp["key"] == new_rule["key"])

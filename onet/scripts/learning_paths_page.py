@@ -28,8 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "learning_paths"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from learning_paths import AREA_COLOURS, SUBPATHS, in_path  # noqa: E402
+from learning_paths_server import job_zones, onet_profiles, page_profile, profile_codes, student_profiles  # noqa: E402
 M = json.load(open(OUT / "mix.json"))
 CT = json.load(open(OUT / "content.json"))
+TF = json.load(open(OUT / "task_fit.json"))["paths"]     # each path's O*NET occupations, weighted by postings
+OCC, EXTRA = onet_profiles(), student_profiles()
 
 SHORT = {"fullstack": "Full-Stack", "backend": "Backend", "qa": "QA / Test", "cloud": "Cloud Eng.",
          "itsupport": "IT Support", "analyst": "Data Analyst", "scientist": "Data Scientist", "engineer": "Data Eng.",
@@ -83,9 +86,15 @@ data = {
         "scores": {k: [round(v["score"], 2), v["basis"], v["hot"], v["task"], v["task_by"]] for k, v in p["scores"].items()},
         "picks": {t: [[x["name"], x["role"]] for x in v] for t, v in p["picks"].items()},
         "cov": CT["paths"][p["key"]]["skills"],
-        "jz": p["job_zone"], "trend": p["trending"],
+        "jz": p["job_zone"], "trend": p["trending"], "taskOccupations": TF[p["key"]]["occupations"],
     } for p in M["paths"]],
 }
+# What students read about each path's main occupations (in place of the skill-coverage figure, which faculty
+# mode alone shows): O*NET 31.0's own description, tasks, tools, skills, knowledge, interests, work styles and
+# preparation. A path faculty add or give new jobs gets its occupations' profiles from /api/learning-paths/profiles.
+data["profiles"] = {c: page_profile(c, OCC, EXTRA) for p in data["paths"]
+                    for c in profile_codes(p["taskOccupations"], p["occupations"], p["postings"])}
+data["jobZones"] = job_zones()
 
 
 def network_svg() -> str:
@@ -308,6 +317,19 @@ section.band.alt{background:var(--bg-2)}
 .c-orientation{background:var(--orient);color:#fff}.c-readiness{background:#fff;color:var(--ink);outline:1.5px solid var(--employ)}.c-course{background:var(--course3);color:#fff}.c-trending{background:var(--trend);color:#fff}.c-elective{background:#fff;color:var(--ink);outline:1.5px solid var(--elect)}.c-onet{background:var(--onet);color:#fff}.c-hot{background:#FFE3D3;color:#8a2c00}.c-core{background:var(--ink);color:#fff}.c-supp{background:var(--line-2);color:var(--ink)}
 .c-career{background:var(--teal);color:var(--ink)}.c-foundation{background:var(--maroon);color:#fff}.c-employability{background:var(--orange);color:var(--ink)}.c-certificate{background:var(--gold);color:var(--ink)}.c-swapped{background:#fff;color:var(--ink);outline:1.5px dashed var(--ink-2)}.c-tier{background:var(--ink);color:#fff}
 .kv{display:grid;gap:12px}
+.op{display:grid;gap:10px;margin:2px 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:4px}
+.op:empty{display:none}
+.op-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.op-share{font-size:12px;color:var(--ink-2)}
+.op-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.op-tabs button{all:unset;cursor:pointer;font:600 12.5px/1.25 var(--font);padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.op-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.op-tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.op-t{margin:0;font:700 17px/1.25 var(--font)}
+.op p{margin:0}
+.op-tasks{margin:2px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;line-height:20px}
+.op-src{font-size:12px;line-height:17px;color:var(--ink-2)}
+.op-src a{color:var(--ink);text-decoration-color:var(--orange);text-underline-offset:3px}
 .kv div{display:grid;gap:2px}
 .kv b{font:700 13px/18px var(--font)}
 .kv span{font-size:14px;line-height:21px;color:var(--ink)}
@@ -584,7 +606,10 @@ function applyContent(content) {
   const base = Object.fromEntries(BASE.paths.map(p => [p.key, p]));
   D.paths = content.paths.filter(c => MODE === "faculty" || c.status !== "retired").map(c => {
     const b = base[c.key];
-    const p = b ? {...b, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks}
+    const p = b ? {...b, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks,
+        // faculty gave the path new jobs: what scoring them gave replaces the generated figures
+        ...(c.rule ? {rule: c.rule, postings: c.postings, occupations: c.occupations, weak: c.weak, scores: c.scores, cov: c.cov,
+          jz: c.jz, trend: c.trend, taskOccupations: c.taskOccupations || []} : {})}
       : {postings: 0, occupations: [], cov: [], jz: {mean: null}, trend: {ai_postings: 0, ai_hot_tools: 0}, weak: false, ...c, added: true};
     p.status = c.status || "active";
     p.scores = {...(p.scores || {})};
@@ -866,7 +891,7 @@ function pathNode(p) {
   });
   const retired = p.status === "retired", fresh = PREVIEW && PREVIEW.newPaths && PREVIEW.newPaths.has(p.key);
   return {id: `p:${p.key}`, kind: "path", cls: retired ? "lp-retired" : fresh ? "lp-added" : "", label: p.name,
-    sub: retired ? "Retired · hidden from students" : `${fresh ? "Proposed new path · " : ""}${fmt(postingsOf(p))} postings · skill coverage ${covText(cov)}`, data: {path: p.key}, children: tiers};
+    sub: retired ? "Retired · hidden from students" : `${fresh ? "Proposed new path · " : ""}${fmt(postingsOf(p))} postings${MODE === "faculty" ? ` · skill coverage ${covText(cov)}` : ""}`, data: {path: p.key}, children: tiers};
 }
 function buildRoot() {
   return {id: "root", kind: "root", label: "TEC Learning Paths", sub: `${D.paths.length} paths · ${D.areas.length} career areas`, open: true, data: {root: true},
@@ -902,7 +927,7 @@ const ROLE_WHY = {
   career: "Career-specific: its relevance to this path is well above its average relevance across all learning paths.",
   foundation: "Foundation: among the highest-relevance remaining courses for this path (0.15 or more), and broadly applicable across careers.",
   employability: "Employability: a career-readiness course included in every path by program design.",
-  readiness: "Optional career readiness: a further job-search course offered in every path. It is optional and does not count toward skill coverage.",
+  readiness: "Optional career readiness: a further job-search course offered in every path." + (MODE === "faculty" ? " It is optional and does not count toward skill coverage." : " It is optional."),
   course: "Tier 3 course: a standalone university course included because it is clearly distinctive to this path, with relevance at least 0.20 above its average across all paths.",
   elective: "Elective: no path selected this course on relevance alone, so it is placed in the path where it is most distinctive. This keeps every course in the TEC folders in at least one path.",
   swapped: "Substituted: selected manually in place of the recommended course."};
@@ -931,27 +956,81 @@ function relBlock(p, name, id) {
     <div class="explain" id="${id}" hidden>${RELEVANCE_HOW}</div>`;
 }
 function statusLine(c) {
-  if (c.status === "no-plan") return `<div class="note gap">No course plan for this course was found in the TEC course folders, so it contributes nothing to skill coverage.</div>`;
-  if (c.status === "pending") return `<div class="note pend">This course's plan is still being reviewed; its skills will count toward coverage once confirmed.</div>`;
-  if (c.kind === "certificate" && !(c.modules || []).length) return `<div class="note weak"><b>Content not yet published.</b> The program has released only this certificate's title, so it adds nothing to skill coverage. Its relevance is judged from the title alone.</div>`;
+  if (c.status === "no-plan") return `<div class="note gap">No course plan for this course was found in the TEC course folders${MODE === "faculty" ? ", so it contributes nothing to skill coverage" : ""}.</div>`;
+  if (c.status === "pending") return `<div class="note pend">This course's plan is still being reviewed${MODE === "faculty" ? "; its skills will count toward coverage once confirmed" : ""}.</div>`;
+  if (c.kind === "certificate" && !(c.modules || []).length) return `<div class="note weak"><b>Content not yet published.</b> The program has released only this certificate's title${MODE === "faculty" ? ", so it adds nothing to skill coverage" : ""}. Its relevance is judged from the title alone.</div>`;
   return "";
 }
+/* ---------- what the job involves: the O*NET profile of the path's main occupations ---------- */
+const PROFILES = Object.assign({}, D.profiles || {});
+let profTab = {};                 // path -> the occupation its panel shows
+const profTried = new Set();
+/* learning_paths_server.profile_codes: of the path's task-fit occupations, those with at least 15% of its postings in
+   the analysis (up to 3), else its top 3. share: from the path's own occupation counts (a task-fit weight is a share
+   of the chosen occupations' postings only); null when the occupation is not among them. */
+function profileCodes(p) {
+  const n = Object.fromEntries((p.occupations || []).map(([t, k]) => [t, k]));
+  const ranked = (p.taskOccupations || []).slice().sort((a, b) => b.weight - a.weight || a.code.localeCompare(b.code))
+    .map(o => ({...o, share: p.postings && n[o.title] != null ? n[o.title] / p.postings : null}));
+  const big = ranked.filter(o => o.share != null && o.share >= 0.15).slice(0, 3);
+  return big.length ? big : ranked.slice(0, 3);
+}
+async function loadProfiles(codes) {
+  try {
+    const r = await fetch("/api/learning-paths/profiles?codes=" + encodeURIComponent(codes.join(",")), {headers: {accept: "application/json"}});
+    if (!r.ok) return false;
+    Object.assign(PROFILES, (await r.json()).profiles || {});
+    return true;
+  } catch (e) { return false; }
+}
+function profileHtml(p) {
+  const occ = profileCodes(p);
+  if (!occ.length) return "";
+  const cur = occ.find(o => o.code === profTab[p.key]) || occ[0], pr = PROFILES[cur.code];
+  const list = xs => xs.map(esc).join(" · ");
+  const tabs = occ.length > 1 ? `<div class="op-tabs" role="tablist" aria-label="Main occupations in this path">${occ.map(o => `<button type="button" role="tab" aria-selected="${o === cur}" data-occ="${esc(o.code)}">${esc(o.title)}${o.share != null ? ` <span class="num">${pct(o.share)}</span>` : ""}</button>`).join("")}</div>` : "";
+  const jz = pr && pr.jz && D.jobZones ? D.jobZones[String(Math.max(2, pr.jz))] : null;
+  const body = !pr ? `<p class="muted">O*NET's profile of this occupation could not be loaded here.</p>` : `<p>${esc(pr.desc)}</p>
+    <div class="kv">
+      ${pr.also.length ? `<div><b>Also called</b><span>${list(pr.also)}</span></div>` : ""}
+      ${pr.tasks.length ? `<div><b>On the job, you would</b><ul class="op-tasks">${pr.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+      ${pr.tech.length ? `<div><b>Technology</b><span>${list(pr.tech)}</span></div>` : ""}
+      ${jz ? `<div><b>Education</b><span>${esc(jz.name)}. ${esc(jz.education)}${pr.edu ? ` Most often reported: ${esc(pr.edu[0])} (${pr.edu[1]}%).` : ""}</span></div>` : ""}
+      ${pr.skills.length ? `<div><b>Skills</b><span>${list(pr.skills)}</span></div>` : ""}
+      ${pr.knowledge.length ? `<div><b>Knowledge</b><span>${list(pr.knowledge)}</span></div>` : ""}
+      ${pr.interests.length || pr.styles.length ? `<div><b>Personality</b><span>${pr.interests.length ? `Interests: ${list(pr.interests)}.` : ""}${pr.styles.length ? ` Work styles: ${list(pr.styles)}.` : ""}</span></div>` : ""}
+    </div>`;
+  return `<div class="op-h"><span class="kicker">What this job involves</span><span class="op-share">${occ.length > 1 ? "Main occupations, with their share of the path's postings in the analysis" : cur.share != null ? `${pct(cur.share)} of the path's postings in the analysis` : ""}</span></div>${tabs}
+    <h4 class="op-t">${esc(cur.title)}</h4>${body}
+    <p class="op-src">From ${esc(D.onetSource)}. O*NET describes U.S. occupations; tasks and preparation in African job markets may differ. <a href="https://www.onetonline.org/link/summary/${encodeURIComponent(cur.code)}" target="_blank" rel="noopener">See ${esc(cur.title)} on O*NET OnLine</a></p>`;
+}
+function mountProfile(p) {
+  const host = pb.querySelector("[data-op]"); if (!host) return;
+  host.innerHTML = profileHtml(p);
+  host.querySelectorAll("[data-occ]").forEach(b => b.onclick = () => { profTab[p.key] = b.dataset.occ; mountProfile(p); host.querySelector(`[data-occ="${CSS.escape(b.dataset.occ)}"]`).focus(); });
+  // a path faculty added or gave new jobs: its occupations' profiles are served by the dashboard
+  const missing = profileCodes(p).map(o => o.code).filter(c => !PROFILES[c] && !profTried.has(c));
+  if (missing.length) { missing.forEach(c => profTried.add(c)); loadProfiles(missing).then(ok => { if (ok && pb.contains(host)) mountProfile(p); }); }
+}
+
 function pathPanel(p) {
   const picks = picksOf(p), cov = coverage(p, picks), isCustom = !!custom[p.key];
   const occ = p.occupations.map(([o, n]) => `${esc(o)} <span class="num">(${fmt(n)})</span>`).join(" · ");
   const live = LIVE && LIVE.paths && LIVE.paths[p.key] != null;
   pb.innerHTML = `
     ${lastChange && lastChange.path === p.key ? toastHtml() : ""}
-    <div class="metric"><span class="big num ${cov.pending ? "pending" : ""}">${cov.pending ? "Pending" : pct(cov.value)}</span><span class="lab">Skill coverage ${mi("cov-how")}</span>${cov.pending ? `<span class="muted">Shown once the course plans of all selected courses have been reviewed.</span>` : `<span class="bar" aria-hidden="true"><i style="width:${(cov.value * 100).toFixed(1)}%"></i></span>`}</div>
-    <div class="explain" id="cov-how" hidden>${COVERAGE_HOW}</div>
+    ${MODE === "faculty" ? `<div class="metric"><span class="big num ${cov.pending ? "pending" : ""}">${cov.pending ? "Pending" : pct(cov.value)}</span><span class="lab">Skill coverage ${mi("cov-how")}</span>${cov.pending ? `<span class="muted">Shown once the course plans of all selected courses have been reviewed.</span>` : `<span class="bar" aria-hidden="true"><i style="width:${(cov.value * 100).toFixed(1)}%"></i></span>`}</div>
+    <div class="explain" id="cov-how" hidden>${COVERAGE_HOW}</div>` : ""}
+    <section class="op" data-op aria-label="What this job involves, from O*NET"></section>
     <p><b class="num">${fmt(postingsOf(p))} job postings</b>${live ? " on the dashboard now" : ""}. In the ${fmt(D.postings)}-posting analysis: ${fmt(p.postings)}, across ${occ}.</p>
     <p>${esc(p.why)}</p>
     <p class="muted">AI is requested in <b>${pct(p.trend.ai_postings)}</b> of this path's postings.${p.trend.ai_hot_tools > 0 ? ` O*NET lists AI or machine-learning tools as hot technologies for ${pct(p.trend.ai_hot_tools)} of its roles.` : ""}</p>
     ${p.weak ? `<div class="note weak"><b>Limited certification match.</b> No Tier 3 certification in the TEC folders closely matches this career (highest relevance: ${score(p, (picks["3"].find(x => x[1] === "certificate") || picks["3"][0])[0]).toFixed(2)}).</div>` : ""}
-    <div class="note gap"><b>Identified catalogue gap:</b> ${esc(p.gap)}</div>
+    ${MODE === "faculty" ? `<div class="note gap"><b>Identified catalogue gap:</b> ${esc(p.gap)}</div>` : ""}
     ${MODE === "student" ? `<div class="btnrow"><button class="pill gold small" id="reset" type="button" ${isCustom ? "" : "disabled"}>Restore recommended selection</button>
       <span class="status">${isCustom ? "Modified selection, stored in this browser only." : "Recommended selection. Open a course to substitute it."}</span></div>` : ""}`;
   wire();
+  mountProfile(p);
   const r = document.getElementById("reset");
   if (r) r.addEventListener("click", () => { delete custom[p.key]; save(); lastChange = null; refreshPath(p.key); renderMatrix(); showFor(map.byId.get(`p:${p.key}`)); });
 }
@@ -1001,7 +1080,7 @@ function showFor(n) {
   } else if (d.area) {
     const ps = D.paths.filter(p => p.area === d.area);
     head("Career area", areaName[d.area], n);
-    pb.innerHTML = `<div class="rows">${ps.map(p => `<div class="row2"><span></span><span><button class="linkish" type="button" data-go="p:${p.key}">${esc(p.name)}</button><small>Skill coverage ${covText(coverage(p, picksOf(p)))}${p.weak ? " · limited certification match" : ""}</small></span><span class="v num">${fmt(postingsOf(p))}</span></div>`).join("")}</div><div class="muted">Right-hand figures are job postings classified to each path${LIVE ? ", live from the dashboard" : ""}. The area holds ${fmt(areaPostingsOf(D.areas.find(a => a.key === d.area)))} postings: one that fits two of its paths is counted in each path, but once in the area.</div>`;
+    pb.innerHTML = `<div class="rows">${ps.map(p => `<div class="row2"><span></span><span><button class="linkish" type="button" data-go="p:${p.key}">${esc(p.name)}</button><small>${MODE === "faculty" ? `Skill coverage ${covText(coverage(p, picksOf(p)))}` : esc(profileCodes(p).map(o => o.title).join(" · "))}${p.weak ? " · limited certification match" : ""}</small></span><span class="v num">${fmt(postingsOf(p))}</span></div>`).join("")}</div><div class="muted">Right-hand figures are job postings classified to each path${LIVE ? ", live from the dashboard" : ""}. The area holds ${fmt(areaPostingsOf(D.areas.find(a => a.key === d.area)))} postings: one that fits two of its paths is counted in each path, but once in the area.</div>`;
   } else if (n.kind === "path") { head("Learning path · " + areaName[byKey[d.path].area], byKey[d.path].name, n); pathPanel(byKey[d.path]); }
   else if (n.kind === "tier") { head("Learning path · " + byKey[d.path].name, n.label, n); tierPanel(n); }
   else if (d.ghost) { head("Proposed removal · " + byKey[d.path].name, d.name, n); pb.innerHTML = `<p>This course is in the current draft and the proposal removes it from this tier.</p>${relBlock(byKey[d.path], d.name, "rel-how")}`; }
@@ -1057,10 +1136,10 @@ function openSubst(n) {
   document.getElementById("sd-current").innerHTML = `<div><span class="tag">Current course</span><span class="sd-name">${esc(name)}<small>${esc(cur.summary || cur.desc)}</small></span></div>
     <span class="sd-score"><span class="scorebar"><i style="width:${Math.round(score(p, name) * 100)}%"></i></span><span class="num">${score(p, name).toFixed(2)}</span></span>
     <span class="sd-cov">${before.pending ? "Pending" : pct(before.value)}<small class="same">current coverage</small></span>`;
-  sd.classList.toggle("nocov", before.pending);
+  sd.classList.toggle("nocov", before.pending || MODE !== "faculty");
   const what = tier === "3" ? (CAT[name].kind === "certificate" ? "certification" : "Tier 3 course") : (role === "employability" ? "career-readiness course" : `Tier ${tier} course`);
   document.getElementById("sd-help").textContent = `Choose a ${what} to take its place in this path. Options are ordered by relevance to ${p.name} on a scale of 0 to 1. ` +
-    (before.pending ? "Skill coverage after the change will appear here once the course plans have been reviewed. " : "The last column shows the path's skill coverage after the change. ") + "Courses already in this tier are not listed.";
+    (MODE !== "faculty" ? "" : before.pending ? "Skill coverage after the change will appear here once the course plans have been reviewed. " : "The last column shows the path's skill coverage after the change. ") + "Courses already in this tier are not listed.";
   document.getElementById("sd-list").innerHTML = pool.length ? pool.map(({c, s, after}, i) => {
     let delta = "", cls = "same";
     if (after.pending || before.pending) delta = "pending review";
@@ -1076,7 +1155,7 @@ function openSubst(n) {
     sd.querySelectorAll(".sd-row").forEach(r => r.classList.toggle("on", r.dataset.i === inp.value));
     const x = pool[+inp.value]; ok.disabled = false;
     sum.innerHTML = `Replace <b>${esc(name)}</b> (${score(p, name).toFixed(2)}) with <b>${esc(x.c.name)}</b> (${x.s.toFixed(2)})` +
-      (x.after.pending || before.pending ? "." : `. Skill coverage ${pct(before.value)} → ${pct(x.after.value)}.`);
+      (x.after.pending || before.pending || MODE !== "faculty" ? "." : `. Skill coverage ${pct(before.value)} → ${pct(x.after.value)}.`);
   }));
   sd.returnValue = "";
   sd.showModal();
@@ -1111,7 +1190,7 @@ function renderFacts() {
     lb.classList.toggle("on", !!LIVE);
     const ver = MODE === "student" && VERSION ? ` <span><b>Approved version ${fmt(VERSION.number)}</b>${VERSION.approvedAt ? `, ${esc(when(VERSION.approvedAt))}` : ""}.</span>` : "";
     lb.innerHTML = (LIVE
-      ? `<span class="dot" aria-hidden="true"></span><span><b>Live from the dashboard</b>: ${fmt(LIVE.totalJobs)} job postings, last synced ${esc(when(LIVE.lastUpdatedAt))}. Path counts update as new postings are classified to O*NET occupations${LIVE.awaitingClassification ? ` (${fmt(LIVE.awaitingClassification)} awaiting classification)` : ""}. Course relevance and skill coverage use the ${fmt(D.postings)}-posting analysis.</span>`
+      ? `<span class="dot" aria-hidden="true"></span><span><b>Live from the dashboard</b>: ${fmt(LIVE.totalJobs)} job postings, last synced ${esc(when(LIVE.lastUpdatedAt))}. Path counts update as new postings are classified to O*NET occupations${LIVE.awaitingClassification ? ` (${fmt(LIVE.awaitingClassification)} awaiting classification)` : ""}. Course relevance${MODE === "faculty" ? " and skill coverage use" : " uses"} the ${fmt(D.postings)}-posting analysis.</span>`
       : `<span class="dot" aria-hidden="true"></span><span><b>Analysis snapshot</b>: ${fmt(D.postings)} job postings (${esc(D.live.snapshot)}). Opened from the dashboard, this page shows the dashboard's live job counts.</span>`) + ver;
   }
   const n1 = (D.paths[0].picks["1"] || []).length;
@@ -1155,13 +1234,13 @@ const FAQ = () => {
   return [
   ["What do the learning paths show?", `<p>Each learning path is a complete TEC program for one career: the AYCE Digital orientation, six Tier 1 courses, up to twelve Tier 2 courses and a Tier 3 certification, chosen for the occupations the path prepares for. The ${D.paths.length} paths are grouped into ${D.areas.length} career areas and together cover every job posting that could be classified to an occupation.</p><p>The catalogue is exactly the TEC course folders: ${t1} Tier 1 courses, ${t2} Tier 2 courses, ${kinds.certificate} Tier 3 certificates and ${kinds.t3course} standalone Tier 3 courses. Every one of them appears in at least one path.</p>`],
   ["Where does the demand evidence come from?", `<p>From ${fmt(D.postings)} job postings across Africa in the Africa Skills Observatory. Each posting was classified to one of the 1,016 occupation categories defined by O*NET; ${fmt(D.mapped)} received an occupation and the rest were withheld as unidentifiable. Candidate occupations were retrieved with an embedding model (Qwen3-Embedding-8B) and the final classification was made by a constrained decision model (OpenAI Decisions API). In blind validation, 92–100% of classifications were judged acceptable.</p><p>Each path covers a defined group of occupations. The posting figures on the paths add up to ${fmt(s.in_paths + s.counted_twice)} because ${fmt(s.counted_twice)} postings fit two paths and count on both; nearly all are developer postings whose titles match two software specialisms.</p>`],
-  ["Are the job numbers live?", `<p>Yes, when the page is opened from the dashboard. The dashboard classifies every job posting it holds to an O*NET occupation with the same method, and classifies new postings each time it syncs; the page then counts each path's postings from the dashboard's database when it loads. Opened anywhere else, the page shows the ${fmt(D.postings)}-posting analysis snapshot (${esc(D.live.snapshot)}) and says so.</p><p>The course selection, the relevance scores and skill coverage are computed from the analysis snapshot, so that the paths stay stable and reproducible as new postings arrive.</p>`],
+  ["Are the job numbers live?", `<p>Yes, when the page is opened from the dashboard. The dashboard classifies every job posting it holds to an O*NET occupation with the same method, and classifies new postings each time it syncs; the page then counts each path's postings from the dashboard's database when it loads. Opened anywhere else, the page shows the ${fmt(D.postings)}-posting analysis snapshot (${esc(D.live.snapshot)}) and says so.</p><p>The course selection${MODE === "faculty" ? ", the relevance scores and skill coverage are" : " and the relevance scores are"} computed from the analysis snapshot, so that the paths stay stable and reproducible as new postings arrive.</p>`],
   ["How is each course chosen?", `<p>Every course receives a <b>relevance score between 0 and 1</b> for every path, from the evidence suited to its content:</p><ul><li><b>Technical courses:</b> the share of the path's postings that explicitly request the skill (for example Python, SQL or Salesforce).</li><li><b>Microsoft Office courses, ServiceNow and Workday:</b> the share of the path's roles for which O*NET identifies the tool as in demand, discounted to 0.8, since these tools are seldom named in the postings.</li><li><b>Interpersonal, cognitive and economics courses:</b> the O*NET importance rating of a skill, knowledge area or ability for the path's occupations.</li><li><b>Career-readiness courses</b> cannot be evaluated from job postings: three occupy the employability places in Tier 2 and the other four are listed as optional, by program design, with a fixed score of 0.35.</li></ul><p><b>Career-specific</b> places go to the courses whose relevance to the path most exceeds their average across all paths; <b>foundation</b> places go to the highest-scoring remaining courses. Both require a relevance of at least ${r.min_career}, so a tier can hold fewer courses than its slots. Each path has <b>one Excel course</b>, at intermediate level.</p><p>In Tier 3, the <b>certification</b> is the program with the highest relevance, and an <b>alternative</b> is offered when a second also reaches ${r.min_career}; programs with equal relevance are ordered by the path's O*NET Job Zone. A standalone <b>Tier 3 course</b> is added only where it is clearly distinctive (relevance at least 0.20 above its average). The <b>AI in Business Certificate</b> is the trending pick in every path whose main certification is not already that program. Finally, any course no path selected is added as an <b>elective</b> to the path where it is most distinctive, so that every course in the folders is used.</p>`],
-  ["How is O*NET used?", `<p>O*NET 31.0 enters every course's relevance score:</p><ul><li><b>Core tasks:</b> for each path's occupations, the OpenAI Decisions API rates how directly the course prepares for the occupation's O*NET <b>core</b> tasks, listed with their importance (0–100), its Job Zone and SVP range. The ratings are weighted by each occupation's share of the path's postings.</li><li><b>Importance ratings</b> of skills, knowledge areas and abilities score the interpersonal, cognitive and economics courses.</li><li><b>In Demand</b> flags score office tools, ServiceNow and Workday, which postings seldom name.</li><li><b>Job Zone</b> orders certifications of equal relevance: entry-level programs first for paths whose roles average below Job Zone 3.5.</li><li><b>Hot Technology</b> flags are reported on each course as a trending indicator.</li></ul><p>Source: ${esc(D.onetSource)}.</p>`],
-  ["How is skill coverage calculated?", `<p>${COVERAGE_HOW}</p>`],
+  ["How is O*NET used?", `<p>O*NET 31.0 enters every course's relevance score:</p><ul><li><b>Core tasks:</b> for each path's occupations, the OpenAI Decisions API rates how directly the course prepares for the occupation's O*NET <b>core</b> tasks, listed with their importance (0–100), its Job Zone and SVP range. The ratings are weighted by each occupation's share of the path's postings.</li><li><b>Importance ratings</b> of skills, knowledge areas and abilities score the interpersonal, cognitive and economics courses.</li><li><b>In Demand</b> flags score office tools, ServiceNow and Workday, which postings seldom name.</li><li><b>Job Zone</b> orders certifications of equal relevance: entry-level programs first for paths whose roles average below Job Zone 3.5.</li><li><b>Hot Technology</b> flags are reported on each course as a trending indicator.</li></ul><p>Each path also shows what its main occupations involve, as O*NET describes them: the occupations with at least 15% of the path's postings in the analysis (otherwise its three largest). The description, titles also used, most important core tasks, Hot Technology tools, preparation (Job Zone and the education level most often reported), most important skills and knowledge areas, interest high-points and most distinctive work styles are O*NET's own, in its order of importance. O*NET's wage figures are U.S. Bureau of Labor Statistics data and are not shown.</p><p>Source: ${esc(D.onetSource)}.</p>`],
+  ...(MODE === "faculty" ? [["How is skill coverage calculated?", `<p>${COVERAGE_HOW}</p>`]] : []),
   ["How do we know what each course teaches?", `<p>From the TEC course folders: the course plan of each course, and the one-page description, ABOUT page and course plans of each Tier 3 certificate. A skill is credited only where the document devotes a module, lesson, learning objective or exercise to it, with a passage quoted word for word, and every quotation is matched against the source text.</p><p>The original ${fmt(D.courseRecords.total - D.courseRecords.added)} course records were reviewed by an independent second reader. The ${fmt(D.courseRecords.added)} records added from the folders on 30 November 2026 (the orientation, three Tier 2 courses, four certificates and six standalone Tier 3 courses) were extracted and checked in one pass, without a second reader, and passed the same quotation checks. The AWS Machine Learning certificate has only a title published, so it teaches nothing that can be counted yet.</p>`],
   ["Why do some paths show a limited certification match?", `<p>For these careers, no Tier 3 certification in the TEC folders reaches a relevance of ${r.weak_certificate}. The highest-scoring certification is still shown, but the flag marks a gap in the certification catalogue rather than a weakness of the path.</p>`],
-  ["What are the limitations?", `<ul><li>Job postings in the dataset contain titles and skill tags only; interpersonal skills are therefore assessed through O*NET's U.S. reference ratings rather than observed demand.</li><li>Some subjects have no term in the postings' skill vocabulary: economics, supply chain, ServiceNow and Workday among them. Their courses are scored from O*NET ratings or flags, or from neighbouring skills.</li><li>O*NET profiles describe U.S. occupations; preparation and tasks in African labour markets may differ.</li><li>Skill coverage counts named skills. It does not measure depth: a course that introduces a skill and one that practises it both count.</li><li>Course selection reflects the ${fmt(D.postings)}-posting analysis; live counts change how many postings each path has, not which courses it contains.</li></ul>`],
+  ["What are the limitations?", `<ul><li>Job postings in the dataset contain titles and skill tags only; interpersonal skills are therefore assessed through O*NET's U.S. reference ratings rather than observed demand.</li><li>Some subjects have no term in the postings' skill vocabulary: economics, supply chain, ServiceNow and Workday among them. Their courses are scored from O*NET ratings or flags, or from neighbouring skills.</li><li>O*NET profiles describe U.S. occupations; preparation and tasks in African labour markets may differ.</li>${MODE === "faculty" ? "<li>Skill coverage counts named skills. It does not measure depth: a course that introduces a skill and one that practises it both count.</li>" : ""}<li>Course selection reflects the ${fmt(D.postings)}-posting analysis; live counts change how many postings each path has, not which courses it contains.</li></ul>`],
   ];
 };
 function renderFaq() {
@@ -1416,4 +1495,4 @@ print_page = page.replace("</main>", APPENDIX + "</main>", 1)
 print("wrote", OUT / "index.html", (OUT / "index.html").stat().st_size // 1024, "KB")
 # Faculty mode validates, scores and explains changes from the same data the page shows.
 from learning_paths_server import write_server_data  # noqa: E402
-write_server_data(data)
+write_server_data(data, OCC, EXTRA)

@@ -1,6 +1,6 @@
 import { faculty, json } from "@/lib/learning-paths/api";
 import { describe, diff, validate } from "@/lib/learning-paths/content";
-import { getVersion, resolveRef } from "@/lib/learning-paths/versions";
+import { deleteLatest, getVersion, resolveRef } from "@/lib/learning-paths/versions";
 
 export const dynamic = "force-dynamic";
 
@@ -15,4 +15,10 @@ export const GET = faculty(async (_req, _s, params) => {
     fromPublished: diff(published.content, v.content),
     validation: validate(v.content),
   });
+});
+
+/** Delete the latest change on the draft (one students have never been shown): the draft goes back to the version before. */
+export const DELETE = faculty(async (_req, s, params) => {
+  const out = await deleteLatest({ versionId: String(params.id ?? ""), author: s.name });
+  return json(200, out);
 });

@@ -5,14 +5,15 @@
  * stores versions, and scripts/check-learning-paths-faculty.ts tests these functions.
  *
  * A version holds only what faculty can change: each path's name, short label, texts,
- * status and tier picks; the paths faculty added (with their scores, from
- * onet/scripts/learning_paths_score.py); and the courses faculty uploaded, with their
- * scores on every path. Everything else (the generated catalogue and its relevance
+ * status and tier picks; the paths faculty added, and the jobs faculty changed on a generated
+ * path (each with its scores, from onet/scripts/learning_paths_score.py); and the courses
+ * faculty uploaded, with their scores on every path. Everything else (the generated catalogue and its relevance
  * scores, skill-coverage inputs, occupations) is the generated baseline, model.json,
  * written by onet/scripts/learning_paths_page.py from the same data as the page.
  */
 import { createHash } from "node:crypto";
 import modelJson from "./model.json";
+import onetJson from "./onet.json";
 import rulesJson from "./rules.json";
 import type { PathRule, Rules } from "../learning-paths-match";
 
@@ -98,6 +99,11 @@ export type Model = {
 
 export const MODEL = modelJson as unknown as Model;
 const BASE_RULES = rulesJson as Rules;
+/** each generated path's job-matching rule */
+export const BASE_RULE: Record<string, PathRule> = Object.fromEntries(BASE_RULES.paths.map((r) => [r.key, r]));
+const ONET_TITLE = (onetJson as unknown as { occupations: Record<string, { title: string }> }).occupations;
+/** "Software Developers" for 15-1252.00; a rule's code prefix ("41-") reads as such */
+export const jobTitle = (code: string) => ONET_TITLE[code]?.title ?? (ONET_TITLE[`${code}.00`]?.title ?? `every ${code} job`);
 
 /** One Excel course per path, at Intermediate level (CIS 105 is mostly Excel): learning_paths_mix.EXCEL. */
 export const EXCEL = new Set(["Excel: Intermediate", "Computer Applications and Information Technology"]);
@@ -117,6 +123,7 @@ export type ContentPath = {
   picks: Picks;
   /** true for a path faculty added */
   added?: boolean;
+  /** the jobs an added path is for, or the jobs faculty changed a generated path to; with them, what scoring them gave */
   rule?: { occ: string[]; title: string | null };
   postings?: number;
   occupations?: [string, number][];
@@ -176,7 +183,14 @@ export function resolve(content: Content): Effective {
   const paths = content.paths.map((c): EffectivePath => {
     const b = BASE_PATHS[c.key];
     const p: EffectivePath = b
-      ? { ...b, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks, status: c.status, added: false }
+      ? {
+          ...b, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks, status: c.status, added: false,
+          // faculty changed its jobs: what scoring the new jobs gave replaces the generated figures
+          ...(c.rule ? {
+            rule: c.rule, postings: c.postings ?? b.postings, occupations: c.occupations ?? b.occupations, weak: c.weak ?? b.weak,
+            scores: c.scores ?? b.scores, cov: c.cov ?? b.cov, jz: c.jz ?? b.jz, trend: c.trend ?? b.trend,
+          } : {}),
+        }
       : {
           key: c.key, area: c.area, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks, status: c.status, added: true,
           postings: c.postings ?? 0, occupations: c.occupations ?? [], weak: c.weak ?? false, scores: c.scores ?? {},
@@ -224,8 +238,16 @@ export type Op =
   | { op: "retire"; path: string }
   | { op: "reinstate"; path: string }
   | { op: "addPath"; path: ContentPath }
+  | { op: "setJobs"; path: string; rule: { occ: string[]; title: string | null }; scored: ScoredJobs }
   | { op: "addCourse"; course: CatalogCourse; scores: Record<string, ScoreTuple> }
   | { op: "updateCourse"; course: CatalogCourse; scores: Record<string, ScoreTuple> };
+
+/** What onet/scripts/learning_paths_score.py gives for a path's jobs: its courses picked anew, and the figures behind them. */
+export type ScoredJobs = {
+  picks: Picks; postings: number; occupations: [string, number][]; weak: boolean; scores: Record<string, ScoreTuple>;
+  cov: [string, number][]; jz: { mean: number | null; distribution?: Record<string, number> }; trend: { ai_postings: number; ai_hot_tools: number };
+  taskOccupations: { code: string; title: string; weight: number }[];
+};
 
 export class OpError extends Error {}
 
@@ -307,6 +329,17 @@ export function applyOps(content: Content, ops: Op[]): Content {
       case "addPath": {
         if (c.paths.some((x) => x.key === o.path.key) || BASE_PATHS[o.path.key]) throw new OpError(`a path with key "${o.path.key}" already exists`);
         c.paths.push({ ...clone(o.path), status: "active", added: true });
+        break;
+      }
+      case "setJobs": {
+        const p = pathOf(c, o.path);
+        if (BASE_RULE[p.key]?.fallback) throw new OpError(`${p.name} takes the jobs in its area that no other path takes: its jobs follow from the other paths`);
+        if (!o.rule || !Array.isArray(o.rule.occ) || !o.rule.occ.length) throw new OpError(`${p.name} needs at least one job`);
+        const s = clone(o.scored);
+        Object.assign(p, {
+          rule: { occ: [...o.rule.occ], title: o.rule.title ?? null }, picks: s.picks, postings: s.postings, occupations: s.occupations,
+          weak: s.weak, scores: s.scores, cov: s.cov, jz: s.jz, trend: s.trend, taskOccupations: s.taskOccupations,
+        });
         break;
       }
       case "addCourse": {
@@ -414,6 +447,7 @@ export type Change =
   | { kind: "path-retired"; path: string; name: string }
   | { kind: "path-reinstated"; path: string; name: string }
   | { kind: "text"; path: string; name: string; field: string; before: string; after: string }
+  | { kind: "jobs"; path: string; name: string; added: string[]; removed: string[]; filter: "dropped" | "added" | null }
   | { kind: "course-added"; path: string; name: string; tier: Tier; course: string; role: string }
   | { kind: "course-removed"; path: string; name: string; tier: Tier; course: string; role: string }
   | { kind: "course-replaced"; path: string; name: string; tier: Tier; course: string; replaces: string; role: string }
@@ -449,6 +483,13 @@ export function diff(a: Content, b: Content): Change[] {
     if (!p) { out.push({ kind: "path-added", path: q.key, name: q.name, area: q.area }); continue; }
     if (p.status !== q.status) out.push({ kind: q.status === "retired" ? "path-retired" : "path-reinstated", path: q.key, name: q.name });
     for (const f of ["name", "short", "why", "gap"] as const) if (p[f] !== q[f]) out.push({ kind: "text", path: q.key, name: q.name, field: f, before: p[f], after: q[f] });
+    const ra = ruleOf(p), rb = ruleOf(q);
+    if (ra && rb && canonical(ra) !== canonical(rb)) {
+      out.push({
+        kind: "jobs", path: q.key, name: q.name, added: rb.occ.filter((x) => !ra.occ.includes(x)), removed: ra.occ.filter((x) => !rb.occ.includes(x)),
+        filter: ra.title && !rb.title ? "dropped" : !ra.title && rb.title ? "added" : null,
+      });
+    }
     for (const t of TIERS) {
       const x = p.picks[t] ?? [], y = q.picks[t] ?? [];
       const xn = x.map((v) => v[0]), yn = y.map((v) => v[0]);
@@ -479,6 +520,15 @@ export function diff(a: Content, b: Content): Change[] {
   return out;
 }
 
+/** The jobs a path is for in a version: its own rule if it has one, else the generated rule. */
+function ruleOf(p: ContentPath): { occ: string[]; title: string | null } | null {
+  if (p.rule) return { occ: p.rule.occ, title: p.rule.title ?? null };
+  const r = BASE_RULE[p.key];
+  return r ? { occ: r.occ, title: r.title } : null;
+}
+
+const listOf = (xs: string[]) => xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
 /** One line per change, for commit messages, the history and the CSV. */
 export function describe(ch: Change): string {
   switch (ch.kind) {
@@ -486,6 +536,11 @@ export function describe(ch: Change): string {
     case "path-retired": return `Retired ${ch.name}`;
     case "path-reinstated": return `Reinstated ${ch.name}`;
     case "text": return `${ch.name}: edited the ${ch.field === "why" ? "rationale" : ch.field === "gap" ? "catalogue gap" : ch.field}`;
+    case "jobs": return `${ch.name}: jobs changed (${[
+      ch.added.length ? `now also for ${listOf(ch.added.map(jobTitle))}` : "",
+      ch.removed.length ? `no longer for ${listOf(ch.removed.map(jobTitle))}` : "",
+      ch.filter === "dropped" ? "every job title counts" : ch.filter === "added" ? "only some job titles count" : "",
+    ].filter(Boolean).join("; ")}); its courses were scored again`;
     case "course-added": return `${ch.name}, ${TIER_NAME[ch.tier]}: added ${ch.course} (${ch.role})`;
     case "course-removed": return `${ch.name}, ${TIER_NAME[ch.tier]}: removed ${ch.course}`;
     case "course-replaced": return `${ch.name}, ${TIER_NAME[ch.tier]}: ${ch.replaces} → ${ch.course}`;
@@ -499,10 +554,13 @@ export function describe(ch: Change): string {
 
 // ── the job-matching rules a version implies (for live counts) ──
 
-/** The generated rules less retired paths, plus each added path's rule: fallbacks and title exclusions shift accordingly. */
+/** The generated rules less retired paths (with any jobs faculty changed), plus each added path's rule: fallbacks and title exclusions shift accordingly. */
 export function rulesFor(content: Content): Rules {
   const active = new Set(content.paths.filter((p) => p.status === "active").map((p) => p.key));
-  const paths: PathRule[] = BASE_RULES.paths.filter((r) => active.has(r.key));
+  const own = new Map(content.paths.filter((p) => !p.added && p.rule).map((p) => [p.key, p.rule!]));
+  // a generated path keeps its place (fallback order) and its title exclusions; faculty may have changed its jobs
+  const paths: PathRule[] = BASE_RULES.paths.filter((r) => active.has(r.key))
+    .map((r) => own.has(r.key) ? { ...r, occ: own.get(r.key)!.occ, title: own.get(r.key)!.title } : r);
   for (const p of content.paths) {
     if (!p.added || p.status !== "active" || !p.rule) continue;
     paths.push({ key: p.key, area: p.area, name: p.name, occ: p.rule.occ, title: p.rule.title, notTitle: false, fallback: false, snapshotPostings: p.postings ?? 0 });

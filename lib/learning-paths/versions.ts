@@ -156,20 +156,53 @@ export async function restore(args: { versionId: string; baseId: string; author:
   return commit({ baseId: args.baseId, content: old.content, message: `Restored version ${old.number}`, author: args.author, source: "restore" });
 }
 
+/**
+ * Delete the latest change: the draft goes back to the version before it. Only the latest, and only a change
+ * students have never been shown; delete again to go further back. The version leaves history but is not erased,
+ * so its number is never reused and anything that cites it (a proposal, a downloaded CSV) still resolves.
+ */
+export async function deleteLatest(args: { versionId: string; author: string }): Promise<{ deleted: Version; draft: Version }> {
+  await ensureBaseline();
+  return prisma.$transaction(async (tx) => {
+    const ref = await tx.$queryRaw<{ versionId: string }[]>`SELECT "versionId" FROM "LearningPathRef" WHERE name = 'draft' FOR UPDATE`;
+    const v = await tx.learningPathVersion.findUnique({ where: { id: args.versionId } });
+    if (!v) throw new VersionError(404, `there is no version ${args.versionId}`);
+    if (ref[0]?.versionId !== v.id) throw new VersionError(409, `Only the latest change can be deleted, and v${v.number} is not the latest. Reload History: delete the later ones first, or restore an earlier version.`);
+    if (!v.parentId) throw new VersionError(422, "Version 1, the generated paths, cannot be deleted.");
+    const published = await tx.learningPathRef.findUnique({ where: { name: "published" } });
+    if (published?.versionId === v.id || (await tx.learningPathPublication.count({ where: { versionId: v.id } })))
+      throw new VersionError(422, `Students have been shown v${v.number}, so it stays in history. To undo it, restore an earlier version and approve that for students.`);
+    const parent = await tx.learningPathVersion.findUnique({ where: { id: v.parentId } });
+    if (!parent) throw new VersionError(500, `the version before v${v.number} is missing`);
+    await tx.learningPathRef.update({ where: { name: "draft" }, data: { versionId: parent.id, updatedBy: args.author } });
+    // the proposal this change came from no longer stands in the draft
+    await tx.learningPathProposal.updateMany({ where: { versionId: v.id, status: "approved" }, data: { status: "deleted" } });
+    return { deleted: info(v), draft: info(parent) };
+  });
+}
+
 export type HistoryEntry = Version & { changes: string[]; approvals: { approvedBy: string; note: string; publishedAt: string }[] };
 
-/** Every version, newest first, with what changed from its parent and when it was approved for students. */
+/**
+ * The draft's own line of versions, newest first, with what changed from each one's parent and when it was approved
+ * for students. A deleted change is off that line, so it is not listed (like a commit after `git reset`).
+ */
 export async function history(limit = 200): Promise<{ draftId: string; publishedId: string; versions: HistoryEntry[] }> {
   await ensureBaseline();
-  const [rows, pubs, draftId, publishedId] = await Promise.all([
-    prisma.learningPathVersion.findMany({ orderBy: { number: "desc" }, take: limit }),
+  const [all, pubs, draftId, publishedId] = await Promise.all([
+    prisma.learningPathVersion.findMany({ select: { id: true, parentId: true } }),
     prisma.learningPathPublication.findMany({ orderBy: { publishedAt: "desc" } }),
     refId("draft"),
     refId("published"),
   ]);
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  const parents = rows.filter((r) => r.parentId && !byId.has(r.parentId)).map((r) => r.parentId as string);
-  if (parents.length) for (const r of await prisma.learningPathVersion.findMany({ where: { id: { in: parents } } })) byId.set(r.id, r);
+  const parentOf = new Map(all.map((r) => [r.id, r.parentId]));
+  const line: string[] = [];
+  for (let id: string | null = draftId; id && parentOf.has(id) && line.length < limit; id = parentOf.get(id) ?? null) line.push(id);
+  // students' version is on the draft's line (a version students were shown cannot be deleted); listed regardless
+  if (!line.includes(publishedId)) line.push(publishedId);
+  const want = new Set([...line, ...line.map((id) => parentOf.get(id)).filter((x): x is string => Boolean(x))]);
+  const byId = new Map((await prisma.learningPathVersion.findMany({ where: { id: { in: [...want] } } })).map((r) => [r.id, r]));
+  const rows = line.map((id) => byId.get(id)!).filter(Boolean).sort((a, b) => b.number - a.number);
   return {
     draftId,
     publishedId,

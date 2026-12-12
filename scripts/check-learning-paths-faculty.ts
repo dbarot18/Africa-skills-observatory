@@ -11,8 +11,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { groundingProblems } from "../lib/learning-paths/assistant";
 import { hashPassword, newSession, readSession, signSession, verifyPassword } from "../lib/learning-paths/auth";
-import { applyOps, baselineContent, canonical, describe, diff, EXCEL, MODEL, OpError, resolve, rulesFor, TIERS, validate, type Op } from "../lib/learning-paths/content";
+import { applyOps, baselineContent, BASE_RULE, canonical, describe, diff, EXCEL, MODEL, OpError, resolve, rulesFor, TIERS, validate, type Op, type ScoredJobs } from "../lib/learning-paths/content";
 import { pathsCsv, toCsv } from "../lib/learning-paths/csv";
+import { filterWords, matchedTerms, queryTerms } from "../lib/learning-paths/jobsearch";
+import { jobsRule } from "../lib/learning-paths/newpath";
 
 let failed = 0, passed = 0;
 function check(name: string, ok: boolean, detail = "") {
@@ -147,6 +149,49 @@ check("the program's fixed thresholds need no citation", ok("Career picks need r
 check("names, O*NET codes, months and tiers are labels, not figures",
   ok("Business Data Visualization (CIS 310) sits in Tier 3; Information Security Analysts (15-1212.00) peaked in 2026-08.", ["Business Data Visualization (CIS 310)"]));
 check("a paragraph break ends a citation's reach", !ok("The path has 196 postings [P1].\n\nIt has 196 postings."));
+
+// ---------- adding a path: what faculty type, matched to job titles ----------
+const has = (q: string, title: string) => matchedTerms(queryTerms(q), title) === queryTerms(q).length;
+check("typed words lose filler and suffixes", queryTerms("QA & Software Testing").map((t) => t.text).join(",") === "qa,software,test");
+check("\"Testing\" finds Software Tester and QA Tester", has("Testing", "Software Tester") && has("Testing", "QA Tester"));
+check("\"Nurse\" finds Nursing Officer but not Nursery Manager", has("Nurse", "Nursing Officer") && !has("Nurse", "Nursery Manager"));
+check("\"Sales\" finds Sales Executive but not Salesforce Developer", has("Sales", "Sales Executive") && !has("Sales", "Salesforce Developer"));
+check("\"Java\" is not JavaScript; \"QA\" is not Qatar", !has("Java", "JavaScript Developer") && !has("QA", "Qatar Airways Agent"));
+check("\"Cybersecurity\" finds Cyber Security Analyst", has("Cybersecurity", "Cyber Security Analyst"));
+check("\"Data Engineer\" finds Data Engineering Lead, not Database Administrator", has("Data Engineer", "Data Engineering Lead") && !has("Data Engineer", "Database Administrator"));
+
+// ---------- changing a path that exists: its jobs ----------
+{
+  const base = baselineContent();
+  const qa = MODEL.paths.find((p) => p.key === "qa")!;
+  const scored: ScoredJobs = {
+    picks: JSON.parse(JSON.stringify(qa.picks)), postings: 99, occupations: [["15-1253.00", 99]], weak: false,
+    scores: { ...qa.scores, "Excel: Intermediate": [0.5, "changed", null, null, null] }, cov: [["selenium", 0.4]], jz: { mean: 4 },
+    trend: { ai_postings: 1, ai_hot_tools: 2 }, taskOccupations: [{ code: "15-1253.00", title: "Software Quality Assurance Analysts and Testers", weight: 1 }],
+  };
+  const rule = { occ: ["15-1253", "15-1212.00"], title: null };
+  const v = applyOps(base, [{ op: "setJobs", path: "qa", rule, scored }]);
+  const eff = resolve(v).byKey.qa, r = rulesFor(v).paths.find((x) => x.key === "qa")!;
+  check("new jobs replace a generated path's rule and figures", eff.postings === 99 && eff.scores["Excel: Intermediate"][0] === 0.5 && canonical(eff.rule) === canonical(rule));
+  check("a changed generated rule keeps its place and its flags", rulesFor(v).paths.findIndex((x) => x.key === "qa") === rulesFor(base).paths.findIndex((x) => x.key === "qa")
+    && r.title === null && r.occ.includes("15-1212.00") && r.fallback === false);
+  check("the swgeneral title exclusion follows the change", rulesFor(v).paths.find((x) => x.key === "swgeneral")!.notTitle === true);
+  const lines = diff(base, v).map(describe);
+  check("the history says which jobs changed", lines.some((l) => l.startsWith("QA & Test Automation: jobs changed") && l.includes("Information Security Analysts") && l.includes("every job title counts")), lines.join(" | "));
+  check("a fallback path's jobs cannot be changed", refused(() => applyOps(base, [{ op: "setJobs", path: "design", rule: { occ: ["27-1024"], title: null }, scored }])) && BASE_RULE.design.fallback);
+  check("a path needs at least one job", refused(() => applyOps(base, [{ op: "setJobs", path: "qa", rule: { occ: [], title: null }, scored }])));
+  check("an unchanged version has no jobs line", !diff(base, base).some((c) => c.kind === "jobs"));
+}
+{
+  const live = new Set(["41-1011.00", "41-2031.00", "41-3091.00", "11-2022.00"]);
+  check("leaving the jobs alone leaves a prefix rule alone", canonical(jobsRule([...live], ["41-", "11-2022"], live)) === canonical(["41-", "11-2022"]));
+  const drop = jobsRule(["41-1011.00", "41-3091.00", "11-2022.00"], ["41-", "11-2022"], live);
+  check("unticking one job under a prefix spells the prefix out", canonical(drop) === canonical(["11-2022", "41-1011.00", "41-3091.00"]), drop.join(","));
+  check("a new job is added to the rule", jobsRule([...live, "15-1212.00"], ["41-", "11-2022"], live).includes("15-1212.00"));
+  check("a prefix with no live job under it was never shown, so it stays", jobsRule(["15-1253.00"], ["15-1253", "15-1254"], new Set(["15-1253.00"])).includes("15-1254"));
+}
+check("a title filter reads as plain words", filterWords(BASE_RULE.qa.title).join(",") === "qa,test,quality assurance,sdet"
+  && filterWords(BASE_RULE.fullstack.title).slice(0, 2).join(",") === "full stack,front end" && filterWords("\\b(?:power\\s+bi|c\\+\\+)").join(",") === "power bi,c++");
 
 console.log(`\n${passed}/${passed + failed} checks passed`);
 process.exit(failed ? 1 : 0);

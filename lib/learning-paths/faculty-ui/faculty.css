@@ -73,6 +73,9 @@ dialog.fd form{grid-template-rows:auto minmax(0,1fr) auto}
 .fd-field{display:grid;gap:6px}
 .fd-field>span{font:700 13px/1.2 var(--font)}
 .fd-field small{color:var(--ink-2);font-size:12.5px;line-height:17px}
+.fd-field em{font-style:normal;font-weight:400;color:var(--ink-2)}
+#fd-match .fd-row:first-child{border-top:0}
+#fd-match>p{margin:10px 0 0}
 .fd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fd-list{display:grid;border-top:1px solid var(--line-2)}
 .fd-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px;line-height:19px;cursor:pointer}
@@ -99,9 +102,6 @@ dialog.fd form{grid-template-rows:auto minmax(0,1fr) auto}
 .fd-drop{font-size:12.5px;line-height:18px;color:var(--ink-2)}
 .fd-opts{display:grid;gap:10px}
 .fd-opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;line-height:20px}
-.fd-occ{display:flex;flex-wrap:wrap;gap:6px}
-.fd-occ button{all:unset;cursor:pointer;font-size:12.5px;padding:4px 8px;border-radius:999px;background:var(--green);color:#fff}
-.fd-occ button::after{content:" ×";color:var(--gold)}
 @media (max-width:640px){.fd-body{padding:16px 18px}.fd-grid{grid-template-columns:minmax(0,1fr)}.fx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* the assistant drawer */
@@ -135,3 +135,13 @@ dialog.fd form{grid-template-rows:auto minmax(0,1fr) auto}
 /* a short message at the bottom of the screen */
 .ftoast{position:fixed;z-index:70;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(640px,calc(100vw - 32px));background:var(--green);color:#fff;padding:12px 16px;font-size:14px;line-height:20px;box-shadow:0 12px 32px rgba(0,0,0,.25);border-left:4px solid var(--gold)}
 .ftoast.err{border-left-color:#F97066}
+.pill.fd-del{margin-left:auto;color:#B3261E;border-color:#E8B4AE}
+.pill.fd-del:hover{background:#FCEDEB}
+.fd .fd-left{margin-right:auto}
+.fd-row.fixed{cursor:default}
+.fd-find{padding:10px 0;border-bottom:1px solid var(--line-2)}
+.fd-find input{width:100%}
+#fd-match{max-height:340px;overflow:auto}
+.fd [hidden]{display:none !important}
+#fd-mode{display:grid;gap:16px;align-content:start}
+#fd-mode>p{margin:0}

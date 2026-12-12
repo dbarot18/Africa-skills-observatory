@@ -19,15 +19,18 @@ const SCRIPT = join(process.cwd(), "onet", "scripts", "learning_paths_score.py")
 export type ScorerContext = {
   uploads: Record<string, unknown>[];
   paths: { key: string; area: string; name: string; occ: string[]; title: string | null }[];
+  /** generated paths whose jobs faculty changed */
+  edited: { key: string; occ: string[]; title: string | null }[];
   retired: string[];
 };
 
-/** What the scorer needs to know about a version: its uploaded courses, its added paths, its retired paths. */
+/** What the scorer needs to know about a version: its uploaded courses, its added paths, the jobs faculty changed, its retired paths. */
 export function scorerContext(content: Content): ScorerContext {
   return {
     uploads: Object.values(content.courses).map((c) => c.spec).filter((s): s is Record<string, unknown> => Boolean(s)),
     paths: content.paths.filter((p) => p.added && p.status === "active" && p.rule)
       .map((p) => ({ key: p.key, area: p.area, name: p.name, occ: p.rule!.occ, title: p.rule!.title })),
+    edited: content.paths.filter((p) => !p.added && p.rule).map((p) => ({ key: p.key, occ: p.rule!.occ, title: p.rule!.title })),
     retired: content.paths.filter((p) => p.status === "retired").map((p) => p.key),
   };
 }
