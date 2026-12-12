@@ -856,7 +856,7 @@ function profileHtml(p) {
   if (!occ.length) return "";
   const cur = occ.find(o => o.code === profTab[p.key]) || occ[0], pr = PROFILES[cur.code];
   const list = xs => xs.map(esc).join(" · ");
-  const tabs = occ.length > 1 ? `<div class="op-tabs" role="tablist" aria-label="Main occupations in this path">${occ.map(o => `<button type="button" role="tab" aria-selected="${o === cur}" data-occ="${esc(o.code)}">${esc(o.title)}${o.share != null ? ` <span class="num">${pct(o.share)}</span>` : ""}</button>`).join("")}</div>` : "";
+  const tabs = occ.length > 1 ? `<div class="op-tabs" role="tablist" aria-label="Main occupations in this path">${occ.map(o => `<button type="button" role="tab" aria-selected="${o === cur}" data-occ="${esc(o.code)}">${esc(o.title)}${MODE === "faculty" && o.share != null ? ` <span class="num">${pct(o.share)}</span>` : ""}</button>`).join("")}</div>` : "";
   const jz = pr && pr.jz && D.jobZones ? D.jobZones[String(Math.max(2, pr.jz))] : null;
   const body = !pr ? `<p class="muted">O*NET's profile of this occupation could not be loaded here.</p>` : `<p>${esc(pr.desc)}</p>
     <div class="kv">
@@ -868,7 +868,10 @@ function profileHtml(p) {
       ${pr.knowledge.length ? `<div><b>Knowledge</b><span>${list(pr.knowledge)}</span></div>` : ""}
       ${pr.interests.length || pr.styles.length ? `<div><b>Personality</b><span>${pr.interests.length ? `Interests: ${list(pr.interests)}.` : ""}${pr.styles.length ? ` Work styles: ${list(pr.styles)}.` : ""}</span></div>` : ""}
     </div>`;
-  return `<div class="op-h"><span class="kicker">What this job involves</span><span class="op-share">${occ.length > 1 ? "Main occupations, with their share of the path's postings in the analysis" : cur.share != null ? `${pct(cur.share)} of the path's postings in the analysis` : ""}</span></div>${tabs}
+  const shareLine = MODE === "faculty"
+    ? (occ.length > 1 ? "Main occupations, with their share of the path's postings in the analysis" : cur.share != null ? `${pct(cur.share)} of the path's postings in the analysis` : "")
+    : (occ.length > 1 ? "Main occupations in this path" : "");
+  return `<div class="op-h"><span class="kicker">What this job involves</span>${shareLine ? `<span class="op-share">${shareLine}</span>` : ""}</div>${tabs}
     <h4 class="op-t">${esc(cur.title)}</h4>${body}
     <p class="op-src">From ${esc(D.onetSource)}. O*NET describes U.S. occupations; tasks and preparation in African job markets may differ. <a href="https://www.onetonline.org/link/summary/${encodeURIComponent(cur.code)}" target="_blank" rel="noopener">See ${esc(cur.title)} on O*NET OnLine</a></p>`;
 }
