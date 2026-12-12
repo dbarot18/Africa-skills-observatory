@@ -74,6 +74,9 @@ data = {
     # Live job counts: the dashboard serves them at this path when the page is hosted by the dashboard app;
     # opened from a file or another server the request fails and the page shows the analysis snapshot.
     "live": {"url": "/api/learning-paths", "snapshot": "October 2026"},
+    # The version faculty approved for students (faculty mode, /learning-paths/faculty). Served by the dashboard;
+    # anywhere else the request fails and the page shows this generated selection, which is version 1.
+    "published": {"url": "/api/learning-paths/published"},
     "paths": [{
         "key": p["key"], "area": p["area"], "name": p["name"], "short": SHORT[p["key"]], "postings": p["postings"],
         "occupations": p["occupations"][:4], "why": p["why"], "gap": p["gap"], "weak": p["weak_certificate"],
@@ -254,6 +257,11 @@ section.band.alt{background:var(--bg-2)}
 .mm-b:hover{filter:brightness(1.08)}
 .mm-b:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .mm-n.sel .mm-b{box-shadow:0 0 0 3px var(--gold),0 6px 22px rgba(0,0,0,.35)}
+/* faculty mode: a proposed change previewed on the map before it is approved */
+.mm-n.lp-added .mm-b{outline:2px solid #4ADE80;outline-offset:2px}
+.mm-n.lp-moved .mm-b{outline:2px dashed var(--gold);outline-offset:2px}
+.mm-n.lp-removed .mm-b{opacity:.5;text-decoration:line-through;border-style:dashed}
+.mm-n.lp-retired .mm-b{opacity:.55;border-style:dashed}
 .mm-t{all:unset;cursor:pointer;box-sizing:border-box;margin-left:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--green);border:1px solid rgba(202,224,217,.6);color:#fff;flex:none}
 .mm-t svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;transition:transform .2s}
 .mm-n.open .mm-t svg{transform:rotate(180deg)}
@@ -396,12 +404,13 @@ footer .f3 .container{display:flex;flex-wrap:wrap;gap:8px 32px}
 @media (max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line);height:auto;max-height:none}}
 @media (max-width:900px){.hero .container{grid-template-columns:minmax(0,1fr)}.net{justify-self:start}.tlabels,.tcards{grid-template-columns:minmax(0,1fr)}.tlabels::before{display:none}.starthere{display:none}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr);gap:0}.faq-a{display:none}.faq-inline{display:grid;gap:12px;padding:0 0 20px;border-bottom:1px solid var(--line)}.faq-inline[hidden]{display:none}.brand .sub,.brand .div{display:none}.top .acts .line{display:none}}
 @media (max-width:640px){.sd-cols{display:none}.sd-row{grid-template-columns:22px minmax(0,1fr);row-gap:6px}.sd-row .sd-score,.sd-row .sd-cov{grid-column:2}.sd-current{grid-template-columns:minmax(0,1fr)}.sd-head,.sd-intro,.sd-foot{padding-left:18px;padding-right:18px}.sd-list{padding:0 18px}}
+@media (max-width:430px){.top .acts .explore{display:none}}
 @media (max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}section.band{padding-block:56px}.mm{height:520px}.toolbar .hint{display:none}.fact b{font-size:28px}}
 </style>
 
 <header class="top"><div class="container">
   <a class="brand" href="#top" aria-label="TEC Learning Paths, top of page"><span class="mark">AYCE <span>Digital</span></span><span class="div"></span><span class="sub">TEC Learning Paths</span></a>
-  <div class="acts"><a class="pill line" href="#method">Methodology</a><a class="pill gold" href="#paths">Explore the paths</a></div>
+  <div class="acts"><a class="pill line" href="#method">Methodology</a><a class="pill gold" id="faculty-entry" href="/learning-paths/faculty" title="Faculty: review and approve the learning paths (sign-in required)">Faculty mode</a><a class="pill gold explore" href="#paths">Explore the paths</a></div>
 </div></header>
 
 <main id="top">
@@ -551,12 +560,52 @@ const postingsOf = p => (LIVE && LIVE.paths && LIVE.paths[p.key] != null) ? LIVE
 const areaPostingsOf = a => (LIVE && LIVE.areas && LIVE.areas[a.key] != null) ? LIVE.areas[a.key] : a.postings;
 const when = iso => { try { return new Date(iso).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}); } catch (e) { return iso; } };
 
-/* ---------- selection state (per viewer, stored in this browser only) ---------- */
+/* ---------- versions: students see the version faculty approved; faculty mode (faculty.js) edits a draft ---------- */
+const MODE = window.LP_MODE === "faculty" ? "faculty" : "student";
+const BASE = {paths: D.paths.map(p => ({...p})), catalog: D.catalog.slice()};
+let VERSION = null;    // the version shown: {id, number, approvedAt}
+let PREVIEW = null;    // faculty mode only: a proposed change shown on the map before it is approved
+function reindex() {
+  for (const k of Object.keys(CAT)) delete CAT[k];
+  for (const c of D.catalog) CAT[c.name] = c;
+  for (const k of Object.keys(byKey)) delete byKey[k];
+  for (const p of D.paths) byKey[p.key] = p;
+}
+/* A version holds what faculty can change: each path's name, texts, status and picks, and the paths and courses faculty
+   added, with their relevance scores. Everything else (the relevance of catalogue courses, the skill-coverage inputs,
+   the occupations) is this generated baseline. Retired paths are hidden from students. */
+function applyContent(content) {
+  if (!content || !Array.isArray(content.paths)) return;
+  const added = content.courses || {}, addedScores = content.courseScores || {};
+  // an upload under a catalogue course's name is that course's newer structure: it takes the course's place
+  const baseNames = new Set(BASE.catalog.map(c => c.name));
+  D.catalog = BASE.catalog.map(c => added[c.name] ? {...added[c.name], uploaded: true} : c)
+    .concat(Object.values(added).filter(c => !baseNames.has(c.name)).map(c => ({...c, uploaded: true})));
+  const base = Object.fromEntries(BASE.paths.map(p => [p.key, p]));
+  D.paths = content.paths.filter(c => MODE === "faculty" || c.status !== "retired").map(c => {
+    const b = base[c.key];
+    const p = b ? {...b, name: c.name, short: c.short, why: c.why, gap: c.gap, picks: c.picks}
+      : {postings: 0, occupations: [], cov: [], jz: {mean: null}, trend: {ai_postings: 0, ai_hot_tools: 0}, weak: false, ...c, added: true};
+    p.status = c.status || "active";
+    p.scores = {...(p.scores || {})};
+    for (const [name, byPath] of Object.entries(addedScores)) if (byPath && byPath[p.key]) p.scores[name] = byPath[p.key];
+    return p;
+  });
+  reindex();
+}
+
+/* ---------- selection state (per viewer, stored in this browser only; students only) ---------- */
 let custom = {};
-try { custom = JSON.parse(localStorage.getItem("tec-paths-custom-v4") || "{}") || {}; } catch (e) { custom = {}; }
-function save() { try { localStorage.setItem("tec-paths-custom-v4", JSON.stringify(custom)); } catch (e) {} }
+/* Keyed by the approved version: a substitution made against an earlier version is not carried onto a newer one. */
+const storeKey = () => "tec-paths-custom-v4" + (VERSION && VERSION.number > 1 ? ":" + VERSION.id : "");
+function loadCustom() {
+  if (MODE !== "student") { custom = {}; return; }
+  try { custom = JSON.parse(localStorage.getItem(storeKey()) || "{}") || {}; } catch (e) { custom = {}; }
+  for (const k of Object.keys(custom)) if (!byKey[k]) delete custom[k];
+}
+function save() { if (MODE !== "student") return; try { localStorage.setItem(storeKey(), JSON.stringify(custom)); } catch (e) {} }
 function picksOf(p) {
-  const c = custom[p.key], out = {};
+  const c = MODE === "student" ? custom[p.key] : null, out = {};
   for (const t of TIERS) out[t] = (c && c[t]) ? c[t] : (p.picks[t] || []);
   return out;
 }
@@ -792,22 +841,32 @@ function roleLabel(t, i, role, picks) {
   if (t === "3" && role === "certificate") return picks["3"].findIndex(x => x[1] === "certificate") === i ? "Primary certification" : "Alternative certification";
   return ROLE[role] || role;
 }
+/* Faculty preview of a proposed change: added and moved courses are marked, removed ones stay on the map as ghosts. */
+const previewMark = (p, t, name) => !PREVIEW ? "" : PREVIEW.added && PREVIEW.added.has(`${p.key}|${t}|${name}`) ? "added"
+  : PREVIEW.moved && PREVIEW.moved.has(`${p.key}|${t}|${name}`) ? "moved" : "";
+const ghostsOf = (p, t) => (PREVIEW && PREVIEW.removed && PREVIEW.removed[p.key] && PREVIEW.removed[p.key][t]) || [];
 function courseNode(p, t, i, name, role, picks) {
-  const c = CAT[name];
+  const c = CAT[name], mark = previewMark(p, t, name);
   const kids = (c.modules || []).map((m, j) => ({id: `m:${p.key}:${t}:${i}:${j}`, kind: "module", label: m.title, data: {course: name, module: m},
     children: (m.topics || []).map((x, k) => ({id: `x:${p.key}:${t}:${i}:${j}:${k}`, kind: "topic", label: x, data: {course: name, module: m}}))}));
-  return {id: `c:${p.key}:${t}:${i}`, kind: t === "3" ? "cert" : "course", cls: "r-" + role, label: c.name,
-    sub: `${roleLabel(t, i, role, picks)} · relevance ${score(p, name).toFixed(2)}`, data: {path: p.key, tier: t, index: i, name, role}, children: kids};
+  return {id: `c:${p.key}:${t}:${i}`, kind: t === "3" ? "cert" : "course", cls: "r-" + role + (mark ? " lp-" + mark : ""), label: c.name,
+    sub: `${mark === "added" ? "Proposed · " : mark === "moved" ? "Moved · " : ""}${roleLabel(t, i, role, picks)} · relevance ${score(p, name).toFixed(2)}`, data: {path: p.key, tier: t, index: i, name, role}, children: kids};
+}
+function ghostNode(p, t, name, role) {
+  return {id: `g:${p.key}:${t}:${name}`, kind: t === "3" ? "cert" : "course", cls: `r-${role} lp-removed`, label: name,
+    sub: `Proposed removal · relevance ${score(p, name).toFixed(2)}`, data: {path: p.key, tier: t, name, role, ghost: true}, children: []};
 }
 function pathNode(p) {
   const picks = picksOf(p), cov = coverage(p, picks);
-  const tiers = TIERS.filter(t => picks[t].length).map(t => {
+  const tiers = TIERS.filter(t => picks[t].length || ghostsOf(p, t).length).map(t => {
     const core = picks[t].filter(x => x[1] !== "readiness").length, opt = picks[t].length - core;
     const sub = t === "0" ? "Orientation, every path" : t === "3" ? `${core} program${core > 1 ? "s" : ""}` + (p.weak ? " · limited match" : "") : `${core} courses` + (opt ? ` + ${opt} optional` : "");
     return {id: `t:${p.key}:${t}`, kind: "tier", label: t === "0" ? "Start here" : `Tier ${t}: ${TIER[t]}`, sub,
-      data: {path: p.key, tier: t}, children: picks[t].map(([n, role], i) => courseNode(p, t, i, n, role, picks))};
+      data: {path: p.key, tier: t}, children: picks[t].map(([n, role], i) => courseNode(p, t, i, n, role, picks)).concat(ghostsOf(p, t).map(([n, role]) => ghostNode(p, t, n, role)))};
   });
-  return {id: `p:${p.key}`, kind: "path", label: p.name, sub: `${fmt(postingsOf(p))} postings · skill coverage ${covText(cov)}`, data: {path: p.key}, children: tiers};
+  const retired = p.status === "retired", fresh = PREVIEW && PREVIEW.newPaths && PREVIEW.newPaths.has(p.key);
+  return {id: `p:${p.key}`, kind: "path", cls: retired ? "lp-retired" : fresh ? "lp-added" : "", label: p.name,
+    sub: retired ? "Retired · hidden from students" : `${fresh ? "Proposed new path · " : ""}${fmt(postingsOf(p))} postings · skill coverage ${covText(cov)}`, data: {path: p.key}, children: tiers};
 }
 function buildRoot() {
   return {id: "root", kind: "root", label: "TEC Learning Paths", sub: `${D.paths.length} paths · ${D.areas.length} career areas`, open: true, data: {root: true},
@@ -822,7 +881,7 @@ function refreshPath(key) {
   const open = new Set(); const walk = n => { if (n.open) open.add(n.id); (n.children || []).forEach(walk); }; walk(node);
   const fresh = pathNode(p);
   const mark = n => { if (open.has(n.id)) n.open = true; (n.children || []).forEach(mark); }; mark(fresh);
-  node.label = fresh.label; node.sub = fresh.sub; node.children = fresh.children; node.open = open.has(node.id);
+  node.label = fresh.label; node.sub = fresh.sub; node.cls = fresh.cls; node.children = fresh.children; node.open = open.has(node.id);
   map.index(); map.update(true);
 }
 
@@ -890,8 +949,8 @@ function pathPanel(p) {
     <p class="muted">AI is requested in <b>${pct(p.trend.ai_postings)}</b> of this path's postings.${p.trend.ai_hot_tools > 0 ? ` O*NET lists AI or machine-learning tools as hot technologies for ${pct(p.trend.ai_hot_tools)} of its roles.` : ""}</p>
     ${p.weak ? `<div class="note weak"><b>Limited certification match.</b> No Tier 3 certification in the TEC folders closely matches this career (highest relevance: ${score(p, (picks["3"].find(x => x[1] === "certificate") || picks["3"][0])[0]).toFixed(2)}).</div>` : ""}
     <div class="note gap"><b>Identified catalogue gap:</b> ${esc(p.gap)}</div>
-    <div class="btnrow"><button class="pill gold small" id="reset" type="button" ${isCustom ? "" : "disabled"}>Restore recommended selection</button>
-      <span class="status">${isCustom ? "Modified selection, stored in this browser only." : "Recommended selection. Open a course to substitute it."}</span></div>`;
+    ${MODE === "student" ? `<div class="btnrow"><button class="pill gold small" id="reset" type="button" ${isCustom ? "" : "disabled"}>Restore recommended selection</button>
+      <span class="status">${isCustom ? "Modified selection, stored in this browser only." : "Recommended selection. Open a course to substitute it."}</span></div>` : ""}`;
   wire();
   const r = document.getElementById("reset");
   if (r) r.addEventListener("click", () => { delete custom[p.key]; save(); lastChange = null; refreshPath(p.key); renderMatrix(); showFor(map.byId.get(`p:${p.key}`)); });
@@ -945,6 +1004,7 @@ function showFor(n) {
     pb.innerHTML = `<div class="rows">${ps.map(p => `<div class="row2"><span></span><span><button class="linkish" type="button" data-go="p:${p.key}">${esc(p.name)}</button><small>Skill coverage ${covText(coverage(p, picksOf(p)))}${p.weak ? " · limited certification match" : ""}</small></span><span class="v num">${fmt(postingsOf(p))}</span></div>`).join("")}</div><div class="muted">Right-hand figures are job postings classified to each path${LIVE ? ", live from the dashboard" : ""}. The area holds ${fmt(areaPostingsOf(D.areas.find(a => a.key === d.area)))} postings: one that fits two of its paths is counted in each path, but once in the area.</div>`;
   } else if (n.kind === "path") { head("Learning path · " + areaName[byKey[d.path].area], byKey[d.path].name, n); pathPanel(byKey[d.path]); }
   else if (n.kind === "tier") { head("Learning path · " + byKey[d.path].name, n.label, n); tierPanel(n); }
+  else if (d.ghost) { head("Proposed removal · " + byKey[d.path].name, d.name, n); pb.innerHTML = `<p>This course is in the current draft and the proposal removes it from this tier.</p>${relBlock(byKey[d.path], d.name, "rel-how")}`; }
   else if (n.kind === "course" || n.kind === "cert") { head((d.tier === "0" ? "Start here" : d.tier === "3" ? "Tier 3" : "Tier " + d.tier + " course") + " · " + byKey[d.path].name, d.name, n); coursePanel(n); }
   else if (n.kind === "module" || n.kind === "topic") {
     const c = CAT[d.course], m = d.module;
@@ -952,6 +1012,7 @@ function showFor(n) {
     pb.innerHTML = `${(m.topics || []).length ? `<div><b>Topics</b><ul style="margin:8px 0 0;padding-left:20px">${m.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}<div class="muted">From: ${(c.source || []).slice(0, 2).map(s => esc(docName(s))).join("; ")}</div>`;
   }
   wire();
+  if (LP.hooks.panel) LP.hooks.panel(n, {ph, pb});
 }
 function wire() {
   for (const host of [ph, pb]) {
@@ -1025,6 +1086,10 @@ sd.addEventListener("close", () => {
   if (sd.returnValue !== "ok" || !sdCtx) return;
   const sel = sd.querySelector(".sd-row input:checked"); if (!sel) return;
   const {n, p, tier, index, name, pool, keep} = sdCtx, x = pool[+sel.value];
+  if (MODE === "faculty") {   // faculty: a proposal for the draft, shown on the map for approval (faculty.js)
+    if (LP.hooks.substitute) LP.hooks.substitute({path: p.key, tier, index, from: name, to: x.c.name, role: n.data.role});
+    return;
+  }
   const pk = picksOf(p), prev = custom[p.key] ? JSON.parse(JSON.stringify(custom[p.key])) : null;
   const next = Object.fromEntries(TIERS.map(t => [t, pk[t].slice()]));
   next[tier][index] = [x.c.name, keep];
@@ -1044,9 +1109,10 @@ function renderFacts() {
   const lb = document.getElementById("livebar");
   if (lb) {
     lb.classList.toggle("on", !!LIVE);
-    lb.innerHTML = LIVE
+    const ver = MODE === "student" && VERSION ? ` <span><b>Approved version ${fmt(VERSION.number)}</b>${VERSION.approvedAt ? `, ${esc(when(VERSION.approvedAt))}` : ""}.</span>` : "";
+    lb.innerHTML = (LIVE
       ? `<span class="dot" aria-hidden="true"></span><span><b>Live from the dashboard</b>: ${fmt(LIVE.totalJobs)} job postings, last synced ${esc(when(LIVE.lastUpdatedAt))}. Path counts update as new postings are classified to O*NET occupations${LIVE.awaitingClassification ? ` (${fmt(LIVE.awaitingClassification)} awaiting classification)` : ""}. Course relevance and skill coverage use the ${fmt(D.postings)}-posting analysis.</span>`
-      : `<span class="dot" aria-hidden="true"></span><span><b>Analysis snapshot</b>: ${fmt(D.postings)} job postings (${esc(D.live.snapshot)}). Opened from the dashboard, this page shows the dashboard's live job counts.</span>`;
+      : `<span class="dot" aria-hidden="true"></span><span><b>Analysis snapshot</b>: ${fmt(D.postings)} job postings (${esc(D.live.snapshot)}). Opened from the dashboard, this page shows the dashboard's live job counts.</span>`) + ver;
   }
   const n1 = (D.paths[0].picks["1"] || []).length;
   const word = n => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || fmt(n);
@@ -1126,7 +1192,8 @@ function openPath(key) {
 async function loadLive() {
   if (!D.live || !D.live.url || location.protocol === "file:") return;
   try {
-    const r = await fetch(D.live.url, {cache: "no-store", headers: {accept: "application/json"}});
+    // faculty mode counts the draft's paths (added paths included, retired ones out); students, the approved version's
+    const r = await fetch(D.live.url + (MODE === "faculty" ? "?version=draft" : ""), {cache: "no-store", headers: {accept: "application/json"}});
     if (!r.ok) return;
     const j = await r.json();
     if (!j || typeof j.totalJobs !== "number" || !j.paths) return;
@@ -1149,7 +1216,7 @@ function init() {
   });
   map.setRoot(buildRoot());
   const sel = document.getElementById("goto");
-  sel.innerHTML = `<option value="">Go to a learning path…</option>` + D.areas.map(a => `<optgroup label="${esc(a.name)}">${D.paths.filter(p => p.area === a.key).map(p => `<option value="${p.key}">${esc(p.name)}</option>`).join("")}</optgroup>`).join("");
+  fillGoto();
   sel.addEventListener("change", () => sel.value && openPath(sel.value));
   document.getElementById("zin").addEventListener("click", () => map.zoom(1.2));
   document.getElementById("zout").addEventListener("click", () => map.zoom(1 / 1.2));
@@ -1166,6 +1233,50 @@ function init() {
   const h = location.hash.slice(1);
   requestAnimationFrame(() => { if (byKey[h]) openPath(h); else { map.fit(false); map.select(map.root); } renderMatrix(); });
   loadLive();
+}
+function fillGoto() {
+  const sel = document.getElementById("goto");
+  sel.innerHTML = `<option value="">Go to a learning path…</option>` + D.areas.map(a => `<optgroup label="${esc(a.name)}">${D.paths.filter(p => p.area === a.key).map(p => `<option value="${p.key}">${esc(p.name)}</option>`).join("")}</optgroup>`).join("");
+  if (current && byKey[current]) sel.value = current;
+}
+/* Re-render everything from D after a version or a preview is applied, keeping the open branches and the selection. */
+function rebuild() {
+  const open = new Set(), sel = map.sel;
+  for (const n of map.byId.values()) if (n.open) open.add(n.id);
+  const root = buildRoot();
+  const mark = n => { if (open.has(n.id)) n.open = true; (n.children || []).forEach(mark); }; mark(root);
+  map.setRoot(root);
+  if (current && !byKey[current]) current = null;
+  fillGoto(); renderMatrix(); renderFacts();
+  const s = sel && map.byId.get(sel);
+  map.select(s || map.root);
+}
+/* Students: the version faculty approved. Opened anywhere but the dashboard, or if it cannot be reached in time, the
+   generated selection (version 1) stays. */
+async function loadPublished() {
+  if (!D.published || !D.published.url || location.protocol === "file:") return;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const r = await fetch(D.published.url, {cache: "no-store", headers: {accept: "application/json"}, signal: ctl.signal});
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j && j.content && j.version) { applyContent(j.content); VERSION = j.version; }
+  } catch (e) { /* the generated selection stays */ } finally { clearTimeout(timer); }
+}
+const LP = window.LP = {
+  MODE, D, CAT, byKey, TIERS, TIER, ROLE, fmt, pct, esc, when, docName,
+  get map() { return map; }, get live() { return LIVE; }, get version() { return VERSION; }, get preview() { return PREVIEW; },
+  setVersion(v) { VERSION = v; }, setPreview(p) { PREVIEW = p; },
+  score, basis, taskFit, taskBy, hotShare, picksOf, coverage, corePicks, roleLabel, substitutes, covText,
+  applyContent, reindex, rebuild, refreshPath, renderMatrix, renderFacts, showFor, goTo, openPath, buildRoot, loadLive, openSubst,
+  hooks: {},
+};
+async function boot() {
+  if (MODE === "faculty" && window.LP_FACULTY) await window.LP_FACULTY.load(LP);
+  else await loadPublished();
+  loadCustom();
+  init();
+  if (MODE === "faculty" && window.LP_FACULTY) window.LP_FACULTY.mount(LP);
 }
 
 /* ---------- print edition: the same components, laid out page by page ---------- */
@@ -1206,7 +1317,7 @@ function printEdition() {
   renderMatrix();
   document.getElementById("faq").innerHTML = FAQ().map(([q, a]) => `<div class="pfaq"><h3>${esc(q)}</h3>${a}</div>`).join("");
 }
-if (window.PRINT) { renderFacts(); printEdition(); } else init();
+if (window.PRINT) { renderFacts(); printEdition(); } else boot();
 </script>
 """
 
@@ -1226,6 +1337,7 @@ PRINT_CSS = """<style>
 @page { size: A4; margin: 10mm 9mm 11mm; }
 body.print .top { position: static; }
 body.print .top .container { min-height: 56px; }
+body.print #faculty-entry { display: none; }
 body.print section.band { padding-block: 24px; }
 body.print .hero .container { padding-block: 26px 30px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 body.print .net { max-width: 400px; }
@@ -1302,3 +1414,6 @@ APPENDIX = appendix_html().replace("__SQUIGGLE__", SQUIGGLE)
 print_page = page.replace("</main>", APPENDIX + "</main>", 1)
 (OUT / "learning_paths_print.html").write_text(document(print_page.replace("<script>\nconst D =", PRINT_CSS + "<script>\nconst D =", 1)))
 print("wrote", OUT / "index.html", (OUT / "index.html").stat().st_size // 1024, "KB")
+# Faculty mode validates, scores and explains changes from the same data the page shows.
+from learning_paths_server import write_server_data  # noqa: E402
+write_server_data(data)

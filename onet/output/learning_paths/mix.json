@@ -3333,11 +3333,11 @@
      0.194
     ],
     [
-     "microsoft azure",
+     "jira",
      0.194
     ],
     [
-     "jira",
+     "microsoft azure",
      0.194
     ],
     [
@@ -3353,19 +3353,19 @@
      0.177
     ],
     [
-     "scrum",
-     0.145
-    ],
-    [
      "java",
      0.145
     ],
     [
-     "sdlc",
-     0.121
+     "scrum",
+     0.145
     ],
     [
      "rest apis",
+     0.121
+    ],
+    [
+     "sdlc",
      0.121
     ],
     [
@@ -4314,11 +4314,11 @@
      0.271
     ],
     [
-     "machine learning",
+     "artificial intelligence",
      0.249
     ],
     [
-     "artificial intelligence",
+     "machine learning",
      0.249
     ],
     [
@@ -4342,11 +4342,11 @@
      0.204
     ],
     [
-     "llm",
+     "c#",
      0.195
     ],
     [
-     "c#",
+     "llm",
      0.195
     ],
     [
@@ -4358,11 +4358,11 @@
      0.167
     ],
     [
-     "javascript",
+     "data analysis",
      0.161
     ],
     [
-     "data analysis",
+     "javascript",
      0.161
     ]
    ],
@@ -6294,11 +6294,11 @@
      0.281
     ],
     [
-     "networking",
+     "aws",
      0.253
     ],
     [
-     "aws",
+     "networking",
      0.253
     ],
     [
@@ -6354,11 +6354,11 @@
      0.111
     ],
     [
-     "google cloud platform",
+     "customer service",
      0.109
     ],
     [
-     "customer service",
+     "google cloud platform",
      0.109
     ]
    ],
@@ -11043,11 +11043,11 @@
      0.087
     ],
     [
-     "network administration",
+     "hubspot",
      0.077
     ],
     [
-     "hubspot",
+     "network administration",
      0.077
     ],
     [
@@ -12539,11 +12539,11 @@
      0.119
     ],
     [
-     "marketing automation",
+     "email marketing",
      0.116
     ],
     [
-     "email marketing",
+     "marketing automation",
      0.116
     ],
     [
@@ -14004,11 +14004,11 @@
      0.039
     ],
     [
-     "process improvement",
+     "geographic information systems",
      0.031
     ],
     [
-     "geographic information systems",
+     "process improvement",
      0.031
     ],
     [
@@ -14921,11 +14921,11 @@
      0.162
     ],
     [
-     "scrum",
+     "jira",
      0.141
     ],
     [
-     "jira",
+     "scrum",
      0.141
     ],
     [
@@ -14941,11 +14941,11 @@
      0.089
     ],
     [
-     "data analysis",
+     "cloud",
      0.076
     ],
     [
-     "cloud",
+     "data analysis",
      0.076
     ],
     [
@@ -15913,11 +15913,11 @@
      0.136
     ],
     [
-     "process improvement",
+     "communication",
      0.111
     ],
     [
-     "communication",
+     "process improvement",
      0.111
     ],
     [
@@ -15945,11 +15945,11 @@
      0.081
     ],
     [
-     "user stories",
+     "crm",
      0.078
     ],
     [
-     "crm",
+     "user stories",
      0.078
     ],
     [
@@ -15969,7 +15969,7 @@
      0.061
     ],
     [
-     "uml",
+     "leadership",
      0.056
     ]
    ],
@@ -19024,11 +19024,11 @@
      0.037
     ],
     [
-     "network administration",
+     "bamboohr",
      0.034
     ],
     [
-     "bamboohr",
+     "network administration",
      0.034
     ],
     [
@@ -19036,7 +19036,7 @@
      0.029
     ],
     [
-     "service oriented modelling",
+     "agile",
      0.026
     ]
    ],
@@ -20557,11 +20557,11 @@
      0.136
     ],
     [
-     "leadership",
+     "customer service",
      0.13
     ],
     [
-     "customer service",
+     "leadership",
      0.13
     ],
     [
@@ -20613,11 +20613,11 @@
      0.033
     ],
     [
-     "project management",
+     "power bi",
      0.03
     ],
     [
-     "power bi",
+     "project management",
      0.03
     ],
     [
@@ -22052,11 +22052,11 @@
      0.227
     ],
     [
-     "leadership",
+     "business development",
      0.216
     ],
     [
-     "business development",
+     "leadership",
      0.216
     ],
     [
@@ -22072,11 +22072,11 @@
      0.082
     ],
     [
-     "data science",
+     "data analysis",
      0.072
     ],
     [
-     "data analysis",
+     "data science",
      0.072
     ],
     [
@@ -22092,6 +22092,14 @@
      0.041
     ],
     [
+     "agile",
+     0.031
+    ],
+    [
+     "blockchain",
+     0.031
+    ],
+    [
      "customer retention",
      0.031
     ],
@@ -22100,15 +22108,7 @@
      0.031
     ],
     [
-     "blockchain",
-     0.031
-    ],
-    [
-     "agile",
-     0.031
-    ],
-    [
-     "spark",
+     "accounts payable",
      0.021
     ],
     [
@@ -22116,11 +22116,11 @@
      0.021
     ],
     [
-     "process improvement",
+     "customer onboarding",
      0.021
     ],
     [
-     "salesforce",
+     "data analytics",
      0.021
     ]
    ],
@@ -23619,11 +23619,11 @@
      0.068
     ],
     [
-     "sketch",
+     "autocad",
      0.062
     ],
     [
-     "spark",
+     "sketch",
      0.062
     ]
    ],
@@ -24852,11 +24852,11 @@
      0.082
     ],
     [
-     "motion graphics",
+     "email marketing",
      0.082
     ],
     [
-     "email marketing",
+     "motion graphics",
      0.082
     ],
     [
@@ -24864,15 +24864,15 @@
      0.082
     ],
     [
-     "customer service",
-     0.061
-    ],
-    [
      "agentic ai",
      0.061
     ],
     [
-     "wordpress",
+     "customer service",
+     0.061
+    ],
+    [
+     "electronic communication",
      0.061
     ],
     [
@@ -26534,11 +26534,11 @@
      0.044
     ],
     [
-     "regulatory compliance",
+     "assembly",
      0.038
     ],
     [
-     "assembly",
+     "regulatory compliance",
      0.038
     ],
     [
@@ -26550,10 +26550,6 @@
      0.029
     ],
     [
-     "scada",
-     0.029
-    ],
-    [
      "building information modelling",
      0.029
     ],
@@ -26562,15 +26558,19 @@
      0.029
     ],
     [
+     "scada",
+     0.029
+    ],
+    [
      "sketchup",
      0.029
     ],
     [
-     "process improvement",
+     "electronics",
      0.027
     ],
     [
-     "electronics",
+     "process improvement",
      0.027
     ]
    ],
@@ -28152,11 +28152,11 @@
      0.046
     ],
     [
-     "stakeholder management",
+     "performance management",
      0.041
     ],
     [
-     "performance management",
+     "stakeholder management",
      0.041
     ],
     [
@@ -28164,12 +28164,24 @@
      0.027
     ],
     [
+     "regulatory compliance",
+     0.023
+    ],
+    [
      "video surveillance",
      0.023
     ],
     [
-     "regulatory compliance",
-     0.023
+     "accounting",
+     0.018
+    ],
+    [
+     "artificial intelligence",
+     0.018
+    ],
+    [
+     "cybersecurity",
+     0.018
     ],
     [
      "financial reporting",
@@ -28180,15 +28192,11 @@
      0.018
     ],
     [
-     "talent management",
-     0.018
-    ],
-    [
-     "artificial intelligence",
-     0.018
-    ],
-    [
      "rest apis",
+     0.018
+    ],
+    [
+     "talent management",
      0.018
     ],
     [
@@ -28196,15 +28204,7 @@
      0.018
     ],
     [
-     "accounting",
-     0.018
-    ],
-    [
-     "cybersecurity",
-     0.018
-    ],
-    [
-     "learning management systems",
+     "alarm systems",
      0.014
     ],
     [
@@ -29613,11 +29613,11 @@
      0.131
     ],
     [
-     "business development",
+     "artificial intelligence",
      0.115
     ],
     [
-     "artificial intelligence",
+     "business development",
      0.115
     ],
     [
@@ -29633,12 +29633,20 @@
      0.066
     ],
     [
+     "llm",
+     0.066
+    ],
+    [
      "stakeholder management",
      0.066
     ],
     [
-     "llm",
-     0.066
+     "data protection",
+     0.049
+    ],
+    [
+     "financial modeling",
+     0.049
     ],
     [
      "legal",
@@ -29649,23 +29657,11 @@
      0.049
     ],
     [
-     "data protection",
-     0.049
-    ],
-    [
      "visio",
      0.049
     ],
     [
-     "financial modeling",
-     0.049
-    ],
-    [
-     "p 4",
-     0.033
-    ],
-    [
-     "generative ai",
+     "agile",
      0.033
     ],
     [
@@ -29673,11 +29669,15 @@
      0.033
     ],
     [
-     "service oriented modelling",
+     "customer service",
      0.033
     ],
     [
      "data analytics",
+     0.033
+    ],
+    [
+     "duties and responsibilities",
      0.033
     ]
    ],
@@ -30798,19 +30798,19 @@
      0.082
     ],
     [
-     "project management",
-     0.05
-    ],
-    [
      "data science",
      0.05
     ],
     [
-     "strategic planning",
-     0.045
+     "project management",
+     0.05
     ],
     [
      "performance management",
+     0.045
+    ],
+    [
+     "strategic planning",
      0.045
     ],
     [
@@ -30822,7 +30822,7 @@
      0.041
     ],
     [
-     "software testing",
+     "geographic information systems",
      0.036
     ],
     [
@@ -30830,11 +30830,11 @@
      0.036
     ],
     [
-     "geographic information systems",
+     "salesforce",
      0.036
     ],
     [
-     "salesforce",
+     "software testing",
      0.036
     ],
     [
@@ -30846,15 +30846,15 @@
      0.032
     ],
     [
-     "graphic design",
-     0.027
-    ],
-    [
      "finance",
      0.027
     ],
     [
      "gis",
+     0.027
+    ],
+    [
+     "graphic design",
      0.027
     ]
    ],
@@ -32341,35 +32341,15 @@
      0.08
     ],
     [
-     "stakeholder management",
-     0.08
-    ],
-    [
      "regulatory compliance",
      0.08
     ],
     [
-     "html",
-     0.06
-    ],
-    [
-     "employee relations",
-     0.06
-    ],
-    [
-     "communication",
-     0.06
-    ],
-    [
-     "finance",
-     0.06
+     "stakeholder management",
+     0.08
     ],
     [
      "accessibility",
-     0.06
-    ],
-    [
-     "gis",
      0.06
     ],
     [
@@ -32377,11 +32357,11 @@
      0.06
     ],
     [
-     "geographic information systems",
+     "communication",
      0.06
     ],
     [
-     "talent management",
+     "data engineering",
      0.06
     ],
     [
@@ -32389,7 +32369,27 @@
      0.06
     ],
     [
-     "data engineering",
+     "employee relations",
+     0.06
+    ],
+    [
+     "finance",
+     0.06
+    ],
+    [
+     "geographic information systems",
+     0.06
+    ],
+    [
+     "gis",
+     0.06
+    ],
+    [
+     "html",
+     0.06
+    ],
+    [
+     "salesforce",
      0.06
     ],
     [

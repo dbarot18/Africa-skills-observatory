@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -66,24 +67,34 @@ def fit_of(probs: dict[int, float]) -> float:
     return sum(LEVEL_WEIGHT[k] * v for k, v in probs.items()) / sum(probs.values())
 
 
+def core_task_codes() -> set[str]:
+    return {r["O*NET-SOC Code"] for r in csv.DictReader(open(RAW / "task_statements.csv")) if r["Task Type"] == "Core"}
+
+
+def occupations_for(codes: Counter, has_tasks: set[str]) -> list[tuple[str, float]]:
+    """A path's occupations for the task fit: the most frequent ones with O*NET core tasks, until they cover COVER
+    of the path's postings or MAX_OCC are chosen, each weighted by its share of the chosen postings."""
+    n = sum(codes.values())
+    chosen, cum = [], 0
+    for c, k in codes.most_common():
+        if c not in has_tasks:
+            continue
+        chosen.append((c, k))
+        cum += k
+        if cum / n >= COVER or len(chosen) == MAX_OCC:
+            break
+    tot = sum(k for _c, k in chosen)
+    return [(c, k / tot) for c, k in chosen]
+
+
 def occupations_by_path() -> dict[str, list[tuple[str, float]]]:
     assign = {r["posting_id"]: r["onet_code"] for r in csv.DictReader(open(ROOT / "output" / "after" / "posting_assignments.csv"))}
     posts = list(csv.DictReader(open(ROOT / "data" / "postings.csv")))
-    has_tasks = {r["O*NET-SOC Code"] for r in csv.DictReader(open(RAW / "task_statements.csv")) if r["Task Type"] == "Core"}
+    has_tasks = core_task_codes()
     out = {}
     for sp in SUBPATHS:
         codes = Counter(assign[r["id"]] for r in posts if in_path(sp, assign.get(r["id"]), r["title"]))
-        n = sum(codes.values())
-        chosen, cum = [], 0
-        for c, k in codes.most_common():
-            if c not in has_tasks:
-                continue
-            chosen.append((c, k))
-            cum += k
-            if cum / n >= COVER or len(chosen) == MAX_OCC:
-                break
-        tot = sum(k for _c, k in chosen)
-        out[sp["key"]] = [(c, k / tot) for c, k in chosen]
+        out[sp["key"]] = occupations_for(codes, has_tasks)
     return out
 
 
@@ -110,25 +121,81 @@ def occupation_text() -> dict[str, str]:
     return out
 
 
+def describe_course(c: dict, units: list[dict]) -> str:
+    """The text the task-fit question reads for a course: its catalogue line and, per course plan, the plan's summary,
+    module titles and the skills the plan teaches. An uploaded course passes its extracted structure as one unit."""
+    kind = {"course": f"Tier {c['tier']} course", "certificate": "Tier 3 certificate program", "t3course": "Tier 3 university course"}[c["kind"]]
+    lines = [f"Course: {c['name']} ({kind})", f"Description: {c['desc']}."]
+    for u in units:
+        if u.get("summary"):
+            lines.append(f"Content: {u['summary']}")
+        mods = [m["title"] for m in u.get("modules", [])][:16]
+        if mods:
+            lines.append("Modules: " + "; ".join(mods))
+        if u.get("skills"):
+            lines.append("Skills taught (from the course documents): " + ", ".join(sorted(u["skills"])))
+    return "\n".join(lines)
+
+
 def course_text() -> dict[str, str]:
     units = {u["id"]: u for u in json.load(open(OUT / "course_data.json"))["units"]}
-    out = {}
-    for c in CATALOG:
-        if c["kind"] not in SCORED_KINDS:
-            continue
-        got = [units[i] for i in c["units"]]
-        kind = {"course": f"Tier {c['tier']} course", "certificate": "Tier 3 certificate program", "t3course": "Tier 3 university course"}[c["kind"]]
-        lines = [f"Course: {c['name']} ({kind})", f"Description: {c['desc']}."]
-        for u in got:
-            if u.get("summary"):
-                lines.append(f"Content: {u['summary']}")
-            mods = [m["title"] for m in u.get("modules", [])][:16]
-            if mods:
-                lines.append("Modules: " + "; ".join(mods))
-            if u.get("skills"):
-                lines.append("Skills taught (from the course documents): " + ", ".join(sorted(u["skills"])))
-        out[c["name"]] = "\n".join(lines)
-    return out
+    return {c["name"]: describe_course(c, [units[i] for i in c["units"]]) for c in CATALOG if c["kind"] in SCORED_KINDS}
+
+
+# The first error, and an authentication error (401/403): once the key is rejected every further question would
+# fail the same way, so the rest are skipped instead of sent.
+LAST_ERROR: str | None = None
+AUTH_ERROR: str | None = None
+
+
+def api_reason(e: Exception) -> str:
+    """The API's own message ("Your API key has expired. ...") when the error carries its JSON body."""
+    m = re.search(r'"message":\s*"((?:[^"\\]|\\.)*)"', str(e))
+    return (m.group(1) if m else str(e))[:300]
+
+
+def ask_fit(dec, name: str, code: str, occ_text: str, text: str) -> dict | None:
+    """One Decisions API score question: how directly the course prepares for the occupation's core tasks.
+    Returns a task_fit.csv row, or None when the question could not be answered."""
+    global LAST_ERROR, AUTH_ERROR
+    if AUTH_ERROR:
+        return None
+    payload = {"model": dec.MODEL, "input": occ_text + "\n\n" + text,
+               "questions": [{"type": "score", "name": "task_fit", "instructions": INSTRUCTIONS, "levels": LEVELS}]}
+    try:
+        d = dec.ask(payload)
+    except Exception as e:
+        LAST_ERROR = LAST_ERROR or api_reason(e)
+        if re.search(r"HTTP 40[13]\b", str(e)):
+            AUTH_ERROR = AUTH_ERROR or api_reason(e)
+        print(f"  failed {name} x {code}: {e}", file=sys.stderr, flush=True)
+        return None
+    a = next((x for x in d.get("answers", []) if x.get("name") == "task_fit"), {})
+    if a.get("type") != "score":
+        return None
+    probs = {int(p["value"]): p["probability"] for p in a["probabilities"]}
+    top = max(probs, key=probs.get)
+    return {"course": name, "onet_code": code, "fit": round(fit_of(probs), 4), "level": top, "p_level": round(probs[top], 4),
+            "confidence": round(a["confidence"], 4), "probabilities": json.dumps({k: round(v, 4) for k, v in sorted(probs.items())}),
+            "model": dec.MODEL, "input_tokens": d.get("usage", {}).get("input_tokens", "")}
+
+
+FIELDS = ["course", "onet_code", "fit", "level", "p_level", "confidence", "probabilities", "model", "input_tokens"]
+
+
+def read_cache(path: Path) -> dict[tuple[str, str], dict]:
+    if not path.exists():
+        return {}
+    return {(r["course"], r["onet_code"]): r for r in csv.DictReader(open(path))}
+
+
+def path_fit(name: str, occs: list[tuple[str, float]], cached: dict, titles: dict[str, str], key: str | None = None) -> dict:
+    """A course's core-task fit on one path: the fit on each of the path's occupations, weighted by its share.
+    `key` is the course's name in the cache when that differs from its display name (uploaded courses)."""
+    k = key or name
+    parts = [(code, wt, fit_of({int(a): v for a, v in json.loads(cached[(k, code)]["probabilities"]).items()})) for code, wt in occs]
+    return {"fit": round(sum(wt * f for _c, wt, f in parts), 4),
+            "by_occupation": [{"code": c, "title": titles[c], "weight": round(wt, 3), "fit": round(f, 3)} for c, wt, f in parts]}
 
 
 def main() -> None:
@@ -139,32 +206,15 @@ def main() -> None:
     occ_text = occupation_text()
     courses = course_text()
     pairs = sorted({(name, code) for name in courses for occs in paths.values() for code, _w in occs})
-    cached = {}
-    if CACHE.exists():
-        for r in csv.DictReader(open(CACHE)):
-            cached[(r["course"], r["onet_code"])] = r
+    cached = read_cache(CACHE)
     todo = [p for p in pairs if p not in cached]
     print(f"{len(courses)} courses x {len({c for _n, c in pairs})} occupations = {len(pairs)} pairs · {len(cached)} cached · {len(todo)} to score", flush=True)
 
     def score(pair):
         name, code = pair
-        payload = {"model": dec.MODEL, "input": occ_text[code] + "\n\n" + courses[name],
-                   "questions": [{"type": "score", "name": "task_fit", "instructions": INSTRUCTIONS, "levels": LEVELS}]}
-        try:
-            d = dec.ask(payload)
-        except Exception as e:
-            print(f"  failed {name} x {code}: {e}", flush=True)
-            return None
-        a = next((x for x in d.get("answers", []) if x.get("name") == "task_fit"), {})
-        if a.get("type") != "score":
-            return None
-        probs = {int(p["value"]): p["probability"] for p in a["probabilities"]}
-        top = max(probs, key=probs.get)
-        return {"course": name, "onet_code": code, "fit": round(fit_of(probs), 4), "level": top, "p_level": round(probs[top], 4),
-                "confidence": round(a["confidence"], 4), "probabilities": json.dumps({k: round(v, 4) for k, v in sorted(probs.items())}),
-                "model": dec.MODEL, "input_tokens": d.get("usage", {}).get("input_tokens", "")}
+        return ask_fit(dec, name, code, occ_text[code], courses[name])
 
-    fields = ["course", "onet_code", "fit", "level", "p_level", "confidence", "probabilities", "model", "input_tokens"]
+    fields = FIELDS
     t0, done = time.time(), 0
     new = not CACHE.exists()
     with open(CACHE, "a", newline="") as f:
@@ -187,11 +237,7 @@ def main() -> None:
     out = {"model": dec.MODEL, "levels": [l["label"] for l in LEVELS], "level_weight": LEVEL_WEIGHT, "cover": COVER, "max_occupations": MAX_OCC, "top_tasks": TOP_TASKS,
            "paths": {}}
     for key, occs in paths.items():
-        per_course = {}
-        for name in courses:
-            parts = [(code, wt, fit_of({int(k): v for k, v in json.loads(cached[(name, code)]["probabilities"]).items()})) for code, wt in occs]
-            per_course[name] = {"fit": round(sum(wt * f for _c, wt, f in parts), 4),
-                                "by_occupation": [{"code": c, "title": titles[c], "weight": round(wt, 3), "fit": round(f, 3)} for c, wt, f in parts]}
+        per_course = {name: path_fit(name, occs, cached, titles) for name in courses}
         out["paths"][key] = {"occupations": [{"code": c, "title": titles[c], "weight": round(wt, 3)} for c, wt in occs], "courses": per_course}
     json.dump(out, open(OUT / "task_fit.json", "w"), indent=1)
     tokens = sum(int(r["input_tokens"] or 0) for r in cached.values())

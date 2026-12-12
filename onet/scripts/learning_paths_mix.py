@@ -205,7 +205,8 @@ def load_abilities() -> dict[str, dict[str, float]]:
     return out
 
 
-def main() -> None:
+def load_context() -> dict:
+    """Everything relevance is computed from: O*NET 31.0, the Decisions API mapping and the postings' skills."""
     occ = load_occupations()
     abil = load_abilities()
 
@@ -219,119 +220,148 @@ def main() -> None:
     for r in posts:
         raw = [x for x in re.split(r"[,;|]", r["technologies"]) if x.strip()] + [s for s in r["esco_skills"].split("|") if s]
         skillsets[r["id"]] = {norm(x) for x in raw if norm(x)}
-    TASK = json.load(open(OUT / "task_fit.json"))["paths"]          # learning_paths_tasks.py
+    task = json.load(open(OUT / "task_fit.json"))["paths"]          # learning_paths_tasks.py
     known = {k for c in CATALOG for kind, keys in c["evidence"] if kind == "rating" for k in keys}
     vocab = {k for code in occ for k in rating(code)}
     missing = known - vocab
     assert not missing, f"rating keys O*NET does not have: {missing}"
+    return {"occ": occ, "rating": rating, "assign": assign, "posts": posts, "skillsets": skillsets, "task": task, "vocab": vocab}
 
-    paths = []
-    for sp in SUBPATHS:
-        mem = [(r["id"], assign[r["id"]]) for r in posts if in_path(sp, assign.get(r["id"]), r["title"])]
-        n = len(mem)
-        occs = Counter(c for _i, c in mem)
-        sk = Counter(s for i, _c in mem for s in skillsets[i])
-        top = [(s, c / n) for s, c in sk.most_common(60) if s not in NOT_SKILLS][:20]
-        jz = Counter(occ[c].job_zone for c, k in occs.items() for _ in range(k) if occ[c].job_zone)
-        jz_mean = sum(z * k for z, k in jz.items()) / max(1, sum(jz.values()))
 
-        def hot_share(tools):
-            if not tools:
-                return None
-            hit = sum(cnt for code, cnt in occs.items() if any(t in occ[code].software and occ[code].software[t][1] for t in tools))
-            return round(hit / n, 3)
+def members(ctx: dict, sp: dict) -> list[tuple[str, str]]:
+    """The path's postings in the analysis snapshot, as (posting id, O*NET code)."""
+    assign = ctx["assign"]
+    return [(r["id"], assign[r["id"]]) for r in ctx["posts"] if in_path(sp, assign.get(r["id"]), r["title"])]
 
-        def relevance(course):
-            best, basis = 0.0, "No supporting evidence in job postings or O*NET"
-            for kind, keys in course["evidence"] or [("none", [])]:
-                if kind == "posting":
-                    v = sum(1 for i, _c in mem if skillsets[i] & set(keys)) / n
-                    b = f"Requested in {v:.0%} of postings for this path ({', '.join(keys[:3])})"
-                elif kind == "unstated":
-                    hit = sum(cnt for code, cnt in occs.items()
-                              if any(ex in keys and d for ex, (_e, _h, d) in occ[code].software.items()))
-                    v = UNSTATED_DISCOUNT * hit / n
-                    b = f"O*NET lists {keys[0].replace(' software', '')} as in demand for {hit / n:.0%} of these roles; seldom stated in postings"
-                elif kind == "rating":
-                    vals = []
-                    for k in keys:
-                        num = sum(rating(code).get(k, 0) * cnt for code, cnt in occs.items() if k in rating(code))
-                        den = sum(cnt for code, cnt in occs.items() if k in rating(code))
-                        vals.append(num / den if den else 0)
-                    imp = max(vals)
-                    v = min(1.0, max(0.0, (imp - 2.5) / 2))
-                    b = f"O*NET importance rating for {keys[vals.index(imp)]}: {imp:.1f} of 5"
-                elif kind == "outside":
-                    v, b = EMPLOYABILITY, "Career-readiness course; included by program design (not observable in postings)"
-                else:
-                    v, b = 0.0, "No supporting evidence in job postings or O*NET"
-                if v > best:
-                    best, basis = v, b
-            tf = TASK[sp["key"]]["courses"].get(course["name"])
-            if tf is not None and tf["fit"] > best:
-                top = max(tf["by_occupation"], key=lambda o: o["weight"])
-                best, basis = tf["fit"], (f"O*NET core tasks: prepares for the core work of these roles at {tf['fit']:.2f} "
-                                          f"(importance-weighted; {top['title']}: {top['fit']:.2f})")
-            if course["kind"] == "orientation":
-                best, basis = 1.0, "Orientation for every learner: how AYCE Digital works (program design)"
-            return round(best, 3), basis
 
-        scores = {}
-        for c in CATALOG:
-            v, b = relevance(c)
-            tf = TASK[sp["key"]]["courses"].get(c["name"])
-            scores[c["name"]] = {"score": v, "basis": b, "hot": hot_share(c["tools"]),
-                                 "task": None if tf is None else round(tf["fit"], 3),
-                                 "task_by": None if tf is None else [[o["title"], o["weight"], o["fit"]] for o in tf["by_occupation"][:3]]}
-        ai_post = round(sum(1 for i, _c in mem if skillsets[i] & set(AI_SKILLS)) / n, 3)
-        ai_hot = round(sum(cnt for code, cnt in occs.items() if any(AI_TOOLS.search(t) and h for t, (_e, h, _d) in occ[code].software.items())) / n, 3)
-        paths.append(dict(key=sp["key"], area=sp["area"], name=sp["name"], postings=n,
-                          occupations=[(occ[c].title, v) for c, v in occs.most_common(5)],
-                          occupation_codes=[(c, v) for c, v in occs.most_common()],
-                          top_skills=[(s, round(v, 3)) for s, v in top], scores=scores,
-                          job_zone={"mean": round(jz_mean, 2), "distribution": {str(z): k for z, k in sorted(jz.items())}},
-                          trending={"ai_postings": ai_post, "ai_hot_tools": ai_hot},
-                          why=sp["why"], gap=sp["gap"]))
+def most_common(counter: Counter, k: int) -> list[tuple[str, int]]:
+    """Counter.most_common with ties broken by name: equal counts otherwise come out in set-iteration order,
+    which changes with every run's hash seed."""
+    return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
 
-    mean = {c: sum(p["scores"][c]["score"] for p in paths) / len(paths) for c in NAMES}
+
+def relevance(ctx: dict, mem: list, occs: Counter, course: dict, tf: dict | None) -> tuple[float, str]:
+    """A course's relevance to a path, 0-1: the highest of its evidence (see the module docstring)."""
+    occ, rating, skillsets, n = ctx["occ"], ctx["rating"], ctx["skillsets"], len(mem)
+    best, basis = 0.0, "No supporting evidence in job postings or O*NET"
+    for kind, keys in course["evidence"] or [("none", [])]:
+        if kind == "posting":
+            v = sum(1 for i, _c in mem if skillsets[i] & set(keys)) / n
+            b = f"Requested in {v:.0%} of postings for this path ({', '.join(keys[:3])})"
+        elif kind == "unstated":
+            hit = sum(cnt for code, cnt in occs.items()
+                      if any(ex in keys and d for ex, (_e, _h, d) in occ[code].software.items()))
+            v = UNSTATED_DISCOUNT * hit / n
+            b = f"O*NET lists {keys[0].replace(' software', '')} as in demand for {hit / n:.0%} of these roles; seldom stated in postings"
+        elif kind == "rating":
+            vals = []
+            for k in keys:
+                num = sum(rating(code).get(k, 0) * cnt for code, cnt in occs.items() if k in rating(code))
+                den = sum(cnt for code, cnt in occs.items() if k in rating(code))
+                vals.append(num / den if den else 0)
+            imp = max(vals)
+            v = min(1.0, max(0.0, (imp - 2.5) / 2))
+            b = f"O*NET importance rating for {keys[vals.index(imp)]}: {imp:.1f} of 5"
+        elif kind == "outside":
+            v, b = EMPLOYABILITY, "Career-readiness course; included by program design (not observable in postings)"
+        else:
+            v, b = 0.0, "No supporting evidence in job postings or O*NET"
+        if v > best:
+            best, basis = v, b
+    if tf is not None and tf["fit"] > best:
+        top = max(tf["by_occupation"], key=lambda o: o["weight"])
+        best, basis = tf["fit"], (f"O*NET core tasks: prepares for the core work of these roles at {tf['fit']:.2f} "
+                                  f"(importance-weighted; {top['title']}: {top['fit']:.2f})")
+    if course["kind"] == "orientation":
+        best, basis = 1.0, "Orientation for every learner: how AYCE Digital works (program design)"
+    return round(best, 3), basis
+
+
+def score_course(ctx: dict, mem: list, occs: Counter, course: dict, tf: dict | None) -> dict:
+    """One course on one path, in mix.json's form."""
+    occ, n = ctx["occ"], len(mem)
+    tools = course["tools"]
+    hot = None
+    if tools:
+        hit = sum(cnt for code, cnt in occs.items() if any(t in occ[code].software and occ[code].software[t][1] for t in tools))
+        hot = round(hit / n, 3)
+    v, b = relevance(ctx, mem, occs, course, tf)
+    return {"score": v, "basis": b, "hot": hot,
+            "task": None if tf is None else round(tf["fit"], 3),
+            "task_by": None if tf is None else [[o["title"], o["weight"], o["fit"]] for o in tf["by_occupation"][:3]]}
+
+
+def score_path(ctx: dict, sp: dict, mem: list, catalog: list = CATALOG, task: dict | None = None) -> dict:
+    """A path's postings profile and every course's relevance to it. `task` maps course name -> core-task fit
+    (learning_paths_tasks.py); by default the pipeline's task_fit.json for this path."""
+    occ, skillsets, n = ctx["occ"], ctx["skillsets"], len(mem)
+    task = ctx["task"][sp["key"]]["courses"] if task is None else task
+    occs = Counter(c for _i, c in mem)
+    sk = Counter(s for i, _c in mem for s in skillsets[i])
+    top = [(s, c / n) for s, c in most_common(sk, 60) if s not in NOT_SKILLS][:20]
+    jz = Counter(occ[c].job_zone for c, k in occs.items() for _ in range(k) if occ[c].job_zone)
+    jz_mean = sum(z * k for z, k in jz.items()) / max(1, sum(jz.values()))
+    scores = {c["name"]: score_course(ctx, mem, occs, c, task.get(c["name"])) for c in catalog}
+    ai_post = round(sum(1 for i, _c in mem if skillsets[i] & set(AI_SKILLS)) / n, 3)
+    ai_hot = round(sum(cnt for code, cnt in occs.items() if any(AI_TOOLS.search(t) and h for t, (_e, h, _d) in occ[code].software.items())) / n, 3)
+    return dict(key=sp["key"], area=sp["area"], name=sp["name"], postings=n,
+                occupations=[(occ[c].title, v) for c, v in occs.most_common(5)],
+                occupation_codes=[(c, v) for c, v in occs.most_common()],
+                top_skills=[(s, round(v, 3)) for s, v in top], scores=scores,
+                job_zone={"mean": round(jz_mean, 2), "distribution": {str(z): k for z, k in sorted(jz.items())}},
+                trending={"ai_postings": ai_post, "ai_hot_tools": ai_hot},
+                why=sp.get("why", ""), gap=sp.get("gap", ""))
+
+
+def course_means(paths: list, names: list = NAMES) -> dict[str, float]:
+    return {c: sum(p["scores"][c]["score"] for p in paths) / len(paths) for c in names}
+
+
+def pick_path(p: dict, mean: dict, catalog: list = CATALOG) -> None:
+    """Fill the path's tier slots (the module docstring's rules); sets p["picks"] and p["weak_certificate"]."""
+    names = [c["name"] for c in catalog]
+    tier_of = {c["name"]: c["tier"] for c in catalog}
+    kind_of = {c["name"]: c["kind"] for c in catalog}
+    lvl = {c["name"]: c["level"] for c in catalog}
+    sc = lambda c: p["scores"][c]["score"]
+    lift = lambda c: round(sc(c) - mean[c], 3)
+    picks = {"0": [{"name": ORIENTATION, "role": "orientation", "lift": 0.0}]}
+    for tier in (1, 2):
+        pool = [c for c in names if tier_of[c] == tier and kind_of[c] == "course"]
+        chosen = []
+        if "employability" in QUOTA[tier]:
+            chosen += [(c, "employability") for c in EMPLOY_ORDER[:QUOTA[tier]["employability"]]]
+        taken = {c for c, _r in chosen}
+        career = sorted((c for c in pool if c not in taken and sc(c) >= MIN_CAREER), key=lambda c: (-(sc(c) - mean[c]), c))[:QUOTA[tier]["career"]]
+        chosen = [(c, "career") for c in career] + chosen
+        taken |= set(career)
+        found = sorted((c for c in pool if c not in taken and sc(c) >= MIN_CAREER), key=lambda c: (-sc(c), c))
+        chosen[len(career):len(career)] = [(c, "foundation") for c in found[:QUOTA[tier]["foundation"]]]
+        if tier == 2:
+            chosen += [(c, "readiness") for c in READINESS]
+        picks[str(tier)] = [{"name": c, "role": r, "lift": lift(c)} for c, r in chosen]
+    # Tier 3: certificates ranked by relevance; equal scores go to the programme whose level fits the
+    # path's O*NET Job Zone (entry-level programmes for Job Zone 3 or below, the longer ones above).
+    entry_first = p["job_zone"]["mean"] < JZ_ENTRY
+    fit = lambda c: 0 if (lvl[c] == "entry") == entry_first else 1
+    certs = sorted((c for c in names if kind_of[c] == "certificate"), key=lambda c: (-sc(c), fit(c), c))
+    chosen3 = [(certs[0], "certificate")] + [(c, "certificate") for c in certs[1:SLOTS[3]] if sc(c) >= MIN_CAREER]
+    has_excel = any(x["name"] in EXCEL for t in ("1", "2") for x in picks[t])
+    t3c = sorted((c for c in names if kind_of[c] == "t3course" and sc(c) >= WEAK_CERT and sc(c) - mean[c] >= T3_LIFT
+                  and not (has_excel and c in EXCEL)), key=lambda c: (-(sc(c) - mean[c]), c))
+    if t3c:
+        chosen3.append((t3c[0], "course"))
+    if TRENDING not in {c for c, _r in chosen3}:
+        chosen3.append((TRENDING, "trending"))
+    picks["3"] = [{"name": c, "role": r, "lift": lift(c)} for c, r in chosen3]
+    p["picks"] = picks
+    p["weak_certificate"] = sc(certs[0]) < WEAK_CERT
+
+
+def place_electives(paths: list, mean: dict) -> list[tuple[str, str, float]]:
+    """Coverage: every course in the folders appears in at least one path. A course that no path picked goes, as an
+    elective, to the path where it is most distinctive (relevance above its mean, then relevance)."""
     lift = lambda p, c: round(p["scores"][c]["score"] - mean[c], 3)
-    for p in paths:
-        sc = lambda c: p["scores"][c]["score"]
-        picks = {"0": [{"name": ORIENTATION, "role": "orientation", "lift": 0.0}]}
-        for tier in (1, 2):
-            pool = [c for c in NAMES if TIER[c] == tier and KIND[c] == "course"]
-            chosen = []
-            if "employability" in QUOTA[tier]:
-                chosen += [(c, "employability") for c in EMPLOY_ORDER[:QUOTA[tier]["employability"]]]
-            taken = {c for c, _r in chosen}
-            career = sorted((c for c in pool if c not in taken and sc(c) >= MIN_CAREER), key=lambda c: (-(sc(c) - mean[c]), c))[:QUOTA[tier]["career"]]
-            chosen = [(c, "career") for c in career] + chosen
-            taken |= set(career)
-            found = sorted((c for c in pool if c not in taken and sc(c) >= MIN_CAREER), key=lambda c: (-sc(c), c))
-            chosen[len(career):len(career)] = [(c, "foundation") for c in found[:QUOTA[tier]["foundation"]]]
-            if tier == 2:
-                chosen += [(c, "readiness") for c in READINESS]
-            picks[str(tier)] = [{"name": c, "role": r, "lift": lift(p, c)} for c, r in chosen]
-        # Tier 3: certificates ranked by relevance; equal scores go to the programme whose level fits the
-        # path's O*NET Job Zone (entry-level programmes for Job Zone 3 or below, the longer ones above).
-        entry_first = p["job_zone"]["mean"] < JZ_ENTRY
-        lvl = {c["name"]: c["level"] for c in CATALOG}
-        fit = lambda c: 0 if (lvl[c] == "entry") == entry_first else 1
-        certs = sorted((c for c in NAMES if KIND[c] == "certificate"), key=lambda c: (-sc(c), fit(c), c))
-        chosen3 = [(certs[0], "certificate")] + [(c, "certificate") for c in certs[1:SLOTS[3]] if sc(c) >= MIN_CAREER]
-        has_excel = any(x["name"] in EXCEL for t in ("1", "2") for x in picks[t])
-        t3c = sorted((c for c in NAMES if KIND[c] == "t3course" and sc(c) >= WEAK_CERT and sc(c) - mean[c] >= T3_LIFT
-                      and not (has_excel and c in EXCEL)), key=lambda c: (-(sc(c) - mean[c]), c))
-        if t3c:
-            chosen3.append((t3c[0], "course"))
-        if TRENDING not in {c for c, _r in chosen3}:
-            chosen3.append((TRENDING, "trending"))
-        picks["3"] = [{"name": c, "role": r, "lift": lift(p, c)} for c, r in chosen3]
-        p["picks"] = picks
-        p["weak_certificate"] = sc(certs[0]) < WEAK_CERT
-
-    # Coverage: every course in the folders appears in at least one path. A course that no path picked
-    # goes, as an elective, to the path where it is most distinctive (relevance above its mean, then relevance).
     used = Counter(x["name"] for p in paths for t in p["picks"].values() for x in t)
     added = []
     for c in NAMES:
@@ -346,13 +376,24 @@ def main() -> None:
         used[c] += 1
         added.append((c, best["name"], best["scores"][c]["score"]))
     assert all(used[c] for c in NAMES)
+    return added
+
+
+def main() -> None:
+    ctx = load_context()
+    paths = [score_path(ctx, sp, members(ctx, sp)) for sp in SUBPATHS]
+    mean = course_means(paths)
+    for p in paths:
+        pick_path(p, mean)
+    added = place_electives(paths, mean)
+    used = Counter(x["name"] for p in paths for t in p["picks"].values() for x in t)
 
     units = json.load(open(OUT / "course_data.json"))["units"]
     have = {u["id"] for u in units}
     for c in CATALOG:
         assert all(u in have for u in c["units"]), f"no course data for {c['name']}: {c['units']}"
     teaches = {c["name"]: sorted({k for kind, keys in c["evidence"] if kind == "posting" for k in keys}) for c in CATALOG}
-    out = {"postings": len(posts), "slots": SLOTS, "employability": EMPLOYABILITY,
+    out = {"postings": len(ctx["posts"]), "slots": SLOTS, "employability": EMPLOYABILITY,
            "rules": {"orientation": ORIENTATION, "employability": EMPLOY_ORDER, "readiness": READINESS, "trending": TRENDING,
                      "min_career": MIN_CAREER, "weak_certificate": WEAK_CERT, "coverage": [{"course": c, "path": pn, "score": s} for c, pn, s in added]},
            "areas": [{"key": k, "name": n} for k, n in AREAS],
