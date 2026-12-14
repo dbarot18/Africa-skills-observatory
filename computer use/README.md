@@ -6,7 +6,8 @@ directories, the national companies registry and its public LinkedIn company
 page, screenshots every page it reaches, and stores quoted, evidence-backed facts
 plus a CRM lead in Postgres.
 
-The model is **`qwen38-27b`** on the ASU Research Computing gateway. It chooses
+The model is **`deepseek-v4-1-flash`** (DeepSeek) on the ASU Research Computing
+gateway: the same API, key and model the dashboard and learning paths use. It chooses
 every search, every link and every fact; the runner only opens the first search
 and takes the screenshots.
 
@@ -15,11 +16,13 @@ Nothing here writes to `Job`.
 ## Quick start
 
 ```sh
-# 1. configure — computer use/.env
-#    RESEARCH_API_KEY=...            ASU Voyager key
-#    RESEARCH_BASE_URL=https://openai.rc.asu.edu/v1
-#    RESEARCH_MODEL=qwen38-27b
-#    DATABASE_URL comes from the repo root .env
+# 1. configure — the repo root .env, which all three apps share
+#    LP_ASSISTANT_API_KEY=...        ASU gateway key
+#    LP_ASSISTANT_BASE_URL=https://openai.rc.asu.edu/v1
+#    LP_ASSISTANT_MODEL=deepseek-v4-1-flash
+#    DATABASE_URL=...
+#    RESEARCH_API_KEY / RESEARCH_BASE_URL / RESEARCH_MODEL in computer use/.env
+#    override them for this app alone
 
 node --import tsx "computer use/run.ts" doctor      # model, browser, database
 node --import tsx "computer use/run.ts" migrate     # create the research schema

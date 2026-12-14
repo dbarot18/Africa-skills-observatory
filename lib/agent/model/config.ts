@@ -6,11 +6,15 @@
  * without a restart — and because it makes the whole surface testable by setting
  * `process.env`.
  *
- * Three layers, in order of precedence:
+ * Four layers, in order of precedence:
  *   1. explicit `AI_*` variables
- *   2. `TINKER_*` aliases, kept because existing .env files and the deploy config
+ *   2. the model API all three apps share, DeepSeek on ASU's gateway
+ *      (`LP_ASSISTANT_*`, lib/asu-gateway.ts), taken as one group and only when no
+ *      `AI_*` variable is set, so a half-configured AI_* can never mix one vendor's
+ *      host with another's model
+ *   3. `TINKER_*` aliases, kept because existing .env files and the deploy config
  *      set them; silently ignoring a configured key looks exactly like an outage
- *   3. inference from the base URL and model name, then per-provider defaults
+ *   4. inference from the base URL and model name, then per-provider defaults
  *
  * `AI_EXTRA_HEADERS` and `AI_EXTRA_BODY` are the escape hatches that make "any
  * vendor" true in practice: a gateway needing an attribution header, a Cloudflare
@@ -19,6 +23,7 @@
  */
 
 import { ModelError } from "@/lib/agent/model/types";
+import { asuGateway, type AsuGateway } from "@/lib/asu-gateway";
 
 export type Provider = "anthropic" | "openai" | "bedrock" | "google" | "ollama";
 
@@ -112,12 +117,22 @@ function stringMap(name: string): Record<string, string> {
   return out;
 }
 
+/**
+ * The shared ASU gateway, when it is configured and nothing explicit overrides it.
+ * Any one `AI_*` connection variable means the operator chose a model for this app
+ * alone, so the whole group steps aside rather than lending a host or a key to it.
+ */
+export function sharedGateway(): AsuGateway | null {
+  if (env("AI_PROVIDER", "AI_BASE_URL", "AI_MODEL", "AI_API_KEY")) return null;
+  return asuGateway();
+}
+
 export function modelName(): string {
-  return env("AI_MODEL", "TINKER_MODEL") ?? DEFAULT_MODEL;
+  return env("AI_MODEL") ?? sharedGateway()?.model ?? env("TINKER_MODEL") ?? DEFAULT_MODEL;
 }
 
 function configuredBaseUrl(): string | undefined {
-  const raw = env("AI_BASE_URL", "TINKER_BASE_URL");
+  const raw = env("AI_BASE_URL") ?? sharedGateway()?.baseUrl ?? env("TINKER_BASE_URL");
   return raw ? raw.replace(/\/+$/, "") : undefined;
 }
 
@@ -239,7 +254,12 @@ export function resolveConfig(): Config {
   const explicitAuth = env("AI_AUTH_STYLE")?.toLowerCase() as AuthStyle | undefined;
   const authStyle = explicitAuth ?? defaultAuthStyle(provider, baseUrl.toLowerCase());
 
-  const timeoutMs = num("AI_TIMEOUT_MS", 90_000, 5_000, 600_000);
+  const shared = sharedGateway();
+  // One DeepSeek call on ASU's gateway took 8-63 s on 2026-12-14 for a tiny prompt,
+  // and a page-sized one takes longer. 90 s would abandon slow answers mid-flight and
+  // pay for them again on retry; 180 s is what Employer Verification uses per call
+  // on the same gateway.
+  const timeoutMs = num("AI_TIMEOUT_MS", shared ? 180_000 : 90_000, 5_000, 600_000);
   const maxAttempts = num("AI_MAX_ATTEMPTS", 3, 1, 10);
 
   return {
@@ -247,7 +267,7 @@ export function resolveConfig(): Config {
     model: modelName(),
     baseUrl,
     authStyle,
-    apiKey: env("AI_API_KEY", "TINKER_API_KEY"),
+    apiKey: env("AI_API_KEY") ?? shared?.apiKey ?? env("TINKER_API_KEY"),
     extraHeaders: stringMap("AI_EXTRA_HEADERS"),
     extraBody: json("AI_EXTRA_BODY"),
     maxTokens: num("AI_MAX_TOKENS", 8192, 256, 200_000),
@@ -321,7 +341,10 @@ export function configurationProblem(): string | null {
       return null;
     default:
       if (!config.apiKey) {
-        return `No API key. Set AI_API_KEY (or TINKER_API_KEY) to reach ${config.model}.`;
+        return (
+          `No API key. Set LP_ASSISTANT_BASE_URL and LP_ASSISTANT_API_KEY (the model API all three apps ` +
+          `share), or AI_API_KEY (or TINKER_API_KEY), to reach ${config.model}.`
+        );
       }
       return null;
   }

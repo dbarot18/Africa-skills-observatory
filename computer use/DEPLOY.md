@@ -15,12 +15,15 @@ session has expired", run `aws login --profile asu-ev` and sign in as IAM user
 
 ## The model does not run on AWS
 
-Inference stays on the ASU Research Computing gateway: `qwen38-27b` at
-`https://openai.rc.asu.edu/v1`, authenticated with `RESEARCH_API_KEY`. AWS
-supplies compute only. No Bedrock, no AWS-hosted model, no AWS inference
-credentials.
+Inference stays on the ASU Research Computing gateway: `deepseek-v4-1-flash` at
+`https://openai.rc.asu.edu/v1`, authenticated with `RESEARCH_API_KEY`. That
+parameter holds the key all three apps share: `provision.sh` copies
+`LP_ASSISTANT_API_KEY` from the repository-root `.env` when `computer use/.env`
+sets no `RESEARCH_API_KEY`. AWS supplies compute only. No Bedrock, no AWS-hosted
+model, no AWS inference credentials.
 
-`run.ts doctor` on the instance must report `qwen38-27b @ openai.rc.asu.edu`.
+`run.ts doctor` on the instance must report
+`deepseek-v4-1-flash @ https://openai.rc.asu.edu/v1`.
 If it ever names an AWS endpoint, that is a bug.
 
 ## The account is on the AWS Free Plan
@@ -245,7 +248,7 @@ than on a `docker run` command line, which `ps` would expose.
 
 | Parameter | Purpose |
 |---|---|
-| `/employer-verification/RESEARCH_API_KEY` | ASU gateway |
+| `/employer-verification/RESEARCH_API_KEY` | ASU gateway (the shared `LP_ASSISTANT_API_KEY` unless `computer use/.env` sets its own) |
 | `/employer-verification/RESEARCH_UI_PASSWORD` | site password (generated, never chosen) |
 
 The Postgres password is generated fresh at each boot and never stored in SSM.

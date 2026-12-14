@@ -525,7 +525,7 @@ async function main() {
 
   const { answerQuestion } = await import("@/lib/copilot/agent");
 
-  function fakeModel(script: ((params: CallParams) => ModelResponse)[]) {
+  function fakeModel(script: ((params: CallParams) => ModelResponse | Promise<ModelResponse>)[]) {
     let turn = 0;
     const seen: CallParams[] = [];
     const call = async (params: CallParams): Promise<ModelResponse> => {
@@ -580,6 +580,50 @@ async function main() {
       "...and not forced at the start",
       lastChoices[0]?.type === "auto",
     );
+    // A slow model: ASU's gateway takes 20-60 s a turn. Scaled down to 1.5 s turns
+    // against a 4 s budget, so one tool round leaves time for exactly one answer turn.
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const slow = fakeModel([
+      async () => {
+        await sleep(1500);
+        return toolUse("s1", "get_scope", {});
+      },
+    ]);
+    const slowRun = await answerQuestion({ question: "how many postings?", call: slow.call, budgetMs: 4000 });
+    check("a slow model's first turn is free to fetch figures", slow.seen[0]?.toolChoice, { type: "auto" });
+    check(
+      "...and once the time left fits one turn but not two, the answer is forced",
+      slow.seen[1]?.toolChoice,
+      { type: "tool", name: tools.SUBMIT_TOOL_NAME },
+    );
+    checkTrue(
+      "a run that runs out of time says so, not that it ran out of steps",
+      /time limit/.test(slowRun.caveats[0] ?? "") && !/10 steps/.test(slowRun.caveats[0] ?? ""),
+      JSON.stringify(slowRun.caveats),
+    );
+
+    // The verifier rejects the answer, then time runs out before the repair. This is
+    // the run in the user's screenshot: it used to drop the answer and show
+    // "Figures only" with no figures at all.
+    const late = fakeModel([
+      () => toolUse("l1", "get_scope", {}),
+      async () => {
+        await sleep(2000);
+        return toolUse("l2", tools.SUBMIT_TOOL_NAME, {
+          summary: "There are {{f1}} postings.",
+          figures: [{ id: "f1", label: "Postings", value: "123456789", unit: "postings", resultId: "l1" }],
+          claims: [],
+        });
+      },
+    ]);
+    const lateRun = await answerQuestion({ question: "how many postings?", call: late.call, budgetMs: 1500 });
+    check("a rejected answer with no time to repair ends as withheld wording", lateRun.mode, "blocked");
+    checkTrue("...its prose is not shown", lateRun.answer === null);
+    checkTrue(
+      "...and the figure that failed the check is not shown either",
+      !(lateRun.figures ?? []).some((figure) => figure.value === "123456789"),
+    );
+
     checkTrue(
       "the country filter is restated in the prompt so it survives a follow-up",
       /Filter in force: Kenya/.test(

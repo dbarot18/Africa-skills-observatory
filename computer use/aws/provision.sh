@@ -68,7 +68,13 @@ read_env() {
   [ -f "$file" ] || return 0
   grep -h "^${key}=" "$file" 2>/dev/null | tail -1 | sed "s/^${key}=//; s/^\"//; s/\"$//"
 }
-put_secret RESEARCH_API_KEY "$(read_env RESEARCH_API_KEY "$REPO_ROOT/.env")"
+# The ASU gateway key. All three apps share one: LP_ASSISTANT_API_KEY in the
+# repository-root .env. A RESEARCH_API_KEY in computer use/.env still wins, so this
+# app can be given its own. The parameter keeps its name either way, because the
+# instance reads RESEARCH_API_KEY.
+GATEWAY_KEY="$(read_env RESEARCH_API_KEY "$REPO_ROOT/.env")"
+[ -n "$GATEWAY_KEY" ] || GATEWAY_KEY="$(read_env LP_ASSISTANT_API_KEY "$REPO_ROOT/../.env")"
+put_secret RESEARCH_API_KEY "$GATEWAY_KEY"
 
 # DATABASE_URL is NOT stored, and is no longer needed.
 #
