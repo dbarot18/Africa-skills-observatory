@@ -42,6 +42,10 @@ const AI_VARS = [
   "TINKER_API_KEY",
   "TINKER_BASE_URL",
   "TINKER_MODEL",
+  "AI_TIMEOUT_MS",
+  "LP_ASSISTANT_API_KEY",
+  "LP_ASSISTANT_BASE_URL",
+  "LP_ASSISTANT_MODEL",
   "AWS_REGION",
   "AWS_DEFAULT_REGION",
   "AWS_ACCESS_KEY_ID",
@@ -215,6 +219,48 @@ async function main() {
     threw = true;
   }
   checkTrue("unknown AI_PROVIDER throws", threw);
+
+  // =========================================================================
+  section("Shared ASU gateway (LP_ASSISTANT_*, the API all three apps use)");
+
+  const ASU = "https://openai.rc.asu.edu/v1";
+  setEnv({ LP_ASSISTANT_BASE_URL: ASU + "/", LP_ASSISTANT_API_KEY: "shared" });
+  check("gateway alone -> openai wire format", config.providerName(), "openai");
+  check("gateway alone -> DeepSeek by default", config.modelName(), "deepseek-v4-1-flash");
+  check("gateway endpoint", client.endpointUrl(), `${ASU}/chat/completions`);
+  check("gateway key, bearer auth", [resolveConfig().apiKey, resolveConfig().authStyle], ["shared", "bearer"]);
+  check("gateway gets a 180 s per-call timeout", resolveConfig().timeoutMs, 180_000);
+  checkTrue("gateway alone is configured", config.isModelConfigured());
+
+  setEnv({ LP_ASSISTANT_BASE_URL: ASU, LP_ASSISTANT_API_KEY: "shared", LP_ASSISTANT_MODEL: "qwen38-27b" });
+  check("LP_ASSISTANT_MODEL picks the gateway model", config.modelName(), "qwen38-27b");
+
+  setEnv({ LP_ASSISTANT_BASE_URL: ASU, LP_ASSISTANT_API_KEY: "shared", TINKER_API_KEY: "tinker" });
+  check("gateway outranks the Tinker aliases: host", client.endpointUrl(), `${ASU}/chat/completions`);
+  check("gateway outranks the Tinker aliases: key", resolveConfig().apiKey, "shared");
+
+  setEnv({
+    LP_ASSISTANT_BASE_URL: ASU,
+    LP_ASSISTANT_API_KEY: "shared",
+    AI_API_KEY: "own",
+    AI_BASE_URL: "https://api.openai.com/v1",
+    AI_MODEL: "gpt-4.1",
+  });
+  check(
+    "explicit AI_* wins as a whole",
+    [client.endpointUrl(), config.modelName(), resolveConfig().apiKey, resolveConfig().timeoutMs],
+    ["https://api.openai.com/v1/chat/completions", "gpt-4.1", "own", 90_000],
+  );
+
+  setEnv({ LP_ASSISTANT_BASE_URL: ASU, LP_ASSISTANT_API_KEY: "shared", AI_API_KEY: "own", AI_MODEL: "claude-sonnet-5" });
+  check("one AI_* variable stops the gateway lending its host", client.endpointUrl(), "https://api.anthropic.com/v1/messages");
+  check("...or its key", resolveConfig().apiKey, "own");
+
+  setEnv({ LP_ASSISTANT_API_KEY: "shared", TINKER_API_KEY: "tinker" });
+  check("a key with no gateway URL is not the gateway", config.modelName(), "thinkingmachines/Inkling-Small");
+
+  setEnv({ LP_ASSISTANT_BASE_URL: ASU, LP_ASSISTANT_API_KEY: "shared", AI_TIMEOUT_MS: "60000" });
+  check("AI_TIMEOUT_MS still overrides the gateway default", resolveConfig().timeoutMs, 60_000);
 
   // =========================================================================
   section("Endpoint construction");
@@ -434,6 +480,26 @@ async function main() {
     resolveConfig(),
   );
   check("prose-only -> end_turn", prose.stop_reason, "end_turn");
+
+  // Measured on ASU's gateway: a forced tool_choice comes back with finish_reason "stop".
+  const forcedStop = openai.parseResponse(
+    {
+      choices: [
+        {
+          finish_reason: "stop",
+          message: { content: "", tool_calls: [{ id: "c1", type: "function", function: { name: "answer", arguments: '{"text":"ok"}' } }] },
+        },
+      ],
+    },
+    resolveConfig(),
+  );
+  check("stop + tool call -> tool_use", forcedStop.stop_reason, "tool_use");
+
+  const cutOff = openai.parseResponse(
+    { choices: [{ finish_reason: "length", message: { tool_calls: [{ id: "c", function: { name: "t", arguments: "{" } }] } }] },
+    resolveConfig(),
+  );
+  check("length + tool call stays a truncation", cutOff.stop_reason, "max_tokens");
 
   // =========================================================================
   section("Bedrock adapter");

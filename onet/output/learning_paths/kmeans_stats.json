@@ -1,0 +1,1366 @@
+{
+ "overview": {
+  "postings": 10512,
+  "fields": [
+   "id",
+   "title",
+   "company",
+   "country",
+   "source",
+   "technologies",
+   "esco_skills"
+  ],
+  "date_field": false,
+  "distinct_items": 10134,
+  "duplicate_postings": 378,
+  "duplicate_share": 0.036,
+  "classified": 10257,
+  "classified_share": 0.9757,
+  "classified_ci": [
+   0.9726,
+   0.9785
+  ],
+  "unclassified": 255,
+  "missing_country": 0,
+  "missing_tags": 2576,
+  "missing_tags_share": 0.2451,
+  "missing_esco": 1527,
+  "missing_esco_share": 0.1453,
+  "no_skill_at_all": 928,
+  "countries": 49,
+  "sources": 11,
+  "top_countries": [
+   [
+    "South Africa",
+    6583
+   ],
+   [
+    "Nigeria",
+    2125
+   ],
+   [
+    "Kenya",
+    561
+   ],
+   [
+    "Tanzania",
+    143
+   ],
+   [
+    "Ethiopia",
+    141
+   ],
+   [
+    "Ghana",
+    139
+   ]
+  ],
+  "top_sources": [
+   [
+    "Freehire",
+    10264
+   ],
+   [
+    "UN Careers",
+    77
+   ],
+   [
+    "AI Parser",
+    43
+   ],
+   [
+    "AI Parser (Jooble)",
+    32
+   ],
+   [
+    "UNDP",
+    29
+   ],
+   [
+    "AI Parser (BrighterMonday)",
+    26
+   ]
+  ],
+  "posting_in_two_areas": 4,
+  "site_area_counts": {
+   "software": 2488,
+   "cloud_it": 1005,
+   "data": 1168,
+   "sales": 2291,
+   "business": 1940,
+   "hr_admin": 649,
+   "creative": 244,
+   "engineering": 558,
+   "public": 281
+  },
+  "site_total": 10624,
+  "title_words": {
+   "n": 10512,
+   "mean": 4.78,
+   "median": 4.0,
+   "mode": 3,
+   "sd": 2.59,
+   "p10": 2.0,
+   "p25": 3.0,
+   "p75": 6.0,
+   "p90": 8.0,
+   "min": 1,
+   "max": 27
+  },
+  "skill_count_outliers": 133,
+  "skill_count_outlier_threshold": 50.0,
+  "skill_count_max": 83,
+  "outliers_by_area": {
+   "software": 64,
+   "cloud_it": 35,
+   "data": 34,
+   "sales": 0,
+   "business": 0,
+   "hr_admin": 0,
+   "creative": 0,
+   "engineering": 0,
+   "public": 0
+  },
+  "outliers_unclassified": 0,
+  "two_area_detail": [
+   {
+    "title": "Senior KYC and Onboarding Specialist",
+    "onet_code": "43-4141.00",
+    "areas": [
+     "business",
+     "hr_admin"
+    ],
+    "assigned_area": "business",
+    "assigned_path": "Banking & Financial Services"
+   },
+   {
+    "title": "Customer Service/Teller",
+    "onet_code": "43-3071.00",
+    "areas": [
+     "business",
+     "hr_admin"
+    ],
+    "assigned_area": "business",
+    "assigned_path": "Banking & Financial Services"
+   },
+   {
+    "title": "Customer Service/Teller",
+    "onet_code": "43-3071.00",
+    "areas": [
+     "business",
+     "hr_admin"
+    ],
+    "assigned_area": "business",
+    "assigned_path": "Banking & Financial Services"
+   },
+   {
+    "title": "Client Onboarding Specialist",
+    "onet_code": "43-4141.00",
+    "areas": [
+     "business",
+     "hr_admin"
+    ],
+    "assigned_area": "business",
+    "assigned_path": "Banking & Financial Services"
+   }
+  ],
+  "software_shown_minus_unique": 363,
+  "soc15_postings": 4351,
+  "usable_share": 0.9757,
+  "usable_with_skills": 9383
+ },
+ "key_statistics": {
+  "by_area": {
+   "software": {
+    "postings": 2125,
+    "share": 0.2072,
+    "share_ci": [
+     0.1994,
+     0.2151
+    ],
+    "paths": 4,
+    "occupations": 5,
+    "countries": 21,
+    "skills_per_posting": {
+     "n": 2125,
+     "mean": 19.76,
+     "median": 17.0,
+     "mode": 8,
+     "sd": 13.54,
+     "p10": 5.0,
+     "p25": 9.0,
+     "p75": 28.0,
+     "p90": 38.0,
+     "min": 0,
+     "max": 83
+    },
+    "no_tags": 102,
+    "no_tags_share": 0.048,
+    "no_tags_ci": [
+     0.0397,
+     0.0579
+    ],
+    "normality_p": 8.481990486998668e-59
+   },
+   "cloud_it": {
+    "postings": 1005,
+    "share": 0.098,
+    "share_ci": [
+     0.0924,
+     0.1039
+    ],
+    "paths": 2,
+    "occupations": 12,
+    "countries": 26,
+    "skills_per_posting": {
+     "n": 1005,
+     "mean": 17.68,
+     "median": 13.0,
+     "mode": 8,
+     "sd": 14.59,
+     "p10": 3.0,
+     "p25": 7.0,
+     "p75": 26.0,
+     "p90": 38.0,
+     "min": 0,
+     "max": 79
+    },
+    "no_tags": 74,
+    "no_tags_share": 0.0736,
+    "no_tags_ci": [
+     0.0591,
+     0.0915
+    ],
+    "normality_p": 1.1676528341849401e-52
+   },
+   "data": {
+    "postings": 1168,
+    "share": 0.1139,
+    "share_ci": [
+     0.1079,
+     0.1202
+    ],
+    "paths": 3,
+    "occupations": 8,
+    "countries": 19,
+    "skills_per_posting": {
+     "n": 1168,
+     "mean": 19.22,
+     "median": 16.0,
+     "mode": 10,
+     "sd": 13.01,
+     "p10": 6.0,
+     "p25": 9.0,
+     "p75": 27.0,
+     "p90": 38.299999999999955,
+     "min": 0,
+     "max": 63
+    },
+    "no_tags": 34,
+    "no_tags_share": 0.0291,
+    "no_tags_ci": [
+     0.0209,
+     0.0404
+    ],
+    "normality_p": 5.0448254366641524e-30
+   },
+   "sales": {
+    "postings": 2291,
+    "share": 0.2234,
+    "share_ci": [
+     0.2154,
+     0.2315
+    ],
+    "paths": 3,
+    "occupations": 26,
+    "countries": 27,
+    "skills_per_posting": {
+     "n": 2291,
+     "mean": 4.77,
+     "median": 3.0,
+     "mode": 1,
+     "sd": 5.12,
+     "p10": 0.0,
+     "p25": 1.0,
+     "p75": 7.0,
+     "p90": 12.0,
+     "min": 0,
+     "max": 36
+    },
+    "no_tags": 878,
+    "no_tags_share": 0.3832,
+    "no_tags_ci": [
+     0.3635,
+     0.4033
+    ],
+    "normality_p": 1.8721502916461273e-174
+   },
+   "business": {
+    "postings": 1940,
+    "share": 0.1891,
+    "share_ci": [
+     0.1817,
+     0.1968
+    ],
+    "paths": 5,
+    "occupations": 59,
+    "countries": 40,
+    "skills_per_posting": {
+     "n": 1940,
+     "mean": 4.74,
+     "median": 3.0,
+     "mode": 1,
+     "sd": 4.74,
+     "p10": 0.0,
+     "p25": 1.0,
+     "p75": 7.0,
+     "p90": 11.0,
+     "min": 0,
+     "max": 31
+    },
+    "no_tags": 635,
+    "no_tags_share": 0.3273,
+    "no_tags_ci": [
+     0.3068,
+     0.3485
+    ],
+    "normality_p": 6.512451744382007e-138
+   },
+   "hr_admin": {
+    "postings": 645,
+    "share": 0.0629,
+    "share_ci": [
+     0.0583,
+     0.0677
+    ],
+    "paths": 2,
+    "occupations": 34,
+    "countries": 26,
+    "skills_per_posting": {
+     "n": 645,
+     "mean": 3.4,
+     "median": 2.0,
+     "mode": 1,
+     "sd": 3.54,
+     "p10": 0.0,
+     "p25": 1.0,
+     "p75": 5.0,
+     "p90": 7.600000000000023,
+     "min": 0,
+     "max": 44
+    },
+    "no_tags": 263,
+    "no_tags_share": 0.4078,
+    "no_tags_ci": [
+     0.3705,
+     0.4461
+    ],
+    "normality_p": 7.216276926288824e-118
+   },
+   "creative": {
+    "postings": 244,
+    "share": 0.0238,
+    "share_ci": [
+     0.021,
+     0.0269
+    ],
+    "paths": 2,
+    "occupations": 19,
+    "countries": 14,
+    "skills_per_posting": {
+     "n": 244,
+     "mean": 6.25,
+     "median": 6.0,
+     "mode": 6,
+     "sd": 4.27,
+     "p10": 1.0,
+     "p25": 3.0,
+     "p75": 9.0,
+     "p90": 12.0,
+     "min": 0,
+     "max": 24
+    },
+    "no_tags": 45,
+    "no_tags_share": 0.1844,
+    "no_tags_ci": [
+     0.1408,
+     0.2378
+    ],
+    "normality_p": 9.224489606805825e-07
+   },
+   "engineering": {
+    "postings": 558,
+    "share": 0.0544,
+    "share_ci": [
+     0.0502,
+     0.059
+    ],
+    "paths": 2,
+    "occupations": 103,
+    "countries": 24,
+    "skills_per_posting": {
+     "n": 558,
+     "mean": 2.21,
+     "median": 1.0,
+     "mode": 0,
+     "sd": 3.34,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p75": 3.0,
+     "p90": 5.0,
+     "min": 0,
+     "max": 45
+    },
+    "no_tags": 327,
+    "no_tags_share": 0.586,
+    "no_tags_ci": [
+     0.5447,
+     0.6262
+    ],
+    "normality_p": 6.0728819441729965e-149
+   },
+   "public": {
+    "postings": 281,
+    "share": 0.0274,
+    "share_ci": [
+     0.0244,
+     0.0307
+    ],
+    "paths": 2,
+    "occupations": 60,
+    "countries": 27,
+    "skills_per_posting": {
+     "n": 281,
+     "mean": 2.77,
+     "median": 2.0,
+     "mode": 1,
+     "sd": 3.67,
+     "p10": 0.0,
+     "p25": 1.0,
+     "p75": 4.0,
+     "p90": 6.0,
+     "min": 0,
+     "max": 45
+    },
+    "no_tags": 111,
+    "no_tags_share": 0.395,
+    "no_tags_ci": [
+     0.3396,
+     0.4532
+    ],
+    "normality_p": 5.9745564404114885e-84
+   }
+  },
+  "skills_kruskal": {
+   "H": 4693.6,
+   "p": 0.0,
+   "epsilon2": 0.457
+  },
+  "no_tags_by_area": {
+   "chi2": 1709.0,
+   "p": 0.0,
+   "cramers_v": 0.408,
+   "dof": 8
+  },
+  "area_by_country": {
+   "chi2": 2176.5,
+   "p": 0.0,
+   "cramers_v": 0.188,
+   "dof": 48,
+   "countries": [
+    "South Africa",
+    "Nigeria",
+    "Kenya",
+    "Tanzania",
+    "Ghana",
+    "Mauritius",
+    "Other"
+   ],
+   "table": [
+    [
+     1885,
+     123,
+     53,
+     1,
+     13,
+     13,
+     37
+    ],
+    [
+     800,
+     88,
+     37,
+     9,
+     9,
+     29,
+     33
+    ],
+    [
+     1050,
+     43,
+     18,
+     3,
+     5,
+     13,
+     36
+    ],
+    [
+     1194,
+     679,
+     173,
+     43,
+     40,
+     9,
+     153
+    ],
+    [
+     825,
+     599,
+     119,
+     44,
+     33,
+     52,
+     268
+    ],
+    [
+     298,
+     211,
+     57,
+     15,
+     7,
+     7,
+     50
+    ],
+    [
+     136,
+     66,
+     14,
+     5,
+     3,
+     0,
+     20
+    ],
+    [
+     235,
+     175,
+     43,
+     12,
+     15,
+     2,
+     76
+    ],
+    [
+     82,
+     83,
+     27,
+     4,
+     6,
+     4,
+     75
+    ]
+   ]
+  },
+  "area_by_source": {
+   "chi2": 417.1,
+   "p": 2.515465279990413e-60,
+   "cramers_v": 0.082,
+   "dof": 48,
+   "sources": [
+    "Freehire",
+    "UN Careers",
+    "AI Parser",
+    "AI Parser (BrighterMonday)",
+    "AI Parser (Jooble)",
+    "UNDP",
+    "Other"
+   ],
+   "table": [
+    [
+     2121,
+     0,
+     1,
+     0,
+     0,
+     0,
+     3
+    ],
+    [
+     1000,
+     0,
+     2,
+     0,
+     0,
+     0,
+     3
+    ],
+    [
+     1164,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2255,
+     7,
+     8,
+     8,
+     5,
+     2,
+     6
+    ],
+    [
+     1889,
+     19,
+     10,
+     6,
+     3,
+     7,
+     6
+    ],
+    [
+     614,
+     12,
+     6,
+     5,
+     2,
+     2,
+     4
+    ],
+    [
+     237,
+     2,
+     0,
+     1,
+     0,
+     2,
+     2
+    ],
+    [
+     529,
+     3,
+     4,
+     5,
+     6,
+     2,
+     9
+    ],
+    [
+     246,
+     13,
+     7,
+     0,
+     8,
+     5,
+     2
+    ]
+   ]
+  },
+  "tags_vs_esco_spearman": {
+   "rho": 0.821,
+   "p": 0.0
+  },
+  "all_classified": {
+   "skills_per_posting": {
+    "n": 10257,
+    "mean": 10.54,
+    "median": 6.0,
+    "mode": 1,
+    "sd": 12.02,
+    "p10": 1.0,
+    "p25": 2.0,
+    "p75": 14.0,
+    "p90": 28.0,
+    "min": 0,
+    "max": 83
+   },
+   "no_tags": 2469,
+   "no_tags_share": 0.2407,
+   "no_tags_ci": [
+    0.2325,
+    0.2491
+   ],
+   "occupations": 326,
+   "countries": 48
+  }
+ },
+ "kmeans": {
+  "k": 9,
+  "inputs": "Qwen3-Embedding-8B vectors (4,096 dimensions) of title and skill tags, L2-normalised",
+  "n": 10512,
+  "n_compared": 10257,
+  "unclassified_by_cluster": [
+   40,
+   31,
+   2,
+   21,
+   8,
+   20,
+   7,
+   110,
+   16
+  ],
+  "silhouette_on": "all postings",
+  "n_init": 20,
+  "ari": 0.416,
+  "nmi": 0.5,
+  "purity": 0.682,
+  "matched_agreement": 0.555,
+  "ci95": {
+   "ari": [
+    0.403,
+    0.428
+   ],
+   "nmi": [
+    0.492,
+    0.51
+   ],
+   "purity": [
+    0.673,
+    0.691
+   ],
+   "matched": [
+    0.546,
+    0.564
+   ]
+  },
+  "null_ari_mean": 0.257,
+  "null_ari_95": 0.32,
+  "p_perm": 9.999000099990002e-05,
+  "stability_ari_mean": 0.777,
+  "stability_ari_range": [
+   0.542,
+   0.999
+  ],
+  "selection": {
+   "2": {
+    "inertia": 4936.0,
+    "silhouette": 0.1921
+   },
+   "3": {
+    "inertia": 4717.8,
+    "silhouette": 0.1505
+   },
+   "4": {
+    "inertia": 4526.5,
+    "silhouette": 0.1359
+   },
+   "5": {
+    "inertia": 4409.7,
+    "silhouette": 0.152
+   },
+   "6": {
+    "inertia": 4303.1,
+    "silhouette": 0.1458
+   },
+   "7": {
+    "inertia": 4202.7,
+    "silhouette": 0.1536
+   },
+   "8": {
+    "inertia": 4130.4,
+    "silhouette": 0.1533
+   },
+   "9": {
+    "inertia": 4054.4,
+    "silhouette": 0.151
+   },
+   "10": {
+    "inertia": 4009.8,
+    "silhouette": 0.1426
+   },
+   "11": {
+    "inertia": 3949.6,
+    "silhouette": 0.1572
+   },
+   "12": {
+    "inertia": 3911.0,
+    "silhouette": 0.1379
+   },
+   "13": {
+    "inertia": 3856.2,
+    "silhouette": 0.1408
+   },
+   "14": {
+    "inertia": 3814.0,
+    "silhouette": 0.1445
+   },
+   "15": {
+    "inertia": 3778.7,
+    "silhouette": 0.1423
+   }
+  },
+  "elbow_k": 7,
+  "inertia_drop_pct": {
+   "3": 4.42,
+   "4": 4.05,
+   "5": 2.58,
+   "6": 2.42,
+   "7": 2.33,
+   "8": 1.72,
+   "9": 1.84,
+   "10": 1.1,
+   "11": 1.5,
+   "12": 0.98,
+   "13": 1.4,
+   "14": 1.09,
+   "15": 0.93
+  },
+  "inertia_drop_elbow_to_k": 3.53,
+  "silhouette_k9": 0.151,
+  "silhouette_areas": 0.1059,
+  "contingency": [
+   [
+    15,
+    48,
+    417,
+    20,
+    283,
+    22,
+    2,
+    18,
+    21
+   ],
+   [
+    3,
+    9,
+    6,
+    83,
+    634,
+    83,
+    0,
+    9,
+    27
+   ],
+   [
+    1669,
+    69,
+    2,
+    6,
+    3,
+    2,
+    0,
+    3,
+    1
+   ],
+   [
+    1,
+    31,
+    3,
+    345,
+    66,
+    81,
+    3,
+    36,
+    6
+   ],
+   [
+    169,
+    717,
+    22,
+    13,
+    51,
+    3,
+    0,
+    34,
+    3
+   ],
+   [
+    68,
+    10,
+    0,
+    490,
+    33,
+    21,
+    230,
+    47,
+    23
+   ],
+   [
+    184,
+    83,
+    717,
+    3,
+    5,
+    0,
+    0,
+    11,
+    1
+   ],
+   [
+    16,
+    32,
+    1,
+    98,
+    773,
+    407,
+    8,
+    393,
+    198
+   ],
+   [
+    0,
+    6,
+    0,
+    1233,
+    92,
+    26,
+    1,
+    7,
+    1
+   ]
+  ],
+  "areas_order": [
+   "software",
+   "cloud_it",
+   "data",
+   "sales",
+   "business",
+   "hr_admin",
+   "creative",
+   "engineering",
+   "public"
+  ],
+  "profiles": [
+   {
+    "cluster": 0,
+    "postings": 886,
+    "share": 0.0843,
+    "with_area": 846,
+    "no_occupation": 40,
+    "dominant_area": "data",
+    "dominant_share": 0.493,
+    "areas": {
+     "data": 417,
+     "business": 283,
+     "cloud_it": 48,
+     "hr_admin": 22,
+     "public": 21,
+     "sales": 20,
+     "engineering": 18,
+     "software": 15,
+     "creative": 2
+    },
+    "occupations": [
+     [
+      "Data Scientists",
+      228
+     ],
+     [
+      "Business Intelligence Analysts",
+      160
+     ],
+     [
+      "Computer Systems Analysts",
+      94
+     ],
+     [
+      "Management Analysts",
+      64
+     ]
+    ],
+    "title_words": [
+     "data",
+     "scientist",
+     "systems",
+     "intelligence",
+     "business",
+     "analytics"
+    ],
+    "label": "C4"
+   },
+   {
+    "cluster": 1,
+    "postings": 885,
+    "share": 0.0842,
+    "with_area": 854,
+    "no_occupation": 31,
+    "dominant_area": "business",
+    "dominant_share": 0.742,
+    "areas": {
+     "business": 634,
+     "sales": 83,
+     "hr_admin": 83,
+     "public": 27,
+     "engineering": 9,
+     "cloud_it": 9,
+     "data": 6,
+     "software": 3
+    },
+    "occupations": [
+     [
+      "Financial Managers",
+      203
+     ],
+     [
+      "Accountants and Auditors",
+      97
+     ],
+     [
+      "Financial and Investment Analysts",
+      50
+     ],
+     [
+      "Treasurers and Controllers",
+      41
+     ]
+    ],
+    "title_words": [
+     "finance",
+     "financial",
+     "accounting",
+     "compliance",
+     "accountant",
+     "controller"
+    ],
+    "label": "C9"
+   },
+   {
+    "cluster": 2,
+    "postings": 1757,
+    "share": 0.1671,
+    "with_area": 1755,
+    "no_occupation": 2,
+    "dominant_area": "software",
+    "dominant_share": 0.951,
+    "areas": {
+     "software": 1669,
+     "cloud_it": 69,
+     "sales": 6,
+     "business": 3,
+     "engineering": 3,
+     "data": 2,
+     "hr_admin": 2,
+     "public": 1
+    },
+    "occupations": [
+     [
+      "Software Developers",
+      1468
+     ],
+     [
+      "Web Developers",
+      179
+     ],
+     [
+      "Computer Systems Engineers/Architects",
+      51
+     ],
+     [
+      "Computer and Information Systems Managers",
+      14
+     ]
+    ],
+    "title_words": [
+     "stack",
+     "full",
+     "backend",
+     "software",
+     "full-stack",
+     "java"
+    ],
+    "label": "C1"
+   },
+   {
+    "cluster": 3,
+    "postings": 593,
+    "share": 0.0564,
+    "with_area": 572,
+    "no_occupation": 21,
+    "dominant_area": "sales",
+    "dominant_share": 0.603,
+    "areas": {
+     "sales": 345,
+     "hr_admin": 81,
+     "business": 66,
+     "engineering": 36,
+     "cloud_it": 31,
+     "public": 6,
+     "creative": 3,
+     "data": 3,
+     "software": 1
+    },
+    "occupations": [
+     [
+      "Customer Service Representatives",
+      249
+     ],
+     [
+      "First-Line Supervisors of Retail Sales Workers",
+      39
+     ],
+     [
+      "Computer User Support Specialists",
+      27
+     ],
+     [
+      "General and Operations Managers",
+      21
+     ]
+    ],
+    "title_words": [
+     "customer",
+     "service",
+     "agent",
+     "call",
+     "success",
+     "center"
+    ],
+    "label": "C7"
+   },
+   {
+    "cluster": 4,
+    "postings": 1020,
+    "share": 0.097,
+    "with_area": 1012,
+    "no_occupation": 8,
+    "dominant_area": "cloud_it",
+    "dominant_share": 0.708,
+    "areas": {
+     "cloud_it": 717,
+     "software": 169,
+     "business": 51,
+     "engineering": 34,
+     "data": 22,
+     "sales": 13,
+     "hr_admin": 3,
+     "public": 3
+    },
+    "occupations": [
+     [
+      "Computer Systems Engineers/Architects",
+      308
+     ],
+     [
+      "Network and Computer Systems Administrators",
+      166
+     ],
+     [
+      "Software Developers",
+      89
+     ],
+     [
+      "Computer User Support Specialists",
+      88
+     ]
+    ],
+    "title_words": [
+     "devops",
+     "cloud",
+     "administrator",
+     "security",
+     "automation",
+     "network"
+    ],
+    "label": "C2"
+   },
+   {
+    "cluster": 5,
+    "postings": 942,
+    "share": 0.0896,
+    "with_area": 922,
+    "no_occupation": 20,
+    "dominant_area": "sales",
+    "dominant_share": 0.531,
+    "areas": {
+     "sales": 490,
+     "creative": 230,
+     "software": 68,
+     "engineering": 47,
+     "business": 33,
+     "public": 23,
+     "hr_admin": 21,
+     "cloud_it": 10
+    },
+    "occupations": [
+     [
+      "Marketing Managers",
+      217
+     ],
+     [
+      "Market Research Analysts and Marketing Specialists",
+      140
+     ],
+     [
+      "Graphic Designers",
+      111
+     ],
+     [
+      "Web and Digital Interface Designers",
+      62
+     ]
+    ],
+    "title_words": [
+     "marketing",
+     "designer",
+     "media",
+     "social",
+     "digital",
+     "content"
+    ],
+    "label": "C6"
+   },
+   {
+    "cluster": 6,
+    "postings": 1011,
+    "share": 0.0962,
+    "with_area": 1004,
+    "no_occupation": 7,
+    "dominant_area": "data",
+    "dominant_share": 0.714,
+    "areas": {
+     "data": 717,
+     "software": 184,
+     "cloud_it": 83,
+     "engineering": 11,
+     "business": 5,
+     "sales": 3,
+     "public": 1
+    },
+    "occupations": [
+     [
+      "Data Warehousing Specialists",
+      279
+     ],
+     [
+      "Database Architects",
+      215
+     ],
+     [
+      "Data Scientists",
+      194
+     ],
+     [
+      "Software Developers",
+      180
+     ]
+    ],
+    "title_words": [
+     "data",
+     "pipelines",
+     "scientist",
+     "cloud",
+     "analytics",
+     "build"
+    ],
+    "label": "C3"
+   },
+   {
+    "cluster": 7,
+    "postings": 2036,
+    "share": 0.1937,
+    "with_area": 1926,
+    "no_occupation": 110,
+    "dominant_area": "business",
+    "dominant_share": 0.401,
+    "areas": {
+     "business": 773,
+     "hr_admin": 407,
+     "engineering": 393,
+     "public": 198,
+     "sales": 98,
+     "cloud_it": 32,
+     "software": 16,
+     "creative": 8,
+     "data": 1
+    },
+    "occupations": [
+     [
+      "Project Management Specialists",
+      208
+     ],
+     [
+      "General and Operations Managers",
+      181
+     ],
+     [
+      "Human Resources Specialists",
+      117
+     ],
+     [
+      "Human Resources Managers",
+      109
+     ]
+    ],
+    "title_words": [
+     "project",
+     "human",
+     "procurement",
+     "resources",
+     "program",
+     "talent"
+    ],
+    "label": "C8"
+   },
+   {
+    "cluster": 8,
+    "postings": 1382,
+    "share": 0.1315,
+    "with_area": 1366,
+    "no_occupation": 16,
+    "dominant_area": "sales",
+    "dominant_share": 0.903,
+    "areas": {
+     "sales": 1233,
+     "business": 92,
+     "hr_admin": 26,
+     "engineering": 7,
+     "cloud_it": 6,
+     "public": 1,
+     "creative": 1
+    },
+    "occupations": [
+     [
+      "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+      470
+     ],
+     [
+      "Sales Managers",
+      358
+     ],
+     [
+      "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      89
+     ],
+     [
+      "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+      68
+     ]
+    ],
+    "title_words": [
+     "sales",
+     "development",
+     "representative",
+     "account",
+     "business",
+     "marketing"
+    ],
+    "label": "C5"
+   }
+  ],
+  "area_best_cluster_share": {
+   "software": 0.785,
+   "cloud_it": 0.713,
+   "data": 0.614,
+   "sales": 0.538,
+   "business": 0.398,
+   "hr_admin": 0.631,
+   "creative": 0.943,
+   "engineering": 0.704,
+   "public": 0.705
+  },
+  "matching": {
+   "0": "public",
+   "1": "business",
+   "2": "software",
+   "3": "hr_admin",
+   "4": "cloud_it",
+   "5": "creative",
+   "6": "data",
+   "7": "engineering",
+   "8": "sales"
+  }
+ }
+}

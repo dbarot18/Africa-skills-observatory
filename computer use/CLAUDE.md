@@ -24,19 +24,28 @@ Flags: `--country <name>` `--limit <n>` `--concurrency <n>` `--steps <n>`
 
 ## The model
 
-`qwen38-27b` on the ASU Research Computing gateway (`https://openai.rc.asu.edu/v1`),
-configured by `RESEARCH_API_KEY`, `RESEARCH_BASE_URL`, `RESEARCH_MODEL`.
+`deepseek-v4-1-flash` (DeepSeek) on the ASU Research Computing gateway
+(`https://openai.rc.asu.edu/v1`): the same API, key and model the dashboard and
+learning paths use. `RESEARCH_API_KEY`, `RESEARCH_BASE_URL` and `RESEARCH_MODEL`
+win when set (this app's own override, and what the AWS deployment sets);
+otherwise the shared `LP_ASSISTANT_*` variables from the repository-root `.env`
+apply. A blank value counts as unset.
+
+Until 2026-12-14 this app ran `qwen38-27b` on a key of its own. The gateway now
+refuses that key ("Key is blocked"), which is part of why all three apps share one.
 
 **Every constraint below was measured against the live gateway. Re-measure before
-relaxing one — none of them are stylistic.**
+relaxing one — none of them are stylistic.** The rows were measured on
+`qwen38-27b`. DeepSeek was measured on 2026-12-14 and is more permissive in two of
+them; the code keeps the stricter behaviour, which works on both.
 
 | Behaviour | Why it matters |
 |---|---|
-| Forced `tool_choice: {type:'function'}` → **HTTP 500** | Only `"auto"` works, so the loop must tolerate a turn with no tool call. It nudges instead of failing. |
-| `response_format: json_schema` → **HTTP 500** | All structured output comes from **tool-call arguments**. Never add response_format. |
+| Forced `tool_choice: {type:'function'}` → **HTTP 500** (DeepSeek: 200, the call returned with `finish_reason: "stop"`) | Only `"auto"` is sent, so the loop must tolerate a turn with no tool call. It nudges instead of failing. |
+| `response_format: json_schema` → **HTTP 500** (DeepSeek: 200) | All structured output comes from **tool-call arguments**. Never add response_format. |
 | `max_tokens` below 2000 → `finish_reason: "length"`, no tool call | These are reasoning models; they spend the budget thinking. A truncated thought looks exactly like a refusal. `MIN_MAX_TOKENS` enforces this at the client boundary. |
-| `inkling-small` rejects images: *"is not a multimodal model"* | It cannot drive a screenshot loop. `qwen38-27b` is the only **Qwen 3.8** model on the gateway and does both vision and tool calls. |
-| Multi-image prompts work | The old OpenAI-Responses one-image workaround (`computerInput()`) was deleted, not ported. |
+| `inkling-small` rejects images: *"is not a multimodal model"* | It cannot drive a screenshot loop. `qwen38-27b` and `deepseek-v4-1-flash` do both vision and tool calls: DeepSeek named both halves of a two-colour test image it could not have guessed. |
+| Multi-image prompts work (DeepSeek too: two screenshots in different turns) | The old OpenAI-Responses one-image workaround (`computerInput()`) was deleted, not ported. |
 
 Other models measured: `qwen3-235b-a22b-*`, `qwen35-122b-a10b` and
 `qwen-agentworld-35b-a3b` are **not** multimodal ("At most 0 image(s)").
@@ -374,8 +383,8 @@ Full runbook in `DEPLOY.md`. Account **126679582787**, profile **`asu-ev`**,
 us-east-1. The machine's `default` profile is a *different* account, so every
 script refuses to run unless the caller's account matches.
 
-**AWS is compute only.** Inference stays on the ASU gateway (`qwen38-27b` at
-`openai.rc.asu.edu`). No Bedrock, no AWS-hosted model. `doctor` on the instance
+**AWS is compute only.** Inference stays on the ASU gateway (`deepseek-v4-1-flash`
+at `openai.rc.asu.edu`). No Bedrock, no AWS-hosted model. `doctor` on the instance
 must still name the ASU endpoint.
 
 ### Three decisions that are easy to undo by accident

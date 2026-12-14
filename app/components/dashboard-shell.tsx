@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV_ITEMS, PAGE_META } from "@/lib/nav";
+import { ExternalLink, Menu, X } from "lucide-react";
+import { EXTERNAL_NAV_ITEMS, NAV_ITEMS, PAGE_META } from "@/lib/nav";
 import { CountryFilter } from "@/app/components/country-filter";
 import { SyncButton } from "@/app/components/sync-button";
 import { CopilotPanel } from "@/app/components/copilot-panel";
@@ -40,7 +40,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      {/* First focusable thing on the page, ahead of 11 sidebar links that
+      {/* First focusable thing on the page, ahead of the sidebar links that
           otherwise stand between a keyboard user and the content on every
           route. */}
       <a href="#main-content" className="skip-link">
@@ -104,6 +104,23 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+          <div className="mx-(--space-4) my-(--space-2) border-t border-(--hair)" />
+          {/* The other two apps: a plain link in a new tab, without the country
+              query string (lib/nav.ts EXTERNAL_NAV_ITEMS). */}
+          {EXTERNAL_NAV_ITEMS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sidebar-link"
+              onClick={() => setMobileOpen(false)}
+            >
+              <item.icon className="h-4.5 w-4.5 shrink-0" strokeWidth={1.5} />
+              {item.label}
+              <ExternalLink className="ml-auto h-3.5 w-3.5 shrink-0 opacity-60" strokeWidth={1.5} aria-label="opens in a new tab" />
+            </a>
+          ))}
         </nav>
 
         <div className="border-t border-(--hair) p-(--space-4) text-[12px] text-slate-500">

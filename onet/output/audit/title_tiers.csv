@@ -1,0 +1,121 @@
+tier,item,posting_id,posting_title,onet_occupation,verdict
+exact,E01,13474,Logistics Manager,"Transportation, Storage, and Distribution Managers",correct
+exact,E02,15681,AI Engineer,Computer and Information Research Scientists,defensible
+exact,E03,13617,Service Manager (REF SM),First-Line Supervisors of Office and Administrative Support Workers,wrong
+exact,E04,13471,ACCOUNTING ASSISTANT,"Bookkeeping, Accounting, and Auditing Clerks",correct
+exact,E05,14385,Data Engineer - Datalake & Revenue Insights,Database Architects,defensible
+exact,E06,16111,Software developer,Software Developers,correct
+exact,E07,3555,"Manager, Client Relations, Southern Africa","Managers, All Other",defensible
+exact,E08,3469,Customer Service Supervisor,First-Line Supervisors of Office and Administrative Support Workers,correct
+exact,E09,14551,Data Engineer: ML/AI Pipelines & Predictive Analytics,Database Architects,defensible
+exact,E10,13738,"General Manager, Supply Chain",General and Operations Managers,defensible
+exact,E11,21520,Material Manager,Purchasing Managers,defensible
+exact,E12,3486,Warehouse Manager (3PL & Replenishment),"Transportation, Storage, and Distribution Managers",correct
+exact,E13,1976,Graphic Designer,Graphic Designers,correct
+exact,E14,13410,Application Architect,Software Developers,defensible
+exact,E15,5201,General Manager - Tanzania ,General and Operations Managers,correct
+exact,E16,2817,Business Manager,"Agents and Business Managers of Artists, Performers, and Athletes",wrong
+exact,E17,1939,Account Executive - SDR,Advertising and Promotions Managers,wrong
+exact,E18,15304,Java Developer,Computer Programmers,defensible
+exact,E19,676,Digital Project Manager,"Managers, All Other",defensible
+exact,E20,16644,Database Administrator,Database Administrators,correct
+exact,E21,12673,Nursery Manager,"Farmers, Ranchers, and Other Agricultural Managers",wrong
+exact,E22,13482,Sales Representative,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",defensible
+exact,E23,21840,Software Developer,Software Developers,correct
+exact,E24,3012,"Software Engineer, iOS Core Product - Cape Town, South A",Software Developers,correct
+exact,E25,304,"Data engineer (big query, python, gcp) - stellenbosch, c",Database Architects,defensible
+exact,E26,15130,Sales Representative - Harare,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",defensible
+exact,E27,1014,"Data Engineer, Corporate & Investment Banking Transforma",Database Architects,defensible
+exact,E28,965,Network engineer,Network and Computer Systems Administrators,correct
+exact,E29,561,Graphic Designer,Graphic Designers,correct
+exact,E30,3561,Operations Manager - Industrial Equipment | Durban North,General and Operations Managers,correct
+exact,E31,4308,HR Business Partner,Human Resources Specialists,correct
+exact,E32,17436,"Software Developer (Python, Django) (JHB)",Software Developers,correct
+exact,E33,481,Data Scientist,Data Scientists,correct
+exact,E34,13606,Account Executive,Advertising and Promotions Managers,wrong
+exact,E35,5553,"Sales Manager, Client Growth",Sales Managers,correct
+exact,E36,13337,Team Leader - Durban - South Africa,"Managers, All Other",defensible
+exact,E37,16394,Application Developer,Software Developers,correct
+exact,E38,3668,Executive Assistant,Executive Secretaries and Executive Administrative Assistants,correct
+exact,E39,14672,Data Engineer,Database Architects,defensible
+exact,E40,4204,Marketing Manager - Remote,Marketing Managers,correct
+core,C01,12890,Sales Agent -Part Time,Insurance Sales Agents,wrong
+core,C02,20758,Senior Software Engineer,Software Developers,correct
+core,C03,163,"Hybrid data engineer: gcp, bigquery & python",Database Architects,defensible
+core,C04,1018,Senior Back-End Developer,Web Developers,correct
+core,C05,15973,Mid/senior - data scientist,Data Scientists,correct
+core,C06,12444,Junior Business Analyst,Management Analysts,correct
+core,C07,15349,Junior Instructional Designer,Instructional Coordinators,correct
+core,C08,1006,Senior back-end developer,Web Developers,correct
+core,C09,6006,Principal Software Engineer,Software Developers,correct
+core,C10,13489,Senior Project Manager,Architectural and Engineering Managers,wrong
+core,C11,5543,Senior Talent Acquisition Partner,Human Resources Specialists,correct
+core,C12,12762,"Senior Manager, Laboratory Technical Expert – CDC Streng","Managers, All Other",defensible
+core,C13,361,Senior Systems Analyst — Legacy Modernization Expert,Computer Systems Analysts,correct
+core,C14,917,Senior data scientist - financial services,Data Scientists,correct
+core,C15,1922,Graduate Marketing Executive,Marketing Managers,defensible
+core,C16,15141,Senior QA Engineer,Software Quality Assurance Analysts and Testers,correct
+core,C17,1913,Senior Accounting Officer,Accountants and Auditors,correct
+core,C18,12796,Lead Data Architect (3rd Party Contractor),Database Architects,correct
+core,C19,14920,"Senior DevOps Engineer — Cloud, CI/CD & Observability (H",Software Developers,defensible
+core,C20,894,Senior devops engineer,Software Developers,defensible
+core,C21,263,Lead data scientist,Data Scientists,correct
+core,C22,41,"Senior devops engineer — remote (aws/gcp, sre)",Software Developers,defensible
+core,C23,4880,Junior Operations Coordinator (German-speaker),Airfield Operations Specialists,wrong
+core,C24,4769,Principal Software Engineer,Software Developers,correct
+core,C25,675,Lead Data Scientist | Health,Data Scientists,correct
+core,C26,16416,Senior Software Engineer (Digisure),Software Developers,correct
+core,C27,14825,"Senior Cloud Engineer — AWS, DevOps & Distributed System",Computer Network Support Specialists,wrong
+core,C28,15086,Intern Architect (2026 Intake),"Architects, Except Landscape and Naval",correct
+core,C29,15512,Senior software engineer (java fullstack),Software Developers,correct
+core,C30,934,Senior Data Scientist,Data Scientists,correct
+core,C31,4437,"Sr. Manager, Issuing Solutions Sales Executive","Managers, All Other",defensible
+core,C32,12259,Principal Software Engineer (.Net),Software Developers,correct
+core,C33,14408,"Senior Data Engineer: Spark, Databricks & AWS",Database Architects,defensible
+core,C34,1038,Senior Data Engineer - Azure Data & Pipelines Lead,Database Architects,defensible
+core,C35,13327,Sr Sourcing Manager (Procurement),Purchasing Managers,correct
+core,C36,14371,Senior Data Engineer: Scalable Platform & AI-Ready,Database Architects,defensible
+core,C37,257,Business intelligence analyst i,Business Intelligence Analysts,correct
+core,C38,15393,Senior QA Automation Engineer - Pro,Software Quality Assurance Analysts and Testers,correct
+core,C39,2140,Senior Legal Counsel - AMET,Lawyers,correct
+core,C40,2555,Senior Legal Counsel,Lawyers,correct
+token,T01,1771,Frontend Engineer (ZB),"Engineers, All Other",wrong
+token,T02,15292,WPHF National Program Analyst (NPSA-9),Management Analysts,correct
+token,T03,1161,Backend Software Engineer,Software Developers,correct
+token,T04,85,Resident Coordinator (Mauritius),First-Line Supervisors of Personal Service Workers,wrong
+token,T05,601,H3c network engineer,Network and Computer Systems Administrators,correct
+token,T06,5107,Android Developer,Software Developers,correct
+token,T07,17466,Senior Python Developer - Software Development - R1.44M ,Software Developers,correct
+token,T08,5431,AI/ML ENGINEER,Computer and Information Research Scientists,defensible
+token,T09,1517,Senior Backend Engineer - Cloud & Mentorship Leader,"Engineers, All Other",wrong
+token,T10,15009,Kubernetes on AWS DevOps Engineer (Intermediate),Software Developers,defensible
+token,T11,12714,Senior Fullstack Engineer,"Engineers, All Other",wrong
+token,T12,1577,"Senior Backend Engineer - Microservices, Azure, Hybrid","Engineers, All Other",wrong
+token,T13,4899,L2 Security Administrator - DSOC Arkema,Database Administrators,wrong
+token,T14,6031,Senior Programme Manager,"Managers, All Other",defensible
+token,T15,1590,"Senior Java Backend Architect - Java EE, Spring, AWS",Computer Programmers,defensible
+token,T16,15582,Senior HPC Systems Administrator - Linux & Automation,Network and Computer Systems Administrators,correct
+token,T17,16012,Aws data engineer (advanced) 2781 tt,Database Architects,defensible
+token,T18,1327,Backend Software Engineer (Infrastructure),Software Developers,correct
+token,T19,4364,WFS Junior Product Consultant - Cavendish,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",wrong
+token,T20,14478,Senior Azure Data Engineer,Database Architects,defensible
+token,T21,3662,Mandarin Call Center Representatives,Customer Service Representatives,correct
+token,T22,1260,Backend Software Developer: Global Development Lab,Software Developers,correct
+token,T23,3888,Digital Marketing & CRM Coordinator - Global Law Firm - ,Advertising and Promotions Managers,wrong
+token,T24,4373,Audit Manager,Compliance Managers,wrong
+token,T25,1645,Senior Backend Architect: C# & SQL for Enterprise Platfo,"Architects, Except Landscape and Naval",wrong
+token,T26,20,Azure DevOps Engineer,Software Developers,defensible
+token,T27,1968,Data Engineering Lead Analyst,Mechanical Engineering Technologists and Technicians,wrong
+token,T28,17484,Python Software Developer,Software Developers,correct
+token,T29,13297,Mobile Developer (Android),Software Developers,correct
+token,T30,2338,Inventory Manager,First-Line Supervisors of Office and Administrative Support Workers,wrong
+token,T31,160,Senior azure data engineer,Database Architects,defensible
+token,T32,1641,Senior Backend Developer,Software Developers,correct
+token,T33,1568,Principal Backend Software Engineer,Software Developers,correct
+token,T34,3858,Debtors Manager (Pretoria) Permanent,"Managers, All Other",defensible
+token,T35,13587,Support Officer,"Military Officer Special and Tactical Operations Leaders, All Other",wrong
+token,T36,14460,"GCP Data Engineer: ETL, BigQuery & Real-Time Pipelines",Database Architects,defensible
+token,T37,12978,Marketing and Partnership Consultant (Ghana),Market Research Analysts and Marketing Specialists,correct
+token,T38,1156,Senior Backend Engineer - Python,"Engineers, All Other",wrong
+token,T39,395,"Senior Backend Developer, AI",Software Developers,correct
+token,T40,1396,"Senior Backend Engineer - Java, Spring Boot & Microservi","Engineers, All Other",wrong

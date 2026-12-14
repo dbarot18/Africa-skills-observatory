@@ -1,0 +1,787 @@
+{
+  "generatedAt": "2026-10-05T16:28:58.847Z",
+  "snapshotGeneratedAt": "2026-10-01T21:48:14.958Z",
+  "source": "Employer-verification research pipeline (computer use/), database snapshot",
+  "unit": "hiring companies (normalised name + country) from the Job table",
+  "countries": {
+    "South Africa": {
+      "employers": 1424,
+      "researched": 1418,
+      "evidenceCollected": 891,
+      "officialWebsite": 179,
+      "identityVerified": 168,
+      "registryVerified": 4,
+      "legalNameQuoted": 682,
+      "contactFound": 644,
+      "riskFlagged": 90,
+      "tags": {
+        "verified_evidence": 165,
+        "unresolved": 522,
+        "partial_evidence": 638,
+        "risk_flagged": 90,
+        "registry_verified": 3,
+        "not_researched": 6
+      }
+    },
+    "Nigeria": {
+      "employers": 545,
+      "researched": 544,
+      "evidenceCollected": 359,
+      "officialWebsite": 73,
+      "identityVerified": 176,
+      "registryVerified": 152,
+      "legalNameQuoted": 274,
+      "contactFound": 234,
+      "riskFlagged": 47,
+      "tags": {
+        "registry_verified": 138,
+        "risk_flagged": 47,
+        "unresolved": 182,
+        "partial_evidence": 139,
+        "verified_evidence": 38,
+        "not_researched": 1
+      }
+    },
+    "Ethiopia": {
+      "employers": 88,
+      "researched": 88,
+      "evidenceCollected": 69,
+      "officialWebsite": 19,
+      "identityVerified": 17,
+      "registryVerified": 0,
+      "legalNameQuoted": 43,
+      "contactFound": 54,
+      "riskFlagged": 6,
+      "tags": {
+        "partial_evidence": 46,
+        "unresolved": 19,
+        "risk_flagged": 6,
+        "verified_evidence": 17
+      }
+    },
+    "Tanzania": {
+      "employers": 39,
+      "researched": 39,
+      "evidenceCollected": 30,
+      "officialWebsite": 7,
+      "identityVerified": 7,
+      "registryVerified": 1,
+      "legalNameQuoted": 17,
+      "contactFound": 23,
+      "riskFlagged": 1,
+      "tags": {
+        "registry_verified": 1,
+        "partial_evidence": 22,
+        "risk_flagged": 1,
+        "unresolved": 9,
+        "verified_evidence": 6
+      }
+    },
+    "Mauritius": {
+      "employers": 39,
+      "researched": 39,
+      "evidenceCollected": 9,
+      "officialWebsite": 3,
+      "identityVerified": 3,
+      "registryVerified": 0,
+      "legalNameQuoted": 4,
+      "contactFound": 6,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 30,
+        "verified_evidence": 3,
+        "partial_evidence": 6
+      }
+    },
+    "Zambia": {
+      "employers": 30,
+      "researched": 30,
+      "evidenceCollected": 10,
+      "officialWebsite": 3,
+      "identityVerified": 3,
+      "registryVerified": 0,
+      "legalNameQuoted": 7,
+      "contactFound": 6,
+      "riskFlagged": 2,
+      "tags": {
+        "risk_flagged": 2,
+        "verified_evidence": 3,
+        "unresolved": 18,
+        "partial_evidence": 7
+      }
+    },
+    "Malawi": {
+      "employers": 6,
+      "researched": 6,
+      "evidenceCollected": 5,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 4,
+      "riskFlagged": 1,
+      "tags": {
+        "risk_flagged": 1,
+        "verified_evidence": 1,
+        "partial_evidence": 3,
+        "unresolved": 1
+      }
+    },
+    "Uganda": {
+      "employers": 42,
+      "researched": 42,
+      "evidenceCollected": 33,
+      "officialWebsite": 12,
+      "identityVerified": 12,
+      "registryVerified": 1,
+      "legalNameQuoted": 23,
+      "contactFound": 22,
+      "riskFlagged": 3,
+      "tags": {
+        "risk_flagged": 3,
+        "unresolved": 9,
+        "partial_evidence": 18,
+        "registry_verified": 1,
+        "verified_evidence": 11
+      }
+    },
+    "Ghana": {
+      "employers": 67,
+      "researched": 67,
+      "evidenceCollected": 49,
+      "officialWebsite": 10,
+      "identityVerified": 9,
+      "registryVerified": 1,
+      "legalNameQuoted": 31,
+      "contactFound": 41,
+      "riskFlagged": 2,
+      "tags": {
+        "unresolved": 18,
+        "verified_evidence": 8,
+        "partial_evidence": 38,
+        "registry_verified": 1,
+        "risk_flagged": 2
+      }
+    },
+    "Mozambique": {
+      "employers": 35,
+      "researched": 35,
+      "evidenceCollected": 23,
+      "officialWebsite": 6,
+      "identityVerified": 6,
+      "registryVerified": 0,
+      "legalNameQuoted": 17,
+      "contactFound": 14,
+      "riskFlagged": 1,
+      "tags": {
+        "verified_evidence": 6,
+        "unresolved": 12,
+        "risk_flagged": 1,
+        "partial_evidence": 16
+      }
+    },
+    "Cameroon": {
+      "employers": 15,
+      "researched": 15,
+      "evidenceCollected": 8,
+      "officialWebsite": 3,
+      "identityVerified": 3,
+      "registryVerified": 0,
+      "legalNameQuoted": 7,
+      "contactFound": 5,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 5,
+        "unresolved": 7,
+        "verified_evidence": 3
+      }
+    },
+    "Kenya": {
+      "employers": 236,
+      "researched": 234,
+      "evidenceCollected": 58,
+      "officialWebsite": 18,
+      "identityVerified": 18,
+      "registryVerified": 2,
+      "legalNameQuoted": 40,
+      "contactFound": 40,
+      "riskFlagged": 3,
+      "tags": {
+        "unresolved": 176,
+        "registry_verified": 1,
+        "partial_evidence": 37,
+        "verified_evidence": 17,
+        "not_researched": 2,
+        "risk_flagged": 3
+      }
+    },
+    "Burundi": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 3,
+      "officialWebsite": 1,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 2,
+      "riskFlagged": 1,
+      "tags": {
+        "risk_flagged": 1,
+        "partial_evidence": 2
+      }
+    },
+    "Senegal": {
+      "employers": 26,
+      "researched": 26,
+      "evidenceCollected": 20,
+      "officialWebsite": 8,
+      "identityVerified": 8,
+      "registryVerified": 0,
+      "legalNameQuoted": 13,
+      "contactFound": 12,
+      "riskFlagged": 3,
+      "tags": {
+        "partial_evidence": 9,
+        "verified_evidence": 8,
+        "risk_flagged": 3,
+        "unresolved": 6
+      }
+    },
+    "Ivory Coast": {
+      "employers": 33,
+      "researched": 33,
+      "evidenceCollected": 29,
+      "officialWebsite": 4,
+      "identityVerified": 4,
+      "registryVerified": 0,
+      "legalNameQuoted": 21,
+      "contactFound": 18,
+      "riskFlagged": 1,
+      "tags": {
+        "verified_evidence": 4,
+        "unresolved": 4,
+        "risk_flagged": 1,
+        "partial_evidence": 24
+      }
+    },
+    "Morocco": {
+      "employers": 12,
+      "researched": 12,
+      "evidenceCollected": 8,
+      "officialWebsite": 2,
+      "identityVerified": 2,
+      "registryVerified": 0,
+      "legalNameQuoted": 4,
+      "contactFound": 4,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 6,
+        "unresolved": 4,
+        "verified_evidence": 2
+      }
+    },
+    "Eswatini": {
+      "employers": 2,
+      "researched": 2,
+      "evidenceCollected": 1,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 1,
+        "partial_evidence": 1
+      }
+    },
+    "Rwanda": {
+      "employers": 30,
+      "researched": 30,
+      "evidenceCollected": 20,
+      "officialWebsite": 5,
+      "identityVerified": 5,
+      "registryVerified": 0,
+      "legalNameQuoted": 16,
+      "contactFound": 10,
+      "riskFlagged": 3,
+      "tags": {
+        "unresolved": 10,
+        "partial_evidence": 12,
+        "verified_evidence": 5,
+        "risk_flagged": 3
+      }
+    },
+    "Sierra Leone": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 1,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 1,
+        "unresolved": 2
+      }
+    },
+    "Zimbabwe": {
+      "employers": 9,
+      "researched": 9,
+      "evidenceCollected": 5,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 4,
+      "contactFound": 4,
+      "riskFlagged": 2,
+      "tags": {
+        "partial_evidence": 4,
+        "unresolved": 3,
+        "risk_flagged": 2
+      }
+    },
+    "Egypt": {
+      "employers": 15,
+      "researched": 15,
+      "evidenceCollected": 11,
+      "officialWebsite": 4,
+      "identityVerified": 4,
+      "registryVerified": 0,
+      "legalNameQuoted": 8,
+      "contactFound": 7,
+      "riskFlagged": 1,
+      "tags": {
+        "unresolved": 4,
+        "partial_evidence": 6,
+        "risk_flagged": 1,
+        "verified_evidence": 4
+      }
+    },
+    "Benin": {
+      "employers": 15,
+      "researched": 15,
+      "evidenceCollected": 12,
+      "officialWebsite": 2,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 9,
+      "contactFound": 5,
+      "riskFlagged": 2,
+      "tags": {
+        "risk_flagged": 2,
+        "partial_evidence": 9,
+        "verified_evidence": 1,
+        "unresolved": 3
+      }
+    },
+    "Angola": {
+      "employers": 26,
+      "researched": 26,
+      "evidenceCollected": 16,
+      "officialWebsite": 4,
+      "identityVerified": 3,
+      "registryVerified": 0,
+      "legalNameQuoted": 13,
+      "contactFound": 6,
+      "riskFlagged": 6,
+      "tags": {
+        "partial_evidence": 10,
+        "risk_flagged": 6,
+        "unresolved": 7,
+        "verified_evidence": 3
+      }
+    },
+    "Tunisia": {
+      "employers": 2,
+      "researched": 2,
+      "evidenceCollected": 2,
+      "officialWebsite": 1,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 1,
+      "tags": {
+        "risk_flagged": 1,
+        "partial_evidence": 1
+      }
+    },
+    "Central African Republic": {
+      "employers": 5,
+      "researched": 5,
+      "evidenceCollected": 3,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 1,
+      "riskFlagged": 2,
+      "tags": {
+        "unresolved": 2,
+        "risk_flagged": 2,
+        "partial_evidence": 1
+      }
+    },
+    "Sudan": {
+      "employers": 5,
+      "researched": 5,
+      "evidenceCollected": 4,
+      "officialWebsite": 2,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 4,
+      "riskFlagged": 1,
+      "tags": {
+        "partial_evidence": 2,
+        "verified_evidence": 1,
+        "risk_flagged": 1,
+        "unresolved": 1
+      }
+    },
+    "Namibia": {
+      "employers": 5,
+      "researched": 5,
+      "evidenceCollected": 5,
+      "officialWebsite": 2,
+      "identityVerified": 2,
+      "registryVerified": 0,
+      "legalNameQuoted": 3,
+      "contactFound": 3,
+      "riskFlagged": 0,
+      "tags": {
+        "verified_evidence": 2,
+        "partial_evidence": 3
+      }
+    },
+    "Guinea": {
+      "employers": 5,
+      "researched": 5,
+      "evidenceCollected": 3,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 1,
+      "riskFlagged": 1,
+      "tags": {
+        "unresolved": 2,
+        "partial_evidence": 2,
+        "risk_flagged": 1
+      }
+    },
+    "Chad": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 3,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 1,
+      "riskFlagged": 1,
+      "tags": {
+        "partial_evidence": 1,
+        "risk_flagged": 1,
+        "verified_evidence": 1
+      }
+    },
+    "Madagascar": {
+      "employers": 6,
+      "researched": 6,
+      "evidenceCollected": 6,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 4,
+      "contactFound": 5,
+      "riskFlagged": 1,
+      "tags": {
+        "partial_evidence": 5,
+        "risk_flagged": 1
+      }
+    },
+    "Niger": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 1,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 2,
+        "verified_evidence": 1
+      }
+    },
+    "Algeria": {
+      "employers": 9,
+      "researched": 9,
+      "evidenceCollected": 6,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 5,
+      "contactFound": 3,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 3,
+        "partial_evidence": 6
+      }
+    },
+    "Democratic Republic of the Congo": {
+      "employers": 12,
+      "researched": 12,
+      "evidenceCollected": 7,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 6,
+      "contactFound": 5,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 7,
+        "unresolved": 4,
+        "blocked": 1
+      }
+    },
+    "Cabo Verde": {
+      "employers": 1,
+      "researched": 1,
+      "evidenceCollected": 0,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 1
+      }
+    },
+    "Gambia": {
+      "employers": 4,
+      "researched": 4,
+      "evidenceCollected": 4,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 3,
+      "contactFound": 2,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 3,
+        "verified_evidence": 1
+      }
+    },
+    "South Sudan": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 1,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 2,
+        "partial_evidence": 1
+      }
+    },
+    "Sao Tome and Principe": {
+      "employers": 2,
+      "researched": 2,
+      "evidenceCollected": 1,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 1,
+        "verified_evidence": 1
+      }
+    },
+    "Guinea-Bissau": {
+      "employers": 2,
+      "researched": 2,
+      "evidenceCollected": 0,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 2
+      }
+    },
+    "Lesotho": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 3,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 3
+      }
+    },
+    "Liberia": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 2,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 2,
+        "unresolved": 1
+      }
+    },
+    "Somalia": {
+      "employers": 4,
+      "researched": 4,
+      "evidenceCollected": 4,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 2,
+      "contactFound": 4,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 3,
+        "verified_evidence": 1
+      }
+    },
+    "Djibouti": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 1,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 2,
+        "partial_evidence": 1
+      }
+    },
+    "Gabon": {
+      "employers": 2,
+      "researched": 2,
+      "evidenceCollected": 0,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 2
+      }
+    },
+    "Mali": {
+      "employers": 6,
+      "researched": 6,
+      "evidenceCollected": 5,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 3,
+      "contactFound": 3,
+      "riskFlagged": 2,
+      "tags": {
+        "partial_evidence": 3,
+        "unresolved": 1,
+        "risk_flagged": 2
+      }
+    },
+    "Botswana": {
+      "employers": 1,
+      "researched": 1,
+      "evidenceCollected": 0,
+      "officialWebsite": 0,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 0,
+      "riskFlagged": 0,
+      "tags": {
+        "unresolved": 1
+      }
+    },
+    "Burkina Faso": {
+      "employers": 3,
+      "researched": 3,
+      "evidenceCollected": 3,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "partial_evidence": 2,
+        "verified_evidence": 1
+      }
+    },
+    "Eritrea": {
+      "employers": 1,
+      "researched": 1,
+      "evidenceCollected": 1,
+      "officialWebsite": 1,
+      "identityVerified": 0,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 1,
+      "tags": {
+        "risk_flagged": 1
+      }
+    },
+    "Libya": {
+      "employers": 1,
+      "researched": 1,
+      "evidenceCollected": 1,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 1,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "verified_evidence": 1
+      }
+    },
+    "Mauritania": {
+      "employers": 1,
+      "researched": 1,
+      "evidenceCollected": 1,
+      "officialWebsite": 1,
+      "identityVerified": 1,
+      "registryVerified": 0,
+      "legalNameQuoted": 0,
+      "contactFound": 1,
+      "riskFlagged": 0,
+      "tags": {
+        "verified_evidence": 1
+      }
+    }
+  }
+}

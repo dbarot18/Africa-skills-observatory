@@ -1,0 +1,587 @@
+{
+  "postings": 10512,
+  "mapping": {
+    "variant": "after",
+    "decision_threshold": 0.0,
+    "assignment_source": {
+      "decision (agrees with title rule)": 3052,
+      "decision (overrides title rule)": 2591,
+      "decision (no title rule)": 4486,
+      "title rule, model did not assign (core)": 18,
+      "title rule, model did not assign (exact)": 68,
+      "title rule, model did not assign (contained)": 41,
+      "title rule, model did not assign (esco_resolved)": 1
+    },
+    "unidentified_reasons": {
+      "none": 155,
+      "not_identifiable": 100
+    },
+    "calibration_against_rules": [
+      {
+        "threshold": 0.3,
+        "reference_items": 2552,
+        "kept": 2496,
+        "agreement": 0.5304
+      },
+      {
+        "threshold": 0.35,
+        "reference_items": 2552,
+        "kept": 2454,
+        "agreement": 0.5387
+      },
+      {
+        "threshold": 0.4,
+        "reference_items": 2552,
+        "kept": 2395,
+        "agreement": 0.5503
+      },
+      {
+        "threshold": 0.45,
+        "reference_items": 2552,
+        "kept": 2319,
+        "agreement": 0.5623
+      },
+      {
+        "threshold": 0.5,
+        "reference_items": 2552,
+        "kept": 2250,
+        "agreement": 0.5756
+      },
+      {
+        "threshold": 0.55,
+        "reference_items": 2552,
+        "kept": 2193,
+        "agreement": 0.5855
+      },
+      {
+        "threshold": 0.6,
+        "reference_items": 2552,
+        "kept": 2117,
+        "agreement": 0.598
+      },
+      {
+        "threshold": 0.65,
+        "reference_items": 2552,
+        "kept": 2054,
+        "agreement": 0.6076
+      },
+      {
+        "threshold": 0.7,
+        "reference_items": 2552,
+        "kept": 1992,
+        "agreement": 0.617
+      },
+      {
+        "threshold": 0.75,
+        "reference_items": 2552,
+        "kept": 1909,
+        "agreement": 0.6354
+      },
+      {
+        "threshold": 0.8,
+        "reference_items": 2552,
+        "kept": 1829,
+        "agreement": 0.6484
+      },
+      {
+        "threshold": 0.85,
+        "reference_items": 2552,
+        "kept": 1720,
+        "agreement": 0.6703
+      },
+      {
+        "threshold": 0.9,
+        "reference_items": 2552,
+        "kept": 1595,
+        "agreement": 0.6972
+      },
+      {
+        "threshold": 0.95,
+        "reference_items": 2552,
+        "kept": 1434,
+        "agreement": 0.7336
+      }
+    ]
+  },
+  "coverage": {
+    "esco_any_skill": 8985,
+    "esco_zero_skills": 1527,
+    "esco_one_skill": 1927,
+    "onet_occupation_identified": 10257,
+    "onet_distinct_occupations": 326,
+    "onet_tiers": {
+      "decision": 10129,
+      "unmapped": 255,
+      "core": 18,
+      "exact": 68,
+      "contained": 41,
+      "esco_resolved": 1
+    },
+    "zero_esco_but_onet_identified": 1438,
+    "zero_esco_recovered_top": [
+      [
+        "Sales Managers",
+        124
+      ],
+      [
+        "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+        109
+      ],
+      [
+        "General and Operations Managers",
+        66
+      ],
+      [
+        "Project Management Specialists",
+        55
+      ],
+      [
+        "Marketing Managers",
+        48
+      ],
+      [
+        "Business Operations Specialists, All Other",
+        42
+      ],
+      [
+        "Human Resources Specialists",
+        42
+      ],
+      [
+        "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+        42
+      ],
+      [
+        "Human Resources Managers",
+        37
+      ],
+      [
+        "Managers, All Other",
+        28
+      ],
+      [
+        "Market Research Analysts and Marketing Specialists",
+        27
+      ],
+      [
+        "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+        27
+      ],
+      [
+        "Software Developers",
+        23
+      ],
+      [
+        "Transportation, Storage, and Distribution Managers",
+        22
+      ],
+      [
+        "Lawyers",
+        21
+      ]
+    ],
+    "esco_distinct_skills_used": 272
+  },
+  "esco_tag_spread": {
+    "SQL": {
+      "postings_tagged": 2038,
+      "of_which_mapped": 2029,
+      "distinct_onet_occupations": 63,
+      "distinct_soc_major_groups": 8,
+      "share_outside_computing": 0.086
+    },
+    "Finance": {
+      "postings_tagged": 1758,
+      "of_which_mapped": 1717,
+      "distinct_onet_occupations": 125,
+      "distinct_soc_major_groups": 13,
+      "share_outside_computing": 0.628
+    },
+    "Data Analysis": {
+      "postings_tagged": 1613,
+      "of_which_mapped": 1585,
+      "distinct_onet_occupations": 108,
+      "distinct_soc_major_groups": 13,
+      "share_outside_computing": 0.39
+    },
+    "Python": {
+      "postings_tagged": 1458,
+      "of_which_mapped": 1453,
+      "distinct_onet_occupations": 50,
+      "distinct_soc_major_groups": 8,
+      "share_outside_computing": 0.06
+    },
+    "Computer technology": {
+      "postings_tagged": 1398,
+      "of_which_mapped": 1380,
+      "distinct_onet_occupations": 126,
+      "distinct_soc_major_groups": 18,
+      "share_outside_computing": 0.412
+    },
+    "Agile": {
+      "postings_tagged": 1356,
+      "of_which_mapped": 1343,
+      "distinct_onet_occupations": 74,
+      "distinct_soc_major_groups": 9,
+      "share_outside_computing": 0.181
+    },
+    "Microsoft Azure": {
+      "postings_tagged": 1292,
+      "of_which_mapped": 1289,
+      "distinct_onet_occupations": 32,
+      "distinct_soc_major_groups": 6,
+      "share_outside_computing": 0.032
+    },
+    "Amazon Web Services": {
+      "postings_tagged": 1289,
+      "of_which_mapped": 1283,
+      "distinct_onet_occupations": 36,
+      "distinct_soc_major_groups": 8,
+      "share_outside_computing": 0.042
+    },
+    "DevOps": {
+      "postings_tagged": 1282,
+      "of_which_mapped": 1281,
+      "distinct_onet_occupations": 35,
+      "distinct_soc_major_groups": 7,
+      "share_outside_computing": 0.037
+    },
+    "Leadership": {
+      "postings_tagged": 1127,
+      "of_which_mapped": 1113,
+      "distinct_onet_occupations": 130,
+      "distinct_soc_major_groups": 20,
+      "share_outside_computing": 0.695
+    },
+    "Git": {
+      "postings_tagged": 1017,
+      "of_which_mapped": 1017,
+      "distinct_onet_occupations": 39,
+      "distinct_soc_major_groups": 9,
+      "share_outside_computing": 0.033
+    },
+    "Communication": {
+      "postings_tagged": 1001,
+      "of_which_mapped": 980,
+      "distinct_onet_occupations": 142,
+      "distinct_soc_major_groups": 19,
+      "share_outside_computing": 0.769
+    }
+  },
+  "esco_tech_fit": {
+    "technology_tags_checked": 17346,
+    "by_group": {
+      "computing (SOC 15)": {
+        "in_profile": 14934,
+        "checked": 15426,
+        "share_in_profile": 0.968
+      },
+      "all other occupations": {
+        "in_profile": 1197,
+        "checked": 1920,
+        "share_in_profile": 0.623
+      }
+    },
+    "most_common_outside_profile": [
+      [
+        "Kubernetes @ Network and Computer Systems Administrators",
+        50
+      ],
+      [
+        "Git @ Data Warehousing Specialists",
+        49
+      ],
+      [
+        "Salesforce @ Business Operations Specialists, All Other",
+        24
+      ],
+      [
+        "Docker @ Data Warehousing Specialists",
+        24
+      ],
+      [
+        "Python @ Computer Occupations, All Other",
+        20
+      ],
+      [
+        "SQL @ Computer Occupations, All Other",
+        19
+      ],
+      [
+        "Kubernetes @ Computer and Information Systems Managers",
+        16
+      ],
+      [
+        "Salesforce @ Executive Secretaries and Executive Administrative Assistants",
+        16
+      ],
+      [
+        "Microsoft Azure @ Computer Occupations, All Other",
+        15
+      ],
+      [
+        "Amazon Web Services @ Computer Occupations, All Other",
+        15
+      ],
+      [
+        "Kubernetes @ Database Architects",
+        14
+      ],
+      [
+        "Salesforce @ Data Scientists",
+        13
+      ],
+      [
+        "TypeScript @ Software Quality Assurance Analysts and Testers",
+        13
+      ],
+      [
+        "Kubernetes @ Data Warehousing Specialists",
+        13
+      ],
+      [
+        "Power BI @ Computer and Information Systems Managers",
+        12
+      ]
+    ],
+    "esco_skills_that_are_technologies": 50,
+    "esco_skills_that_are_concepts": 222
+  },
+  "profiles": {
+    "mapped_postings_with_no_onet_ratings": 531,
+    "share": 0.052
+  },
+  "job_zones": {
+    "2 Some preparation (high school)": 1097,
+    "3 Medium preparation (vocational / associate)": 1270,
+    "4 Considerable preparation (bachelor's)": 7200,
+    "5 Extensive preparation (graduate)": 254
+  },
+  "in_demand_gap": {
+    "technologies_flagged_in_demand_for_this_demand": 249,
+    "flagged_for_50plus_postings_and_never_mentioned": 23,
+    "largest_gaps": [
+      [
+        "Microsoft Excel",
+        6741,
+        133
+      ],
+      [
+        "Microsoft Office software",
+        6571,
+        0
+      ],
+      [
+        "Microsoft PowerPoint",
+        5216,
+        1
+      ],
+      [
+        "Microsoft Outlook",
+        3728,
+        0
+      ],
+      [
+        "Atlassian JIRA",
+        3378,
+        188
+      ],
+      [
+        "Python",
+        4286,
+        1355
+      ],
+      [
+        "Microsoft Azure software",
+        3997,
+        1132
+      ],
+      [
+        "Structured query language SQL",
+        4667,
+        1893
+      ],
+      [
+        "Amazon Web Services AWS software",
+        3852,
+        1096
+      ],
+      [
+        "C++",
+        2744,
+        62
+      ],
+      [
+        "Linux",
+        2927,
+        413
+      ],
+      [
+        "Go",
+        2348,
+        40
+      ],
+      [
+        "GitHub",
+        2498,
+        249
+      ],
+      [
+        "Oracle Java",
+        2787,
+        633
+      ],
+      [
+        "Git",
+        2934,
+        841
+      ]
+    ],
+    "best_observed": [
+      [
+        "RESTful API",
+        2050,
+        1055
+      ],
+      [
+        "Amazon Web Services AWS CloudFormation",
+        416,
+        196
+      ],
+      [
+        "Google Analytics",
+        234,
+        106
+      ],
+      [
+        "Figma",
+        193,
+        81
+      ],
+      [
+        "Autodesk Revit",
+        97,
+        40
+      ],
+      [
+        "Structured query language SQL",
+        4667,
+        1893
+      ],
+      [
+        "Jenkins CI",
+        2464,
+        876
+      ],
+      [
+        "Microsoft Playwright",
+        120,
+        39
+      ],
+      [
+        "Python",
+        4286,
+        1355
+      ],
+      [
+        "Adobe Illustrator",
+        267,
+        82
+      ]
+    ]
+  },
+  "unrepresentable": {
+    "onet_skills_rated": 35,
+    "important_ge_3": 16,
+    "important_not_representable": [
+      "Critical Thinking",
+      "Active Listening",
+      "Reading Comprehension",
+      "Speaking",
+      "Judgment and Decision Making",
+      "Complex Problem Solving",
+      "Writing",
+      "Active Learning",
+      "Monitoring",
+      "Time Management",
+      "Social Perceptiveness",
+      "Coordination",
+      "Systems Analysis",
+      "Systems Evaluation",
+      "Persuasion",
+      "Service Orientation"
+    ],
+    "important_representable": []
+  },
+  "unmapped": {
+    "postings": 255,
+    "distinct_cleaned_titles": 218,
+    "top50_titles_share": 0.341,
+    "top_titles": [
+      [
+        "resident coordinator",
+        7
+      ],
+      [
+        "",
+        6
+      ],
+      [
+        "associate",
+        6
+      ],
+      [
+        "assistant manager",
+        3
+      ],
+      [
+        "real time analyst",
+        3
+      ],
+      [
+        "product owner",
+        3
+      ],
+      [
+        "humanitarian affairs officer",
+        2
+      ],
+      [
+        "consultant",
+        2
+      ],
+      [
+        "support group",
+        2
+      ],
+      [
+        "analyst",
+        2
+      ]
+    ],
+    "top5_head_nouns": [
+      [
+        "manager",
+        41
+      ],
+      [
+        "analyst",
+        13
+      ],
+      [
+        "specialist",
+        9
+      ],
+      [
+        "support",
+        8
+      ],
+      [
+        "consultant",
+        8
+      ]
+    ],
+    "top5_head_nouns_share": 0.31
+  },
+  "mapped_computing_share": 0.424
+}

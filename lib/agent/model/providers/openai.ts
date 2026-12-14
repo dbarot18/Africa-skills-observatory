@@ -188,17 +188,22 @@ export function parseResponse(payload: Record<string, unknown>, config: Config):
 
   const usage = (payload.usage ?? {}) as Record<string, unknown>;
   const finish = String(choice.finish_reason ?? "");
+  const toolUse = content.some((b) => b.type === "tool_use");
 
   return {
     id: String(payload.id ?? ""),
     model: String(payload.model ?? config.model),
     role: "assistant",
     content,
-    // Fall back to inspecting the content: a server that omits finish_reason would
-    // otherwise look like it never requested a tool.
+    // A forced tool_choice on ASU's gateway returns the call with finish_reason
+    // "stop" (measured with deepseek-v4-1-flash, 2026-12-14), so "stop" plus a tool
+    // call means tool_use, as STOP plus a functionCall does in the Google adapter.
+    // Otherwise fall back to inspecting the content: a server that omits
+    // finish_reason would look like it never requested a tool.
     stop_reason:
-      STOP_REASONS[finish] ??
-      (content.some((b) => b.type === "tool_use") ? "tool_use" : finish || null),
+      toolUse && finish === "stop"
+        ? "tool_use"
+        : STOP_REASONS[finish] ?? (toolUse ? "tool_use" : finish || null),
     usage:
       typeof usage.prompt_tokens === "number" || typeof usage.completion_tokens === "number"
         ? {

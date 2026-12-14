@@ -9,6 +9,19 @@ const nextConfig: NextConfig = {
   // deploy, set EMBED_BASE_URL so the copilot embeds its one short question per
   // request over HTTP instead. See lib/vector/embed.ts.
   serverExternalPackages: ["pdfkit", "@prisma/client", "@huggingface/transformers"],
+  // The TEC learning-paths page is a static file built by onet/scripts/learning_paths_page.py into
+  // public/learning-paths/. Served from this origin it reads live counts from /api/learning-paths.
+  async rewrites() {
+    return [{ source: "/learning-paths", destination: "/learning-paths/index.html" }];
+  },
+  // Locally, learning paths and faculty mode run as their own server: this app on
+  // port 3002 with LEARNING_PATHS_STANDALONE=1, so its root opens learning paths
+  // instead of the dashboard. Unset (the dashboard, any deployment): no redirect.
+  async redirects() {
+    return process.env.LEARNING_PATHS_STANDALONE
+      ? [{ source: "/", destination: "/learning-paths", permanent: false }]
+      : [];
+  },
 };
 
 export default nextConfig;

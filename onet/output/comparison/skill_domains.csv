@@ -1,0 +1,545 @@
+domain,postings_rated,type,element,domain_mean_importance,all_demand_mean,lift
+Computer and Mathematical,4298,skill,Active Learning,3.451,3.449,0.002
+Computer and Mathematical,4298,skill,Active Listening,3.585,3.788,-0.203
+Computer and Mathematical,4298,skill,Complex Problem Solving,3.544,3.502,0.042
+Computer and Mathematical,4298,skill,Coordination,3.006,3.235,-0.229
+Computer and Mathematical,4298,skill,Critical Thinking,3.914,3.807,0.107
+Computer and Mathematical,4298,skill,Equipment Maintenance,1.362,1.209,0.153
+Computer and Mathematical,4298,skill,Equipment Selection,1.869,1.467,0.402
+Computer and Mathematical,4298,skill,Installation,1.628,1.287,0.341
+Computer and Mathematical,4298,skill,Instructing,2.862,2.955,-0.093
+Computer and Mathematical,4298,skill,Judgment and Decision Making,3.541,3.527,0.014
+Computer and Mathematical,4298,skill,Learning Strategies,2.777,2.863,-0.087
+Computer and Mathematical,4298,skill,Management of Financial Resources,1.794,2.17,-0.375
+Computer and Mathematical,4298,skill,Management of Material Resources,1.77,2.089,-0.319
+Computer and Mathematical,4298,skill,Management of Personnel Resources,2.418,2.761,-0.343
+Computer and Mathematical,4298,skill,Mathematics,2.987,2.867,0.119
+Computer and Mathematical,4298,skill,Monitoring,3.165,3.345,-0.18
+Computer and Mathematical,4298,skill,Negotiation,2.562,2.969,-0.406
+Computer and Mathematical,4298,skill,Operation and Control,1.905,1.62,0.286
+Computer and Mathematical,4298,skill,Operations Analysis,2.954,2.526,0.428
+Computer and Mathematical,4298,skill,Operations Monitoring,2.613,2.218,0.395
+Computer and Mathematical,4298,skill,Persuasion,2.762,3.1,-0.338
+Computer and Mathematical,4298,skill,Programming,3.64,2.578,1.062
+Computer and Mathematical,4298,skill,Quality Control Analysis,2.655,2.211,0.444
+Computer and Mathematical,4298,skill,Reading Comprehension,3.739,3.777,-0.038
+Computer and Mathematical,4298,skill,Repairing,1.307,1.182,0.125
+Computer and Mathematical,4298,skill,Science,2.191,1.775,0.416
+Computer and Mathematical,4298,skill,Service Orientation,2.836,3.098,-0.262
+Computer and Mathematical,4298,skill,Social Perceptiveness,2.924,3.246,-0.322
+Computer and Mathematical,4298,skill,Speaking,3.421,3.685,-0.264
+Computer and Mathematical,4298,skill,Systems Analysis,3.427,3.222,0.205
+Computer and Mathematical,4298,skill,Systems Evaluation,3.325,3.169,0.156
+Computer and Mathematical,4298,skill,Technology Design,2.759,2.188,0.571
+Computer and Mathematical,4298,skill,Time Management,3.072,3.264,-0.193
+Computer and Mathematical,4298,skill,Troubleshooting,2.315,1.763,0.552
+Computer and Mathematical,4298,skill,Writing,3.379,3.487,-0.109
+Computer and Mathematical,4298,knowledge,Administration and Management,2.619,3.222,-0.602
+Computer and Mathematical,4298,knowledge,Administrative,2.287,2.795,-0.509
+Computer and Mathematical,4298,knowledge,Biology,1.138,1.212,-0.073
+Computer and Mathematical,4298,knowledge,Building and Construction,1.268,1.412,-0.143
+Computer and Mathematical,4298,knowledge,Chemistry,1.217,1.33,-0.113
+Computer and Mathematical,4298,knowledge,Communications and Media,2.11,2.503,-0.393
+Computer and Mathematical,4298,knowledge,Computers and Electronics,4.582,3.814,0.768
+Computer and Mathematical,4298,knowledge,Customer and Personal Service,3.23,3.684,-0.454
+Computer and Mathematical,4298,knowledge,Design,2.733,2.339,0.394
+Computer and Mathematical,4298,knowledge,Economics and Accounting,2.259,2.553,-0.294
+Computer and Mathematical,4298,knowledge,Education and Training,2.662,2.776,-0.113
+Computer and Mathematical,4298,knowledge,Engineering and Technology,3.01,2.494,0.515
+Computer and Mathematical,4298,knowledge,English Language,3.428,3.766,-0.338
+Computer and Mathematical,4298,knowledge,Fine Arts,1.121,1.233,-0.112
+Computer and Mathematical,4298,knowledge,Food Production,1.111,1.214,-0.102
+Computer and Mathematical,4298,knowledge,Foreign Language,1.215,1.415,-0.199
+Computer and Mathematical,4298,knowledge,Geography,1.457,1.647,-0.191
+Computer and Mathematical,4298,knowledge,History and Archeology,1.158,1.273,-0.115
+Computer and Mathematical,4298,knowledge,Law and Government,1.883,2.309,-0.425
+Computer and Mathematical,4298,knowledge,Mathematics,3.44,3.241,0.199
+Computer and Mathematical,4298,knowledge,Mechanical,1.533,1.621,-0.088
+Computer and Mathematical,4298,knowledge,Medicine and Dentistry,1.132,1.264,-0.132
+Computer and Mathematical,4298,knowledge,Personnel and Human Resources,2.171,2.601,-0.429
+Computer and Mathematical,4298,knowledge,Philosophy and Theology,1.25,1.401,-0.151
+Computer and Mathematical,4298,knowledge,Physics,1.409,1.419,-0.01
+Computer and Mathematical,4298,knowledge,Production and Processing,2.287,2.287,0.0
+Computer and Mathematical,4298,knowledge,Psychology,1.718,2.112,-0.394
+Computer and Mathematical,4298,knowledge,Public Safety and Security,2.207,2.295,-0.088
+Computer and Mathematical,4298,knowledge,Sales and Marketing,2.036,2.66,-0.624
+Computer and Mathematical,4298,knowledge,Sociology and Anthropology,1.456,1.747,-0.29
+Computer and Mathematical,4298,knowledge,Telecommunications,2.612,2.372,0.24
+Computer and Mathematical,4298,knowledge,Therapy and Counseling,1.118,1.365,-0.247
+Computer and Mathematical,4298,knowledge,Transportation,1.497,1.737,-0.24
+Management,2152,skill,Active Learning,3.674,3.449,0.225
+Management,2152,skill,Active Listening,4.031,3.788,0.242
+Management,2152,skill,Complex Problem Solving,3.739,3.502,0.237
+Management,2152,skill,Coordination,3.777,3.235,0.542
+Management,2152,skill,Critical Thinking,3.915,3.807,0.108
+Management,2152,skill,Equipment Maintenance,1.106,1.209,-0.103
+Management,2152,skill,Equipment Selection,1.166,1.467,-0.301
+Management,2152,skill,Installation,1.006,1.287,-0.281
+Management,2152,skill,Instructing,3.284,2.955,0.329
+Management,2152,skill,Judgment and Decision Making,3.796,3.527,0.269
+Management,2152,skill,Learning Strategies,3.201,2.863,0.338
+Management,2152,skill,Management of Financial Resources,3.017,2.17,0.847
+Management,2152,skill,Management of Material Resources,2.793,2.089,0.705
+Management,2152,skill,Management of Personnel Resources,3.629,2.761,0.868
+Management,2152,skill,Mathematics,3.005,2.867,0.138
+Management,2152,skill,Monitoring,3.857,3.345,0.512
+Management,2152,skill,Negotiation,3.549,2.969,0.581
+Management,2152,skill,Operation and Control,1.543,1.62,-0.076
+Management,2152,skill,Operations Analysis,2.563,2.526,0.037
+Management,2152,skill,Operations Monitoring,2.052,2.218,-0.167
+Management,2152,skill,Persuasion,3.583,3.1,0.483
+Management,2152,skill,Programming,1.758,2.578,-0.82
+Management,2152,skill,Quality Control Analysis,2.093,2.211,-0.118
+Management,2152,skill,Reading Comprehension,3.958,3.777,0.181
+Management,2152,skill,Repairing,1.105,1.182,-0.077
+Management,2152,skill,Science,1.571,1.775,-0.203
+Management,2152,skill,Service Orientation,3.346,3.098,0.248
+Management,2152,skill,Social Perceptiveness,3.725,3.246,0.479
+Management,2152,skill,Speaking,3.99,3.685,0.306
+Management,2152,skill,Systems Analysis,3.366,3.222,0.144
+Management,2152,skill,Systems Evaluation,3.466,3.169,0.298
+Management,2152,skill,Technology Design,1.711,2.188,-0.477
+Management,2152,skill,Time Management,3.685,3.264,0.421
+Management,2152,skill,Troubleshooting,1.434,1.763,-0.329
+Management,2152,skill,Writing,3.642,3.487,0.155
+Management,2152,knowledge,Administration and Management,4.104,3.222,0.882
+Management,2152,knowledge,Administrative,3.054,2.795,0.259
+Management,2152,knowledge,Biology,1.274,1.212,0.062
+Management,2152,knowledge,Building and Construction,1.598,1.412,0.186
+Management,2152,knowledge,Chemistry,1.449,1.33,0.118
+Management,2152,knowledge,Communications and Media,2.954,2.503,0.451
+Management,2152,knowledge,Computers and Electronics,3.172,3.814,-0.642
+Management,2152,knowledge,Customer and Personal Service,4.181,3.684,0.498
+Management,2152,knowledge,Design,2.092,2.339,-0.248
+Management,2152,knowledge,Economics and Accounting,3.103,2.553,0.55
+Management,2152,knowledge,Education and Training,3.213,2.776,0.437
+Management,2152,knowledge,Engineering and Technology,2.254,2.494,-0.241
+Management,2152,knowledge,English Language,3.988,3.766,0.222
+Management,2152,knowledge,Fine Arts,1.245,1.233,0.012
+Management,2152,knowledge,Food Production,1.296,1.214,0.082
+Management,2152,knowledge,Foreign Language,1.63,1.415,0.215
+Management,2152,knowledge,Geography,1.886,1.647,0.238
+Management,2152,knowledge,History and Archeology,1.362,1.273,0.09
+Management,2152,knowledge,Law and Government,2.774,2.309,0.465
+Management,2152,knowledge,Mathematics,3.205,3.241,-0.036
+Management,2152,knowledge,Mechanical,1.833,1.621,0.213
+Management,2152,knowledge,Medicine and Dentistry,1.303,1.264,0.039
+Management,2152,knowledge,Personnel and Human Resources,3.477,2.601,0.876
+Management,2152,knowledge,Philosophy and Theology,1.538,1.401,0.137
+Management,2152,knowledge,Physics,1.458,1.419,0.039
+Management,2152,knowledge,Production and Processing,2.491,2.287,0.204
+Management,2152,knowledge,Psychology,2.595,2.112,0.483
+Management,2152,knowledge,Public Safety and Security,2.542,2.295,0.247
+Management,2152,knowledge,Sales and Marketing,3.436,2.66,0.776
+Management,2152,knowledge,Sociology and Anthropology,2.055,1.747,0.308
+Management,2152,knowledge,Telecommunications,2.222,2.372,-0.149
+Management,2152,knowledge,Therapy and Counseling,1.685,1.365,0.32
+Management,2152,knowledge,Transportation,2.015,1.737,0.278
+Business and Financial Operations,1092,skill,Active Learning,3.455,3.449,0.006
+Business and Financial Operations,1092,skill,Active Listening,3.875,3.788,0.087
+Business and Financial Operations,1092,skill,Complex Problem Solving,3.525,3.502,0.022
+Business and Financial Operations,1092,skill,Coordination,3.249,3.235,0.013
+Business and Financial Operations,1092,skill,Critical Thinking,3.832,3.807,0.025
+Business and Financial Operations,1092,skill,Equipment Maintenance,1.036,1.209,-0.173
+Business and Financial Operations,1092,skill,Equipment Selection,1.06,1.467,-0.407
+Business and Financial Operations,1092,skill,Installation,1.01,1.287,-0.277
+Business and Financial Operations,1092,skill,Instructing,2.985,2.955,0.03
+Business and Financial Operations,1092,skill,Judgment and Decision Making,3.63,3.527,0.103
+Business and Financial Operations,1092,skill,Learning Strategies,2.935,2.863,0.071
+Business and Financial Operations,1092,skill,Management of Financial Resources,2.432,2.17,0.262
+Business and Financial Operations,1092,skill,Management of Material Resources,2.295,2.089,0.206
+Business and Financial Operations,1092,skill,Management of Personnel Resources,2.888,2.761,0.127
+Business and Financial Operations,1092,skill,Mathematics,2.835,2.867,-0.033
+Business and Financial Operations,1092,skill,Monitoring,3.368,3.345,0.023
+Business and Financial Operations,1092,skill,Negotiation,3.054,2.969,0.085
+Business and Financial Operations,1092,skill,Operation and Control,1.152,1.62,-0.468
+Business and Financial Operations,1092,skill,Operations Analysis,2.126,2.526,-0.4
+Business and Financial Operations,1092,skill,Operations Monitoring,1.73,2.218,-0.489
+Business and Financial Operations,1092,skill,Persuasion,3.18,3.1,0.08
+Business and Financial Operations,1092,skill,Programming,1.857,2.578,-0.721
+Business and Financial Operations,1092,skill,Quality Control Analysis,1.813,2.211,-0.398
+Business and Financial Operations,1092,skill,Reading Comprehension,3.87,3.777,0.093
+Business and Financial Operations,1092,skill,Repairing,1.013,1.182,-0.168
+Business and Financial Operations,1092,skill,Science,1.444,1.775,-0.331
+Business and Financial Operations,1092,skill,Service Orientation,3.117,3.098,0.019
+Business and Financial Operations,1092,skill,Social Perceptiveness,3.35,3.246,0.105
+Business and Financial Operations,1092,skill,Speaking,3.798,3.685,0.113
+Business and Financial Operations,1092,skill,Systems Analysis,3.091,3.222,-0.131
+Business and Financial Operations,1092,skill,Systems Evaluation,3.024,3.169,-0.145
+Business and Financial Operations,1092,skill,Technology Design,1.791,2.188,-0.397
+Business and Financial Operations,1092,skill,Time Management,3.205,3.264,-0.059
+Business and Financial Operations,1092,skill,Troubleshooting,1.237,1.763,-0.526
+Business and Financial Operations,1092,skill,Writing,3.744,3.487,0.256
+Business and Financial Operations,1092,knowledge,Administration and Management,3.585,3.222,0.363
+Business and Financial Operations,1092,knowledge,Administrative,3.283,2.795,0.488
+Business and Financial Operations,1092,knowledge,Biology,1.239,1.212,0.027
+Business and Financial Operations,1092,knowledge,Building and Construction,1.42,1.412,0.009
+Business and Financial Operations,1092,knowledge,Chemistry,1.224,1.33,-0.106
+Business and Financial Operations,1092,knowledge,Communications and Media,2.75,2.503,0.247
+Business and Financial Operations,1092,knowledge,Computers and Electronics,3.096,3.814,-0.718
+Business and Financial Operations,1092,knowledge,Customer and Personal Service,3.561,3.684,-0.123
+Business and Financial Operations,1092,knowledge,Design,1.865,2.339,-0.474
+Business and Financial Operations,1092,knowledge,Economics and Accounting,2.807,2.553,0.254
+Business and Financial Operations,1092,knowledge,Education and Training,2.673,2.776,-0.103
+Business and Financial Operations,1092,knowledge,Engineering and Technology,1.844,2.494,-0.65
+Business and Financial Operations,1092,knowledge,English Language,4.06,3.766,0.294
+Business and Financial Operations,1092,knowledge,Fine Arts,1.165,1.233,-0.068
+Business and Financial Operations,1092,knowledge,Food Production,1.221,1.214,0.007
+Business and Financial Operations,1092,knowledge,Foreign Language,1.525,1.415,0.11
+Business and Financial Operations,1092,knowledge,Geography,1.768,1.647,0.12
+Business and Financial Operations,1092,knowledge,History and Archeology,1.354,1.273,0.081
+Business and Financial Operations,1092,knowledge,Law and Government,2.852,2.309,0.544
+Business and Financial Operations,1092,knowledge,Mathematics,2.994,3.241,-0.246
+Business and Financial Operations,1092,knowledge,Mechanical,1.402,1.621,-0.218
+Business and Financial Operations,1092,knowledge,Medicine and Dentistry,1.333,1.264,0.069
+Business and Financial Operations,1092,knowledge,Personnel and Human Resources,2.842,2.601,0.241
+Business and Financial Operations,1092,knowledge,Philosophy and Theology,1.509,1.401,0.108
+Business and Financial Operations,1092,knowledge,Physics,1.236,1.419,-0.183
+Business and Financial Operations,1092,knowledge,Production and Processing,2.036,2.287,-0.25
+Business and Financial Operations,1092,knowledge,Psychology,2.421,2.112,0.309
+Business and Financial Operations,1092,knowledge,Public Safety and Security,2.131,2.295,-0.163
+Business and Financial Operations,1092,knowledge,Sales and Marketing,2.559,2.66,-0.101
+Business and Financial Operations,1092,knowledge,Sociology and Anthropology,2.048,1.747,0.301
+Business and Financial Operations,1092,knowledge,Telecommunications,2.148,2.372,-0.224
+Business and Financial Operations,1092,knowledge,Therapy and Counseling,1.499,1.365,0.134
+Business and Financial Operations,1092,knowledge,Transportation,1.646,1.737,-0.091
+Sales and Related,929,skill,Active Learning,3.305,3.449,-0.144
+Sales and Related,929,skill,Active Listening,3.916,3.788,0.128
+Sales and Related,929,skill,Complex Problem Solving,3.105,3.502,-0.397
+Sales and Related,929,skill,Coordination,3.071,3.235,-0.164
+Sales and Related,929,skill,Critical Thinking,3.437,3.807,-0.37
+Sales and Related,929,skill,Equipment Maintenance,1.009,1.209,-0.2
+Sales and Related,929,skill,Equipment Selection,1.113,1.467,-0.353
+Sales and Related,929,skill,Installation,1.003,1.287,-0.284
+Sales and Related,929,skill,Instructing,2.765,2.955,-0.19
+Sales and Related,929,skill,Judgment and Decision Making,3.129,3.527,-0.398
+Sales and Related,929,skill,Learning Strategies,2.506,2.863,-0.357
+Sales and Related,929,skill,Management of Financial Resources,2.124,2.17,-0.046
+Sales and Related,929,skill,Management of Material Resources,2.012,2.089,-0.077
+Sales and Related,929,skill,Management of Personnel Resources,2.459,2.761,-0.302
+Sales and Related,929,skill,Mathematics,2.634,2.867,-0.233
+Sales and Related,929,skill,Monitoring,3.142,3.345,-0.203
+Sales and Related,929,skill,Negotiation,3.474,2.969,0.505
+Sales and Related,929,skill,Operation and Control,1.318,1.62,-0.301
+Sales and Related,929,skill,Operations Analysis,1.55,2.526,-0.976
+Sales and Related,929,skill,Operations Monitoring,1.691,2.218,-0.527
+Sales and Related,929,skill,Persuasion,3.593,3.1,0.494
+Sales and Related,929,skill,Programming,1.636,2.578,-0.942
+Sales and Related,929,skill,Quality Control Analysis,1.338,2.211,-0.873
+Sales and Related,929,skill,Reading Comprehension,3.559,3.777,-0.218
+Sales and Related,929,skill,Repairing,1.006,1.182,-0.176
+Sales and Related,929,skill,Science,1.119,1.775,-0.656
+Sales and Related,929,skill,Service Orientation,3.437,3.098,0.339
+Sales and Related,929,skill,Social Perceptiveness,3.526,3.246,0.28
+Sales and Related,929,skill,Speaking,3.928,3.685,0.243
+Sales and Related,929,skill,Systems Analysis,2.813,3.222,-0.409
+Sales and Related,929,skill,Systems Evaluation,2.671,3.169,-0.498
+Sales and Related,929,skill,Technology Design,1.671,2.188,-0.517
+Sales and Related,929,skill,Time Management,3.276,3.264,0.012
+Sales and Related,929,skill,Troubleshooting,1.124,1.763,-0.639
+Sales and Related,929,skill,Writing,3.334,3.487,-0.153
+Sales and Related,929,knowledge,Administration and Management,3.446,3.222,0.225
+Sales and Related,929,knowledge,Administrative,3.271,2.795,0.476
+Sales and Related,929,knowledge,Biology,1.084,1.212,-0.127
+Sales and Related,929,knowledge,Building and Construction,1.385,1.412,-0.027
+Sales and Related,929,knowledge,Chemistry,1.43,1.33,0.1
+Sales and Related,929,knowledge,Communications and Media,2.506,2.503,0.003
+Sales and Related,929,knowledge,Computers and Electronics,3.127,3.814,-0.688
+Sales and Related,929,knowledge,Customer and Personal Service,4.565,3.684,0.881
+Sales and Related,929,knowledge,Design,1.838,2.339,-0.502
+Sales and Related,929,knowledge,Economics and Accounting,2.452,2.553,-0.102
+Sales and Related,929,knowledge,Education and Training,2.449,2.776,-0.327
+Sales and Related,929,knowledge,Engineering and Technology,2.061,2.494,-0.434
+Sales and Related,929,knowledge,English Language,4.102,3.766,0.336
+Sales and Related,929,knowledge,Fine Arts,1.212,1.233,-0.021
+Sales and Related,929,knowledge,Food Production,1.407,1.214,0.193
+Sales and Related,929,knowledge,Foreign Language,1.407,1.415,-0.008
+Sales and Related,929,knowledge,Geography,1.568,1.647,-0.079
+Sales and Related,929,knowledge,History and Archeology,1.156,1.273,-0.116
+Sales and Related,929,knowledge,Law and Government,2.345,2.309,0.036
+Sales and Related,929,knowledge,Mathematics,3.132,3.241,-0.109
+Sales and Related,929,knowledge,Mechanical,1.629,1.621,0.008
+Sales and Related,929,knowledge,Medicine and Dentistry,1.297,1.264,0.033
+Sales and Related,929,knowledge,Personnel and Human Resources,2.309,2.601,-0.292
+Sales and Related,929,knowledge,Philosophy and Theology,1.31,1.401,-0.091
+Sales and Related,929,knowledge,Physics,1.388,1.419,-0.031
+Sales and Related,929,knowledge,Production and Processing,2.136,2.287,-0.15
+Sales and Related,929,knowledge,Psychology,2.153,2.112,0.041
+Sales and Related,929,knowledge,Public Safety and Security,1.923,2.295,-0.372
+Sales and Related,929,knowledge,Sales and Marketing,3.878,2.66,1.218
+Sales and Related,929,knowledge,Sociology and Anthropology,1.663,1.747,-0.083
+Sales and Related,929,knowledge,Telecommunications,2.007,2.372,-0.365
+Sales and Related,929,knowledge,Therapy and Counseling,1.262,1.365,-0.103
+Sales and Related,929,knowledge,Transportation,1.975,1.737,0.237
+Office and Administrative Support,543,skill,Active Learning,2.973,3.449,-0.476
+Office and Administrative Support,543,skill,Active Listening,3.946,3.788,0.157
+Office and Administrative Support,543,skill,Complex Problem Solving,3.038,3.502,-0.464
+Office and Administrative Support,543,skill,Coordination,3.083,3.235,-0.153
+Office and Administrative Support,543,skill,Critical Thinking,3.268,3.807,-0.539
+Office and Administrative Support,543,skill,Equipment Maintenance,1.005,1.209,-0.205
+Office and Administrative Support,543,skill,Equipment Selection,1.034,1.467,-0.433
+Office and Administrative Support,543,skill,Installation,1.001,1.287,-0.286
+Office and Administrative Support,543,skill,Instructing,2.727,2.955,-0.228
+Office and Administrative Support,543,skill,Judgment and Decision Making,3.001,3.527,-0.526
+Office and Administrative Support,543,skill,Learning Strategies,2.631,2.863,-0.232
+Office and Administrative Support,543,skill,Management of Financial Resources,1.625,2.17,-0.544
+Office and Administrative Support,543,skill,Management of Material Resources,1.673,2.089,-0.415
+Office and Administrative Support,543,skill,Management of Personnel Resources,2.455,2.761,-0.305
+Office and Administrative Support,543,skill,Mathematics,2.437,2.867,-0.43
+Office and Administrative Support,543,skill,Monitoring,3.119,3.345,-0.226
+Office and Administrative Support,543,skill,Negotiation,2.904,2.969,-0.064
+Office and Administrative Support,543,skill,Operation and Control,1.127,1.62,-0.492
+Office and Administrative Support,543,skill,Operations Analysis,1.633,2.526,-0.893
+Office and Administrative Support,543,skill,Operations Monitoring,1.797,2.218,-0.421
+Office and Administrative Support,543,skill,Persuasion,2.899,3.1,-0.201
+Office and Administrative Support,543,skill,Programming,1.62,2.578,-0.958
+Office and Administrative Support,543,skill,Quality Control Analysis,1.578,2.211,-0.633
+Office and Administrative Support,543,skill,Reading Comprehension,3.623,3.777,-0.154
+Office and Administrative Support,543,skill,Repairing,1.03,1.182,-0.151
+Office and Administrative Support,543,skill,Science,1.089,1.775,-0.686
+Office and Administrative Support,543,skill,Service Orientation,3.718,3.098,0.62
+Office and Administrative Support,543,skill,Social Perceptiveness,3.14,3.246,-0.106
+Office and Administrative Support,543,skill,Speaking,3.847,3.685,0.163
+Office and Administrative Support,543,skill,Systems Analysis,2.378,3.222,-0.844
+Office and Administrative Support,543,skill,Systems Evaluation,2.342,3.169,-0.827
+Office and Administrative Support,543,skill,Technology Design,1.706,2.188,-0.481
+Office and Administrative Support,543,skill,Time Management,3.198,3.264,-0.066
+Office and Administrative Support,543,skill,Troubleshooting,1.102,1.763,-0.661
+Office and Administrative Support,543,skill,Writing,3.299,3.487,-0.189
+Office and Administrative Support,543,knowledge,Administration and Management,3.423,3.222,0.202
+Office and Administrative Support,543,knowledge,Administrative,3.746,2.795,0.951
+Office and Administrative Support,543,knowledge,Biology,1.209,1.212,-0.002
+Office and Administrative Support,543,knowledge,Building and Construction,1.245,1.412,-0.166
+Office and Administrative Support,543,knowledge,Chemistry,1.272,1.33,-0.059
+Office and Administrative Support,543,knowledge,Communications and Media,2.341,2.503,-0.162
+Office and Administrative Support,543,knowledge,Computers and Electronics,3.303,3.814,-0.511
+Office and Administrative Support,543,knowledge,Customer and Personal Service,4.183,3.684,0.499
+Office and Administrative Support,543,knowledge,Design,1.277,2.339,-1.063
+Office and Administrative Support,543,knowledge,Economics and Accounting,2.727,2.553,0.174
+Office and Administrative Support,543,knowledge,Education and Training,2.49,2.776,-0.286
+Office and Administrative Support,543,knowledge,Engineering and Technology,1.479,2.494,-1.015
+Office and Administrative Support,543,knowledge,English Language,3.962,3.766,0.196
+Office and Administrative Support,543,knowledge,Fine Arts,1.123,1.233,-0.11
+Office and Administrative Support,543,knowledge,Food Production,1.154,1.214,-0.06
+Office and Administrative Support,543,knowledge,Foreign Language,1.484,1.415,0.069
+Office and Administrative Support,543,knowledge,Geography,1.573,1.647,-0.074
+Office and Administrative Support,543,knowledge,History and Archeology,1.15,1.273,-0.123
+Office and Administrative Support,543,knowledge,Law and Government,2.163,2.309,-0.145
+Office and Administrative Support,543,knowledge,Mathematics,3.083,3.241,-0.158
+Office and Administrative Support,543,knowledge,Mechanical,1.372,1.621,-0.249
+Office and Administrative Support,543,knowledge,Medicine and Dentistry,1.566,1.264,0.302
+Office and Administrative Support,543,knowledge,Personnel and Human Resources,2.636,2.601,0.035
+Office and Administrative Support,543,knowledge,Philosophy and Theology,1.493,1.401,0.092
+Office and Administrative Support,543,knowledge,Physics,1.231,1.419,-0.188
+Office and Administrative Support,543,knowledge,Production and Processing,1.887,2.287,-0.399
+Office and Administrative Support,543,knowledge,Psychology,2.09,2.112,-0.022
+Office and Administrative Support,543,knowledge,Public Safety and Security,2.63,2.295,0.335
+Office and Administrative Support,543,knowledge,Sales and Marketing,2.596,2.66,-0.064
+Office and Administrative Support,543,knowledge,Sociology and Anthropology,1.729,1.747,-0.018
+Office and Administrative Support,543,knowledge,Telecommunications,2.279,2.372,-0.093
+Office and Administrative Support,543,knowledge,Therapy and Counseling,1.542,1.365,0.177
+Office and Administrative Support,543,knowledge,Transportation,2.057,1.737,0.319
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Active Learning,3.226,3.449,-0.223
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Active Listening,3.863,3.788,0.074
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Complex Problem Solving,3.219,3.502,-0.283
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Coordination,3.269,3.235,0.034
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Critical Thinking,3.553,3.807,-0.254
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Equipment Maintenance,1.027,1.209,-0.182
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Equipment Selection,1.149,1.467,-0.318
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Installation,1.001,1.287,-0.286
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Instructing,2.765,2.955,-0.19
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Judgment and Decision Making,3.243,3.527,-0.284
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Learning Strategies,2.764,2.863,-0.1
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Management of Financial Resources,1.791,2.17,-0.379
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Management of Material Resources,1.812,2.089,-0.277
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Management of Personnel Resources,2.427,2.761,-0.333
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Mathematics,1.94,2.867,-0.927
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Monitoring,3.027,3.345,-0.318
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Negotiation,2.969,2.969,0.001
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Operation and Control,1.196,1.62,-0.423
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Operations Analysis,2.416,2.526,-0.11
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Operations Monitoring,1.796,2.218,-0.422
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Persuasion,3.166,3.1,0.066
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Programming,1.804,2.578,-0.774
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Quality Control Analysis,1.775,2.211,-0.436
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Reading Comprehension,3.629,3.777,-0.147
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Repairing,1.028,1.182,-0.154
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Science,1.182,1.775,-0.592
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Service Orientation,2.945,3.098,-0.153
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Social Perceptiveness,3.303,3.246,0.057
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Speaking,3.664,3.685,-0.021
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Systems Analysis,2.787,3.222,-0.435
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Systems Evaluation,2.642,3.169,-0.527
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Technology Design,1.94,2.188,-0.248
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Time Management,3.425,3.264,0.16
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Troubleshooting,1.134,1.763,-0.629
+"Arts, Design, Entertainment, Sports, and Media",279,skill,Writing,3.784,3.487,0.296
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Administration and Management,3.182,3.222,-0.04
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Administrative,2.96,2.795,0.165
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Biology,1.249,1.212,0.037
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Building and Construction,1.437,1.412,0.025
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Chemistry,1.214,1.33,-0.116
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Communications and Media,4.335,2.503,1.832
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Computers and Electronics,3.86,3.814,0.046
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Customer and Personal Service,3.508,3.684,-0.175
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Design,3.467,2.339,1.127
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Economics and Accounting,2.26,2.553,-0.294
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Education and Training,2.655,2.776,-0.121
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Engineering and Technology,2.156,2.494,-0.338
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,English Language,4.3,3.766,0.534
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Fine Arts,3.108,1.233,1.875
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Food Production,1.15,1.214,-0.063
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Foreign Language,1.767,1.415,0.353
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Geography,2.071,1.647,0.424
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,History and Archeology,1.886,1.273,0.613
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Law and Government,2.075,2.309,-0.234
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Mathematics,2.25,3.241,-0.991
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Mechanical,1.485,1.621,-0.135
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Medicine and Dentistry,1.301,1.264,0.038
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Personnel and Human Resources,2.431,2.601,-0.17
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Philosophy and Theology,1.832,1.401,0.432
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Physics,1.391,1.419,-0.028
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Production and Processing,2.635,2.287,0.348
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Psychology,2.535,2.112,0.423
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Public Safety and Security,1.809,2.295,-0.486
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Sales and Marketing,3.458,2.66,0.798
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Sociology and Anthropology,2.364,1.747,0.617
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Telecommunications,2.365,2.372,-0.007
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Therapy and Counseling,1.381,1.365,0.016
+"Arts, Design, Entertainment, Sports, and Media",279,knowledge,Transportation,1.574,1.737,-0.163
+Architecture and Engineering,113,skill,Active Learning,3.495,3.449,0.046
+Architecture and Engineering,113,skill,Active Listening,3.804,3.788,0.016
+Architecture and Engineering,113,skill,Complex Problem Solving,3.755,3.502,0.253
+Architecture and Engineering,113,skill,Coordination,3.296,3.235,0.06
+Architecture and Engineering,113,skill,Critical Thinking,3.937,3.807,0.13
+Architecture and Engineering,113,skill,Equipment Maintenance,1.413,1.209,0.204
+Architecture and Engineering,113,skill,Equipment Selection,1.63,1.467,0.164
+Architecture and Engineering,113,skill,Installation,1.21,1.287,-0.077
+Architecture and Engineering,113,skill,Instructing,2.942,2.955,-0.013
+Architecture and Engineering,113,skill,Judgment and Decision Making,3.559,3.527,0.033
+Architecture and Engineering,113,skill,Learning Strategies,2.935,2.863,0.071
+Architecture and Engineering,113,skill,Management of Financial Resources,2.456,2.17,0.286
+Architecture and Engineering,113,skill,Management of Material Resources,2.388,2.089,0.3
+Architecture and Engineering,113,skill,Management of Personnel Resources,2.847,2.761,0.086
+Architecture and Engineering,113,skill,Mathematics,3.405,2.867,0.538
+Architecture and Engineering,113,skill,Monitoring,3.484,3.345,0.139
+Architecture and Engineering,113,skill,Negotiation,2.767,2.969,-0.202
+Architecture and Engineering,113,skill,Operation and Control,1.926,1.62,0.307
+Architecture and Engineering,113,skill,Operations Analysis,3.307,2.526,0.781
+Architecture and Engineering,113,skill,Operations Monitoring,2.462,2.218,0.243
+Architecture and Engineering,113,skill,Persuasion,2.872,3.1,-0.228
+Architecture and Engineering,113,skill,Programming,1.924,2.578,-0.654
+Architecture and Engineering,113,skill,Quality Control Analysis,2.89,2.211,0.679
+Architecture and Engineering,113,skill,Reading Comprehension,3.881,3.777,0.104
+Architecture and Engineering,113,skill,Repairing,1.4,1.182,0.219
+Architecture and Engineering,113,skill,Science,2.865,1.775,1.091
+Architecture and Engineering,113,skill,Service Orientation,2.808,3.098,-0.29
+Architecture and Engineering,113,skill,Social Perceptiveness,2.985,3.246,-0.261
+Architecture and Engineering,113,skill,Speaking,3.724,3.685,0.039
+Architecture and Engineering,113,skill,Systems Analysis,3.377,3.222,0.155
+Architecture and Engineering,113,skill,Systems Evaluation,3.317,3.169,0.149
+Architecture and Engineering,113,skill,Technology Design,2.264,2.188,0.076
+Architecture and Engineering,113,skill,Time Management,3.143,3.264,-0.122
+Architecture and Engineering,113,skill,Troubleshooting,2.073,1.763,0.311
+Architecture and Engineering,113,skill,Writing,3.655,3.487,0.168
+Architecture and Engineering,113,knowledge,Administration and Management,3.248,3.222,0.027
+Architecture and Engineering,113,knowledge,Administrative,2.922,2.795,0.127
+Architecture and Engineering,113,knowledge,Biology,1.743,1.212,0.532
+Architecture and Engineering,113,knowledge,Building and Construction,3.417,1.412,2.005
+Architecture and Engineering,113,knowledge,Chemistry,2.317,1.33,0.987
+Architecture and Engineering,113,knowledge,Communications and Media,2.396,2.503,-0.107
+Architecture and Engineering,113,knowledge,Computers and Electronics,3.679,3.814,-0.136
+Architecture and Engineering,113,knowledge,Customer and Personal Service,3.324,3.684,-0.359
+Architecture and Engineering,113,knowledge,Design,4.413,2.339,2.074
+Architecture and Engineering,113,knowledge,Economics and Accounting,2.451,2.553,-0.103
+Architecture and Engineering,113,knowledge,Education and Training,2.894,2.776,0.118
+Architecture and Engineering,113,knowledge,Engineering and Technology,4.276,2.494,1.782
+Architecture and Engineering,113,knowledge,English Language,3.792,3.766,0.026
+Architecture and Engineering,113,knowledge,Fine Arts,1.783,1.233,0.549
+Architecture and Engineering,113,knowledge,Food Production,1.327,1.214,0.114
+Architecture and Engineering,113,knowledge,Foreign Language,1.635,1.415,0.22
+Architecture and Engineering,113,knowledge,Geography,2.369,1.647,0.721
+Architecture and Engineering,113,knowledge,History and Archeology,1.837,1.273,0.564
+Architecture and Engineering,113,knowledge,Law and Government,2.921,2.309,0.613
+Architecture and Engineering,113,knowledge,Mathematics,3.696,3.241,0.455
+Architecture and Engineering,113,knowledge,Mechanical,3.252,1.621,1.631
+Architecture and Engineering,113,knowledge,Medicine and Dentistry,1.418,1.264,0.155
+Architecture and Engineering,113,knowledge,Personnel and Human Resources,2.421,2.601,-0.18
+Architecture and Engineering,113,knowledge,Philosophy and Theology,1.572,1.401,0.171
+Architecture and Engineering,113,knowledge,Physics,3.159,1.419,1.74
+Architecture and Engineering,113,knowledge,Production and Processing,3.018,2.287,0.731
+Architecture and Engineering,113,knowledge,Psychology,2.191,2.112,0.079
+Architecture and Engineering,113,knowledge,Public Safety and Security,3.281,2.295,0.986
+Architecture and Engineering,113,knowledge,Sales and Marketing,2.541,2.66,-0.119
+Architecture and Engineering,113,knowledge,Sociology and Anthropology,1.853,1.747,0.106
+Architecture and Engineering,113,knowledge,Telecommunications,2.282,2.372,-0.09
+Architecture and Engineering,113,knowledge,Therapy and Counseling,1.396,1.365,0.031
+Architecture and Engineering,113,knowledge,Transportation,2.293,1.737,0.556
+All other domains (pooled),320,skill,Active Learning,3.297,3.449,-0.152
+All other domains (pooled),320,skill,Active Listening,3.882,3.788,0.094
+All other domains (pooled),320,skill,Complex Problem Solving,3.372,3.502,-0.13
+All other domains (pooled),320,skill,Coordination,3.316,3.235,0.081
+All other domains (pooled),320,skill,Critical Thinking,3.73,3.807,-0.077
+All other domains (pooled),320,skill,Equipment Maintenance,1.457,1.209,0.247
+All other domains (pooled),320,skill,Equipment Selection,1.465,1.467,-0.002
+All other domains (pooled),320,skill,Installation,1.137,1.287,-0.15
+All other domains (pooled),320,skill,Instructing,2.995,2.955,0.04
+All other domains (pooled),320,skill,Judgment and Decision Making,3.459,3.527,-0.068
+All other domains (pooled),320,skill,Learning Strategies,3.003,2.863,0.14
+All other domains (pooled),320,skill,Management of Financial Resources,1.908,2.17,-0.261
+All other domains (pooled),320,skill,Management of Material Resources,1.987,2.089,-0.102
+All other domains (pooled),320,skill,Management of Personnel Resources,2.745,2.761,-0.016
+All other domains (pooled),320,skill,Mathematics,2.469,2.867,-0.398
+All other domains (pooled),320,skill,Monitoring,3.433,3.345,0.088
+All other domains (pooled),320,skill,Negotiation,2.945,2.969,-0.024
+All other domains (pooled),320,skill,Operation and Control,1.86,1.62,0.241
+All other domains (pooled),320,skill,Operations Analysis,2.07,2.526,-0.456
+All other domains (pooled),320,skill,Operations Monitoring,2.233,2.218,0.015
+All other domains (pooled),320,skill,Persuasion,3.056,3.1,-0.044
+All other domains (pooled),320,skill,Programming,1.561,2.578,-1.017
+All other domains (pooled),320,skill,Quality Control Analysis,2.149,2.211,-0.062
+All other domains (pooled),320,skill,Reading Comprehension,3.736,3.777,-0.041
+All other domains (pooled),320,skill,Repairing,1.415,1.182,0.234
+All other domains (pooled),320,skill,Science,1.88,1.775,0.105
+All other domains (pooled),320,skill,Service Orientation,3.081,3.098,-0.017
+All other domains (pooled),320,skill,Social Perceptiveness,3.395,3.246,0.149
+All other domains (pooled),320,skill,Speaking,3.81,3.685,0.126
+All other domains (pooled),320,skill,Systems Analysis,2.899,3.222,-0.323
+All other domains (pooled),320,skill,Systems Evaluation,2.815,3.169,-0.354
+All other domains (pooled),320,skill,Technology Design,1.581,2.188,-0.606
+All other domains (pooled),320,skill,Time Management,3.208,3.264,-0.056
+All other domains (pooled),320,skill,Troubleshooting,1.762,1.763,-0.0
+All other domains (pooled),320,skill,Writing,3.482,3.487,-0.005
+All other domains (pooled),320,knowledge,Administration and Management,3.168,3.222,-0.053
+All other domains (pooled),320,knowledge,Administrative,3.037,2.795,0.242
+All other domains (pooled),320,knowledge,Biology,1.836,1.212,0.625
+All other domains (pooled),320,knowledge,Building and Construction,1.684,1.412,0.272
+All other domains (pooled),320,knowledge,Chemistry,1.978,1.33,0.648
+All other domains (pooled),320,knowledge,Communications and Media,2.613,2.503,0.11
+All other domains (pooled),320,knowledge,Computers and Electronics,3.142,3.814,-0.673
+All other domains (pooled),320,knowledge,Customer and Personal Service,3.725,3.684,0.041
+All other domains (pooled),320,knowledge,Design,1.881,2.339,-0.459
+All other domains (pooled),320,knowledge,Economics and Accounting,2.235,2.553,-0.318
+All other domains (pooled),320,knowledge,Education and Training,3.209,2.776,0.433
+All other domains (pooled),320,knowledge,Engineering and Technology,2.055,2.494,-0.439
+All other domains (pooled),320,knowledge,English Language,4.023,3.766,0.257
+All other domains (pooled),320,knowledge,Fine Arts,1.31,1.233,0.077
+All other domains (pooled),320,knowledge,Food Production,1.563,1.214,0.35
+All other domains (pooled),320,knowledge,Foreign Language,1.794,1.415,0.379
+All other domains (pooled),320,knowledge,Geography,1.929,1.647,0.282
+All other domains (pooled),320,knowledge,History and Archeology,1.746,1.273,0.473
+All other domains (pooled),320,knowledge,Law and Government,3.169,2.309,0.861
+All other domains (pooled),320,knowledge,Mathematics,2.933,3.241,-0.308
+All other domains (pooled),320,knowledge,Mechanical,2.059,1.621,0.438
+All other domains (pooled),320,knowledge,Medicine and Dentistry,1.839,1.264,0.575
+All other domains (pooled),320,knowledge,Personnel and Human Resources,2.652,2.601,0.051
+All other domains (pooled),320,knowledge,Philosophy and Theology,1.809,1.401,0.408
+All other domains (pooled),320,knowledge,Physics,1.733,1.419,0.314
+All other domains (pooled),320,knowledge,Production and Processing,2.318,2.287,0.031
+All other domains (pooled),320,knowledge,Psychology,2.624,2.112,0.513
+All other domains (pooled),320,knowledge,Public Safety and Security,2.963,2.295,0.669
+All other domains (pooled),320,knowledge,Sales and Marketing,2.083,2.66,-0.577
+All other domains (pooled),320,knowledge,Sociology and Anthropology,2.242,1.747,0.496
+All other domains (pooled),320,knowledge,Telecommunications,2.168,2.372,-0.203
+All other domains (pooled),320,knowledge,Therapy and Counseling,2.053,1.365,0.688
+All other domains (pooled),320,knowledge,Transportation,2.123,1.737,0.386

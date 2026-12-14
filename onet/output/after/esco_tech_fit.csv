@@ -1,0 +1,1023 @@
+esco_technology,onet_occupation,in_occupation_technology_profile,postings
+SQL,Software Developers,True,814
+Git,Software Developers,True,571
+C#,Software Developers,True,517
+Amazon Web Services,Software Developers,True,511
+Microsoft Azure,Software Developers,True,510
+JavaScript,Software Developers,True,486
+Java,Software Developers,True,482
+Python,Software Developers,True,481
+React,Software Developers,True,462
+Docker,Software Developers,True,403
+Angular,Software Developers,True,368
+TypeScript,Software Developers,True,304
+Python,Data Scientists,True,292
+Kubernetes,Software Developers,True,288
+CSS,Software Developers,True,242
+SQL,Data Scientists,True,235
+Salesforce,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",True,219
+HTML,Software Developers,True,211
+SQL,Data Warehousing Specialists,True,207
+MongoDB,Software Developers,True,207
+Amazon Web Services,Computer Systems Engineers/Architects,True,201
+Vue.js,Software Developers,True,179
+Microsoft Azure,Computer Systems Engineers/Architects,True,174
+Kubernetes,Computer Systems Engineers/Architects,True,167
+Python,Data Warehousing Specialists,True,152
+Docker,Computer Systems Engineers/Architects,True,147
+Linux,Software Developers,True,146
+SQL,Database Architects,True,145
+Python,Computer Systems Engineers/Architects,True,131
+SQL,Business Intelligence Analysts,True,124
+Linux,Computer Systems Engineers/Architects,True,123
+Microsoft Azure,Data Warehousing Specialists,True,121
+Amazon Web Services,Data Warehousing Specialists,True,116
+Microsoft Azure,Data Scientists,True,115
+Microsoft Azure,Database Architects,True,115
+Power BI,Business Intelligence Analysts,True,113
+Amazon Web Services,Data Scientists,True,113
+Python,Database Architects,True,108
+Power BI,Data Scientists,True,108
+Redis,Software Developers,True,105
+Git,Computer Systems Engineers/Architects,True,104
+CSS,Web Developers,True,99
+Amazon Web Services,Database Architects,True,98
+JavaScript,Web Developers,True,97
+PHP,Software Developers,True,91
+React,Web Developers,True,88
+SQL,Computer Systems Engineers/Architects,True,84
+Salesforce,Sales Managers,True,84
+HTML,Web Developers,True,81
+Git,Web Developers,True,80
+SPARK,Data Scientists,True,77
+Java,Computer Systems Engineers/Architects,True,75
+Linux,Network and Computer Systems Administrators,True,74
+Salesforce,Marketing Managers,True,73
+Amazon Web Services,Network and Computer Systems Administrators,True,72
+GraphQL,Software Developers,True,70
+Microsoft Azure,Network and Computer Systems Administrators,True,64
+SPARK,Database Architects,True,62
+Kotlin,Software Developers,True,61
+Tableau,Business Intelligence Analysts,True,60
+Tableau,Data Scientists,True,60
+SPARK,Data Warehousing Specialists,True,60
+Angular,Web Developers,True,59
+Python,Business Intelligence Analysts,True,55
+iOS,Software Developers,True,53
+Elasticsearch,Computer Systems Engineers/Architects,True,52
+Git,Data Scientists,True,52
+Power BI,Data Warehousing Specialists,True,52
+SQL,Computer Systems Analysts,True,51
+Kubernetes,Network and Computer Systems Administrators,False,50
+Git,Data Warehousing Specialists,False,49
+Salesforce,Customer Service Representatives,True,49
+Salesforce,Market Research Analysts and Marketing Specialists,True,48
+Swift,Software Developers,True,47
+Python,Network and Computer Systems Administrators,True,46
+C++,Software Developers,True,46
+SQL,Software Quality Assurance Analysts and Testers,True,41
+Docker,Network and Computer Systems Administrators,True,40
+TypeScript,Web Developers,True,40
+Docker,Data Scientists,True,39
+Scala,Software Developers,True,39
+SQL,Web Developers,True,39
+Salesforce,Software Developers,True,37
+PHP,Web Developers,True,37
+Amazon Web Services,Web Developers,True,35
+Elasticsearch,Software Developers,True,34
+Ruby,Software Developers,True,34
+Git,Network and Computer Systems Administrators,True,32
+Vue.js,Web Developers,True,31
+SQL Server Integration Services,Data Warehousing Specialists,True,31
+Java,Web Developers,True,30
+Git,Software Quality Assurance Analysts and Testers,True,30
+SPARK,Software Developers,True,30
+SQL,Database Administrators,True,30
+Kubernetes,Data Scientists,True,28
+Docker,Web Developers,True,28
+SQL,Computer User Support Specialists,True,28
+Hadoop,Database Architects,True,27
+Power BI,Database Architects,True,27
+Java,Data Warehousing Specialists,True,27
+C#,Computer Systems Engineers/Architects,True,27
+Power BI,Software Developers,True,27
+Git,Database Architects,True,27
+Microsoft Azure,Web Developers,True,27
+Linux,Computer User Support Specialists,True,27
+Hadoop,Data Scientists,True,26
+Salesforce,Computer Systems Engineers/Architects,True,26
+Amazon Web Services,Computer and Information Systems Managers,True,25
+SQL,Computer and Information Systems Managers,True,25
+Java,Database Architects,True,24
+Linux,Data Warehousing Specialists,True,24
+Microsoft Azure,Software Quality Assurance Analysts and Testers,True,24
+C#,Web Developers,True,24
+Salesforce,"Business Operations Specialists, All Other",False,24
+Docker,Data Warehousing Specialists,False,24
+JavaScript,Computer Systems Engineers/Architects,True,23
+Microsoft Azure,Business Intelligence Analysts,True,23
+Python,Software Quality Assurance Analysts and Testers,True,23
+Python,Computer and Information Systems Managers,True,23
+Scala,Database Architects,True,22
+Microsoft Excel,Business Intelligence Analysts,True,22
+SQL,Network and Computer Systems Administrators,True,21
+MongoDB,Computer Systems Engineers/Architects,True,21
+Microsoft Azure,Computer and Information Systems Managers,True,21
+Tableau,Data Warehousing Specialists,True,21
+Python,Web Developers,True,20
+Python,"Computer Occupations, All Other",False,20
+CSS,Web and Digital Interface Designers,True,20
+HTML,Web and Digital Interface Designers,True,20
+SQL,"Computer Occupations, All Other",False,19
+Salesforce,Business Intelligence Analysts,True,18
+Java,Data Scientists,True,18
+Scala,Data Warehousing Specialists,True,18
+Java,Software Quality Assurance Analysts and Testers,True,18
+Salesforce,General and Operations Managers,True,17
+Ruby,Computer Systems Engineers/Architects,True,16
+Elasticsearch,Network and Computer Systems Administrators,True,16
+Kubernetes,Computer and Information Systems Managers,False,16
+Salesforce,Computer User Support Specialists,True,16
+Salesforce,Executive Secretaries and Executive Administrative Assistants,False,16
+SQL,Financial Managers,True,16
+Google Docs,Software Developers,True,16
+SQL Server Integration Services,Database Architects,True,15
+Microsoft Azure,"Computer Occupations, All Other",False,15
+Amazon Web Services,"Computer Occupations, All Other",False,15
+Amazon Web Services,Information Security Engineers,True,15
+Angular,Computer Systems Engineers/Architects,True,14
+Docker,Database Architects,True,14
+Kubernetes,Database Architects,False,14
+MongoDB,Data Warehousing Specialists,True,14
+Salesforce,Financial Managers,True,14
+SPARK,Computer Systems Engineers/Architects,True,13
+Salesforce,Data Scientists,False,13
+JavaScript,Software Quality Assurance Analysts and Testers,True,13
+Amazon Web Services,Business Intelligence Analysts,True,13
+TypeScript,Software Quality Assurance Analysts and Testers,False,13
+Power BI,Computer Systems Analysts,True,13
+Docker,Software Quality Assurance Analysts and Testers,True,13
+Tableau,Software Developers,True,13
+C#,Data Warehousing Specialists,True,13
+Kubernetes,Data Warehousing Specialists,False,13
+SQL,Marketing Managers,True,13
+Microsoft Azure,Computer User Support Specialists,True,13
+Microsoft Excel,Accountants and Auditors,True,13
+Salesforce,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",True,13
+Power BI,Computer and Information Systems Managers,False,12
+SQL,Management Analysts,True,12
+MongoDB,Web Developers,True,12
+Hadoop,Data Warehousing Specialists,True,12
+MongoDB,Database Architects,True,12
+Docker,Computer and Information Systems Managers,False,12
+Salesforce,Human Resources Specialists,True,12
+Salesforce,Telemarketers,True,12
+Microsoft Azure,Information Security Engineers,True,12
+Linux,Data Scientists,True,11
+React,Computer Systems Engineers/Architects,True,11
+Redis,Computer Systems Engineers/Architects,True,11
+React,Computer and Information Systems Managers,False,11
+Microsoft Excel,Software Developers,True,11
+Linux,Database Architects,True,11
+GraphQL,Web Developers,True,11
+Salesforce,Sales Engineers,True,11
+PHP,Market Research Analysts and Marketing Specialists,True,11
+SQL Server Integration Services,Business Intelligence Analysts,True,10
+Java,Network and Computer Systems Administrators,True,10
+Java,Computer Systems Analysts,True,10
+C#,Database Architects,True,10
+HTML,Market Research Analysts and Marketing Specialists,True,10
+Linux,Information Security Analysts,True,10
+Amazon Web Services,Computer User Support Specialists,True,10
+Microsoft Excel,Executive Secretaries and Executive Administrative Assistants,True,10
+Objective-C,Software Developers,True,10
+Salesforce,Project Management Specialists,True,10
+JavaScript,Web and Digital Interface Designers,True,10
+Python,Marketing Managers,True,9
+Scala,Data Scientists,True,9
+TypeScript,Computer Systems Engineers/Architects,True,9
+PHP,Computer Systems Engineers/Architects,True,9
+Salesforce,Computer Systems Analysts,True,9
+MongoDB,Data Scientists,True,9
+C++,Computer Systems Engineers/Architects,True,9
+Salesforce,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",True,9
+Go,Software Developers,True,9
+SPARK,Marketing Managers,False,9
+Swift,Computer and Information Systems Managers,False,9
+Salesforce,First-Line Supervisors of Non-Retail Sales Workers,True,9
+Microsoft Azure,Database Administrators,True,9
+SQL,Financial and Investment Analysts,True,9
+Power BI,Financial and Investment Analysts,True,9
+SQL,"Business Operations Specialists, All Other",False,9
+Microsoft Azure,Information Security Analysts,True,9
+Apache Tomcat,Software Developers,True,9
+Linux,Database Administrators,True,9
+Microsoft Excel,Data Scientists,True,8
+Amazon Web Services,Software Quality Assurance Analysts and Testers,True,8
+Git,Computer and Information Systems Managers,False,8
+TypeScript,Computer and Information Systems Managers,False,8
+C#,Computer Systems Analysts,True,8
+C#,Software Quality Assurance Analysts and Testers,True,8
+Redis,Web Developers,True,8
+Salesforce,Data Warehousing Specialists,False,8
+Linux,"Computer Occupations, All Other",False,8
+C#,Computer and Information Systems Managers,True,8
+Ruby,Web Developers,True,8
+HTML,Computer User Support Specialists,True,8
+Kotlin,Computer and Information Systems Managers,False,8
+HTML,Search Marketing Strategists,True,8
+Python,Computer User Support Specialists,True,8
+Linux,Computer and Information Systems Managers,True,8
+Redis,Computer and Information Systems Managers,False,8
+SPARK,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,8
+PHP,Marketing Managers,True,8
+Python,Information Security Engineers,True,8
+PHP,Web and Digital Interface Designers,True,8
+Microsoft Excel,Financial Managers,True,8
+Git,Business Intelligence Analysts,True,8
+Scala,Computer Systems Engineers/Architects,True,7
+PHP,Search Marketing Strategists,True,7
+Ruby,Network and Computer Systems Administrators,True,7
+JavaScript,Computer and Information Systems Managers,True,7
+SQL Server Integration Services,Data Scientists,False,7
+SQL Server,Software Developers,True,7
+Hadoop,Software Developers,True,7
+Salesforce,Computer and Information Systems Managers,False,7
+Hadoop,Computer Systems Engineers/Architects,True,7
+Docker,"Computer Occupations, All Other",False,7
+Git,"Computer Occupations, All Other",False,7
+SPARK,"Computer Occupations, All Other",False,7
+Kubernetes,Web Developers,True,7
+Java,Computer and Information Systems Managers,True,7
+CSS,Market Research Analysts and Marketing Specialists,True,7
+React,Marketing Managers,False,7
+Python,Financial Risk Specialists,True,7
+Amazon Web Services,Database Administrators,True,7
+Linux,Information Security Engineers,True,7
+Salesforce,Information Technology Project Managers,True,7
+Microsoft Excel,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",True,7
+iOS,Web Developers,False,7
+Kubernetes,Information Security Engineers,True,7
+SQL,Market Research Analysts and Marketing Specialists,True,6
+Perl,Computer Systems Engineers/Architects,True,6
+Perl,Network and Computer Systems Administrators,True,6
+Ruby,Computer and Information Systems Managers,True,6
+Redis,Data Scientists,False,6
+React,Software Quality Assurance Analysts and Testers,True,6
+Swift,Computer Systems Engineers/Architects,True,6
+Salesforce,"Sales and Related Workers, All Other",False,6
+C#,Data Scientists,True,6
+Salesforce,Web Developers,True,6
+Elasticsearch,Software Quality Assurance Analysts and Testers,True,6
+Tableau,Database Architects,True,6
+Amazon Web Services,Penetration Testers,True,6
+Microsoft Azure,Penetration Testers,True,6
+Python,Penetration Testers,True,6
+Kubernetes,"Computer Occupations, All Other",False,6
+SQL Server Integration Services,Software Developers,True,6
+Vue.js,Computer Systems Engineers/Architects,False,6
+Visual Basic,Software Developers,True,6
+CSS,Computer User Support Specialists,True,6
+Power BI,General and Operations Managers,False,6
+Angular,Computer and Information Systems Managers,False,6
+Kubernetes,Software Quality Assurance Analysts and Testers,False,6
+React,Web and Digital Interface Designers,True,6
+Salesforce,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",True,6
+Ruby,Sales Managers,False,6
+SQL,Accountants and Auditors,True,6
+SQL,Financial Risk Specialists,True,6
+Power BI,Financial Managers,False,6
+SQL,General and Operations Managers,True,6
+SPARK,Graphic Designers,False,6
+Microsoft Azure,Information Technology Project Managers,True,6
+Salesforce,Search Marketing Strategists,False,6
+SPARK,Project Management Specialists,False,6
+Salesforce,Accountants and Auditors,True,6
+Python,Database Administrators,True,6
+Apache Tomcat,Computer Systems Engineers/Architects,True,5
+JavaScript,Network and Computer Systems Administrators,True,5
+MongoDB,Network and Computer Systems Administrators,True,5
+Power BI,Software Quality Assurance Analysts and Testers,False,5
+SQL,"Managers, All Other",False,5
+Ruby,Computer Systems Analysts,True,5
+Swift,Computer Systems Analysts,True,5
+Amazon Web Services,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,5
+Swift,Software Quality Assurance Analysts and Testers,True,5
+Linux,Penetration Testers,True,5
+MongoDB,Database Administrators,True,5
+Linux,Web Developers,True,5
+CSS,Computer Systems Engineers/Architects,True,5
+HTML,Computer Systems Engineers/Architects,True,5
+Elasticsearch,Computer User Support Specialists,True,5
+Salesforce,First-Line Supervisors of Office and Administrative Support Workers,True,5
+Hadoop,"Computer Occupations, All Other",False,5
+CSS,Search Marketing Strategists,True,5
+SQL,Purchasing Managers,False,5
+Python,Training and Development Specialists,False,5
+PHP,Writers and Authors,True,5
+Java,"Computer Occupations, All Other",False,5
+Tableau,Marketing Managers,True,5
+Microsoft Excel,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",True,5
+TypeScript,Financial Managers,False,5
+Swift,Marketing Managers,True,5
+Git,Information Technology Project Managers,True,5
+Power BI,Management Analysts,True,5
+SQL,Treasurers and Controllers,True,5
+Salesforce,Administrative Services Managers,False,5
+Power BI,Computer Systems Engineers/Architects,False,5
+Git,Information Security Engineers,True,5
+Power BI,Accountants and Auditors,False,5
+Microsoft Excel,Customer Service Representatives,True,5
+Amazon Web Services,Information Security Analysts,True,5
+Power BI,"Business Operations Specialists, All Other",False,5
+TypeScript,General and Operations Managers,False,5
+Java,Computer User Support Specialists,True,5
+DB2,Data Scientists,False,5
+JavaScript,Data Warehousing Specialists,False,4
+CSS,Data Scientists,False,4
+Wireshark,Network and Computer Systems Administrators,True,4
+Perl,Database Architects,True,4
+Kotlin,Computer Systems Engineers/Architects,False,4
+C++,Data Scientists,True,4
+AJAX,Web Developers,True,4
+Kotlin,Software Quality Assurance Analysts and Testers,False,4
+Amazon Web Services,Management Analysts,True,4
+C++,Database Architects,True,4
+Tableau,Computer and Information Systems Managers,True,4
+Perl,Data Warehousing Specialists,True,4
+JavaScript,Computer User Support Specialists,True,4
+PHP,Computer User Support Specialists,True,4
+iOS,Software Quality Assurance Analysts and Testers,True,4
+SQL,"Fraud Examiners, Investigators and Analysts",True,4
+MongoDB,Computer and Information Systems Managers,True,4
+SPARK,Business Intelligence Analysts,True,4
+Python,Investment Fund Managers,False,4
+Tableau,Financial and Investment Analysts,True,4
+iOS,Financial Managers,False,4
+Power BI,Logistics Analysts,True,4
+SQL,Logistics Analysts,True,4
+SPARK,Writers and Authors,False,4
+SPARK,Financial Managers,False,4
+SPARK,Market Research Analysts and Marketing Specialists,False,4
+iOS,Computer User Support Specialists,True,4
+React,Data Warehousing Specialists,False,4
+Metasploit,Penetration Testers,True,4
+Tableau,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,4
+Kotlin,Marketing Managers,False,4
+Kubernetes,Marketing Managers,False,4
+Redis,Marketing Managers,False,4
+Scala,Marketing Managers,False,4
+Tableau,Management Analysts,True,4
+PHP,Graphic Designers,True,4
+Salesforce,Public Relations Specialists,True,4
+SQL,Credit Analysts,True,4
+SPARK,Sales Managers,False,4
+Microsoft Excel,Software Quality Assurance Analysts and Testers,True,4
+Microsoft Azure,Management Analysts,True,4
+Power BI,"Managers, All Other",False,4
+Docker,Computer User Support Specialists,True,4
+C#,Computer User Support Specialists,True,4
+Salesforce,"Managers, All Other",False,4
+Python,Financial and Investment Analysts,False,4
+Salesforce,Graphic Designers,False,3
+Microsoft Excel,Search Marketing Strategists,True,3
+C#,Network and Computer Systems Administrators,True,3
+DB2,Computer Systems Engineers/Architects,True,3
+Python,"Managers, All Other",False,3
+HTML,Data Scientists,False,3
+iOS,Network and Computer Systems Administrators,False,3
+Python,Financial Quantitative Analysts,True,3
+Microsoft Azure,Computer Systems Analysts,True,3
+AJAX,Software Developers,True,3
+Elasticsearch,Data Scientists,True,3
+SPARK,Computer and Information Systems Managers,False,3
+React,Database Architects,True,3
+Git,Penetration Testers,False,3
+React,Penetration Testers,False,3
+Redis,Data Warehousing Specialists,False,3
+Hadoop,Computer and Information Systems Managers,True,3
+Salesforce,Network and Computer Systems Administrators,False,3
+Elasticsearch,"Computer Occupations, All Other",False,3
+Microsoft Excel,Data Warehousing Specialists,True,3
+DB2,Data Warehousing Specialists,False,3
+Visual Basic,Web Developers,True,3
+Linux,Computer Programmers,True,3
+Git,Computer User Support Specialists,True,3
+iOS,Computer and Information Systems Managers,False,3
+SPARK,General and Operations Managers,False,3
+Ruby,Data Warehousing Specialists,True,3
+Power BI,First-Line Supervisors of Office and Administrative Support Workers,False,3
+Python,"Fraud Examiners, Investigators and Analysts",True,3
+C#,Project Management Specialists,False,3
+TypeScript,Sales Engineers,False,3
+Scala,Business Intelligence Analysts,True,3
+SQL,Training and Development Specialists,True,3
+Salesforce,Training and Development Specialists,False,3
+Redis,Software Quality Assurance Analysts and Testers,False,3
+Tableau,General and Operations Managers,True,3
+Salesforce,Web and Digital Interface Designers,True,3
+Kubernetes,Computer User Support Specialists,False,3
+iOS,Customer Service Representatives,False,3
+Salesforce,Advertising and Promotions Managers,True,3
+SPARK,Web and Digital Interface Designers,True,3
+SPARK,"Business Operations Specialists, All Other",False,3
+Tableau,Financial Managers,True,3
+SQL,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,3
+Microsoft Excel,Market Research Analysts and Marketing Specialists,True,3
+Docker,Penetration Testers,True,3
+Kubernetes,Penetration Testers,True,3
+Ruby,General and Operations Managers,False,3
+Python,Information Security Analysts,True,3
+Power BI,Executive Secretaries and Executive Administrative Assistants,False,3
+GraphQL,Computer Systems Engineers/Architects,True,3
+Power BI,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",False,3
+Power BI,Financial Risk Specialists,True,3
+HTML,Information Technology Project Managers,True,3
+Microsoft Azure,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,3
+Power BI,Project Management Specialists,False,3
+iOS,Web and Digital Interface Designers,True,3
+Salesforce,Financial and Investment Analysts,True,3
+Power BI,Investment Fund Managers,True,3
+Power BI,Credit Analysts,False,3
+HTML,Marketing Managers,True,3
+SPARK,"Education Administrators, Kindergarten through Secondary",False,3
+SQL,Clinical Data Managers,True,3
+HTML,Graphic Designers,True,3
+Microsoft Excel,Sales Managers,True,3
+Tableau,"Managers, All Other",False,3
+Elasticsearch,Computer and Information Systems Managers,False,3
+Microsoft Excel,Project Management Specialists,True,3
+TypeScript,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,3
+JavaScript,Business Intelligence Analysts,True,3
+Salesforce,"Education Administrators, Postsecondary",False,3
+AJAX,Sales Managers,False,3
+Git,Sales Managers,False,3
+Git,Database Administrators,True,3
+Linux,Software Quality Assurance Analysts and Testers,True,3
+Microsoft Excel,Human Resources Managers,True,3
+MongoDB,Software Quality Assurance Analysts and Testers,True,3
+Linux,Information Technology Project Managers,True,3
+Amazon Web Services,Sales Managers,False,3
+Power BI,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,3
+SQL,"Engineers, All Other",False,3
+SQL,Sales Managers,True,3
+Amazon Web Services,"Engineers, All Other",False,3
+Kubernetes,Business Intelligence Analysts,False,3
+React,Business Intelligence Analysts,False,3
+Microsoft Excel,"Business Operations Specialists, All Other",False,3
+Tableau,"Business Operations Specialists, All Other",False,3
+MongoDB,"Computer Occupations, All Other",False,3
+Angular,Software Quality Assurance Analysts and Testers,True,3
+Microsoft Excel,General and Operations Managers,True,3
+Power BI,"Computer Occupations, All Other",False,3
+DB2,Database Administrators,True,3
+Microsoft Excel,Network and Computer Systems Administrators,True,3
+SQL,Computer Programmers,True,3
+Python,Actuaries,True,2
+SQL,Actuaries,True,2
+Amazon Web Services,Marketing Managers,True,2
+Microsoft Azure,Marketing Managers,True,2
+PHP,Network and Computer Systems Administrators,True,2
+React,Data Scientists,False,2
+HTML,Computer Systems Analysts,True,2
+Linux,Computer Systems Analysts,True,2
+PHP,Computer Systems Analysts,True,2
+DB2,Business Intelligence Analysts,True,2
+Vue.js,Software Quality Assurance Analysts and Testers,False,2
+PHP,Project Management Specialists,False,2
+TypeScript,Business Intelligence Analysts,False,2
+Python,Computer Programmers,True,2
+JavaScript,Database Architects,True,2
+JavaScript,Computer Systems Analysts,True,2
+Swift,Database Architects,True,2
+PHP,Database Architects,True,2
+Go,Computer Systems Engineers/Architects,True,2
+Salesforce,Database Architects,True,2
+Kotlin,Web Developers,False,2
+GraphQL,Computer and Information Systems Managers,False,2
+Salesforce,Loan Officers,False,2
+Power BI,Search Marketing Strategists,False,2
+Salesforce,Real Estate Sales Agents,False,2
+Scala,Software Quality Assurance Analysts and Testers,True,2
+PHP,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,2
+SQL,Investment Fund Managers,True,2
+SQL,Supply Chain Managers,True,2
+iOS,Financial Risk Specialists,False,2
+SPARK,Retail Salespersons,False,2
+Python,Logistics Analysts,False,2
+SPARK,"Maintenance and Repair Workers, General",False,2
+Kotlin,Data Warehousing Specialists,False,2
+Swift,Data Warehousing Specialists,False,2
+PHP,Online Merchants,True,2
+Vue.js,Customer Service Representatives,False,2
+Power BI,Customer Service Representatives,False,2
+TypeScript,"Managers, All Other",False,2
+Salesforce,Insurance Sales Agents,False,2
+SQL,Information Security Analysts,True,2
+JavaScript,Architectural and Engineering Managers,True,2
+Python,Architectural and Engineering Managers,True,2
+Amazon Web Services,Compliance Managers,False,2
+Salesforce,Compliance Managers,False,2
+TypeScript,Computer User Support Specialists,False,2
+Git,General and Operations Managers,False,2
+iOS,Computer Systems Engineers/Architects,True,2
+JavaScript,Penetration Testers,True,2
+TypeScript,Penetration Testers,False,2
+Tableau,Financial Risk Specialists,True,2
+PHP,Data Warehousing Specialists,False,2
+React,Project Management Specialists,False,2
+SQL,Project Management Specialists,False,2
+React,Information Technology Project Managers,True,2
+Kubernetes,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,2
+Git,Market Research Analysts and Marketing Specialists,False,2
+Salesforce,Training and Development Managers,False,2
+TypeScript,Food Service Managers,False,2
+Power BI,Treasurers and Controllers,False,2
+Python,Credit Analysts,True,2
+Microsoft Azure,Sales Engineers,True,2
+iOS,Human Resources Specialists,False,2
+CSS,Marketing Managers,True,2
+TypeScript,"Sales and Related Workers, All Other",False,2
+Power BI,Market Research Analysts and Marketing Specialists,False,2
+TypeScript,Data Scientists,False,2
+Salesforce,Investment Fund Managers,False,2
+CSS,Graphic Designers,True,2
+SQL,Sales Engineers,True,2
+SQL Server,Computer Systems Analysts,True,2
+C#,Medical and Health Services Managers,False,2
+Microsoft Excel,Human Resources Specialists,True,2
+Salesforce,Writers and Authors,False,2
+CSS,Business Intelligence Analysts,False,2
+HTML,Business Intelligence Analysts,True,2
+SQL,Logisticians,True,2
+Redis,Network and Computer Systems Administrators,False,2
+TypeScript,Network and Computer Systems Administrators,False,2
+Salesforce,Online Merchants,False,2
+SPARK,Special Effects Artists and Animators,False,2
+Git,Training and Development Specialists,False,2
+Linux,Training and Development Specialists,False,2
+Tableau,Project Management Specialists,True,2
+Git,Quality Control Systems Managers,False,2
+Salesforce,Reservation and Transportation Ticket Agents and Travel Clerks,False,2
+SQL,Geographic Information Systems Technologists and Technicians,True,2
+Angular,Computer User Support Specialists,True,2
+C#,Financial Managers,False,2
+TypeScript,Sales Managers,False,2
+TypeScript,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",False,2
+SQL,Customer Service Representatives,False,2
+Swift,Sales Managers,False,2
+Salesforce,Software Quality Assurance Analysts and Testers,True,2
+Tableau,Investment Fund Managers,True,2
+Linux,"Engineers, All Other",False,2
+Elasticsearch,Operations Research Analysts,False,2
+Power BI,Operations Research Analysts,True,2
+SQL,Operations Research Analysts,True,2
+Tableau,Operations Research Analysts,True,2
+Python,Management Analysts,True,2
+TypeScript,Project Management Specialists,False,2
+Wireshark,Information Security Analysts,True,2
+Swift,Information Security Analysts,True,2
+GraphQL,Software Quality Assurance Analysts and Testers,False,2
+JavaScript,Search Marketing Strategists,True,2
+Salesforce,Information Security Engineers,False,2
+Kotlin,Business Intelligence Analysts,False,2
+Redis,Business Intelligence Analysts,False,2
+Swift,Business Intelligence Analysts,True,2
+Salesforce,Management Analysts,True,2
+Python,Market Research Analysts and Marketing Specialists,False,2
+Tableau,Market Research Analysts and Marketing Specialists,True,2
+Microsoft Excel,Financial and Investment Analysts,True,2
+Git,Management Analysts,True,2
+Microsoft Excel,Construction Managers,True,2
+React,Information Security Analysts,False,2
+Scala,"Computer Occupations, All Other",False,2
+Microsoft Azure,Project Management Specialists,True,2
+Microsoft Excel,Marketing Managers,True,2
+TypeScript,Market Research Analysts and Marketing Specialists,False,2
+Java,Web and Digital Interface Designers,True,2
+Microsoft Excel,"Transportation, Storage, and Distribution Managers",True,2
+PHP,Information Technology Project Managers,True,2
+DB2,Software Developers,True,2
+Java,Computer Programmers,True,2
+Hadoop,Computer User Support Specialists,True,2
+SPARK,Computer User Support Specialists,False,2
+Scala,Computer User Support Specialists,False,2
+PHP,Data Scientists,False,2
+PHP,Computer and Information Systems Managers,True,2
+C#,"Computer Occupations, All Other",False,2
+Apache Tomcat,Network and Computer Systems Administrators,True,2
+Swift,Customer Service Representatives,False,2
+Redis,Database Administrators,False,2
+Salesforce,Information Security Analysts,True,2
+Kubernetes,Database Administrators,True,2
+SQL Server Integration Services,Database Administrators,True,2
+Go,Web Developers,True,2
+Scala,Computer and Information Systems Managers,False,2
+Power BI,Network and Computer Systems Administrators,False,2
+SPARK,Sales Engineers,False,2
+HTML,Computer and Information Systems Managers,True,2
+Salesforce,Data Entry Keyers,True,2
+Salesforce,"Computer Occupations, All Other",False,2
+Microsoft Excel,Computer Systems Engineers/Architects,True,1
+CSS,Network and Computer Systems Administrators,False,1
+HTML,Network and Computer Systems Administrators,True,1
+Vue.js,Network and Computer Systems Administrators,False,1
+Vue.js,Computer and Information Systems Managers,False,1
+Amazon Web Services,"Managers, All Other",False,1
+Git,"Managers, All Other",False,1
+Hadoop,"Managers, All Other",False,1
+SPARK,"Managers, All Other",False,1
+Swift,General and Operations Managers,False,1
+SQL Server Integration Services,Computer and Information Systems Managers,False,1
+Visual Basic,Computer Systems Analysts,True,1
+AJAX,Computer Systems Analysts,True,1
+Angular,Computer Systems Analysts,True,1
+CSS,Computer Systems Analysts,True,1
+Kotlin,Database Architects,False,1
+Redis,Database Architects,False,1
+JavaScript,"Computer Occupations, All Other",False,1
+Microsoft Excel,Computer and Information Systems Managers,True,1
+Elasticsearch,Web Developers,True,1
+Objective-C,Computer Systems Engineers/Architects,True,1
+Java,Business Intelligence Analysts,True,1
+PHP,Business Intelligence Analysts,True,1
+DB2,Database Architects,True,1
+Angular,Network and Computer Systems Administrators,False,1
+Vue.js,Database Architects,False,1
+Perl,Computer Programmers,True,1
+CSS,Database Architects,True,1
+SPARK,"Fraud Examiners, Investigators and Analysts",False,1
+SPARK,"Financial Specialists, All Other",False,1
+Swift,Financial Managers,False,1
+Kotlin,"Computer Occupations, All Other",False,1
+Redis,"Computer Occupations, All Other",False,1
+Tableau,"Computer Occupations, All Other",False,1
+CSS,Fundraisers,False,1
+HTML,Fundraisers,False,1
+SPARK,Search Marketing Strategists,False,1
+Amazon Web Services,"Media and Communication Workers, All Other",False,1
+Power BI,"Media and Communication Workers, All Other",False,1
+Power BI,Billing and Posting Clerks,False,1
+SPARK,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",False,1
+Salesforce,Order Clerks,False,1
+Java,Information Security Engineers,True,1
+Swift,Information Security Engineers,False,1
+PHP,Public Relations Managers,False,1
+TypeScript,Order Clerks,False,1
+Vue.js,Human Resources Specialists,False,1
+SPARK,"Designers, All Other",False,1
+Linux,Sales Engineers,True,1
+Ruby,Customer Service Representatives,False,1
+React,Lawyers,False,1
+React,Fashion Designers,False,1
+Python,Brokerage Clerks,False,1
+Microsoft Azure,Web and Digital Interface Designers,True,1
+CSS,Computer Programmers,True,1
+HTML,Computer Programmers,True,1
+Salesforce,Computer Programmers,True,1
+Salesforce,Retail Salespersons,True,1
+Salesforce,Advertising Sales Agents,True,1
+Amazon Web Services,Payroll and Timekeeping Clerks,False,1
+SPARK,"Sales and Related Workers, All Other",False,1
+SPARK,Security Guards,False,1
+Microsoft Excel,Investment Fund Managers,True,1
+Visual Basic,Marketing Managers,True,1
+Git,Marketing Managers,False,1
+TypeScript,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",False,1
+Salesforce,Credit Analysts,False,1
+Tableau,Customer Service Representatives,False,1
+Git,Human Resources Specialists,False,1
+Amazon Web Services,Customer Service Representatives,False,1
+Git,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,1
+JavaScript,Information Security Engineers,True,1
+SPARK,Producers and Directors,False,1
+Ruby,Penetration Testers,True,1
+Amazon Web Services,Computer Systems Analysts,True,1
+MongoDB,Computer Systems Analysts,True,1
+TypeScript,Loss Prevention Managers,False,1
+Power BI,Social Science Research Assistants,False,1
+Python,Social Science Research Assistants,True,1
+Tableau,Social Science Research Assistants,True,1
+Power BI,Actuaries,True,1
+SQL,Architectural and Engineering Managers,True,1
+Visual Basic,Management Analysts,True,1
+Ruby,Information Technology Project Managers,True,1
+Python,Manufacturing Engineers,False,1
+Tableau,Executive Secretaries and Executive Administrative Assistants,False,1
+Salesforce,Compensation and Benefits Managers,False,1
+SQL,Billing and Posting Clerks,False,1
+GraphQL,Data Scientists,False,1
+SPARK,Human Resources Specialists,False,1
+SPARK,Financial Risk Specialists,False,1
+Git,Project Management Specialists,True,1
+JavaScript,Project Management Specialists,False,1
+JavaScript,Information Technology Project Managers,True,1
+SQL,Information Technology Project Managers,True,1
+PHP,Sales Managers,False,1
+Python,Search Marketing Strategists,True,1
+SQL,Search Marketing Strategists,True,1
+Python,Training and Development Managers,False,1
+SQL,Training and Development Managers,False,1
+SPARK,Chief Executives,False,1
+Salesforce,Chief Executives,False,1
+SPARK,Treasurers and Controllers,False,1
+Tableau,Treasurers and Controllers,False,1
+TypeScript,Database Architects,False,1
+CSS,Special Effects Artists and Animators,True,1
+Swift,Financial Examiners,False,1
+Swift,Network and Computer Systems Administrators,True,1
+CSS,Management Analysts,True,1
+HTML,Management Analysts,True,1
+React,Management Analysts,False,1
+Tableau,Logistics Analysts,True,1
+Microsoft Azure,Customer Service Representatives,False,1
+TypeScript,Social and Community Service Managers,False,1
+Microsoft Excel,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",True,1
+Power BI,"Transportation, Storage, and Distribution Managers",False,1
+Ruby,Treasurers and Controllers,False,1
+Swift,Treasurers and Controllers,False,1
+Swift,Web Developers,True,1
+AJAX,Web and Digital Interface Designers,True,1
+Angular,Web and Digital Interface Designers,True,1
+Git,Web and Digital Interface Designers,True,1
+Git,Graphic Designers,False,1
+SPARK,Airfield Operations Specialists,False,1
+Salesforce,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",False,1
+Power BI,Document Management Specialists,False,1
+Microsoft Excel,Industrial Production Managers,True,1
+Salesforce,Solar Sales Representatives and Assessors,True,1
+Microsoft Excel,"Compensation, Benefits, and Job Analysis Specialists",True,1
+Microsoft Excel,"Meeting, Convention, and Event Planners",True,1
+Microsoft Excel,First-Line Supervisors of Retail Sales Workers,True,1
+Microsoft Azure,Compliance Managers,False,1
+C#,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",False,1
+C#,First-Line Supervisors of Office and Administrative Support Workers,False,1
+C#,Sales Engineers,False,1
+iOS,Computer Network Support Specialists,False,1
+CSS,"Designers, All Other",False,1
+HTML,"Designers, All Other",False,1
+SQL,Information Security Engineers,True,1
+C#,"Education Administrators, Kindergarten through Secondary",False,1
+Joomla,Web Administrators,True,1
+PHP,Web Administrators,True,1
+SPARK,Telemarketers,False,1
+Power BI,Marketing Managers,False,1
+Salesforce,Social and Community Service Managers,False,1
+Salesforce,Petroleum Engineers,False,1
+Python,Biologists,True,1
+iOS,Sustainability Specialists,False,1
+TypeScript,"Farmers, Ranchers, and Other Agricultural Managers",False,1
+Microsoft Excel,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",True,1
+SQL,Executive Secretaries and Executive Administrative Assistants,False,1
+C#,Accountants and Auditors,False,1
+HTML,Writers and Authors,True,1
+TypeScript,Quality Control Systems Managers,False,1
+Amazon Web Services,Training and Development Specialists,False,1
+CSS,Training and Development Specialists,False,1
+HTML,Training and Development Specialists,True,1
+JavaScript,Training and Development Specialists,True,1
+Microsoft Azure,Training and Development Specialists,False,1
+MongoDB,Training and Development Specialists,False,1
+React,Training and Development Specialists,False,1
+Ruby,Data Scientists,True,1
+Salesforce,"Human Resources Assistants, Except Payroll and Timekeeping",False,1
+SPARK,Public Relations Specialists,False,1
+Linux,Sales Managers,False,1
+Swift,"Securities, Commodities, and Financial Services Sales Agents",False,1
+TypeScript,Chemical Technicians,False,1
+Salesforce,Fundraising Managers,True,1
+Google Docs,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,1
+Tableau,Computer Systems Analysts,True,1
+Swift,Accountants and Auditors,True,1
+Microsoft Excel,Computer User Support Specialists,True,1
+C#,Commercial Pilots,False,1
+iOS,Advertising and Promotions Managers,False,1
+Ruby,Marketing Managers,True,1
+Power BI,Compliance Managers,False,1
+Python,Compliance Managers,False,1
+SPARK,Compliance Managers,False,1
+Tableau,Compliance Managers,False,1
+TypeScript,Demonstrators and Product Promoters,False,1
+Docker,Database Administrators,True,1
+Amazon Web Services,Logisticians,False,1
+Microsoft Azure,Financial Risk Specialists,True,1
+Microsoft Excel,Statisticians,True,1
+Power BI,Epidemiologists,False,1
+Python,Epidemiologists,True,1
+Tableau,Epidemiologists,True,1
+Amazon Web Services,Computer Network Architects,True,1
+Microsoft Azure,Computer Network Architects,True,1
+C#,Social and Human Service Assistants,False,1
+C#,"Protective Service Workers, All Other",False,1
+TypeScript,Customer Service Representatives,False,1
+Salesforce,"Education Administrators, Kindergarten through Secondary",False,1
+Microsoft Excel,Administrative Services Managers,True,1
+Power BI,Administrative Services Managers,False,1
+C#,"First-Line Supervisors of Protective Service Workers, All Other",False,1
+Salesforce,Quality Control Systems Managers,False,1
+PHP,"Business Operations Specialists, All Other",False,1
+Java,Architectural and Engineering Managers,True,1
+PHP,Architectural and Engineering Managers,True,1
+Power BI,"Fraud Examiners, Investigators and Analysts",False,1
+Tableau,"Fraud Examiners, Investigators and Analysts",True,1
+SQL,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",False,1
+Haskell,Computer Systems Engineers/Architects,False,1
+Power BI,Training and Development Specialists,False,1
+Tableau,Training and Development Specialists,False,1
+Power BI,Training and Development Managers,False,1
+C++,Network and Computer Systems Administrators,True,1
+Salesforce,"Property, Real Estate, and Community Association Managers",False,1
+Python,Economists,True,1
+Power BI,Computer User Support Specialists,False,1
+Salesforce,"Bookkeeping, Accounting, and Auditing Clerks",False,1
+Amazon Web Services,Project Management Specialists,False,1
+Docker,Information Security Analysts,True,1
+Git,Information Security Analysts,True,1
+Swift,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,1
+iOS,Sales Engineers,True,1
+C#,Web and Digital Interface Designers,True,1
+Git,Executive Secretaries and Executive Administrative Assistants,False,1
+Tableau,Sales Managers,True,1
+C#,Management Analysts,True,1
+C++,Management Analysts,True,1
+Java,Management Analysts,True,1
+Linux,Management Analysts,True,1
+SPARK,Management Analysts,True,1
+Python,Electrical Engineers,True,1
+CSS,"Business Operations Specialists, All Other",False,1
+HTML,"Business Operations Specialists, All Other",False,1
+JavaScript,"Business Operations Specialists, All Other",False,1
+Power BI,Social and Community Service Managers,False,1
+JavaScript,"Engineers, All Other",False,1
+Redis,"Engineers, All Other",False,1
+Tableau,Credit Analysts,False,1
+PHP,"Media and Communication Workers, All Other",False,1
+Salesforce,"Agents and Business Managers of Artists, Performers, and Athletes",True,1
+Salesforce,Supply Chain Managers,False,1
+Microsoft Excel,First-Line Supervisors of Production and Operating Workers,True,1
+Microsoft Excel,Online Merchants,True,1
+Salesforce,Treasurers and Controllers,False,1
+TypeScript,Industrial Production Managers,False,1
+C#,Health Information Technologists and Medical Registrars,False,1
+JavaScript,Health Information Technologists and Medical Registrars,False,1
+SQL,Health Information Technologists and Medical Registrars,True,1
+TypeScript,"Business Operations Specialists, All Other",False,1
+Salesforce,"Securities, Commodities, and Financial Services Sales Agents",True,1
+Python,Natural Sciences Managers,False,1
+Wireshark,Computer Network Architects,True,1
+React,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,1
+Amazon Web Services,Sales Engineers,True,1
+CSS,Sales Engineers,False,1
+Git,Sales Engineers,False,1
+HTML,Sales Engineers,False,1
+JavaScript,Sales Engineers,True,1
+TypeScript,"Elementary School Teachers, Except Special Education",False,1
+Java,Sales Engineers,True,1
+PHP,Sales Engineers,True,1
+Amazon Web Services,"Career/Technical Education Teachers, Postsecondary",False,1
+Git,"Career/Technical Education Teachers, Postsecondary",False,1
+Power BI,"Career/Technical Education Teachers, Postsecondary",False,1
+Python,"Career/Technical Education Teachers, Postsecondary",False,1
+SPARK,"Career/Technical Education Teachers, Postsecondary",False,1
+SQL,"Career/Technical Education Teachers, Postsecondary",False,1
+PHP,Customer Service Representatives,False,1
+Ruby,Financial Risk Specialists,True,1
+iOS,Database Administrators,False,1
+iOS,Quality Control Systems Managers,False,1
+HTML,Document Management Specialists,True,1
+Salesforce,Document Management Specialists,False,1
+C++,Software Quality Assurance Analysts and Testers,True,1
+Microsoft Azure,Sales Managers,True,1
+Hadoop,Project Management Specialists,False,1
+PHP,Human Resources Specialists,False,1
+MongoDB,Business Intelligence Analysts,True,1
+Kotlin,Information Security Engineers,False,1
+Python,Intelligence Analysts,True,1
+Java,Industrial Production Managers,False,1
+Microsoft Excel,Logistics Analysts,True,1
+Python,Customer Service Representatives,False,1
+SQL,First-Line Supervisors of Non-Retail Sales Workers,False,1
+Amazon Web Services,Information Technology Project Managers,True,1
+Salesforce,Legal Secretaries and Administrative Assistants,False,1
+JavaScript,Marketing Managers,True,1
+Vue.js,Marketing Managers,False,1
+Salesforce,Fashion Designers,False,1
+Swift,Fashion Designers,False,1
+Salesforce,"Educational, Guidance, and Career Counselors and Advisors",False,1
+TypeScript,Financial Risk Specialists,False,1
+SPARK,Fundraising Managers,False,1
+Microsoft Excel,"Human Resources Assistants, Except Payroll and Timekeeping",True,1
+C++,"Energy Engineers, Except Wind and Solar",True,1
+Java,"Energy Engineers, Except Wind and Solar",False,1
+Python,"Energy Engineers, Except Wind and Solar",True,1
+Git,Paralegals and Legal Assistants,False,1
+Power BI,Sales Managers,False,1
+Swift,"Architects, Except Landscape and Naval",False,1
+SQL,Online Merchants,True,1
+Vue.js,"Dispatchers, Except Police, Fire, and Ambulance",False,1
+Power BI,Urban and Regional Planners,False,1
+GraphQL,Business Intelligence Analysts,False,1
+SQL,Financial Quantitative Analysts,True,1
+SQL,Loan Officers,False,1
+Salesforce,Librarians and Media Collections Specialists,False,1
+C#,Financial Quantitative Analysts,True,1
+Git,Financial Quantitative Analysts,False,1
+SQL,"Transportation, Storage, and Distribution Managers",True,1
+Salesforce,"Transportation, Storage, and Distribution Managers",False,1
+Salesforce,Database Administrators,True,1
+Vue.js,Public Relations Specialists,False,1
+Swift,Computer User Support Specialists,True,1
+Salesforce,Credit Counselors,False,1
+Microsoft Excel,"Managers, All Other",False,1
+Tableau,Computer Systems Engineers/Architects,True,1
+AJAX,Computer Systems Engineers/Architects,True,1
+Docker,"Transportation, Storage, and Distribution Managers",False,1
+Git,"Transportation, Storage, and Distribution Managers",False,1
+MongoDB,Computer User Support Specialists,True,1
+SQL,"Bookkeeping, Accounting, and Auditing Clerks",False,1
+Amazon Web Services,Quality Control Systems Managers,False,1
+Microsoft Excel,Natural Sciences Managers,True,1
+Amazon Web Services,Web and Digital Interface Designers,True,1
+R,Human Resources Managers,False,1
+SQL,Human Resources Managers,False,1
+TypeScript,Treasurers and Controllers,False,1
+TypeScript,Executive Secretaries and Executive Administrative Assistants,False,1
+Perl,Web and Digital Interface Designers,True,1
+SQL,Web and Digital Interface Designers,True,1
+Linux,Loan Officers,False,1
+TypeScript,Marketing Managers,False,1
+TypeScript,Computer Systems Analysts,False,1
+TypeScript,First-Line Supervisors of Security Workers,False,1
+Microsoft Excel,Security Managers,True,1
+TypeScript,Security Managers,False,1
+Microsoft Excel,Social and Community Service Managers,True,1
+TypeScript,Compliance Officers,False,1
+Microsoft Excel,"Sales and Related Workers, All Other",False,1
+TypeScript,Human Resources Managers,False,1
+Perl,Computer Systems Analysts,True,1
+IBM WebSphere,Software Developers,True,1
+Google Docs,Construction Managers,True,1
+TypeScript,Public Relations Managers,False,1
+Elasticsearch,Data Warehousing Specialists,False,1
+SQL Server,Business Intelligence Analysts,True,1
+SQL Server,Data Warehousing Specialists,True,1
+PHP,"Computer Occupations, All Other",False,1
+Swift,Data Scientists,False,1
+Python,Information Technology Project Managers,True,1
+iOS,Information Technology Project Managers,True,1
+Kotlin,Network and Computer Systems Administrators,False,1
+Linux,Mechanical Engineers,False,1
+Apache Tomcat,"Computer Occupations, All Other",False,1
+C#,Information Technology Project Managers,True,1
+Ruby,Human Resources Specialists,False,1
+Microsoft Azure,Financial Managers,False,1
+Docker,Information Security Engineers,True,1
+Linux,"Transportation, Storage, and Distribution Managers",False,1
+Ruby,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,1
+SPARK,Social and Community Service Managers,False,1
+Power BI,"Office Clerks, General",False,1
+Microsoft Excel,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",True,1
+Docker,"Inspectors, Testers, Sorters, Samplers, and Weighers",False,1
+TypeScript,"Inspectors, Testers, Sorters, Samplers, and Weighers",False,1
+iOS,"Fraud Examiners, Investigators and Analysts",False,1
+HTML,Geographic Information Systems Technologists and Technicians,True,1
+JavaScript,Geographic Information Systems Technologists and Technicians,True,1
+Python,Geographic Information Systems Technologists and Technicians,True,1
+TypeScript,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",False,1
+Salesforce,First-Line Supervisors of Retail Sales Workers,True,1
+Vue.js,Web and Digital Interface Designers,True,1
+Swift,Investment Fund Managers,False,1
+Docker,Business Intelligence Analysts,False,1
+Power BI,Human Resources Specialists,False,1
+C++,Computer and Information Systems Managers,True,1
+Linux,Procurement Clerks,False,1
+Power BI,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",False,1
+Elasticsearch,Business Intelligence Analysts,True,1
+Docker,"Engineers, All Other",False,1
+Git,"Engineers, All Other",False,1
+Kubernetes,"Engineers, All Other",False,1
+Microsoft Azure,"Engineers, All Other",False,1
+Python,"Engineers, All Other",False,1
+SPARK,"Engineers, All Other",False,1
+Perl,Software Developers,True,1
+CSS,Computer and Information Systems Managers,False,1
+SQL Server Integration Services,Computer User Support Specialists,True,1
+TypeScript,Web and Digital Interface Designers,True,1
+Power BI,Sales Engineers,False,1
+Vue.js,"Transportation, Storage, and Distribution Managers",False,1
+TypeScript,Information Technology Project Managers,False,1
+Ruby,"Engineers, All Other",False,1
+JavaScript,Data Scientists,True,1
+Microsoft Excel,Treasurers and Controllers,True,1
+Kubernetes,Sales Engineers,True,1
+Git,Computer Systems Analysts,True,1
+Kotlin,Information Technology Project Managers,False,1
+SPARK,Insurance Claims and Policy Processing Clerks,False,1
+JavaScript,Blockchain Engineers,True,1
+Python,Blockchain Engineers,True,1
+React,Blockchain Engineers,True,1
+TypeScript,Blockchain Engineers,True,1
+Vue.js,Blockchain Engineers,False,1
+PHP,Database Administrators,True,1
+Git,Computer Programmers,True,1
+Salesforce,Compliance Officers,False,1

@@ -28,6 +28,7 @@ import {
   type ContentBlock,
   type Message,
 } from "@/lib/agent/model-client";
+import { sharedGateway } from "@/lib/agent/model/config";
 import { ResultStore, previewResult, type StoredResult } from "@/lib/copilot/result-store";
 import { semanticLayer } from "@/lib/copilot/semantics";
 import {
@@ -50,8 +51,31 @@ const HISTORY_BUDGET_CHARS = 60_000;
 const KEEP_RECENT_TURNS = 4;
 const TOOL_RESULT_CAP = 20_000;
 
-/** Wall clock for the whole run, kept under the route's own limit. */
+/**
+ * Wall clock for the whole run, kept under the route's own limit.
+ *
+ * 45 s fits a fast hosted model: a question takes two or three turns of a few
+ * seconds each. It does not fit DeepSeek on ASU's gateway, the model all three
+ * apps share, where one turn took 20-60 s on 2026-12-14. There 45 s was ONE turn:
+ * the run fetched its figures, then stopped before the model could write the
+ * answer, and every question came back "Figures only". COPILOT_BUDGET_MS
+ * overrides both defaults.
+ */
 const DEFAULT_BUDGET_MS = 45_000;
+const SHARED_GATEWAY_BUDGET_MS = 150_000;
+
+export function copilotBudgetMs(): number {
+  const explicit = Number(process.env.COPILOT_BUDGET_MS);
+  if (Number.isFinite(explicit) && explicit > 0) return Math.min(Math.max(explicit, 10_000), 600_000);
+  return sharedGateway() ? SHARED_GATEWAY_BUDGET_MS : DEFAULT_BUDGET_MS;
+}
+
+/** Why a run ended without an answer, in the words shown to the user. */
+function noAnswerReason(stoppedBy: "time" | "steps" | "silent", budgetMs: number): string {
+  if (stoppedBy === "time") return `No answer arrived within the ${Math.round(budgetMs / 1000)}-second time limit.`;
+  if (stoppedBy === "silent") return "The model stopped replying before writing an answer.";
+  return `No answer arrived within ${MAX_ITERATIONS} steps.`;
+}
 
 export type Abstention = {
   reason: string;
@@ -148,7 +172,8 @@ export async function answerQuestion(params: {
     };
   }
 
-  const deadline = Date.now() + (params.budgetMs ?? DEFAULT_BUDGET_MS);
+  const budgetMs = params.budgetMs ?? copilotBudgetMs();
+  const deadline = Date.now() + budgetMs;
   const store = new ResultStore();
   const trace: TraceStep[] = [];
   const tools = copilotTools();
@@ -183,31 +208,50 @@ export async function answerQuestion(params: {
   ];
 
   let submitted: CopilotAnswer | null = null;
+  // An answer the verifier rejected, kept until its repair arrives.
+  let rejected: CopilotAnswer | null = null;
   let abstention: Abstention | null = null;
   let iterations = 0;
   let emptyResponses = 0;
   let repairsUsed = 0;
+  // The slowest model turn so far, measured on this run: ~2 s on a fast provider,
+  // 20-60 s on ASU's gateway. It is how "late in the budget" is judged in time.
+  let slowestTurnMs = 0;
+  let stoppedBy: "time" | "steps" | "silent" = "steps";
 
   try {
     while (iterations < MAX_ITERATIONS && !submitted && !abstention) {
       // Never start a call that cannot finish inside the budget — that turns a
       // slow provider into a timeout with no salvage.
-      if (Date.now() >= deadline) break;
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        stoppedBy = "time";
+        break;
+      }
 
       iterations += 1;
       trimHistory(messages);
 
+      // Late in the budget, force a terminal call so a run cannot end silently.
+      // "Late" is counted in steps and in time: once the time left fits this turn
+      // but not another tool round plus an answer, this turn has to be the answer.
+      // Only once some figures are in hand, since an answer needs something to cite.
+      // Without the time rule a slow model spends the whole budget fetching figures
+      // and never writes the answer.
+      const lastStep = iterations >= MAX_ITERATIONS - 1;
+      const lastTurnInTime = store.all().length > 0 && remainingMs < 2 * slowestTurnMs;
+      const turnStartedAt = Date.now();
       const response = await call({
         system: semantics,
         messages,
         tools,
-        // Late in the budget, force a terminal call so a run cannot end silently.
         toolChoice:
-          iterations >= MAX_ITERATIONS - 1
+          lastStep || lastTurnInTime
             ? { type: "tool", name: SUBMIT_TOOL_NAME }
             : { type: "auto" },
         maxTokens: 2048,
       });
+      slowestTurnMs = Math.max(slowestTurnMs, Date.now() - turnStartedAt);
 
       const toolUses = response.content.filter(
         (b): b is Extract<ContentBlock, { type: "tool_use" }> => b.type === "tool_use",
@@ -218,7 +262,10 @@ export async function answerQuestion(params: {
           messages.push({ role: "assistant", content: response.content });
         }
         emptyResponses = response.content.length === 0 ? emptyResponses + 1 : 0;
-        if (emptyResponses >= 3) break;
+        if (emptyResponses >= 3) {
+          stoppedBy = "silent";
+          break;
+        }
 
         messages.push({
           role: "user",
@@ -270,6 +317,7 @@ export async function answerQuestion(params: {
           // this answer, and asking again just burns budget.
           if (repairsUsed === 0) {
             repairsUsed += 1;
+            rejected = candidate;
             results.push({
               type: "tool_result",
               tool_use_id: toolUse.id,
@@ -381,6 +429,12 @@ export async function answerQuestion(params: {
     return { ...base, ok: true, mode: "abstained", abstention, iterations, trace, evidence };
   }
 
+  // The repair never arrived: time or steps ran out after the verifier rejected an
+  // answer. That is the same position as a failed repair, so it ends the same way.
+  // The wording stays withheld and the figures that check out are shown.
+  // Dropping it instead left "Figures only" with no figures in it.
+  if (!submitted && rejected) submitted = rejected;
+
   if (!submitted) {
     if (evidence.length > 0) {
       return {
@@ -391,7 +445,7 @@ export async function answerQuestion(params: {
         trace,
         evidence,
         caveats: [
-          `No answer arrived within ${MAX_ITERATIONS} steps. The figures below came straight from ` +
+          `${noAnswerReason(stoppedBy, budgetMs)} The figures below came straight from ` +
             `the metric tools and are unaffected.`,
         ],
       };
@@ -402,7 +456,7 @@ export async function answerQuestion(params: {
       mode: "failed",
       iterations,
       trace,
-      message: `${modelName()} did not produce an answer within ${MAX_ITERATIONS} steps.`,
+      message: `${modelName()} did not produce an answer. ${noAnswerReason(stoppedBy, budgetMs)}`,
     };
   }
 

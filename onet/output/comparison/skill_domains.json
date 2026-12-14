@@ -1,0 +1,122 @@
+[
+  {
+    "domain": "Computer and Mathematical",
+    "postings": 4351,
+    "occupations_rated": 30,
+    "top_lift": [
+      "Programming",
+      "Computers and Electronics",
+      "Technology Design",
+      "Troubleshooting",
+      "Engineering and Technology",
+      "Quality Control Analysis",
+      "Operations Analysis",
+      "Science"
+    ]
+  },
+  {
+    "domain": "Management",
+    "postings": 2249,
+    "occupations_rated": 40,
+    "top_lift": [
+      "Administration and Management",
+      "Personnel and Human Resources",
+      "Management of Personnel Resources",
+      "Management of Financial Resources",
+      "Sales and Marketing",
+      "Management of Material Resources",
+      "Negotiation",
+      "Economics and Accounting"
+    ]
+  },
+  {
+    "domain": "Business and Financial Operations",
+    "postings": 1338,
+    "occupations_rated": 35,
+    "top_lift": [
+      "Law and Government",
+      "Administrative",
+      "Administration and Management",
+      "Psychology",
+      "Sociology and Anthropology",
+      "English Language",
+      "Management of Financial Resources",
+      "Writing"
+    ]
+  },
+  {
+    "domain": "Sales and Related",
+    "postings": 979,
+    "occupations_rated": 17,
+    "top_lift": [
+      "Sales and Marketing",
+      "Customer and Personal Service",
+      "Negotiation",
+      "Persuasion",
+      "Administrative",
+      "Service Orientation",
+      "English Language",
+      "Social Perceptiveness"
+    ]
+  },
+  {
+    "domain": "Office and Administrative Support",
+    "postings": 549,
+    "occupations_rated": 28,
+    "top_lift": [
+      "Administrative",
+      "Service Orientation",
+      "Customer and Personal Service",
+      "Public Safety and Security",
+      "Transportation",
+      "Medicine and Dentistry",
+      "Administration and Management",
+      "English Language"
+    ]
+  },
+  {
+    "domain": "Arts, Design, Entertainment, Sports, and Media",
+    "postings": 298,
+    "occupations_rated": 18,
+    "top_lift": [
+      "Fine Arts",
+      "Communications and Media",
+      "Design",
+      "Sales and Marketing",
+      "Sociology and Anthropology",
+      "History and Archeology",
+      "English Language",
+      "Philosophy and Theology"
+    ]
+  },
+  {
+    "domain": "Architecture and Engineering",
+    "postings": 131,
+    "occupations_rated": 26,
+    "top_lift": [
+      "Design",
+      "Building and Construction",
+      "Engineering and Technology",
+      "Physics",
+      "Mechanical",
+      "Science",
+      "Chemistry",
+      "Public Safety and Security"
+    ]
+  },
+  {
+    "domain": "All other domains (pooled)",
+    "postings": 362,
+    "occupations_rated": 100,
+    "top_lift": [
+      "Law and Government",
+      "Therapy and Counseling",
+      "Public Safety and Security",
+      "Chemistry",
+      "Biology",
+      "Medicine and Dentistry",
+      "Psychology",
+      "Sociology and Anthropology"
+    ]
+  }
+]

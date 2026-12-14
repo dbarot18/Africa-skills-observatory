@@ -56,6 +56,7 @@ export const DATA_SOURCES: DataSourceEntry[] = [
       "Skill demand mix, and the demand half of the curriculum gap",
       "Salary Insights",
       "Alerts & insights",
+      "KPIs page: skill gap priorities, posting density and income-adequate opportunities",
     ],
     verifyUrl: "/jobs",
     verifyLabel: "Open Jobs Overview",
@@ -103,29 +104,31 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     title: "World Bank Open Data",
     kind: "labour",
     summary:
-      "Official country indicators via the World Bank Indicators API: population by sex, age structure, urbanisation, literacy, labour-force participation, unemployment, and school enrollment. Bundled locally so the dashboard stays fast and auditable.",
+      "Official country indicators via the World Bank Indicators API: population by sex, age structure, urbanisation, literacy, labour-force participation, unemployment, and school enrollment. For the KPIs page also internet use (ITU, IT.NET.USER.ZS), the private-consumption PPP conversion factor, the official exchange rate and the income-group classification. Bundled locally so the dashboard stays fast and auditable.",
     powers: [
       "Workforce Demographics (Gender / Age / Education / Urban)",
       "Workforce Context strip",
+      "KPIs page: eligible-population reach, job posting density and income-adequate opportunities",
     ],
     verifyUrl: "https://data.worldbank.org/indicator",
     verifyLabel: "Open World Bank Indicators",
-    refresh: "npm run build:demographics",
+    refresh: "npm run build:demographics  ·  npm run build:kpi-baseline",
   },
   {
     id: "ilostat",
     title: "ILOSTAT (ILO)",
     kind: "labour",
     summary:
-      "International Labour Organization statistics: youth population (15–24), youth labour-force participation, youth unemployment, informal employment, and youth NEET by sex. Fetched from the ILOSTAT SDMX / rplumber API and stored in a versioned JSON bundle.",
+      "International Labour Organization statistics: youth population (15–24), youth labour-force participation, youth unemployment, informal employment, and youth NEET by sex. For the KPIs page also ILO modelled employment and working-age population by sex and age, and the employment-to-population ratio by disability from national labour-force surveys. Fetched from the ILOSTAT SDMX / rplumber API and stored in a versioned JSON bundle.",
     powers: [
       "Youth Employment Snapshot",
       "Workforce Context (youth population & youth unemployment)",
       "Workforce Demographics (Youth NEET by sex)",
+      "KPIs page: inclusion gap, and the NEET youth pool behind reach and posting density",
     ],
     verifyUrl: "https://ilostat.ilo.org/",
     verifyLabel: "Open ILOSTAT",
-    refresh: "npm run build:youth  ·  npm run build:demographics",
+    refresh: "npm run build:youth  ·  npm run build:demographics  ·  npm run build:kpi-baseline",
   },
   {
     id: "natural-earth",
@@ -150,6 +153,19 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     refresh: "npm run build:attainment",
     caveat:
       "Survey years differ by country and are shown per panel — the most recent DHS round ranges from 2016 (South Africa) to 2024 (Nigeria, Ethiopia), so countries are not observed in the same year and should not be read as a same-year ranking. This is population education supply, not labour demand. Countries DHS has never surveyed render 'Not available', never 0%.",
+  },
+  {
+    id: "dhs-household-size",
+    title: "DHS Program — mean household size",
+    kind: "labour",
+    summary:
+      "Demographic and Health Survey mean number of household members (indicator HC_MEMB_H_MNM), from each country's most recent standard DHS round; Malaria Indicator Surveys are excluded because they use a different sampling frame. The KPIs page multiplies it by the World Bank poverty line for the country's income group to get the annual pay one earner needs to keep an average household above that line.",
+    powers: ["KPIs page: income-adequate opportunities (the local household threshold)"],
+    verifyUrl: "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=HC_MEMB_H_MNM&f=json",
+    verifyLabel: "DHS Program API (open, no key)",
+    refresh: "npm run build:kpi-baseline",
+    caveat:
+      "Survey years differ by country (2016 for South Africa to 2025 for Rwanda) and are printed with each threshold. The threshold is a floor for adequacy, not a living wage, and only postings that state pay are compared with it.",
   },
   {
     id: "geoboundaries-adm1",
@@ -288,6 +304,32 @@ export const DATA_SOURCES: DataSourceEntry[] = [
     refresh: "Static mapping in lib/syllabus-data.ts, parsed from public/data/Rwanda.pdf",
     caveat:
       "A TVET Certificate at RQF Level 5 — a vocational qualification, not a university degree, so it is not the Rwandan equivalent of Nigeria's B.Sc. standards or Ethiopia's BSc exit exam. Supply is measured in curriculum learning hours, a third distinct unit: hours, programme slots and exam items are not interchangeable, so supply shares must never be ranked or compared across countries. Learning hours with no counterpart in the skill taxonomy stay in the denominator as unmatched. Rwanda's posting sample is small, so its demand side moves on few observations — the live mention count is shown next to the gap on /gaps.",
+  },
+  {
+    id: "tec-course-catalogue",
+    title: "TEC course catalogue (KPIs page)",
+    kind: "education",
+    summary:
+      "The TEC programme's courses and certificates, taken from its internal courses workplan: each course's title, tier, category and the skills its own title or description names. The KPIs page uses those skills only to tell which demanded technology skills no TEC course teaches. The workplan is not in this repository, so no file path is cited for it.",
+    powers: ["KPIs page: skill gap priorities"],
+    verifyUrl: "/kpis#kpi-a",
+    verifyLabel: "Open skill gap priorities on the KPIs page",
+    refresh: "Static mapping in lib/tec-programme.ts, checked by npm run check:tec",
+    caveat:
+      "Names only: no TEC target, plan or enrolment figure feeds any chart. A training programme's catalogue is not a national curriculum, so it has no supply weight and plays no part in the curriculum gap.",
+  },
+  {
+    id: "employer-verification",
+    title: "Employer verification research pipeline (snapshot)",
+    kind: "derived",
+    summary:
+      "The company-research pipeline in computer use/ visits the hiring companies found in this dashboard's postings with a real browser and stores quoted, screenshot-backed facts about each. The KPIs page reports how many of those employers have usable evidence, using the pipeline's own verification tag so the two cannot disagree about what 'verified' means.",
+    powers: ["KPIs page: evidence coverage"],
+    verifyUrl: "/kpis#kpi-evidence",
+    verifyLabel: "Open evidence coverage on the KPIs page",
+    refresh: "npm run build:kpi-evidence -- --dir <pipeline snapshot folder>",
+    caveat:
+      "A snapshot, dated on the KPIs page, not a live link to the pipeline. The unit is hiring companies, not postings, and a company the pipeline has not reached yet counts against coverage. A risk flag is a quoted signal awaiting human review, not a finding of fraud.",
   },
 ];
 

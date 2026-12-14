@@ -25,8 +25,11 @@ import { conversationalReply } from "@/lib/copilot/conversation";
  *            the panel renders from these even when nothing is configured.
  */
 
-// The agent's own wall clock is 45s; this leaves room for the request itself.
-export const maxDuration = 60;
+// The agent's own wall clock is 45 s, or 150 s on ASU's gateway where one DeepSeek
+// turn takes 20-60 s (copilotBudgetMs). A turn already started when the budget runs
+// out is allowed to finish, so this leaves room for one more turn plus the request.
+// A hosting platform's own function limit still applies on top of this.
+export const maxDuration = 300;
 
 /**
  * Model calls cost money and this page is public.

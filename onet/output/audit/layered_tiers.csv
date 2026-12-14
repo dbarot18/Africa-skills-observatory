@@ -1,0 +1,126 @@
+item,tier,posting_id,posting_title,country,tags,onet_occupation,verdict
+D001,decision,1405,Remote PHP Backend Developer (Laravel) — Scale & Innovate,South Africa,"PHP, SQL, Software Testing, laravel, mysql, php",15-1252.00 Software Developers,correct
+D002,decision,16039,Data engineer midrand,South Africa,"Agile, Amazon Web Services, Computer technology, Data extraction, transformation and loading tools, DevOps, Docker, Python, SPARK",15-1243.01 Data Warehousing Specialists,correct
+D003,decision,13259,Director de Projectos de Recuperação de Barreira de Segurança (Ref:R2023-176),Angola,,11-9041.00 Architectural and Engineering Managers,correct
+D004,decision,3541,Financial Planning & Reporting Analyst,South Africa,"Accounting, Power BI, Tableau, automation, erp, powerbi, tableau, xero",13-2051.00 Financial and Investment Analysts,correct
+D005,decision,3104,Business Development Lead - WAF,Nigeria,"business-development, stakeholder-management, waf","13-1199.00 Business Operations Specialists, All Other",defensible
+D006,decision,5442,Tech Support and Automation,Nigeria,"Computer technology, Cybersecurity, Network Administration, Power BI, SQL, Systems Administration, api, automation",15-1232.00 Computer User Support Specialists,correct
+D007,decision,1656,Full Stack Developer (Data Visualisation & Frontend) - Johannesburg - up to R600k CTC,South Africa,"Data Analysis, Google Cloud Platform, JavaScript, MongoDB, React, analytics, api, data-visualization",15-1252.00 Software Developers,correct
+D008,decision,4879,Market Research Enumerator,Nigeria,,"43-4111.00 Interviewers, Except Eligibility and Loan",correct
+D009,decision,13274,Coordenador de Paragem de Equipamentos ( Shutdown) (Ref: R2023-142),Angola,,51-1011.00 First-Line Supervisors of Production and Operating Workers,defensible
+D010,decision,3364,Director of Marketing,South Africa,"Digital Marketing, Leadership, email-marketing",11-2021.00 Marketing Managers,correct
+D011,decision,15255,Applied AI Analyst — Shape Real-World AI Evaluations,South Africa,,15-2051.00 Data Scientists,defensible
+D012,decision,135,Full stack developer,South Africa,"CSS, Database, Git, HTML, Java, PHP, REST APIs, React",15-1254.00 Web Developers,defensible
+D013,decision,4991,Sales Executives,Nigeria,Finance,"41-9099.00 Sales and Related Workers, All Other",defensible
+D014,decision,1936,Agile Team Coach Senior Analyst,Kenya,"Agile, DevOps, agile, confluence, devops, jira, kanban, scrum",13-1111.00 Management Analysts,defensible
+D015,decision,14067,"SOLUTION MANAGER,SECURITY",Nigeria,"Computer technology, Leadership",11-3021.00 Computer and Information Systems Managers,defensible
+D016,decision,22125,Sales Coordinator-Freelancer Management,Tanzania,,41-1012.00 First-Line Supervisors of Non-Retail Sales Workers,defensible
+D017,decision,1661,Senior Backend Architect – Enterprise Platform & APIs,South Africa,"Data models, DevOps, Software Testing, devops",15-1299.08 Computer Systems Engineers/Architects,correct
+D018,decision,5820,MEAL Coordinator,Kenya,"Data Science, Leadership, Power BI, data-quality, powerbi, spss, stata, statistics",11-9151.00 Social and Community Service Managers,defensible
+D019,decision,5767,Sports Trading Analyst,South Africa,"Elasticsearch, SQL, customer-retention, elasticsearch, kibana, sql, talent-management",15-2031.00 Operations Research Analysts,defensible
+D020,decision,17470,Mid-Senior Python Developer,South Africa,"Computer technology, Database, Docker, Git, Python, React, SQL, UI/UX Design",15-1252.00 Software Developers,correct
+D021,decision,2039,"Financial Institutions Sales Specialist, Africa Regions, Global Markets",South Africa,performance-management,"41-3031.00 Securities, Commodities, and Financial Services Sales Agents",correct
+D022,decision,1253,Senior Java Backend Engineer - 3DS Payments (Remote),South Africa,"DevOps, Finance, Java, Software Testing, authentication, devops, java",15-1252.00 Software Developers,correct
+D023,decision,2093,RAG Engineer,South Africa,"Agile, Amazon Web Services, Artificial Intelligence, Computer Assisted Language Learning, Customer Service, Docker, E-commerce systems, Google Cloud Platform",15-1252.00 Software Developers,correct
+D024,decision,5486,Internal Channel Sales Specialist,South Africa,pipeline-management,"41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",defensible
+D025,decision,3262,"Sales Specialist - Solar Inverter, Ikeja (Lagos State)",Nigeria,,41-4011.07 Solar Sales Representatives and Assessors,correct
+D026,decision,12779,ICITAP Counterterrorism Law Enforcement Investigations Mentor - Benin,Benin,Leadership,"25-1111.00 Criminal Justice and Law Enforcement Teachers, Postsecondary",defensible
+D027,decision,15495,Product marketing lead,South Africa,"Agile, ab-testing, agile, ai, generative-ai, go-to-market, google-ads, lifecycle-marketing",11-2021.00 Marketing Managers,correct
+D028,decision,2916,Realtime Analyst,South Africa,Microsoft Excel,15-2051.01 Business Intelligence Analysts,defensible
+D029,decision,83,Resident Coordinator (Sierra Leone),Sierra Leone,"Sustainable Development, Economic, Social and Development, D-2",11-9151.00 Social and Community Service Managers,wrong
+D030,decision,5305,Business Development & Operations Executive,Kenya,business-development,"13-1199.00 Business Operations Specialists, All Other",defensible
+D031,decision,5298,Head of Finance,South Africa,"Business intelligence, Finance, Leadership, ai, automation, generative-ai",11-3031.00 Financial Managers,correct
+D032,decision,4393,Food Production Analyst - Entry Level,Nigeria,,15-2031.00 Operations Research Analysts,wrong
+D033,decision,4032,Joomla Developer & Hosting Manager,South Africa,"Joomla, PHP, php",15-1299.01 Web Administrators,defensible
+D034,decision,14504,Remote Full Stack .Net Developer,South Africa,"C#, CSS, Computer programming, JavaScript, TypeScript, Vue.js, api, authentication",15-1252.00 Software Developers,correct
+D035,decision,12480,Senior IT/OT Support Engineer,South Africa,"Computer technology, Electronic communication, Network Administration, Systems Administration, cisco, itil, network-security, networking",15-1231.00 Computer Network Support Specialists,correct
+D036,decision,14777,Senior .NET Lead Developer - Secure SDLC & DevOps,South Africa,"C#, DevOps, Leadership, SQL, csharp, devops, dotnet, sql",15-1252.00 Software Developers,correct
+D037,decision,2121,"Vice President, Financial Institutions Sales - Africa, Commercial Solutions",South Africa,"go-to-market, stakeholder-management",11-2022.00 Sales Managers,correct
+D038,decision,13144,Pharma Procurement lead (Wholesale/procurement/importation),Rwanda,"regulatory-compliance, stakeholder-management",11-3061.00 Purchasing Managers,correct
+D039,decision,6080,Mr D - Retail Media Key Account Manager_Food,South Africa,"Data Analysis, E-commerce systems, analytics, ecommerce",11-2022.00 Sales Managers,correct
+D040,decision,794,AI Data Platform Manager - Azure Data Pipelines,South Africa,"Data Analysis, Data engineering, Leadership, Machine Learning, Microsoft Azure, ai, analytics, cloud",11-3021.00 Computer and Information Systems Managers,defensible
+D041,decision,1523,Full Stack Developer Centurion,South Africa,"Angular, Data Analysis, DevOps, Java, JavaScript, angular, devops, flutter",15-1252.00 Software Developers,correct
+D042,decision,15164,Senior Sales Manager Southern Africa-Grid Automation,South Africa,"business-development, go-to-market",11-2022.00 Sales Managers,correct
+D043,decision,49,International consultant to Support the analysis and development of the guidelines for str,Ethiopia,"Economic Affairs, CON",19-3011.00 Economists,correct
+D044,decision,990,Junior / intermediate full-stack developer,South Africa,"CSS, Git, Google Cloud Platform, HTML, Java, JavaScript, MongoDB, REST APIs",15-1252.00 Software Developers,defensible
+D045,decision,14126,Junior Machine Operator at Pitam Water,Nigeria,,51-8031.00 Water and Wastewater Treatment Plant and System Operators,correct
+D046,decision,1286,Java Backend Solution Architect for Enterprise Systems,South Africa,"ICT system integration, Java, distributed-systems, java",15-1299.08 Computer Systems Engineers/Architects,wrong
+D047,decision,828,Machine Learning Engineer,South Africa,"Artificial Intelligence, Computer science, Docker, Kubernetes, Machine Learning, Microsoft Azure, Python, SQL",15-2051.00 Data Scientists,correct
+D048,decision,3156,Engineering Manager (Site Reliability),Nigeria,"Agile, Blockchain consensus mechanisms, Computer engineering, Finance, JavaScript, Python, Software Testing, agile",11-9041.00 Architectural and Engineering Managers,defensible
+D049,decision,2595,Technical Quotations Manager - Switchgear & Power Distribution (Remote | EST),South Africa,"Computer technology, Project Management, Transmission technology, erp, ethernet",41-9031.00 Sales Engineers,wrong
+D050,decision,1187,Senior Java Developer for Enterprise Backend and Frontend,South Africa,"Angular, Finance, Java, angular, java, sdlc",15-1252.00 Software Developers,defensible
+D051,decision,13811,Human Resource and Admin Manager,Nigeria,,11-3121.00 Human Resources Managers,correct
+D052,decision,14892,DevOps Lead: Platform Architect & Mentorship,South Africa,"DevOps, Docker, Leadership, Linux, Network Administration, ansible, automation, containerization",15-1299.08 Computer Systems Engineers/Architects,correct
+D053,decision,2391,Senior Full Stack Developer,South Africa,"Angular, CSS, Digital Marketing, Docker, Git, JavaScript, Kubernetes, Microservices",15-1252.00 Software Developers,defensible
+D054,decision,15138,Customer Implementation Specialist,South Africa,"express, process-improvement",13-1082.00 Project Management Specialists,correct
+D055,decision,12778,ICITAP Counterterrorism Law Enforcement Intelligence Operations Mentor - Benin,Benin,Leadership,33-3021.06 Intelligence Analysts,defensible
+D056,decision,3293,Business Support Assistant_ G5_ AUGO _Addis Ababa,Ethiopia,Computer technology,"43-6014.00 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",defensible
+D057,decision,5889,Customer Support Coordinator,South Africa,"Customer Service, Electronic communication",43-4051.00 Customer Service Representatives,correct
+D058,decision,845,AI Automations Analyst: Build AI-Driven Efficiencies,South Africa,"Computer technology, Data Analysis, Data protection, Machine Learning, Python, ai, machine-learning, python",15-2051.00 Data Scientists,correct
+D059,decision,12665,SEO Executive,South Africa,"Data Analysis, Digital Marketing, ahrefs, analytics, google-analytics, google-search-console, google-tag-manager, link-building",13-1161.01 Search Marketing Strategists,defensible
+D060,decision,13051,City Facilities Services Coordinator,Nigeria,"Computer technology, REST APIs, cad",11-3013.00 Facilities Managers,correct
+D061,decision,3684,Assistant Manager - Utilities,South Africa,"Communication, Leadership, process-improvement",11-3013.00 Facilities Managers,defensible
+D062,decision,2245,Senior Sales Executive,Nigeria,,"41-3091.00 Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",defensible
+D063,decision,3011,Portfolio Performance & Receivables Manager,Nigeria,"Data Analysis, Data Science, Finance, Power BI, SQL, Tableau, analytics, customer-retention",11-3031.00 Financial Managers,defensible
+D064,decision,14489,(1710) Data Engineer - BSTD,South Africa,"Amazon Web Services, Business intelligence, DB2, Data Analysis, DevOps, Docker, Google Cloud Platform, Java",15-1243.01 Data Warehousing Specialists,correct
+D065,decision,12937,Scrum Master IT,South Africa,"Agile, Communication, Computer technology, agile, certified-scrummaster, process-improvement, professional-scrum-master, scrum",15-1299.09 Information Technology Project Managers,correct
+D066,decision,15158,"Business Support Assistant (GDS & Ticketing Specialist), SC4",Kenya,"Computer technology, process-improvement",43-4181.00 Reservation and Transportation Ticket Agents and Travel Clerks,correct
+D067,decision,16249,Reward and Global Mobility Manager,South Africa,"Agile, Computer technology, agile, ai, automation, performance-management",11-3111.00 Compensation and Benefits Managers,correct
+D068,decision,2693,Associate Manager - Technical Support Engineering,South Africa,"Amazon Web Services, Customer Service, Diagnose technical problems, Leadership, Salesforce, Systems Administration, ai, aws",15-1232.00 Computer User Support Specialists,correct
+D069,decision,1649,Senior Backend Architect & Tech Leader - .NET & Cloud,South Africa,"C#, DevOps, Docker, Leadership, Microservices, api, ci-cd, containerization",15-1252.00 Software Developers,defensible
+D070,decision,5613,Customer Support Associate,Ghana,"Customer Service, Electronic communication",43-4051.00 Customer Service Representatives,defensible
+D071,decision,13571,Technical Sales (Health Product),Nigeria,,"41-4011.00 Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",correct
+D072,decision,1167,Senior Hybrid Full-Stack Developer - Java & Angular,South Africa,"Angular, Java, angular, java, spring",15-1252.00 Software Developers,correct
+D073,decision,6027,Contruction Works Superintendent,Nigeria,"Computer technology, REST APIs, autocad, cad, stakeholder-management",47-1011.00 First-Line Supervisors of Construction Trades and Extraction Workers,correct
+D074,decision,22615,Billing Officer at Diani Beach Hospital,Kenya,"Accounting, Finance",43-3021.00 Billing and Posting Clerks,correct
+D075,decision,15823,Senior Frontend Developer (Java + Angular),South Africa,"Agile, Amazon Web Services, Angular, CSS, Computer science, Computer technology, DevOps, Docker",15-1254.00 Web Developers,correct
+D076,decision,15345,Programme Manager - Cape Town,South Africa,"Agile, DevOps, Finance, Microsoft Azure, Project Management, agile, azure, azure-devops",13-1082.00 Project Management Specialists,correct
+D077,decision,6118,Senior Manager Cyber Security,Mauritius,"Computer technology, Cyber security, Cybersecurity, Network Administration, firewall, iso-27001, network-security, vpn",15-1212.00 Information Security Analysts,defensible
+D078,decision,774,AI Junior Analyst,South Africa,"Artificial Intelligence, Computer technology, Cybersecurity, Data Analysis, Gather data, Software Testing, ai, analytics",15-2051.00 Data Scientists,defensible
+D079,decision,1919,Solutions Architect,Nigeria,"Amazon Web Services, C#, C++, Cybersecurity, Data engineering, DevOps, JavaScript, Linux",15-1299.08 Computer Systems Engineers/Architects,defensible
+D080,decision,3100,Technical Cybersecurity Consultant,South Africa,"Cybersecurity, Leadership",15-1299.05 Information Security Engineers,correct
+D081,decision,15214,Fibre Sales Executive,Nigeria,"Communication, customer-onboarding","41-3091.00 Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",correct
+D082,decision,3244,Sales Representative Urology & Hysteroscopic Solutions | Cape Town,South Africa,,"41-4011.00 Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",correct
+D083,decision,12245,Assistant Manager - Admin,South Africa,Salesforce,11-3012.00 Administrative Services Managers,defensible
+D084,decision,15627,Agency Support Executive,Ghana,Communication,"13-1199.00 Business Operations Specialists, All Other",defensible
+D085,decision,2390,Sales for Automation,South Africa,"Salesforce, business-development, lead-generation, pipeline-management","41-3091.00 Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",correct
+D086,decision,14945,Senior Solution Analyst – DevOps Requirements Lead,South Africa,"Agile, Communication, DevOps, Software Testing, agile, stakeholder-management",15-1211.00 Computer Systems Analysts,correct
+D087,decision,3489,Application Managed Services Team Manager,South Africa,"Communication, Leadership",11-3021.00 Computer and Information Systems Managers,defensible
+D088,decision,13718,Estate Surveyor/Manager,Nigeria,Electronic communication,"11-9141.00 Property, Real Estate, and Community Association Managers",correct
+D089,decision,15559,Systems analyst team lead springs,South Africa,"Computer technology, Data Analysis, erp, process-modeling, requirements-elicitation, solution-design",15-1211.00 Computer Systems Analysts,defensible
+D090,decision,12745,Scrum Master,South Africa,"Agile, Artificial Intelligence, Data Analysis, DevOps, Microsoft Azure, agile, ai, analytics",13-1082.00 Project Management Specialists,defensible
+D091,decision,1796,Java Architect- Payment Domain,South Africa,"Agile, Amazon Web Services, Docker, Elasticsearch, Finance, Google Cloud Platform, ICT encryption, Java",15-1299.08 Computer Systems Engineers/Architects,defensible
+D092,decision,12265,Brand Partnership Manager (Pediatric Clinics),South Africa,account-executive,11-2021.00 Marketing Managers,defensible
+D093,decision,4863,Solutions Consultant (NA Hours),South Africa,,"41-3091.00 Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",correct
+D094,decision,13838,Audit Manager,Nigeria,Accounting,13-2011.00 Accountants and Auditors,correct
+D095,decision,17476,Python Developer,South Africa,"Agile, Amazon Web Services, Cloud technologies, Git, Microsoft Azure, Python, REST APIs, SQL",15-1252.00 Software Developers,defensible
+D096,decision,14496,Full Stack .Net Developer,South Africa,"Angular, C#, CSS, JavaScript, React, TypeScript, Vue.js, angular",15-1252.00 Software Developers,correct
+D097,decision,146,Senior machine learning engineer level 1,South Africa,"Computer science, Leadership, Machine Learning, Python, ai, machine-learning, model-deployment, python",15-1252.00 Software Developers,defensible
+D098,decision,6250,Technical Manager,Nigeria,,11-9041.00 Architectural and Engineering Managers,defensible
+D099,decision,6201,Swahili - Speaking - Regional Marketing Executive,Kenya,"business-development, lead-generation",11-2021.00 Marketing Managers,defensible
+D100,decision,2610,Sales Consultant,South Africa,,"41-9099.00 Sales and Related Workers, All Other",defensible
+D101,decision,15896,Cloud solutions architect — azure & aws mastery,South Africa,"Amazon Web Services, Communication, Computer technology, Microsoft Azure, Network Administration, aws, azure, cloud",15-1299.08 Computer Systems Engineers/Architects,correct
+D102,decision,13537,Human Resources/Admin. Officer,Nigeria,,"43-4161.00 Human Resources Assistants, Except Payroll and Timekeeping",defensible
+D103,decision,656,Python backend engineer — hybrid/remote ownership,South Africa,"Python, REST APIs, erp, python",15-1252.00 Software Developers,defensible
+D104,decision,5192,"Customer Lifecycle Manager, Solar Inverter",Nigeria,"Customer Service, Finance, customer-onboarding, fintech",43-4051.00 Customer Service Representatives,wrong
+D105,decision,5266,WFS Senior Manager Development and DevOps,South Africa,"Agile, Amazon Web Services, Android (mobile operating systems), Angular, C#, Communication, Cybersecurity, DevOps",11-3021.00 Computer and Information Systems Managers,correct
+D106,decision,3420,Technical Sales Advisor | Tanzania & Rwanda,Tanzania,business-development,"41-4011.00 Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",correct
+D107,decision,15597,Technical Onboarding Specialist (NA Hours),South Africa,"Communication, Project Management, Service-oriented modelling, Software Testing, api, process-improvement, saas, smartsheet",15-1232.00 Computer User Support Specialists,defensible
+D108,decision,5831,Operations Associate,Nigeria,,"13-1199.00 Business Operations Specialists, All Other",defensible
+D109,decision,14042,SENIOR SALES EXECUTIVES / SALES EXECUTIVES,Nigeria,Communication,"41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",defensible
+D110,decision,12513,Africa Analyst,Kenya,"Data Science, Finance, Python, python, statistics",33-3021.06 Intelligence Analysts,defensible
+D111,decision,14083,CORPORATE AFFAIRS MANAGER,Nigeria,TypeScript,11-2032.00 Public Relations Managers,correct
+D112,decision,16056,Java architect full stack,South Africa,"Java, Leadership, Scratch, java, solution-design",15-1299.08 Computer Systems Engineers/Architects,correct
+D113,decision,2838,Call Center Team Lead,South Africa,"Computer Assisted Language Learning, zendesk",43-1011.00 First-Line Supervisors of Office and Administrative Support Workers,correct
+D114,decision,4064,Product Design Lead,Nigeria,"Blockchain consensus mechanisms, Computer technology, Data Analysis, Finance, Leadership, Service-oriented modelling, UI/UX Design, accessibility",15-1255.00 Web and Digital Interface Designers,correct
+D115,decision,2004,Billing Analyst,South Africa,"Augmented reality, Finance, Power BI, powerbi",43-3021.00 Billing and Posting Clerks,defensible
+D116,decision,2649,HR-People Operations Professional,Nigeria,"Communication, Data Analysis, Leadership, analytics, employee-relations, people-analytics, performance-management, stakeholder-management",13-1071.00 Human Resources Specialists,correct
+D117,decision,3275,Business Transformation Manager,Kenya,"Finance, Power BI, Project Management, React, SQL, Tableau, financial-modeling, fintech",13-1111.00 Management Analysts,defensible
+D118,decision,13016,Field Sales Representative,Kenya,,"41-4012.00 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",correct
+D119,decision,15381,M&A Collaboration & Security Platforms Engineer,South Africa,"Electronic communication, Network Administration, automation, dlp, dns, okta, vendor-management",15-1299.05 Information Security Engineers,correct
+D120,decision,3558,QA Officer - Medical Devices I Midrand,South Africa,"Leadership, Software Testing",19-4099.01 Quality Control Analysts,defensible
+D121,decision,5355,Senior Regulatory Affairs & Compliance Lead,Nigeria,"Data protection, Finance, Machine Learning, ai, automation, fintech, stakeholder-management",11-9199.01 Regulatory Affairs Managers,defensible
+D122,decision,1565,Full Stack Developer,South Africa,"Agile, Algorithms, Database, PHP, TypeScript, agile, laravel, php",15-1252.00 Software Developers,correct
+D123,decision,3424,"Commercial Analyst | Cellular, Connectivity, Insurance & Media",South Africa,"Finance, ai, financial-modeling",13-2051.00 Financial and Investment Analysts,defensible
+D124,decision,15317,Fraud Manager,Nigeria,"Android (mobile operating systems), Blockchain consensus mechanisms, Computer technology, Finance, Python, SQL, iOS, android","13-2099.04 Fraud Examiners, Investigators and Analysts",defensible
+D125,decision,3029,Lead Business Growth Manager - Partnerships,South Africa,"Computer technology, business-development",11-2022.00 Sales Managers,defensible

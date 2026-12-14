@@ -65,3 +65,6 @@ public/data/ESCO dataset - v1.2.1 - classification - en - csv/
 # Local embedding model weights (~90 MB), downloaded on first use by
 # lib/vector/embed.ts. Derived, not source.
 .cache/
+
+# faculty mode: core-task answers for faculty uploads (written by onet/scripts/learning_paths_score.py; tied to the local database)
+onet/output/learning_paths/task_fit_faculty.csv

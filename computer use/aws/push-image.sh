@@ -28,7 +28,9 @@ ACCOUNT_ID="$(aws_ sts get-caller-identity --query Account --output text)"
 ECR="${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/${PROJECT}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-PLATFORM="${PLATFORM:-linux/arm64}"
+# Default matches launch.sh, whose default instance (m7i-flex.large) is x86.
+# These two MUST agree; an arm64 image on an Intel instance fails at boot.
+PLATFORM="${PLATFORM:-linux/amd64}"
 echo "Building ${PLATFORM}…"
 docker buildx build --platform "$PLATFORM" --load -t "${PROJECT}:latest" "$REPO_ROOT"
 

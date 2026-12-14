@@ -1,0 +1,705 @@
+top_level,branch_id,branch,sub_branch_id,sub_branch,skill,spellings,postings,method,group_confidence,element_confidence,Architecture and Engineering,"Arts, Design, Entertainment, Sports, and Media",Building and Grounds Cleaning and Maintenance,Business and Financial Operations,Community and Social Service,Computer and Mathematical,Construction and Extraction,Educational Instruction and Library,"Farming, Fishing, and Forestry",Food Preparation and Serving,Healthcare Practitioners and Technical,Healthcare Support,"Installation, Maintenance, and Repair",Legal,"Life, Physical, and Social Science",Management,Military Specific,Office and Administrative Support,Personal Care and Service,Production,Protective Service,Sales and Related,Transportation and Material Moving,Unmapped
+Software skills,2.E.11,Network management software,2.E.11.e,Cloud-based management software,cloud,cloud,2137,product,1.0,1.0,7,4,0,49,0,1877,0,2,0,0,0,0,0,0,0,100,0,31,0,0,1,54,1,11
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,sql,SQL | sql,2039,product,1.0,1.0,3,0,0,72,0,1856,0,1,0,0,1,0,0,0,0,86,0,5,0,0,0,6,0,9
+Knowledge,2.C.1,Business and Management,2.C.1.c,Economics and Accounting,finance,Finance,1758,decision,1.0,1.0,7,24,0,325,0,639,0,1,0,0,0,0,2,14,2,487,0,73,1,0,3,139,0,41
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,ai,ai,1687,decision,0.81,0.76,4,75,0,153,2,1062,0,3,0,0,0,0,0,7,2,225,0,40,0,1,2,90,0,21
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,data analysis,Data Analysis | data analysis,1613,product,1.0,1.0,3,21,0,229,4,967,0,6,0,0,0,0,1,4,5,292,0,27,0,0,2,24,0,28
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,api,api,1484,product,1.0,1.0,1,0,0,21,0,1381,0,0,0,0,0,0,0,0,0,62,0,2,0,0,0,11,0,6
+Software skills,2.E.6,Data management and query software,2.E.6.g,Data mining software,analytics,analytics,1469,product,1.0,1.0,2,20,0,215,3,876,0,6,0,0,0,0,1,4,5,272,0,16,0,0,2,23,0,24
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,python,Python | python,1458,product,1.0,1.0,4,0,0,31,0,1366,0,1,0,0,0,0,0,0,4,44,0,2,0,0,1,0,0,5
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,computer technology,Computer technology,1398,decision,0.99,0.98,12,28,2,119,0,812,1,2,0,0,1,0,1,5,3,256,0,36,1,1,4,95,1,18
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,automation,automation,1382,product,1.0,1.0,8,20,0,132,0,931,0,0,0,0,0,0,2,2,0,201,0,29,0,0,2,39,0,16
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,agile,Agile | agile,1356,decision,0.65,0.93,3,6,0,114,0,1100,0,0,0,0,0,0,0,2,0,101,0,11,0,1,0,5,0,13
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,microsoft azure,Microsoft Azure | azure | microsoft azure,1292,product,1.0,1.0,1,0,0,8,0,1248,0,0,0,0,0,0,0,0,0,26,0,1,0,0,0,5,0,3
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,aws,Amazon Web Services | aws,1289,product,1.0,1.0,3,1,0,7,0,1229,0,1,0,0,0,0,0,0,0,34,0,2,0,0,0,6,0,6
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,devops,DevOps | devops,1282,decision,0.91,0.7,3,0,0,10,0,1233,0,1,0,0,0,0,0,0,0,29,0,1,0,0,0,4,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,ci/cd,ci-cd | ci/cd,1170,decision,0.49,0.5,2,0,0,4,0,1137,0,1,0,0,0,0,0,0,0,23,0,0,0,0,0,2,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,leadership,Leadership,1127,decision,0.89,1.0,6,20,1,129,2,339,0,4,1,1,4,0,2,2,4,490,0,43,2,1,3,58,1,14
+Software skills,2.E.5,Content management software,2.E.5.c,File versioning software,git,Git | git,1017,product,1.0,1.0,1,1,0,9,0,983,0,1,0,0,0,0,0,1,0,18,0,1,0,0,0,2,0,0
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,communication,Communication,1001,decision,0.97,1.0,9,53,0,160,9,226,3,3,0,2,2,0,2,5,3,219,0,133,2,1,4,141,3,21
+Software skills,2.E.6,Data management and query software,2.E.6.c,Customer relationship management CRM software,salesforce,Salesforce | salesforce,910,product,1.0,1.0,1,10,0,123,1,159,0,1,0,0,0,0,0,0,0,226,0,87,0,0,0,285,0,17
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,data science,Data Science | data-science,801,decision,0.99,1.0,2,2,0,44,0,655,0,1,0,0,0,0,0,0,6,65,0,2,0,1,1,7,0,15
+Knowledge,2.C.1,Business and Management,2.C.1.e,Customer and Personal Service,customer service,Customer Service,763,decision,0.95,1.0,1,12,0,67,0,148,0,0,0,2,0,0,1,2,2,118,0,257,11,0,0,125,0,17
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,machine learning,machine-learning | Machine Learning | ML,754,decision,0.5,1.0,3,4,0,22,0,657,0,1,0,0,0,0,0,1,1,53,0,2,0,0,1,5,0,4
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,docker,Docker | docker,742,product,1.0,1.0,1,0,0,0,0,726,0,0,0,0,0,0,0,0,0,13,0,0,0,1,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,software testing,Software Testing,739,product,1.0,1.0,16,3,1,33,0,590,4,1,0,0,3,0,0,0,5,60,0,5,0,6,1,4,0,7
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,rest apis,REST APIs,734,decision,0.67,0.96,4,1,1,5,0,694,1,0,0,0,0,0,0,0,2,17,0,1,0,0,2,5,0,1
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,java,Java | java,724,product,1.0,1.0,1,0,0,1,0,710,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,1,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,business development,business-development,711,decision,1.0,0.95,5,7,0,118,0,33,0,0,0,0,2,0,0,7,2,284,0,9,0,0,0,232,0,12
+Software skills,2.E.6,Data management and query software,2.E.6.c,Customer relationship management CRM software,crm,crm,709,product,1.0,1.0,0,9,0,100,0,112,0,1,0,0,0,0,0,0,0,178,0,70,0,0,0,228,0,11
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,microservices,Microservices | microservices,706,decision,0.81,0.68,2,0,0,2,0,680,0,1,0,0,0,0,0,0,0,20,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,javascript,JavaScript | javascript,677,product,1.0,1.0,1,0,0,5,0,657,0,0,0,0,1,0,0,0,0,10,0,0,0,0,0,1,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,stakeholder management,stakeholder-management,665,decision,1.0,1.0,2,11,0,155,0,136,1,1,0,0,0,0,0,4,5,288,0,15,0,0,0,28,1,18
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,c#,C# | csharp,654,product,1.0,1.0,0,0,0,7,1,624,0,0,0,0,1,0,0,0,0,13,0,1,0,0,2,1,1,3
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,rest,rest,632,product,1.0,1.0,0,0,0,2,0,626,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,google cloud platform,Google Cloud Platform | gcp,625,decision,0.44,0.8,2,0,0,5,0,577,0,0,0,0,2,0,0,1,0,31,0,1,0,0,0,1,0,5
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,kubernetes,Kubernetes | kubernetes,622,product,1.0,1.0,1,0,0,0,0,597,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,3,0,1
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,react,React | react,618,product,1.0,1.0,0,1,0,4,0,593,0,0,0,0,0,0,0,1,0,18,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,network administration,Network Administration,604,decision,0.97,0.66,0,3,0,42,0,379,0,1,0,0,0,0,1,1,0,89,0,9,0,0,0,72,0,7
+,,,,,fintech,fintech,585,not_a_skill,0.99,0.0,3,11,0,93,0,244,0,1,0,0,0,0,0,4,1,139,0,18,0,0,2,58,0,11
+Software skills,2.E.9,Industry specific software,2.E.9.g,Industrial control software,artificial intelligence,Artificial Intelligence | artificial intelligence,550,product,1.0,1.0,1,25,0,42,0,382,0,1,0,0,0,0,1,7,0,52,0,22,0,0,0,11,0,6
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,data engineering,data-engineering | Data engineering,537,decision,0.91,0.45,1,0,0,5,0,507,0,1,0,0,0,0,0,0,0,18,0,0,0,0,0,1,0,4
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,data quality,data-quality | data quality,536,decision,0.33,1.0,0,0,0,33,0,427,0,0,0,0,1,0,0,0,2,49,0,7,0,0,0,4,0,13
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,data pipelines,data-pipelines,536,decision,0.69,0.46,1,0,0,5,0,518,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,1,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,service oriented modelling,Service-oriented modelling,497,decision,0.65,0.78,0,9,0,51,0,183,0,0,0,0,0,0,0,2,0,98,0,28,0,0,0,120,0,6
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,linux,Linux | linux,491,product,1.0,1.0,3,0,0,4,0,471,0,0,0,0,0,0,0,0,0,10,0,1,0,0,0,1,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,power bi,Power BI | powerbi | power bi,471,product,1.0,1.0,0,1,0,44,0,360,0,1,0,0,0,0,0,0,3,40,0,10,0,0,0,8,0,4
+,,,,,saas,saas,459,not_a_skill,1.0,0.0,0,9,0,50,0,176,0,0,0,0,0,0,0,2,0,91,0,21,0,0,0,106,0,4
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,angular,Angular | angular,456,product,1.0,1.0,0,0,0,0,0,449,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,1
+Software skills,2.E.5,Content management software,2.E.5.c,File versioning software,version control,version-control,450,product,1.0,1.0,4,5,0,10,0,416,0,2,0,0,1,0,0,2,0,4,0,3,0,0,0,0,0,3
+Software skills,2.E.4,Content authoring and editing software,2.E.4.g,Web page creation and editing software,networking,networking,449,product,1.0,1.0,0,2,0,31,0,291,0,1,0,0,0,0,0,1,0,64,0,4,0,0,0,51,0,4
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,typescript,TypeScript | typescript,444,product,1.0,1.0,0,0,0,8,0,381,0,1,0,0,0,0,0,0,1,34,0,3,0,1,1,12,0,2
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,.net,dotnet,434,decision,0.97,0.92,0,0,0,0,0,426,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,"data extraction, transformation and loading tools","Data extraction, transformation and loading tools",428,decision,0.78,0.92,1,0,0,2,0,418,0,1,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+,,,,,e commerce systems,E-commerce systems,423,not_a_skill,0.4,0.0,0,29,0,75,0,133,0,0,0,0,0,0,0,0,0,110,0,38,0,0,0,31,0,7
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,microsoft sql server,sql-server,420,product,1.0,1.0,0,0,0,2,0,414,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2
+,,,,,ecommerce,ecommerce,418,not_a_skill,0.78,0.0,0,29,0,75,0,133,0,0,0,0,0,0,0,0,0,108,0,36,0,0,0,30,0,7
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,cybersecurity,Cybersecurity | cybersecurity,417,product,1.0,1.0,0,8,0,22,0,276,0,2,0,0,0,0,0,0,0,63,0,5,0,0,3,31,0,7
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,etl,etl,411,product,1.0,1.0,1,0,0,2,0,401,0,1,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,css,CSS | css,411,product,1.0,1.0,0,4,0,16,0,383,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,4
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,performance management,performance-management,395,decision,1.0,0.98,2,0,1,61,0,34,1,0,0,1,0,0,2,0,3,237,0,14,1,1,0,28,0,9
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,terraform,terraform,379,product,1.0,1.0,0,0,0,1,0,371,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,digital marketing,Digital Marketing,376,decision,1.0,1.0,0,46,0,137,1,48,0,1,0,0,0,0,0,0,0,113,0,7,0,0,0,16,0,7
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,html,html | HTML,376,product,1.0,1.0,0,5,0,22,0,339,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,1,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,ui/ux design,UI/UX Design,373,decision,0.71,1.0,1,53,0,29,0,250,0,0,0,0,0,0,0,0,2,26,0,3,0,0,0,5,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,infrastructure as code,infrastructure-as-code,360,decision,0.99,0.99,0,0,0,1,0,354,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,1
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,statistics,statistics | Statistics,356,product,1.0,1.0,1,2,0,31,0,279,0,0,0,0,0,0,0,0,3,25,0,1,0,1,1,2,0,10
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,spark,SPARK | spark,350,product,1.0,1.0,1,15,0,19,0,258,0,1,0,0,0,0,2,0,0,32,0,1,0,0,1,15,1,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,observability,observability,348,decision,0.96,0.53,2,0,0,0,0,328,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,4,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.i,Metadata management software,data modeling,data-modeling | data modeling,345,product,1.0,1.0,0,0,0,3,0,329,0,1,0,0,0,0,0,0,0,8,0,0,0,0,0,2,0,2
+Software skills,2.E.6,Data management and query software,2.E.6.j,Object oriented data base management software,postgresql,postgresql,340,product,1.0,1.0,1,0,0,2,0,331,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,kafka,kafka,335,product,1.0,1.0,1,0,0,0,0,320,0,1,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,node.js,nodejs,334,product,1.0,1.0,1,0,0,2,0,324,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,0
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,github,github,320,product,1.0,1.0,0,0,0,4,0,301,0,1,0,0,0,0,0,0,0,11,0,1,0,0,0,2,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,database,Database,319,product,1.0,1.0,0,1,0,9,0,287,0,0,0,0,1,0,0,0,0,9,0,5,0,0,0,5,0,2
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,data analytics,data-analytics,315,decision,0.92,1.0,1,0,0,51,1,199,0,1,0,0,0,0,0,2,2,43,0,6,0,0,1,4,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,computer science,Computer science,312,decision,0.64,0.95,0,1,0,6,0,288,0,1,0,0,0,0,1,0,0,11,0,0,0,0,0,2,0,2
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,containerization,containerization,312,decision,0.87,0.75,0,0,0,0,0,306,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,scrum,scrum,304,decision,0.54,0.96,0,0,0,41,0,248,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,3
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,mongodb,MongoDB | mongodb,300,product,1.0,1.0,0,0,0,1,0,294,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,cloud native,cloud-native,295,decision,0.88,0.89,1,0,0,0,0,281,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,2,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,accounting,Accounting,295,product,1.0,1.0,0,0,0,97,0,26,0,1,0,0,0,0,0,1,1,128,0,24,1,0,0,10,1,5
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,data governance,data-governance | data governance,291,decision,0.45,0.99,0,0,0,15,0,239,0,1,0,0,0,0,0,0,1,31,0,0,0,0,0,0,0,4
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,test automation,test-automation,291,product,1.0,1.0,0,0,0,1,0,283,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,3,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,project management,Project Management,287,decision,1.0,1.0,7,6,0,122,0,72,0,0,0,0,0,0,0,1,1,58,0,10,0,0,0,4,0,6
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,lead generation,lead-generation,285,decision,1.0,1.0,0,8,0,60,0,11,0,0,0,0,0,0,0,0,0,75,0,7,0,0,0,122,0,2
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,business intelligence,Business intelligence,284,product,1.0,1.0,0,0,0,12,0,252,0,0,0,0,0,0,0,0,0,12,0,5,0,0,0,2,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,process improvement,process-improvement,280,decision,0.99,1.0,1,0,0,82,1,54,0,0,1,0,3,0,1,1,1,89,0,23,0,1,1,12,0,9
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,llm,llm,279,decision,0.93,0.89,0,0,0,11,0,251,0,0,0,0,0,0,0,4,0,9,0,1,0,0,0,2,0,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,graphic design,Graphic Design,274,product,1.0,1.0,2,123,0,40,0,26,0,4,0,0,0,0,1,0,0,52,0,8,0,0,0,11,0,7
+Software skills,2.E.5,Content management software,2.E.5.a,Content workflow software,jira,jira,271,product,1.0,1.0,1,1,0,38,0,198,0,0,0,0,0,0,0,0,0,24,0,7,0,1,0,0,0,1
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,erp,erp,270,product,1.0,1.0,0,0,0,51,0,95,0,0,0,0,0,0,0,0,0,99,0,12,0,0,0,11,0,2
+Software skills,2.E.5,Content management software,2.E.5.b,Document management software,data warehousing,data-warehousing,262,product,1.0,1.0,0,0,0,2,0,256,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,mysql,mysql,256,product,1.0,1.0,1,0,0,4,0,249,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,spring,spring,252,decision,0.91,0.84,0,0,0,0,0,249,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,solution design,solution-design,250,decision,0.96,0.47,1,0,0,15,0,198,0,0,0,0,0,0,0,0,0,17,0,1,0,0,0,14,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,generative ai,generative-ai,241,decision,0.8,0.94,0,14,0,21,0,176,0,0,0,0,0,0,0,2,0,20,0,0,0,0,0,5,0,3
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,databricks,databricks,239,decision,0.9,0.75,0,0,0,2,0,230,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,0
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,electronic communication,Electronic communication,236,decision,0.99,0.63,0,14,0,44,0,30,0,2,0,0,0,0,0,1,1,47,0,48,0,1,0,46,0,2
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,vue.js,Vue.js,230,product,1.0,1.0,0,1,0,1,0,222,0,0,0,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,azure devops,azure-devops | azure devops,228,decision,0.73,0.81,0,0,0,4,0,223,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,data visualization,data-visualization,228,product,1.0,1.0,0,4,0,17,0,182,0,1,0,0,0,0,0,0,1,16,0,4,0,0,0,1,0,2
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,bash,bash,226,product,1.0,1.0,0,0,0,3,0,219,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,financial reporting,financial-reporting,225,product,1.0,1.0,0,0,1,74,0,15,0,0,0,0,0,0,0,0,0,127,0,3,0,0,0,2,0,3
+Knowledge,2.C.6,Education and Training,2.C.6,Education and Training,computer assisted language learning,Computer Assisted Language Learning,225,decision,0.74,1.0,1,2,0,19,1,52,0,0,0,0,0,0,0,0,2,33,0,76,0,0,1,36,0,2
+Software skills,2.E.1,Business function specific software,2.E.1.c,Human resources software,vue,vue,224,product,1.0,1.0,0,1,0,1,0,216,0,0,0,0,0,0,0,0,0,3,0,3,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,agentic ai,agentic-ai,221,decision,0.89,0.54,0,12,0,12,0,167,0,0,0,0,0,0,0,0,0,17,0,1,0,0,0,11,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,tableau,Tableau | tableau,218,product,1.0,1.0,0,0,0,21,0,165,0,0,0,0,0,0,0,0,2,23,0,2,0,0,0,4,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,design patterns,design-patterns,218,decision,0.94,0.58,0,0,0,0,0,211,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,php,PHP | php,217,product,1.0,1.0,0,10,0,24,0,165,0,0,0,0,0,0,0,0,0,13,0,1,0,0,0,3,0,1
+Knowledge,2.C.8,Law and Public Safety,2.C.8.b,Law and Government,regulatory compliance,regulatory-compliance,217,decision,0.76,0.97,1,0,0,36,0,50,0,1,0,0,1,0,0,8,5,101,0,4,1,0,1,2,0,6
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,computer programming,Computer programming,205,decision,0.6,1.0,1,1,0,10,0,169,0,0,0,0,1,0,0,0,0,9,0,4,0,0,1,6,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,systems administration,Systems Administration,200,decision,0.88,0.58,1,0,0,8,0,144,1,0,0,0,0,0,1,0,0,25,0,7,0,0,0,9,0,4
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,hubspot,hubspot,198,product,1.0,1.0,0,7,0,36,0,6,0,0,0,0,0,0,0,0,0,43,0,15,0,0,0,91,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,accessibility,accessibility,198,decision,0.94,0.46,6,10,0,12,0,132,0,2,0,0,0,0,2,0,2,24,0,1,0,0,1,2,0,4
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,seo,seo,194,product,1.0,1.0,0,22,0,84,0,35,0,1,0,0,0,0,0,0,0,47,0,1,0,0,0,3,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,sdlc,sdlc,193,decision,0.89,0.46,0,0,0,6,0,181,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,1,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,authentication,authentication,188,decision,0.64,0.89,0,0,0,2,0,177,0,0,0,0,0,0,0,0,0,5,0,2,0,0,0,2,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,nosql,nosql,188,product,1.0,1.0,0,0,0,1,0,182,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,go to market,go-to-market,187,decision,1.0,0.77,0,2,0,18,0,12,0,0,0,0,0,0,0,0,0,108,0,2,0,0,0,39,0,6
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,mlops,mlops,187,decision,0.94,0.4,0,0,0,1,0,180,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,distributed systems,distributed-systems,185,decision,0.99,0.54,1,0,0,0,0,177,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,oracle,oracle,185,product,1.0,1.0,1,0,0,13,0,134,0,0,0,0,0,0,0,0,0,32,0,3,0,0,0,1,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,sap data services,SAP Data Services,180,decision,0.96,0.52,0,0,0,37,0,73,0,0,1,0,0,0,1,0,0,45,0,6,0,0,0,13,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,elt,elt,176,decision,0.5,0.36,0,0,0,1,0,174,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,jenkins,jenkins,173,decision,0.98,0.88,0,0,0,1,0,166,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,unit testing,unit-testing,173,product,1.0,1.0,1,0,0,0,0,168,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,1,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,grafana,grafana,171,decision,0.84,1.0,0,0,0,0,0,166,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,github actions,github-actions | github actions,169,decision,0.99,0.88,0,0,0,0,0,163,0,1,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,event driven architecture,event-driven-architecture,167,decision,0.94,0.42,0,0,0,2,0,158,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,source (digital game creation systems),Source (digital game creation systems),164,decision,0.28,0.76,1,1,0,44,0,79,0,0,0,0,1,1,0,0,0,24,0,3,0,0,0,9,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,strategic planning,strategic-planning,163,decision,1.0,1.0,0,0,0,27,0,16,0,1,0,0,0,0,1,0,2,103,0,4,0,0,1,6,0,2
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,sap,sap,162,product,1.0,1.0,0,0,0,32,0,71,0,0,1,0,0,0,1,0,0,39,0,5,0,0,0,9,0,4
+Software skills,2.E.6,Data management and query software,2.E.6.g,Data mining software,google analytics,google-analytics,161,product,1.0,1.0,0,6,0,74,0,35,0,1,0,0,0,0,0,0,0,41,0,1,0,0,0,1,0,2
+Software skills,2.E.4,Content authoring and editing software,2.E.4.i,Spreadsheet software,microsoft excel,Microsoft Excel,157,product,1.0,1.0,0,0,0,34,0,54,0,0,0,0,0,0,0,0,0,32,0,17,0,1,0,15,0,4
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,redis,Redis | redis,157,product,1.0,1.0,1,0,0,0,0,144,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,lambda,lambda,150,decision,0.28,0.78,0,0,0,0,0,146,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.d,Graphical user interface development software,figma,figma,150,product,1.0,1.0,0,46,0,18,0,74,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,3
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,pipeline management,pipeline-management,149,decision,0.88,0.94,0,0,0,19,0,19,0,0,0,0,0,0,0,0,0,52,0,1,0,0,0,57,0,1
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,gitlab,gitlab,139,product,1.0,1.0,0,0,0,1,0,135,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.g,Data mining software,snowflake,snowflake,138,product,1.0,1.0,0,0,0,1,0,122,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,2,0,2
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,json,json,132,product,1.0,1.0,0,0,0,7,0,123,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.c,Network security and virtual private network VPN equipment software,firewall,firewall,132,product,1.0,1.0,0,0,0,1,0,117,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,1,0,0
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,content writing,Content Writing,130,decision,0.65,1.0,0,46,0,33,0,4,0,3,0,0,0,0,0,0,0,35,0,3,0,0,0,4,0,2
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,prometheus,prometheus,130,product,1.0,1.0,0,0,0,0,0,128,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,api design,api-design,130,decision,0.99,0.52,0,0,0,0,0,127,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,talent management,talent-management,130,decision,1.0,0.88,1,7,0,25,0,39,0,0,0,2,0,0,0,0,1,45,0,6,0,0,0,1,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,oop,oop,129,decision,0.74,0.89,0,0,0,0,0,129,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,elasticsearch,Elasticsearch | elasticsearch,128,product,1.0,1.0,0,0,0,0,0,124,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.e,Project management software,confluence,confluence,123,product,1.0,1.0,0,0,0,17,0,97,0,0,0,0,0,0,0,0,0,5,0,2,0,1,0,0,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.i,Expert system software,ansible,ansible,123,product,1.0,1.0,0,0,0,0,0,121,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.e,Customer and Personal Service,customer retention,customer-retention,122,decision,1.0,0.94,0,2,0,13,0,18,0,0,0,2,0,0,0,0,0,38,0,18,1,0,0,29,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,express,express,122,decision,0.45,0.52,0,7,0,7,0,86,0,0,0,0,0,0,1,1,3,11,0,2,0,0,0,1,0,3
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,pre sales,pre-sales,119,decision,0.83,1.0,0,0,0,5,0,48,0,0,0,0,0,0,0,0,0,20,0,3,0,0,0,41,0,2
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,photoshop,photoshop,118,product,1.0,1.0,2,87,0,10,0,10,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,email marketing,email-marketing,118,decision,1.0,1.0,0,18,0,52,0,2,0,1,0,0,0,0,0,0,0,32,0,4,0,0,0,7,0,2
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,serverless,serverless,117,decision,0.94,0.87,0,0,0,0,0,114,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,canva,canva,113,product,1.0,1.0,0,40,0,30,0,2,0,3,0,0,0,0,0,0,0,29,0,4,0,0,0,4,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,itil,itil,112,decision,0.85,0.98,1,0,0,2,0,88,0,0,0,0,0,0,0,0,0,15,0,1,0,0,0,5,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.g,Geography,geographic information systems,Geographic information systems,111,decision,0.65,1.0,2,2,0,13,0,42,0,0,0,0,0,1,0,1,6,17,0,11,0,0,0,11,0,5
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,iam,iam,111,decision,0.19,0.77,0,0,0,0,0,106,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,1
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,android (mobile operating systems),Android (mobile operating systems),111,decision,0.84,0.96,0,0,0,6,0,91,0,0,0,0,0,0,0,0,0,9,0,3,0,0,0,1,0,1
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,scala,scala | Scala,110,product,1.0,1.0,0,0,0,0,0,104,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,android,android,109,product,1.0,1.0,0,0,0,6,0,89,0,0,0,0,0,0,0,0,0,9,0,3,0,0,0,1,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.o,Procedure management software,airflow,airflow,108,product,1.0,1.0,0,0,0,0,0,104,0,1,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,looker,looker,108,decision,0.94,0.89,0,0,0,20,0,70,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,2,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,google ads,google-ads,107,product,1.0,1.0,0,1,0,53,0,11,0,1,0,0,0,0,0,0,0,38,0,0,0,0,0,0,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,data ingestion,data-ingestion,107,decision,0.93,0.52,0,0,0,0,0,101,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,2,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,mvc,mvc,107,product,1.0,1.0,0,0,0,0,0,105,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,information architecture,Information architecture | information-architecture,105,decision,0.9,0.84,0,0,0,1,0,96,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,user stories,user-stories,104,decision,0.92,0.54,0,0,0,16,0,74,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,0,0,3
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,swift,Swift | swift,104,product,1.0,1.0,1,1,0,2,0,76,0,0,0,0,0,0,0,0,0,20,0,2,0,0,0,2,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,rag,rag,103,decision,0.53,0.69,0,0,0,2,0,97,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,scikit learn,scikit-learn,103,product,1.0,1.0,1,0,0,1,0,99,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,tdd,tdd,102,decision,0.72,0.5,0,0,0,1,0,98,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,illustrator,illustrator,100,product,1.0,1.0,1,82,0,5,0,6,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,marketing automation,marketing-automation,100,product,1.0,1.0,0,2,0,36,0,10,0,0,0,0,0,0,0,0,0,44,0,0,0,0,0,7,0,1
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,ios,ios | iOS,100,product,1.0,1.0,0,0,0,6,0,79,0,0,0,0,0,0,0,0,0,10,0,3,0,0,0,1,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,ruby,Ruby | ruby,99,product,1.0,1.0,1,0,0,2,0,76,0,0,0,0,0,0,0,0,0,17,0,1,0,0,0,1,0,1
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,xml,xml,99,product,1.0,1.0,0,0,0,4,0,90,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,cloud security,cloud-security,98,decision,1.0,0.56,0,0,0,1,0,87,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,4,0,2
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,bigquery,bigquery,97,product,1.0,1.0,0,0,0,0,0,92,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,employee relations,employee-relations,97,decision,0.98,1.0,0,0,0,33,0,0,0,0,0,0,0,0,0,0,0,59,0,3,0,0,0,2,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,account executive,account-executive,96,decision,0.98,1.0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,86,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,data models,Data models,94,decision,0.87,0.58,0,0,0,0,0,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,powershell,powershell,94,product,1.0,1.0,0,0,0,0,0,92,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,hadoop,hadoop | Hadoop,93,product,1.0,1.0,0,0,0,1,0,86,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,ab testing,ab-testing,93,decision,0.56,0.99,0,6,0,25,0,30,0,0,0,0,0,0,0,0,0,30,0,1,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,vendor management,vendor-management,93,decision,0.92,1.0,0,0,0,25,0,15,0,0,0,0,0,0,0,0,0,46,0,3,0,0,0,2,0,2
+Software skills,2.E.10,Network applications software,2.E.10.d,Internet directory services software,dns,dns,92,product,1.0,1.0,0,0,0,5,0,81,0,0,0,0,0,0,0,0,0,1,0,2,0,0,0,3,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,kotlin,Kotlin | kotlin,92,product,1.0,1.0,0,0,0,0,0,80,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,candidate experience,candidate-experience,92,decision,0.98,0.98,0,0,0,45,0,11,0,0,0,0,0,0,0,0,0,13,0,5,0,0,1,15,0,2
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,feature engineering,feature-engineering,91,decision,0.51,0.69,0,0,0,0,0,86,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,copywriting,copywriting,90,decision,0.42,1.0,0,28,0,24,0,3,0,2,0,0,0,0,0,0,0,27,0,2,0,0,0,3,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,eks,eks,90,decision,0.65,0.59,0,0,0,0,0,86,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,nextjs,nextjs,90,decision,0.99,1.0,0,0,0,0,0,90,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,graphql,GraphQL | graphql,90,product,1.0,1.0,0,0,0,0,0,88,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,django,django,89,product,1.0,1.0,0,0,0,0,0,87,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.11,Network management software,2.E.11.e,Cloud-based management software,azure data factory,azure-data-factory | azure data factory,88,product,1.0,1.0,0,0,0,0,0,84,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,prompt engineering,prompt-engineering,88,decision,0.95,0.74,0,1,0,1,0,83,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,secure coding,secure-coding,88,decision,0.84,0.83,0,0,0,0,0,84,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,program management,program-management,86,decision,1.0,1.0,0,0,0,27,1,15,0,0,1,0,0,0,0,0,0,35,0,3,0,0,0,1,0,3
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,vector databases,vector-databases,85,decision,0.55,0.94,0,0,0,0,0,82,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,iso 27001,iso-27001,85,decision,0.98,0.96,0,0,0,4,0,61,0,0,0,0,1,0,0,0,0,16,0,1,0,0,0,2,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,rds,rds,84,decision,0.31,0.75,0,0,0,0,0,82,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,data lake,data-lake,83,decision,0.45,0.99,0,0,0,0,0,81,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,redshift,redshift,81,product,1.0,1.0,0,1,0,1,0,76,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,cloudformation,cloudformation,81,decision,0.87,0.99,0,0,0,0,0,79,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,microsoft fabric,microsoft-fabric,80,decision,0.97,0.8,0,0,0,0,0,74,0,1,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,oauth,oauth,80,decision,0.88,0.96,0,0,0,0,0,79,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,rabbitmq,rabbitmq,79,product,1.0,1.0,0,0,0,0,0,79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,ec2,ec2,78,product,1.0,1.0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,data processing,Data processing,78,decision,0.55,0.89,0,0,0,5,0,69,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,blockchain consensus mechanisms,Blockchain consensus mechanisms,78,decision,0.99,0.57,1,2,0,11,0,32,0,0,0,0,0,0,1,1,1,21,0,4,0,0,0,3,0,1
+Software skills,2.E.9,Industry specific software,2.E.9.j,Point of sale POS software,shopify,shopify,77,product,1.0,1.0,0,3,0,16,0,37,0,0,0,0,0,0,0,0,0,14,0,4,0,0,0,1,0,2
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,openai,openai,77,decision,0.52,0.97,0,0,0,1,0,70,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,2,0,1
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,elk,elk,76,decision,0.34,0.69,0,0,0,0,0,74,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+,,,,,chatgpt,chatgpt,76,not_a_skill,0.2,0.0,0,14,0,15,0,11,0,1,0,0,0,0,0,0,0,17,0,14,0,0,0,2,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,succession planning,succession-planning,76,decision,1.0,0.62,1,0,0,11,0,1,1,0,0,0,0,0,1,0,0,56,0,0,0,0,0,3,0,2
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,ssis,ssis,74,product,1.0,1.0,0,0,0,0,0,72,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,sql server integration services,SQL Server Integration Services,74,decision,0.82,0.61,0,0,0,0,0,72,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.g,Web page creation and editing software,wordpress,wordpress,74,product,1.0,1.0,0,8,0,23,0,31,0,0,0,0,0,0,0,0,0,9,0,1,0,0,0,2,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,requirements gathering,requirements-gathering,73,decision,0.46,0.96,0,0,0,16,0,55,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,network security,network-security,73,decision,0.97,0.45,0,0,0,1,0,64,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,2,0,1
+Knowledge,2.C.7,Arts and Humanities,2.C.7.c,Fine Arts,typography,typography,72,decision,0.99,0.99,0,50,0,2,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,model deployment,model-deployment,72,decision,0.91,0.78,0,0,0,1,0,68,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,dbt,dbt,72,decision,0.67,0.87,0,0,0,2,0,67,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,blockchain,Blockchain | blockchain,71,decision,0.89,0.96,0,1,0,10,0,33,0,1,0,0,0,0,0,1,0,15,0,1,0,0,1,3,0,5
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,sast,sast,71,decision,0.44,0.32,0,1,0,6,2,31,0,1,0,0,0,0,0,1,0,5,0,9,0,0,1,12,1,1
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,meta ads,meta-ads,71,decision,0.72,1.0,0,4,0,30,0,6,0,1,0,0,0,0,0,0,0,28,0,0,0,0,0,0,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,acceptance criteria,acceptance-criteria,71,decision,0.48,0.77,2,0,0,13,0,44,0,0,0,0,0,0,0,0,0,8,0,0,0,1,0,0,0,3
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,pyspark,pyspark,70,product,1.0,1.0,0,0,0,0,0,69,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,cloud technologies,Cloud technologies,69,decision,1.0,0.86,0,0,0,1,0,63,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,2,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,pandas,pandas,69,product,1.0,1.0,1,0,0,2,0,65,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.5,Content management software,2.E.5.b,Document management software,sharepoint,sharepoint,69,product,1.0,1.0,2,5,0,14,0,30,0,0,0,0,0,0,0,0,0,7,0,8,0,0,0,0,0,3
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,ecs,ecs,68,product,1.0,1.0,0,0,0,0,0,65,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,predictive modeling,predictive-modeling,68,decision,0.95,1.0,0,0,0,1,0,62,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,cpp,cpp,68,decision,0.88,0.56,1,0,0,1,0,65,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,c++,C++,68,product,1.0,1.0,1,0,0,1,0,65,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,backbone,backbone,68,decision,0.66,0.9,1,0,0,11,0,31,0,0,0,0,0,0,0,0,0,15,0,5,0,0,0,3,1,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,devsecops,devsecops,67,decision,0.96,0.69,0,0,0,0,0,62,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,2,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,vault,vault,65,decision,0.26,0.72,1,0,0,0,0,62,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,cisco,cisco,64,product,1.0,1.0,0,0,0,0,0,51,0,0,0,0,0,0,0,0,0,7,0,2,0,0,0,4,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,sas,sas,64,product,1.0,1.0,0,0,0,10,0,50,0,0,0,0,0,0,0,0,1,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,laravel,laravel,64,decision,0.95,0.97,0,0,0,0,0,63,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,autocad,autocad,64,product,1.0,1.0,36,9,1,4,0,2,1,0,0,0,0,0,0,0,3,5,0,0,0,0,0,2,0,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.k,Desktop publishing software,indesign,indesign,63,product,1.0,1.0,1,54,0,2,0,1,0,2,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,nlp,nlp,63,decision,0.63,0.46,0,0,0,1,0,60,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,unix,unix,63,product,1.0,1.0,0,0,0,1,0,58,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,pytorch,pytorch,63,product,1.0,1.0,1,0,0,0,0,61,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,owasp,owasp,63,decision,0.4,0.62,0,0,0,0,0,60,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,datadog,datadog,62,decision,0.72,1.0,0,0,0,0,0,59,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,kanban,kanban,62,decision,0.9,0.98,0,0,0,11,0,48,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,virtualization,virtualization,62,decision,0.72,0.94,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,4,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,rails,rails,60,decision,0.99,0.74,1,0,0,2,0,40,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,1
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,tensorflow,tensorflow,60,product,1.0,1.0,0,0,0,0,0,59,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,demand generation,demand-generation,58,decision,1.0,1.0,0,2,0,6,0,1,0,0,0,0,0,0,0,0,0,40,0,0,0,0,0,7,0,2
+Software skills,2.E.9,Industry specific software,2.E.9.k,Computer aided manufacturing CAM software,prototyping,prototyping,58,product,1.0,1.0,0,3,0,5,0,42,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.e,Data base reporting software,ssrs,ssrs,58,product,1.0,1.0,0,0,0,0,0,56,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,design thinking,design-thinking,58,decision,0.94,0.68,5,7,0,5,0,22,0,1,0,0,0,0,0,0,3,14,0,0,0,0,0,0,0,1
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,postman,postman,58,product,1.0,1.0,0,0,0,0,0,55,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,playwright,playwright,58,product,1.0,1.0,0,0,0,0,0,58,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,wireframing,wireframing,58,decision,0.7,0.82,0,0,0,3,0,53,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,looker studio,looker-studio,56,decision,0.53,0.96,0,1,0,15,0,32,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,1,0,0
+Software skills,2.E.10,Network applications software,2.E.10.d,Internet directory services software,active directory,active-directory,56,product,1.0,1.0,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,pmp,pmp,56,product,1.0,1.0,0,0,0,40,0,10,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,predictive analytics,predictive-analytics,55,decision,0.66,1.0,0,0,0,2,0,47,0,0,0,0,0,0,1,0,0,4,0,1,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,algorithms,Algorithms,55,decision,0.5,1.0,0,2,0,0,0,51,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,content marketing,content-marketing,55,decision,0.94,1.0,0,8,0,23,0,0,0,1,0,0,0,0,0,0,0,21,0,1,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,jest,jest,54,product,1.0,1.0,0,0,0,0,0,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,react native,react-native,54,product,1.0,1.0,0,0,0,1,0,50,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,secrets management,secrets-management,53,decision,0.95,0.56,0,0,0,0,0,51,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,tailwind,tailwind,53,decision,0.92,0.92,0,0,0,0,0,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,bitbucket,bitbucket,53,product,1.0,1.0,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,microsoft dynamics,microsoft-dynamics,53,product,1.0,1.0,0,0,0,8,0,18,0,0,0,0,0,0,0,0,0,17,0,6,0,0,0,4,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.c,Network security and virtual private network VPN equipment software,vpn,vpn,53,product,1.0,1.0,0,0,0,1,0,43,0,0,0,0,0,0,0,0,0,4,0,1,0,0,0,3,0,1
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.d,Financial analysis software,financial modeling,financial-modeling,53,product,1.0,1.0,0,0,0,16,0,6,0,0,0,0,0,0,0,3,0,28,0,0,0,0,0,0,0,0
+,,,,,less,LESS,52,not_a_skill,0.63,0.0,3,1,0,4,0,9,0,0,1,0,0,0,1,1,1,25,0,4,0,0,0,2,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,claude code,claude-code,51,decision,0.96,1.0,0,0,0,0,0,45,0,0,0,0,0,0,0,0,0,5,0,1,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,cad,cad,51,product,1.0,1.0,26,5,0,2,0,3,1,0,0,0,0,0,0,0,4,9,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,aks,aks,50,decision,0.24,0.49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,anomaly detection,anomaly-detection,50,decision,0.82,1.0,0,0,0,2,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,mcp,mcp,50,decision,0.45,0.81,0,0,0,2,0,42,0,0,0,0,0,0,0,0,0,5,0,1,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,cloudwatch,cloudwatch,50,decision,0.91,1.0,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,six sigma,six-sigma,50,decision,0.66,1.0,3,0,0,9,0,6,0,0,0,0,0,0,0,0,1,26,0,0,0,1,0,0,0,4
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,revit,revit,50,product,1.0,1.0,31,11,0,1,0,1,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,lakehouse,lakehouse,49,decision,0.48,0.98,0,0,0,0,0,46,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,maven,maven,49,product,1.0,1.0,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,jwt,jwt,49,decision,0.74,0.64,0,0,0,0,0,48,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,tcp ip,tcp-ip,49,decision,0.77,0.41,0,0,0,0,0,46,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,sales enablement,sales-enablement,49,decision,1.0,1.0,0,2,0,9,0,0,0,0,0,0,0,0,0,0,0,25,0,1,0,0,0,11,0,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,motion graphics,motion-graphics | Motion graphics,48,product,1.0,1.0,0,42,0,3,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,data mining,data-mining | Data mining,48,product,1.0,1.0,0,0,0,4,0,35,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,1,0,2
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,dynamodb,dynamodb,48,product,1.0,1.0,0,0,0,0,0,45,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,flask,flask,48,product,1.0,1.0,0,0,0,0,0,47,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,visual studio,visual-studio,47,product,1.0,1.0,0,0,0,0,0,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.g,Data mining software,data warehouse,Data warehouse,47,product,1.0,1.0,0,0,0,0,0,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,agile development,Agile development,46,decision,0.76,0.6,0,0,0,0,0,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,langchain,langchain,46,product,1.0,1.0,0,0,0,0,0,45,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.e,Psychology,user research,user-research,46,decision,0.44,0.99,1,1,0,2,0,38,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,mlflow,mlflow,45,product,1.0,1.0,1,0,0,0,0,43,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,helm,helm,45,decision,0.74,0.89,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,general ledger,general-ledger,45,product,1.0,1.0,0,0,0,20,0,4,0,0,0,0,0,0,0,0,0,19,0,1,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,developer experience,developer-experience,44,decision,0.99,0.96,1,0,0,1,0,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.e,Customer and Personal Service,customer onboarding,customer-onboarding,44,decision,0.76,1.0,0,0,0,9,0,7,0,0,0,0,0,0,0,0,0,13,0,7,0,0,0,5,0,3
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,swagger,swagger,44,decision,0.87,0.29,0,0,0,0,0,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,ict encryption,ICT encryption,44,decision,0.76,0.93,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
+Software skills,2.E.12,Networking software,2.E.12.h,WAN switching software and firmware,wan,wan,44,product,1.0,1.0,0,0,0,0,0,41,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,computer engineering,Computer engineering,44,decision,0.95,0.99,0,0,0,0,0,37,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,2,0,1
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,fastapi,fastapi,44,decision,0.93,0.63,0,0,0,0,0,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,quickbooks,quickbooks,44,product,1.0,1.0,0,0,0,13,0,1,0,0,0,0,0,0,0,0,0,19,0,9,1,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,rbac,rbac,43,decision,0.41,0.6,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,model evaluation,model-evaluation | model evaluation,43,decision,0.44,0.68,0,0,0,0,0,39,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,selenium,selenium,43,product,1.0,1.0,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.b,Network operating system enhancement software,nginx,nginx,43,decision,0.27,0.36,0,0,0,0,0,43,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,community management,community-management,43,decision,0.7,0.3,0,10,0,7,2,1,0,0,0,0,0,0,0,0,0,21,0,1,0,0,0,0,0,1
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,zendesk,zendesk,43,decision,0.63,0.9,0,0,0,3,0,10,0,0,0,0,0,0,0,0,0,4,0,24,0,0,0,1,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,contract negotiation,contract-negotiation,43,decision,1.0,0.87,0,0,0,5,0,1,0,0,0,0,0,0,0,2,0,24,0,2,0,0,0,5,0,4
+Knowledge,2.C.8,Law and Public Safety,2.C.8.b,Law and Government,data protection,Data protection,42,decision,0.8,0.85,0,0,0,4,0,25,0,0,0,0,0,0,0,3,0,6,0,2,0,0,0,0,0,2
+Software skills,2.E.8,Educational or reference software,2.E.8.h,Geographic information system,gis,gis,42,product,1.0,1.0,2,0,0,2,0,30,0,0,0,0,0,0,0,0,6,1,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,embeddings,embeddings,42,decision,0.78,0.89,0,0,0,0,0,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,flutter,flutter,42,decision,0.99,1.0,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,junit,junit,42,product,1.0,1.0,0,0,0,0,0,41,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,sqs,sqs,42,decision,0.82,0.79,0,0,0,0,0,41,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.a,Network monitoring software,siem,siem,42,product,1.0,1.0,0,0,0,0,0,35,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,4,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,metadata management,metadata-management,41,decision,0.8,0.84,0,0,0,2,0,34,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,information structure,Information structure,41,decision,0.34,0.6,0,0,0,0,0,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,accounts payable,accounts-payable,41,product,1.0,1.0,0,0,0,13,0,1,0,0,1,0,0,0,0,0,0,17,0,9,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,anthropic,anthropic,40,decision,0.55,0.53,0,1,0,0,0,35,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,proof of concept,proof-of-concept,40,decision,0.87,1.0,0,0,0,0,0,29,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,4,0,2
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,cypress,cypress,40,decision,0.99,0.81,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,paid social,paid-social,40,decision,0.95,1.0,0,4,0,13,0,1,0,0,0,0,0,0,0,0,0,21,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,user flows,user-flows,40,decision,0.96,0.23,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,transmission technology,Transmission technology,40,decision,0.91,0.82,1,0,0,2,0,14,0,0,0,0,0,0,0,0,0,4,0,8,0,0,0,9,1,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.c,Video creation and editing software,premiere pro,premiere-pro,40,product,1.0,1.0,0,36,0,2,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.e,Mechanical,assembly,Assembly | assembly,39,decision,0.55,0.26,7,1,1,4,0,10,0,0,0,0,0,0,1,0,0,9,0,0,0,2,1,1,0,2
+Software skills,2.E.4,Content authoring and editing software,2.E.4.c,Video creation and editing software,video production,Video Production,39,product,1.0,1.0,0,33,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,0,1,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,splunk,splunk,38,decision,0.43,0.33,0,0,0,0,0,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,deep learning,deep-learning,38,decision,0.77,0.64,0,0,0,0,0,37,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.g,Requirements analysis and system architecture software,uml,uml,38,product,1.0,1.0,0,0,0,3,0,35,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,unified modelling language,Unified modelling language,38,decision,0.73,0.57,0,0,0,3,0,35,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,firebase,firebase,37,decision,0.84,0.89,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.b,Clustering software,vmware,vmware,37,product,1.0,1.0,0,0,0,0,0,33,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,data lineage,data-lineage,37,decision,0.7,0.65,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,computer vision,computer-vision | Computer vision,37,decision,0.97,0.75,2,3,0,2,0,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.16,Information exchange software,2.E.16.c,Network conferencing software,zapier,zapier,37,decision,0.28,0.4,0,1,0,7,0,14,0,0,0,0,0,0,0,0,0,11,0,4,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,sass,sass,36,product,1.0,1.0,0,0,0,0,0,35,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,opentelemetry,opentelemetry,36,decision,0.48,0.36,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,vpc,vpc,36,decision,0.21,0.58,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,jquery,jquery,36,product,1.0,1.0,0,0,0,0,0,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,jpa,jpa,36,decision,0.77,0.88,0,0,0,0,0,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,power automate,power-automate,35,product,1.0,1.0,0,0,0,1,0,30,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,redux,redux,35,product,1.0,1.0,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,accounts receivable,accounts-receivable,35,product,1.0,1.0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,14,0,8,0,0,0,1,0,0
+Software skills,2.E.10,Network applications software,2.E.10.a,Application server software,web services,Web services,34,decision,0.42,1.0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.10,Network applications software,2.E.10.e,Internet browser software,google search console,google-search-console,34,decision,0.64,0.92,0,0,0,22,0,5,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,system design,System design,34,decision,0.99,0.93,2,0,0,1,0,30,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,cdk,cdk,34,decision,0.65,0.57,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,dimensional modeling,dimensional-modeling | dimensional modeling,34,product,1.0,1.0,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,qlik,qlik,34,product,1.0,1.0,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,servicenow,servicenow,34,product,1.0,1.0,0,0,0,4,0,24,0,0,0,0,0,0,0,0,0,4,0,1,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,gitops,gitops,34,decision,0.88,0.9,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,cold outreach,cold-outreach,34,decision,1.0,1.0,0,1,0,6,0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,20,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,delta lake,delta-lake | delta lake,33,decision,0.95,0.98,0,0,0,0,0,32,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,windows server,windows-server,33,product,1.0,1.0,0,0,0,0,0,31,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,electronics,Electronics,33,decision,1.0,0.99,2,0,0,0,0,8,3,0,0,0,0,0,2,0,0,5,0,1,1,2,0,9,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,usability testing,usability-testing,33,product,1.0,1.0,0,2,0,0,0,29,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,power platform,power-platform,32,product,1.0,1.0,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,ubuntu,ubuntu,32,product,1.0,1.0,0,0,0,0,0,29,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,zero trust,zero-trust,32,decision,0.78,0.62,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,3,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,augmented reality,Augmented reality,32,decision,0.98,0.75,0,0,0,2,0,16,0,0,0,1,0,0,2,0,0,5,0,3,0,0,0,3,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,numpy,numpy,32,product,1.0,1.0,0,0,0,1,0,30,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.a,Accounting software,xero,xero,32,decision,1.0,0.98,0,0,0,8,0,3,0,0,0,0,0,0,0,0,0,14,0,4,1,0,0,2,0,0
+Knowledge,2.C.7,Arts and Humanities,2.C.7.c,Fine Arts,motion design,motion-design,32,decision,0.81,0.99,0,19,0,4,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.12,Networking software,2.E.12.g,Switch or router software,tls,tls,31,decision,0.53,0.23,0,0,0,0,0,29,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
+Software skills,2.E.16,Information exchange software,2.E.16.c,Network conferencing software,webhooks,webhooks,31,decision,0.36,0.98,0,0,0,1,0,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,gather data,Gather data,31,decision,0.85,1.0,0,0,0,4,0,24,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,apex,apex,31,product,1.0,1.0,0,1,0,5,0,16,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,employer branding,employer-branding,31,decision,1.0,0.94,0,2,0,23,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.e,Project management software,monday com,monday-com,31,decision,0.75,1.0,0,3,0,10,0,3,0,0,0,0,0,0,0,0,0,4,0,7,0,0,0,4,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,distributed computing,distributed-computing | Distributed computing,30,decision,0.99,0.68,0,0,0,1,0,26,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,api security,api-security,30,decision,0.98,0.64,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,flink,flink,30,decision,0.82,0.74,1,0,0,0,0,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,n8n,n8n,30,decision,0.62,0.93,0,1,0,1,0,22,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Software skills,2.E.8,Educational or reference software,2.E.8.b,Computer based training software,learning management systems,Learning management systems,30,decision,0.66,0.99,0,0,0,2,0,7,0,1,0,0,0,0,0,0,0,11,0,1,1,0,1,4,0,2
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,netsuite,netsuite,30,product,1.0,1.0,0,0,0,8,0,6,0,0,0,0,0,0,0,0,0,12,0,2,0,0,0,2,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,go,go | Go,30,product,1.0,1.0,0,0,0,0,0,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,power query,power-query | power query,29,decision,0.97,0.76,0,0,0,1,0,25,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,semrush,semrush,29,product,1.0,1.0,0,2,0,19,0,3,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,time series,time-series,29,decision,0.99,1.0,0,0,0,0,0,28,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,technical seo,technical-seo,29,decision,0.93,0.99,0,2,0,18,0,5,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,azure functions,azure-functions,29,decision,0.98,0.99,0,0,0,0,0,28,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,service desk,service-desk,29,decision,0.95,0.95,0,0,0,0,0,27,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,entra id,entra-id,29,decision,0.6,0.57,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,rust,rust | Rust,28,decision,0.92,0.87,0,0,0,0,0,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,sagemaker,sagemaker,28,decision,0.59,0.99,0,0,0,0,0,27,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.7,Arts and Humanities,2.C.7.c,Fine Arts,sketch,sketch,28,decision,0.54,0.87,0,9,0,1,0,17,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.f,Inventory management software,control systems,Control systems,28,product,1.0,1.0,1,0,0,2,0,18,0,0,0,0,0,0,1,0,1,4,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,ppc,ppc,27,product,1.0,1.0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.c,Network security and virtual private network VPN equipment software,intrusion detection,intrusion-detection,27,product,1.0,1.0,0,0,0,1,0,24,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,master data management,master-data-management,27,decision,0.87,0.8,0,0,0,1,0,21,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,2
+Software skills,2.E.1,Business function specific software,2.E.1.p,Process mapping and design software,visio,visio,27,product,1.0,1.0,0,0,0,10,0,13,0,0,0,0,0,0,0,3,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,penetration testing,penetration-testing,27,product,1.0,1.0,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.c,Economics and Accounting,finops,finops,27,decision,0.42,0.78,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,quarkus,quarkus,27,decision,0.99,0.87,0,0,0,0,0,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,gap analysis,gap-analysis | gap analysis,27,decision,0.9,0.99,0,1,0,2,0,17,0,0,0,0,0,0,0,0,0,4,0,0,0,1,0,1,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,ict system integration,ICT system integration,27,decision,0.99,0.53,1,0,0,0,0,22,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,mvvm,mvvm,27,decision,0.6,0.9,0,0,0,0,0,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,nestjs,nestjs,26,decision,0.92,0.68,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,langgraph,langgraph,26,decision,0.94,0.96,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,ssl,ssl,26,decision,0.2,0.57,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.c,Administration software,dhcp,dhcp,26,product,1.0,1.0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,argocd,argocd,26,decision,0.47,0.99,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,openapi,openapi,26,decision,0.84,0.82,0,0,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,interaction design,interaction-design,26,decision,0.83,0.95,0,0,0,0,0,24,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.g,Industrial control software,scada,scada,26,product,1.0,1.0,7,0,0,2,0,9,0,0,0,0,0,0,1,0,0,5,0,0,0,0,0,0,0,2
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,vertex ai,vertex-ai,25,decision,0.39,0.94,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.h,Information retrieval or search software,ahrefs,ahrefs,25,decision,0.23,0.86,0,2,0,18,0,1,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,vba,vba,25,product,1.0,1.0,1,0,0,5,0,14,0,0,0,0,1,0,0,0,1,2,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,workflow orchestration,workflow-orchestration,25,decision,0.84,0.83,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,database management systems,Database management systems,25,product,1.0,1.0,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,edr,edr,25,product,1.0,1.0,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,soa,soa,25,decision,0.59,0.46,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,2,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,google tag manager,google-tag-manager,25,product,1.0,1.0,0,0,0,16,0,3,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.i,Metadata management software,mdm,mdm,24,product,1.0,1.0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,2
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,gke,gke,24,decision,0.35,0.54,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,cassandra,cassandra,24,product,1.0,1.0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.a,Network monitoring software,sns,sns,24,decision,0.12,0.56,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,perl,perl | Perl,24,product,1.0,1.0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,openshift,openshift,24,decision,0.47,1.0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,azure ad,azure-ad,24,decision,0.33,0.68,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,technical writing,technical-writing,24,decision,0.9,0.99,0,2,0,5,0,11,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,2
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,digital media,Digital media,24,decision,0.94,1.0,0,6,0,6,1,1,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,2,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,bdd,bdd,24,decision,0.38,0.83,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,wcag,wcag,24,decision,0.88,0.53,0,3,0,0,0,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,mixpanel,mixpanel,24,decision,0.79,0.85,0,0,0,1,0,13,0,0,0,0,0,0,0,0,0,9,0,1,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,kubeflow,kubeflow,23,product,1.0,1.0,1,0,0,0,0,21,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,internet of things,Internet of Things,23,decision,0.93,0.64,1,0,0,1,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,1
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,webpack,webpack,23,product,1.0,1.0,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,openid,openid,23,decision,0.28,0.61,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,grpc,grpc,23,decision,0.62,0.84,0,0,0,0,0,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,sketchup,sketchup,23,decision,0.9,1.0,10,8,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,1
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,macos,macos,22,product,1.0,1.0,0,0,0,1,0,15,0,0,0,0,0,0,0,0,0,3,0,2,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,jupyter,jupyter,22,product,1.0,1.0,0,0,0,1,0,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,xgboost,xgboost,22,product,1.0,1.0,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,rdbms,rdbms,22,decision,0.92,0.96,0,0,0,1,0,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,conversational ai,conversational-ai,22,decision,0.83,0.81,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.16,Information exchange software,2.E.16.a,Electronic mail software,mailchimp,mailchimp,22,product,1.0,1.0,0,3,0,11,0,2,0,0,0,0,0,0,0,0,0,5,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,voip,voip,22,decision,0.46,0.84,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,4,0,2,0,0,0,8,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,lifecycle marketing,lifecycle-marketing,22,decision,1.0,1.0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,14,0,1,0,0,0,0,0,0
+,,,,,outsourcing model,Outsourcing model,22,not_a_skill,0.66,0.0,0,3,0,2,0,6,0,0,0,0,0,0,0,0,1,3,0,2,0,0,0,3,0,2
+Knowledge,2.C.1,Business and Management,2.C.1.c,Economics and Accounting,economic,Economic,21,decision,0.61,0.93,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,7
+Knowledge,2.C.4,Mathematics and Science,2.C.4.f,Sociology and Anthropology,social and development,Social and Development,21,decision,0.49,0.81,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,7
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,aws bedrock,aws-bedrock,21,decision,0.67,1.0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,spss,spss,21,product,1.0,1.0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,1,5,0,0,0,0,0,0,0,3
+Software skills,2.E.15,Utility and device driver software,2.E.15.f,Backup or archival software,disaster recovery,Disaster recovery,21,product,1.0,1.0,0,0,0,1,0,19,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,linkedin recruiter,linkedin-recruiter,21,decision,0.71,1.0,0,0,0,18,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,sso,sso,21,product,1.0,1.0,0,0,0,1,0,14,0,0,0,0,0,0,0,0,0,4,0,1,0,0,0,1,0,0
+Software skills,2.E.12,Networking software,2.E.12.a,Access software,ldap,ldap | LDAP,20,decision,0.26,0.49,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.a,Network monitoring software,dynatrace,dynatrace,20,product,1.0,1.0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.b,Administrative,duties and responsibilities,Duties and Responsibilities,20,decision,0.26,0.71,0,4,0,5,1,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,7
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,bpmn,bpmn,20,decision,0.7,0.95,0,0,0,6,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,gradle,gradle,20,product,1.0,1.0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.8,Law and Public Safety,2.C.8.a,Public Safety and Security,soc 2,soc-2,20,decision,0.6,0.31,0,0,0,2,0,15,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,j2ee,j2ee,20,product,1.0,1.0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,cli,cli,20,decision,0.59,0.83,0,0,0,1,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.e,Project management software,smartsheet,smartsheet,20,product,1.0,1.0,0,0,0,12,0,6,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,web3,web3,19,decision,0.63,0.66,0,0,0,1,0,11,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,1,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,db2,db2 | DB2,19,product,1.0,1.0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,pulumi,pulumi,19,decision,0.84,0.99,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,semantic search,semantic-search,19,decision,0.76,0.8,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,hootsuite,hootsuite,19,product,1.0,1.0,0,5,0,3,0,0,0,0,0,0,0,0,0,0,0,9,0,1,0,0,0,1,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,circleci,circleci,19,decision,1.0,0.82,0,0,0,1,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,semantic kernel,semantic-kernel,19,decision,0.9,1.0,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,transformers,transformers,19,decision,0.68,0.82,2,0,0,3,0,10,0,0,0,0,0,0,1,0,0,2,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,kinesis,kinesis,19,product,1.0,1.0,0,0,0,0,0,18,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,rpa,rpa,19,decision,0.72,0.54,0,0,0,3,0,11,0,0,0,0,0,0,0,0,0,3,0,1,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,influencer marketing,influencer-marketing,19,decision,1.0,1.0,0,2,0,6,0,0,0,0,0,0,0,0,0,0,0,9,0,1,0,0,0,1,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,pki,pki,19,decision,0.45,0.58,0,0,0,2,0,13,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,social media management,Social media management,19,decision,0.88,1.0,0,9,0,5,0,0,0,0,0,0,0,0,0,0,0,4,0,1,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.c,Human resources software,bamboohr,bamboohr,19,decision,0.44,1.0,2,0,0,9,0,2,0,0,0,0,0,0,0,0,0,5,0,1,0,0,0,0,0,0
+,,,,,con,CON,18,not_a_skill,0.36,0.0,0,2,0,4,0,0,0,0,0,0,0,0,0,0,2,3,0,1,0,0,0,0,1,5
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,dast,dast,18,decision,0.37,0.38,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,powerapps,powerapps,18,decision,0.69,0.84,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,administer data,Administer data,18,decision,0.46,0.86,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,1
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,sonarqube,sonarqube,18,product,1.0,1.0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.5,Content management software,2.E.5.c,File versioning software,svn,svn,18,product,1.0,1.0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,dagster,dagster,18,decision,0.9,0.97,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,pytest,pytest,18,decision,0.99,1.0,0,0,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,xdr,xdr,18,decision,0.51,0.77,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,cyber security,Cyber security,18,decision,0.88,0.72,0,0,0,0,0,16,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,adobe xd,adobe-xd,18,product,1.0,1.0,0,2,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.h,Information retrieval or search software,legal research,legal-research,18,product,1.0,1.0,0,0,0,5,0,0,0,0,0,0,0,0,0,10,0,2,0,0,0,0,0,0,0,1
+Software skills,2.E.4,Content authoring and editing software,2.E.4.d,Word processing software,google docs,Google Docs,18,product,1.0,1.0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+,,,,,sentry,sentry,17,not_a_skill,0.29,0.0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,weaviate,weaviate,17,decision,0.96,0.58,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,data storage,Data storage,17,decision,0.84,0.94,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,technical discovery,technical-discovery,17,decision,0.93,0.99,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,tomcat,tomcat,17,product,1.0,1.0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,apache tomcat,Apache Tomcat,17,product,1.0,1.0,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.a,Network monitoring software,zabbix,zabbix,17,product,1.0,1.0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,vulnerability scanning,vulnerability-scanning,17,decision,0.95,0.42,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,cloud security and compliance,Cloud security and compliance,17,decision,0.98,0.77,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,vector search,vector-search,17,decision,0.57,0.81,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,have computer literacy,Have computer literacy,17,decision,0.8,0.98,0,0,0,3,0,3,0,0,0,0,0,0,1,0,0,5,0,1,0,0,0,4,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,ionic,ionic,17,decision,0.98,0.84,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,airtable,airtable,17,product,1.0,1.0,0,0,0,4,0,3,0,0,0,0,0,0,0,0,0,4,0,4,0,0,0,1,0,1
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,dlp,dlp,17,decision,0.64,0.9,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,threat hunting,threat-hunting,17,decision,0.74,0.54,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,plsql,plsql,17,decision,0.79,0.96,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,intune,intune,17,decision,0.71,1.0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.c,Economics and Accounting,revenue recognition,revenue-recognition,17,decision,1.0,1.0,0,0,0,4,0,2,0,0,0,0,0,0,0,0,0,7,0,1,0,0,0,2,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,stata,stata,17,decision,0.95,0.64,0,0,0,0,0,8,0,0,0,0,0,0,0,0,2,4,0,0,0,0,0,0,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,ethernet,ethernet,17,decision,0.93,0.63,1,0,0,2,0,6,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,1,1,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,linkedin ads,linkedin-ads,17,decision,0.66,1.0,0,1,0,10,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.g,Geography,sustainable development,Sustainable Development,16,decision,0.76,0.5,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,7
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,hive,hive,16,product,1.0,1.0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.a,Configuration management software,yaml,yaml,16,decision,0.47,0.97,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,distributed directory information services,Distributed directory information services,16,decision,0.67,0.92,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,amplitude,amplitude,16,decision,0.97,0.88,0,0,0,2,0,11,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,jvm,jvm,16,decision,0.8,0.82,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,marketo,marketo,16,decision,0.21,1.0,0,0,0,5,0,1,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,2,0,0
+,,,,,cryptocurrency,cryptocurrency | Cryptocurrency,16,not_a_skill,0.31,0.0,0,0,0,1,0,6,0,1,0,0,0,0,0,1,0,6,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,llmops,llmops,15,decision,0.9,0.83,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,vite,vite,15,decision,0.8,0.47,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,scratch,Scratch,15,decision,0.37,0.46,0,2,0,3,0,8,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,mocha,mocha,15,decision,0.85,0.86,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,programmable logic controller,Programmable logic controller,15,decision,0.91,0.54,3,0,0,0,0,2,0,0,0,0,0,0,1,0,1,3,0,0,0,0,0,1,0,4
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,newrelic,newrelic,15,decision,0.85,1.0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.10,Network applications software,2.E.10.b,Desktop communications software,klaviyo,klaviyo,15,decision,0.48,0.53,0,3,0,10,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,sales engineering,sales-engineering,15,decision,0.94,0.99,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,10,0,1
+Knowledge,2.C.8,Law and Public Safety,2.C.8.a,Public Safety and Security,video surveillance,Video surveillance,15,decision,0.78,1.0,0,0,0,2,0,4,0,0,0,0,0,0,0,0,0,4,0,0,0,0,5,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,matplotlib,matplotlib,14,decision,0.28,0.86,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,recommendation systems,recommendation-systems,14,decision,0.83,0.83,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,keras,keras,14,product,1.0,1.0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,nifi,nifi,14,decision,0.46,0.68,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.a,Helpdesk or call center software,help desk,help-desk,14,product,1.0,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,requirements elicitation,requirements-elicitation,14,decision,0.89,0.95,0,0,0,6,0,7,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,metabase,metabase,14,decision,1.0,0.87,0,0,0,4,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.h,Information retrieval or search software,opensearch,opensearch,14,decision,0.99,0.98,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,sqlite,sqlite,14,product,1.0,1.0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,kibana,kibana,14,decision,0.59,1.0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,design process,Design process,14,decision,0.57,0.95,1,0,0,2,0,6,0,1,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,api documentation,api-documentation,14,decision,0.76,0.62,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,jetpack,jetpack,14,decision,0.93,0.97,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.c,Video creation and editing software,after effects,after-effects,14,product,1.0,1.0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+,,,,,i 1,I-1,13,not_a_skill,0.23,0.0,0,5,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,4
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,safe agile,safe-agile,13,decision,0.51,0.99,0,0,0,4,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,mariadb,mariadb,13,product,1.0,1.0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.d,Internet protocol IP multimedia subsystem software,mpls,mpls,13,product,1.0,1.0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,3,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,embedded systems,Embedded systems | embedded-systems,13,decision,0.97,0.9,1,0,0,0,0,10,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,appium,appium,13,product,1.0,1.0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,jmeter,jmeter,13,product,1.0,1.0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,ajax,ajax | AJAX,13,product,1.0,1.0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,nuxt,nuxt,13,decision,1.0,1.0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,symfony,symfony,13,decision,0.92,0.72,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,pinecone,pinecone,13,decision,0.39,0.36,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+,,,,,superset,superset,13,not_a_skill,0.35,0.0,0,0,0,1,0,11,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.8,Law and Public Safety,2.C.8.b,Law and Government,contract drafting,contract-drafting,13,decision,0.98,1.0,0,0,0,1,0,2,0,0,0,0,0,0,0,6,0,3,0,0,0,0,0,1,0,0
+Software skills,2.E.16,Information exchange software,2.E.16.c,Network conferencing software,sftp,sftp,13,decision,0.71,0.94,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Software skills,2.E.8,Educational or reference software,2.E.8.h,Geographic information system,qgis,qgis,13,product,1.0,1.0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,management and administration,Management and Administration,12,decision,0.93,0.98,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,2,0,7,0,0,1,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,repair database,Repair database,12,decision,0.34,0.85,0,1,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,mainframe,mainframe,12,decision,0.4,0.83,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,system logging,System logging,12,decision,0.5,0.81,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,keycloak,keycloak,12,decision,0.97,1.0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.12,Networking software,2.E.12.i,Wireless software,mqtt,mqtt,12,decision,0.82,0.74,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,sap s4hana,sap-s4hana,12,decision,0.94,1.0,0,0,0,2,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,unstructured data,Unstructured data,12,decision,0.46,0.83,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,visual basic,Visual Basic,12,product,1.0,1.0,0,0,0,1,0,10,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,cucumber,cucumber,12,decision,0.98,0.99,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,certified scrummaster,certified-scrummaster,12,decision,0.93,1.0,0,0,0,8,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,rancher,rancher,12,decision,0.36,1.0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,search engines,Search engines,12,decision,0.28,0.92,0,3,0,7,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,fivetran,fivetran,12,decision,0.99,0.84,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,mockito,mockito,12,decision,0.97,1.0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,robotics,Robotics,12,decision,1.0,0.98,1,0,0,1,0,5,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,matlab,matlab,12,product,1.0,1.0,2,0,0,2,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,concepts of telecommunications,Concepts of telecommunications,12,decision,1.0,0.99,0,0,0,0,0,2,0,0,0,0,0,0,1,0,0,6,0,0,0,0,0,3,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,hyper v,hyper-v,11,decision,0.69,0.95,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+,,,,,hybrid model,Hybrid model,11,not_a_skill,0.95,0.0,0,0,0,1,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,autogen,autogen,11,decision,0.65,0.96,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,llamaindex,llamaindex,11,decision,0.93,0.98,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,wifi,wifi,11,decision,0.46,0.88,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,waf,waf,11,decision,0.12,0.5,0,0,0,1,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,dart,dart,11,decision,0.63,0.99,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,sql server,SQL Server,11,product,1.0,1.0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,talent sourcing,talent-sourcing,11,decision,1.0,1.0,0,0,0,8,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,operating systems,Operating systems,11,product,1.0,1.0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,objective c,Objective-C | objective-c,11,product,1.0,1.0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+,,,,,screaming frog,screaming-frog,11,not_a_skill,0.65,0.0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,webflow,webflow,11,decision,0.53,0.97,0,1,0,5,0,2,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,hardware testing methods,Hardware testing methods,11,decision,0.98,0.56,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,5,0,2,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.b,Administrative,administration,Administration | administration,10,decision,0.97,0.95,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,1,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,programme management,Programme Management,10,decision,1.0,1.0,0,1,0,5,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,neo4j,neo4j,10,product,1.0,1.0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,cryptography,cryptography,10,decision,0.96,0.66,0,0,0,0,0,8,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,link building,link-building,10,decision,0.92,0.97,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,storybook,storybook,10,decision,0.61,0.62,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.12,Networking software,2.E.12.n,Software defined networking/ virtualization software,sd wan,sd-wan,10,decision,0.41,0.72,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.10,Network applications software,2.E.10.b,Desktop communications software,ssh,ssh,10,product,1.0,1.0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,neural networks,neural-networks,10,decision,0.83,0.83,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.h,Information retrieval or search software,faiss,faiss,10,decision,0.49,0.57,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,travis,travis,10,product,1.0,1.0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,multithreading,multithreading,10,decision,0.74,0.95,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,swiftui,swiftui,10,decision,0.96,0.79,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.8,Educational or reference software,2.E.8.h,Geographic information system,arcgis,arcgis,10,product,1.0,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,adobe creative suite,Adobe creative suite,10,decision,1.0,1.0,0,9,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,building information modelling,Building information modelling,10,decision,1.0,0.57,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.g,Industrial control software,building automation,Building automation,9,product,1.0,1.0,3,0,0,1,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,clickhouse,clickhouse,9,decision,1.0,0.92,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,zustand,zustand,9,decision,1.0,0.4,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,alteryx,alteryx,9,product,1.0,1.0,0,0,0,1,0,7,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,software anomalies,Software anomalies,9,decision,0.68,0.82,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,burp suite,burp-suite,9,decision,0.9,0.8,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,rtos,rtos,9,product,1.0,1.0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,braze,braze,9,decision,0.19,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,container security,container-security,9,decision,0.99,0.42,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.6,Education and Training,2.C.6,Education and Training,e learning,E-learning,9,decision,0.89,1.0,0,1,0,0,0,4,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,1,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,unmanned air systems,Unmanned air systems,9,decision,0.81,0.75,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,2,1,1,0,0,0,1,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,contract lifecycle management,contract-lifecycle-management,9,decision,0.94,0.72,0,0,0,4,0,1,0,0,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,solidworks,solidworks,9,decision,0.78,1.0,5,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,tiktok ads,tiktok-ads,9,decision,0.57,1.0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,technical drawings,Technical drawings,9,decision,0.99,1.0,6,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,abap,abap | ABAP,9,product,1.0,1.0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.e,Project management software,miro,miro,9,decision,0.14,0.88,0,0,0,4,0,3,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,query languages,Query languages,9,decision,0.75,1.0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,4,0,1,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,d 1,D-1,8,decision,0.37,0.41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,1,0,0,4
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,integrated development environment software,Integrated development environment software,8,decision,0.77,1.0,1,0,0,1,0,4,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,procurement of ict network equipment,procurement of ICT network equipment,8,decision,0.55,0.6,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,3
+Software skills,2.E.16,Information exchange software,2.E.16.c,Network conferencing software,activemq,activemq,8,decision,0.77,1.0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,vitest,vitest,8,decision,1.0,0.99,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.1,Business function specific software,2.E.1.b,Procurement software,ariba,ariba,8,product,1.0,1.0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,4,0,0
+Software skills,2.E.2,Finance accounting and enterprise resource planning ERP software,2.E.2.b,Enterprise resource planning ERP software,coupa,coupa,8,decision,0.72,0.99,0,0,0,2,0,1,0,0,1,0,0,0,0,0,0,3,0,1,0,0,0,0,0,0
+Software skills,2.E.12,Networking software,2.E.12.g,Switch or router software,bgp,bgp,8,product,1.0,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,pagerduty,pagerduty,8,decision,0.65,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,crewai,crewai,8,decision,0.99,0.99,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,firmware,Firmware,8,product,1.0,1.0,1,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,diagnose technical problems,Diagnose technical problems,8,decision,0.96,0.72,0,0,0,2,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.c,Video creation and editing software,lottie,lottie,8,decision,0.79,0.55,0,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,control engineering,Control engineering,8,decision,1.0,0.95,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,qos,qos,8,decision,0.64,0.5,0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,k6,k6,8,decision,0.94,1.0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,d 2,D-2,7,decision,0.21,0.26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,network engineering,Network engineering,7,decision,0.98,0.95,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.6,Education and Training,2.C.6,Education and Training,learning technologies,Learning technologies,7,decision,0.82,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.c,Enterprise application integration software,edi,edi,7,product,1.0,1.0,0,0,0,2,0,3,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,ember,ember,7,decision,0.4,0.74,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.a,Network monitoring software,wireshark,wireshark | Wireshark,7,product,1.0,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.b,Network security or virtual private network VPN management software,ipsec,ipsec,7,product,1.0,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.m,Business intelligence and data analysis software,seaborn,seaborn,7,decision,0.57,0.98,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,milvus,milvus,7,decision,0.98,0.64,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.f,Program testing software,testng,testng,7,product,1.0,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,fastify,fastify,7,decision,0.98,0.76,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,saml,saml,7,product,1.0,1.0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.c,Design,software interaction design,Software interaction design,7,decision,0.93,0.88,0,0,0,0,0,5,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,boolean search,boolean-search,7,decision,0.96,0.95,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,memcached,memcached,7,decision,0.96,0.96,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+,,,,,workstraight,WorkStraight,7,not_a_skill,0.66,0.0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,2,0,0
+Knowledge,2.C.8,Law and Public Safety,2.C.8.a,Public Safety and Security,alarm systems,Alarm systems,7,decision,0.96,1.0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,2,0,0,3,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.b,Graphics or photo imaging software,blender,blender,7,product,1.0,1.0,0,6,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,unity (digital game creation systems),Unity (digital game creation systems),7,decision,0.91,0.93,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Knowledge,2.C.1,Business and Management,2.C.1.b,Administrative,g 6,G-6,6,decision,0.21,0.84,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.a,Administration and Management,p 3,P-3,6,decision,0.67,0.86,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,xamarin,xamarin,6,decision,0.94,0.99,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.e,Cloud-based management software,openstack,openstack,6,product,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.d,Data base management system software,iceberg,iceberg,6,decision,0.92,0.81,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.17,System management software,2.E.17.a,Enterprise system management software,logstash,logstash,6,decision,0.65,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,process modeling,process-modeling,6,decision,0.96,0.87,0,0,0,1,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.2,Manufacturing and Production,2.C.2.a,Production and Processing,quality control systems,Quality control systems,6,decision,0.51,0.99,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,rxjs,rxjs,6,decision,0.96,0.48,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.d,Internet protocol IP multimedia subsystem software,ospf,ospf,6,product,1.0,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.h,Web platform development software,remix,remix,6,decision,0.91,0.82,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+,,,,,defi,defi,6,not_a_skill,0.4,0.0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,smart contracts,smart-contracts,6,decision,0.81,0.41,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.g,Web page creation and editing software,salesforce marketing cloud,salesforce-marketing-cloud,6,product,1.0,1.0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1,0,1
+Software skills,2.E.1,Business function specific software,2.E.1.l,Sales and marketing software,sales cloud,sales-cloud,6,decision,0.56,1.0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.d,Analytical or scientific software,adobe analytics,adobe-analytics,6,product,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.a,Authentication server software,okta,okta,6,decision,0.96,1.0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.c,Economics and Accounting,economic affairs,Economic Affairs,5,decision,0.96,0.99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,2
+Knowledge,2.C.9,Communications,2.C.9.b,Communications and Media,public information,Public Information,5,decision,0.98,1.0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.g,Geography,environmental affairs,Environmental Affairs,5,decision,0.93,0.83,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+,,,,,no c,NO-C,5,not_a_skill,0.31,0.0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,triton,triton,5,decision,0.91,0.92,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.13,Operating environment software,2.E.13.c,Operating system software,rhel,rhel,5,decision,0.99,0.96,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.11,Network management software,2.E.11.b,Network operating system enhancement software,istio,istio,5,decision,0.29,0.66,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.b,Engineering and Technology,knowledge base,Knowledge base,5,decision,0.15,0.83,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,reinforcement learning,reinforcement-learning,5,decision,0.68,0.74,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,plotly,plotly,5,decision,0.69,0.63,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,embedded software,embedded-software,5,decision,0.97,0.99,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Software skills,2.E.9,Industry specific software,2.E.9.c,Computer aided design CAD software,reverse engineering,reverse-engineering,5,product,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.6,Data management and query software,2.E.6.f,Data base user interface and query software,soql,soql,5,decision,0.96,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.f,Personnel and Human Resources,people analytics,people-analytics,5,decision,0.78,0.94,0,0,0,3,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Knowledge,2.C.4,Mathematics and Science,2.C.4.a,Mathematics,causal inference,causal-inference,5,decision,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,marketing analytics,Marketing analytics,5,decision,1.0,0.93,0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,jax,jax,5,decision,0.71,0.63,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,wildfly,WildFly,5,decision,0.92,0.87,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.e,Object or component oriented development software,scipy,scipy,5,product,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,digital camera sensors,Digital camera sensors,5,decision,0.97,0.95,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0
+,,,,,sprout social,sprout-social,5,not_a_skill,0.37,0.0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0
+Software skills,2.E.14,Security and protection software,2.E.14.d,Transaction security and virus protection software,nessus,nessus | Nessus,5,decision,0.96,0.88,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Software skills,2.E.8,Educational or reference software,2.E.8.b,Computer based training software,canvas (learning management systems),Canvas (learning management systems),5,decision,0.94,0.98,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0
+Software skills,2.E.4,Content authoring and editing software,2.E.4.e,Charting software,figjam,figjam,5,decision,0.38,0.45,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.1,Business and Management,2.C.1.d,Sales and Marketing,web analytics,Web analytics,5,decision,0.49,0.99,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Software skills,2.E.7,Development software,2.E.7.b,Development environment software,lisp,Lisp,5,product,1.0,1.0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Knowledge,2.C.3,Engineering and Technology,2.C.3.a,Computers and Electronics,information categorisation,Information categorisation,5,decision,0.33,0.57,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

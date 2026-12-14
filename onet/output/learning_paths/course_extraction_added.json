@@ -1,0 +1,1467 @@
+{
+ "method": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks.",
+ "results": [
+  {
+   "unit": {
+    "id": "AYCE100",
+    "tier": 1,
+    "kind": "course",
+    "title": "Your Guide to AYCE Digital",
+    "old": null,
+    "files": [
+     "Tier 1 Courses/Tier 1 Course Plans/Course Plan_ Your Guide to AYCE Digital - AYCE Copy.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Your Guide to AYCE Digital",
+    "code": "AYCE100",
+    "summary": "Get ready for AYCE Digital courses: how the platform and its three tiers work, how to navigate a course and its activities, and a personal learning plan.",
+    "effort": "2-3 hours",
+    "modules": [
+     {
+      "title": "Introduction to the Learning Platform",
+      "topics": []
+     },
+     {
+      "title": "Navigating your course",
+      "topics": []
+     },
+     {
+      "title": "Let's Explore AYCE Digital Course Activities",
+      "topics": []
+     },
+     {
+      "title": "Make AYCE Digital Work for You",
+      "topics": []
+     }
+    ],
+    "skills": [],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Orientation course for every learner. It teaches no skill named in job postings."
+   },
+   "verify": {
+    "unit_id": "AYCE100",
+    "skill_verdicts": [],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "PS-BPD",
+    "tier": 2,
+    "kind": "course",
+    "title": "Building a Professional Digital Profile",
+    "old": null,
+    "files": [
+     "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Building a Professional Digital - AYCE Copy.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Building a Professional Digital Profile",
+    "code": null,
+    "summary": "How to create a professional digital profile on LinkedIn, Baobab and additional platforms.",
+    "effort": "1 hour",
+    "modules": [
+     {
+      "title": "Learning objectives",
+      "topics": [
+       "Create a powerful professional profile on LinkedIn",
+       "Update your Baobab profile and give Baobab permissions to share it",
+       "Identify other platforms to build a professional profile"
+      ]
+     }
+    ],
+    "skills": [],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Career-readiness course. The draft plan prints course number PS203, which is also Achiever Capabilities' number, so no code is shown. Professional networking is not a posting skill: in the postings 'networking' means computer networks."
+   },
+   "verify": {
+    "unit_id": "PS-BPD",
+    "skill_verdicts": [],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "OPS102",
+    "tier": 2,
+    "kind": "course",
+    "title": "Fundamentals of Business Analysis",
+    "old": null,
+    "files": [
+     "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Fundamentals of Business Analysis",
+    "code": "OPS102",
+    "summary": "The Business Analyst's role as a bridge between business and technology: how tech projects are managed, how technology supports a business, identifying business needs, writing requirements and improving how work gets done.",
+    "effort": "15 hours",
+    "modules": [
+     {
+      "title": "Understanding How Tech Projects are Managed",
+      "topics": []
+     },
+     {
+      "title": "How technology supports a business",
+      "topics": []
+     },
+     {
+      "title": "The context of work in a business",
+      "topics": []
+     },
+     {
+      "title": "Improving how work gets done",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "requirements gathering",
+      "evidence": "Writing Requirements – how to clearly document what a system or process needs to do",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "process improvement",
+      "evidence": "In this module, you’ll explore how to define and improve work processes through clear communication and continuous feedback.",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "stakeholder management",
+      "evidence": "Gathering Feedback – how to engage users and stakeholders to validate and refine solutions",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "agile",
+      "evidence": "Agile/ Cross-Functional Team: A small, collaborative team made up of all the roles needed to deliver a product",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "user stories",
+      "evidence": "They support developers during sprints to clarify “user stories”",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "acceptance criteria",
+      "evidence": "They may even help with acceptance criteria and user testing",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "project management",
+      "evidence": "Project Management – an overview of how tech projects are planned and delivered",
+      "file": "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Fundamentals of Business Analysis - AYCE Copy.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Course number OPS102; 15 hours of effort."
+   },
+   "verify": {
+    "unit_id": "OPS102",
+    "skill_verdicts": [
+     {
+      "skill": "requirements gathering",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "process improvement",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "stakeholder management",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "agile",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "user stories",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "acceptance criteria",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "project management",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "PS205",
+    "tier": 2,
+    "kind": "course",
+    "title": "Leveraging your Digital Professional Network",
+    "old": null,
+    "files": [
+     "Tier 2 Courses/Tier 2 Course Plans/Course Plan_ Leveraging your Digital Professional Network - AYCE Copy.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Leveraging your Digital Professional Network",
+    "code": "PS205",
+    "summary": "Learn how to engage and leverage your digital network for success, created in partnership with Afrijob Network.",
+    "effort": null,
+    "modules": [
+     {
+      "title": "Introduction: Leveraging and Engaging your Digital Network",
+      "topics": []
+     },
+     {
+      "title": "Engaging Your Network",
+      "topics": []
+     },
+     {
+      "title": "Leveraging your Network",
+      "topics": []
+     },
+     {
+      "title": "Continuing to Build Your Network",
+      "topics": []
+     }
+    ],
+    "skills": [],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Career-readiness course; it teaches no skill named in job postings. Hours of effort are not stated in the plan."
+   },
+   "verify": {
+    "unit_id": "PS205",
+    "skill_verdicts": [],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "T3-CP",
+    "tier": 3,
+    "kind": "certificate",
+    "title": "AWS Certified Cloud Practitioner",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Cloud Practitioner.docx.txt",
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt"
+    ],
+    "members": [
+     {
+      "code": "",
+      "title": "AWS Cloud Essentials Learning Plan"
+     },
+     {
+      "code": "",
+      "title": "Cloud Essentials Ramp-Up Guide"
+     },
+     {
+      "code": "",
+      "title": "AWS Cloud Quest: Cloud Practitioner"
+     }
+    ],
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "AWS Certified Cloud Practitioner",
+    "code": null,
+    "summary": "A guided, self-paced AWS learning plan and a game-based path to the AWS Certified Cloud Practitioner exam: cloud benefits, core services, pricing and security.",
+    "effort": "2-3 weeks",
+    "modules": [
+     {
+      "title": "AWS Cloud Essentials Learning Plan",
+      "topics": []
+     },
+     {
+      "title": "Cloud Essentials Ramp-Up Guide",
+      "topics": []
+     },
+     {
+      "title": "AWS Cloud Quest: Cloud Practitioner",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "cloud",
+      "evidence": "Build foundational cloud skills with a clear, guided path for beginners",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Cloud Practitioner.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "aws",
+      "evidence": "Prepare for the AWS Certified Cloud Practitioner exam",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Cloud Practitioner.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "cloud security",
+      "evidence": "Cloud security basics",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Cloud Practitioner.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "The one-pager's '(Three 5-week online courses)' is template text; the ABOUT page gives 2-3 weeks."
+   },
+   "verify": {
+    "unit_id": "T3-CP",
+    "skill_verdicts": [
+     {
+      "skill": "cloud",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "aws",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "cloud security",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "T3-SA",
+    "tier": 3,
+    "kind": "certificate",
+    "title": "AWS Solutions Architect",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Solutions Architect.docx.txt",
+     "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt"
+    ],
+    "members": [
+     {
+      "code": "CIS 394Y",
+      "title": "Cloud Architecture (AWS 2)"
+     }
+    ],
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "AWS Solutions Architect",
+    "code": null,
+    "summary": "Design, deploy and optimise cloud infrastructure on AWS for reliability, security, performance and cost, through AWS Academy Cloud Architecting (CIS 394Y).",
+    "effort": "3-4 weeks",
+    "modules": [
+     {
+      "title": "Introducing Cloud Architecting",
+      "topics": []
+     },
+     {
+      "title": "Securing Access",
+      "topics": []
+     },
+     {
+      "title": "Adding a Storage Layer",
+      "topics": []
+     },
+     {
+      "title": "Adding a Compute Layer",
+      "topics": []
+     },
+     {
+      "title": "Adding a Database Layer",
+      "topics": []
+     },
+     {
+      "title": "Creating a Networking Environment",
+      "topics": []
+     },
+     {
+      "title": "Connecting Networks",
+      "topics": []
+     },
+     {
+      "title": "Securing User and Application Access",
+      "topics": []
+     },
+     {
+      "title": "Implementing Elasticity, High Availability, and Monitoring",
+      "topics": []
+     },
+     {
+      "title": "Automating Your Architecture",
+      "topics": []
+     },
+     {
+      "title": "Caching Content",
+      "topics": []
+     },
+     {
+      "title": "Building Decoupled Architectures",
+      "topics": []
+     },
+     {
+      "title": "Building Microservices and Serverless Architectures",
+      "topics": []
+     },
+     {
+      "title": "Data Engineering Patterns",
+      "topics": []
+     },
+     {
+      "title": "Planning for Disaster",
+      "topics": []
+     },
+     {
+      "title": "Bridging to Certification",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "aws",
+      "evidence": "AWS Academy Cloud Architecting",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "cloud",
+      "evidence": "Design and deploy a cloud infrastructure that suits a given set of organizational requirements",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "iam",
+      "evidence": "Parts of an IAM Policy",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "cloud security",
+      "evidence": "Module 3 - Securing Access",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "networking",
+      "evidence": "Module 7 - Creating a Networking Environment",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "database",
+      "evidence": "Module 6 - Adding a Database Layer (Database Layer and Networking Environment)",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "microservices",
+      "evidence": "Module 14 - Building Microservices and Serverless Architectures",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "infrastructure as code",
+      "evidence": "Using Infrastructure as Code",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "data engineering",
+      "evidence": "Module 15 - Data Engineering Patterns",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS394y Cloud Architecture (AWS 2).docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "One course: Cloud Architecture (AWS 2), CIS 394Y."
+   },
+   "verify": {
+    "unit_id": "T3-SA",
+    "skill_verdicts": [
+     {
+      "skill": "aws",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "cloud",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "iam",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "cloud security",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "networking",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "database",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "microservices",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "infrastructure as code",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data engineering",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "T3-ML",
+    "tier": 3,
+    "kind": "certificate",
+    "title": "AWS Machine Learning",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/AWS Machine Learning.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "AWS Machine Learning",
+    "code": null,
+    "summary": "The program has published only this certificate's title: its one-pager is an unfilled template, with no description, courses or outcomes.",
+    "effort": null,
+    "modules": [],
+    "skills": [],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "No content published. Its relevance can be judged only from its title, and it adds nothing to skill coverage."
+   },
+   "verify": {
+    "unit_id": "T3-ML",
+    "skill_verdicts": [],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "T3-SNCAD",
+    "tier": 3,
+    "kind": "certificate",
+    "title": "ServiceNow: Certified Application Developer",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt"
+    ],
+    "members": [
+     {
+      "code": "",
+      "title": "ServiceNow Application Development"
+     },
+     {
+      "code": "",
+      "title": "Scripting in ServiceNow"
+     },
+     {
+      "code": "",
+      "title": "Certified Application Developer exam preparation"
+     }
+    ],
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "ServiceNow: Certified Application Developer",
+    "code": null,
+    "summary": "Design, build and manage applications on the ServiceNow platform: data models, forms and user interfaces, client- and server-side scripts, security and access controls, Flow Designer automation and REST integrations; prepares for the Certified Application Developer (CAD) exam.",
+    "effort": "3-4 weeks",
+    "modules": [
+     {
+      "title": "ServiceNow Application Development",
+      "topics": []
+     },
+     {
+      "title": "Scripting in ServiceNow",
+      "topics": []
+     },
+     {
+      "title": "Certified Application Developer exam preparation",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "rest apis",
+      "evidence": "Import data and connect applications to external data sources using REST",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "data modeling",
+      "evidence": "Create data models, forms, and user interfaces",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "software testing",
+      "evidence": "Write, test, and debug client-side and server-side scripts",
+      "file": "Tier 3 Courses/Tier 3 Certificate 1 Pagers/Certificate ABOUT Pages.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Listed on the Certificate ABOUT pages only (no one-pager). Recommended prior experience: ServiceNow administration and JavaScript."
+   },
+   "verify": {
+    "unit_id": "T3-SNCAD",
+    "skill_verdicts": [
+     {
+      "skill": "rest apis",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data modeling",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "software testing",
+      "keep": true,
+      "reason": "Testing and debugging scripts is a stated outcome.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "CIS105",
+    "tier": 3,
+    "kind": "course",
+    "title": "Computer Applications and Information Technology",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Computer Applications and Information Technology",
+    "code": "CIS 105",
+    "summary": "How computers are used in business, with hands-on Excel (formulas, functions, charts, tables, PivotTables, modelling and statistics), database design and SQL queries, and generative AI topics.",
+    "effort": null,
+    "modules": [
+     {
+      "title": "Excel",
+      "topics": [
+       "Formulas and functions",
+       "Boolean logic and IF functions",
+       "Conditional and reference functions",
+       "Date, time and text functions",
+       "Charting",
+       "Working with tables",
+       "Conditional formatting",
+       "Modeling",
+       "Statistics",
+       "PivotTables"
+      ]
+     },
+     {
+      "title": "Databases and SQL",
+      "topics": [
+       "Designing and building a database",
+       "Introduction to SQL",
+       "Writing queries with restrictions",
+       "Joining multiple tables in the same query"
+      ]
+     },
+     {
+      "title": "Generative AI topics",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "microsoft excel",
+      "evidence": "Proficiency in software applications including Microsoft Excel and databases (SQL).",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "sql",
+      "evidence": "Proficiency in software applications including Microsoft Excel and databases (SQL).",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "database",
+      "evidence": "Proficiency in software applications including Microsoft Excel and databases (SQL).",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "statistics",
+      "evidence": "Summary Statistics Practice Problem",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "data analysis",
+      "evidence": "Data Analysis in Excel with Captions",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "supporting"
+     },
+     {
+      "skill": "generative ai",
+      "evidence": "Fall 2024 · Excel · SQL Databases · Generative AI Topics",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS105 Computer Applications and Information Technology.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "W. P. Carey course export (Fall 2024). Hours of effort are not stated."
+   },
+   "verify": {
+    "unit_id": "CIS105",
+    "skill_verdicts": [
+     {
+      "skill": "microsoft excel",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "sql",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "database",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "statistics",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data analysis",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "generative ai",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "CIS310",
+    "tier": 3,
+    "kind": "course",
+    "title": "Business Data Visualization (CIS 310)",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Course Plans/CIS310 Business Data Visualization.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Business Data Visualization (CIS 310)",
+    "code": "CIS 310",
+    "summary": "Visual communication with data: when and what to visualise, what makes a visualization effective, the characteristics of data for visual analysis, storytelling with data, and building visualizations in Excel and Tableau.",
+    "effort": "7 modules",
+    "modules": [
+     {
+      "title": "Course learning outcomes",
+      "topics": [
+       "Identify when and what visual communication is appropriate to convey a message",
+       "Identify enhancer and obstructer elements of good visualizations",
+       "Understand the fundamental characteristics of data for visual analysis",
+       "Use data visualization to facilitate and enable decision making",
+       "Build effective data visualizations in Excel and Tableau"
+      ]
+     }
+    ],
+    "skills": [
+     {
+      "skill": "data visualization",
+      "evidence": "Use data visualization to facilitate and enable decision making",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS310 Business Data Visualization.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "tableau",
+      "evidence": "Build effective data visualizations in Excel and Tableau",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS310 Business Data Visualization.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "microsoft excel",
+      "evidence": "Build effective data visualizations in Excel and Tableau",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS310 Business Data Visualization.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "data analysis",
+      "evidence": "Understand the fundamental characteristics of data for visual analysis",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/CIS310 Business Data Visualization.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Same subject as CIS 541 in the Business Intelligence Certificate; offered as its own course."
+   },
+   "verify": {
+    "unit_id": "CIS310",
+    "skill_verdicts": [
+     {
+      "skill": "data visualization",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "tableau",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "microsoft excel",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data analysis",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "ECN211",
+    "tier": 3,
+    "kind": "course",
+    "title": "Macroeconomics Principles",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Course Plans/ECN211 Macroeconomics Principles.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Macroeconomics Principles",
+    "code": "ECN 211",
+    "summary": "Principles of macroeconomics: measuring the economy, labour, saving, banking and investment, money and the central bank, growth and fluctuations, and economic policy.",
+    "effort": "7 modules",
+    "modules": [
+     {
+      "title": "Preliminary and Microfoundations",
+      "topics": []
+     },
+     {
+      "title": "Measuring and Evaluating the Economy",
+      "topics": []
+     },
+     {
+      "title": "Labor in the Economy",
+      "topics": []
+     },
+     {
+      "title": "Saving, Banking, and Investment",
+      "topics": []
+     },
+     {
+      "title": "Money and the Fed",
+      "topics": []
+     },
+     {
+      "title": "Growth and Fluctuations",
+      "topics": []
+     },
+     {
+      "title": "Policies and Perspectives",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "finance",
+      "evidence": "Module 4: Saving, Banking, and Investment",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/ECN211 Macroeconomics Principles.docx.txt",
+      "level": "supporting"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Economics itself is not a term in the postings' skill vocabulary, so the course's core subject cannot be matched to demand."
+   },
+   "verify": {
+    "unit_id": "ECN211",
+    "skill_verdicts": [
+     {
+      "skill": "finance",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "FIN123",
+    "tier": 3,
+    "kind": "course",
+    "title": "ASU Financial Literacy",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Course Plans/FIN123 ASU Financial Literacy.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "ASU Financial Literacy",
+    "code": "FIN 123",
+    "summary": "Practical personal finance: financial planning and goals, budgeting, taxes, the time value of money, banking and saving, investing and retirement, credit, debt and insurance.",
+    "effort": "17 modules",
+    "modules": [
+     {
+      "title": "What is Financial Planning?",
+      "topics": []
+     },
+     {
+      "title": "Goal Setting",
+      "topics": []
+     },
+     {
+      "title": "Budgeting",
+      "topics": []
+     },
+     {
+      "title": "Taxes",
+      "topics": []
+     },
+     {
+      "title": "Time Value of Money (TVOM)",
+      "topics": []
+     },
+     {
+      "title": "Personal Banking – Checking Accounts",
+      "topics": []
+     },
+     {
+      "title": "Personal Banking – Saving Accounts",
+      "topics": []
+     },
+     {
+      "title": "Investing and Retirement Planning",
+      "topics": []
+     },
+     {
+      "title": "Credit Cards and Credit Scores",
+      "topics": []
+     },
+     {
+      "title": "Funding College Education",
+      "topics": []
+     },
+     {
+      "title": "Buying a Car",
+      "topics": []
+     },
+     {
+      "title": "Buying a House",
+      "topics": []
+     },
+     {
+      "title": "Debt Management",
+      "topics": []
+     },
+     {
+      "title": "Insuring Your Car, Identity and Place of Living",
+      "topics": []
+     },
+     {
+      "title": "Insuring Your Health and Life",
+      "topics": []
+     },
+     {
+      "title": "Life After Graduation",
+      "topics": []
+     },
+     {
+      "title": "Financial Planning as a Career",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "finance",
+      "evidence": "Articulate the importance of financial planning and demonstrate an understanding of its core principles.",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/FIN123 ASU Financial Literacy.docx.txt",
+      "level": "core"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Personal (household) finance, not corporate finance."
+   },
+   "verify": {
+    "unit_id": "FIN123",
+    "skill_verdicts": [
+     {
+      "skill": "finance",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "FIN294",
+    "tier": 3,
+    "kind": "course",
+    "title": "Personal Finance",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Tier 3 Course Plans/FIN294 Personal Finance.docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Personal Finance",
+    "code": "FIN 294",
+    "summary": "A comprehensive introduction to personal finance: cash management and budgeting, taxes, saving and investing, borrowing and credit, insurance, retirement and major purchases, and protection from fraud.",
+    "effort": "14 modules",
+    "modules": [
+     {
+      "title": "What Is Financial Planning and Why is it Important",
+      "topics": []
+     },
+     {
+      "title": "Economics and Making Money",
+      "topics": []
+     },
+     {
+      "title": "Income Taxes",
+      "topics": []
+     },
+     {
+      "title": "Managing Spending and Inflation",
+      "topics": []
+     },
+     {
+      "title": "The Bank's Role, Interest Payments, and Short-term Needs",
+      "topics": []
+     },
+     {
+      "title": "The Time Value of Money",
+      "topics": []
+     },
+     {
+      "title": "Types of Investments",
+      "topics": []
+     },
+     {
+      "title": "Types of Accounts and Choosing a Broker or Advisor",
+      "topics": []
+     },
+     {
+      "title": "Retirement, Financial Independence, and Major Purchases",
+      "topics": []
+     },
+     {
+      "title": "Philanthropy and Psychology Of Saving",
+      "topics": []
+     },
+     {
+      "title": "Credit Report and Credit Scores, Plus Debt Management",
+      "topics": []
+     },
+     {
+      "title": "Insurance",
+      "topics": []
+     },
+     {
+      "title": "Identity Theft, Fraud, And Consumer Protection",
+      "topics": []
+     },
+     {
+      "title": "Estate Documents",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "finance",
+      "evidence": "This course provides a comprehensive introduction to personal finance",
+      "file": "Tier 3 Courses/Tier 3 Course Plans/FIN294 Personal Finance.docx.txt",
+      "level": "core"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Personal (household) finance, not corporate finance."
+   },
+   "verify": {
+    "unit_id": "FIN294",
+    "skill_verdicts": [
+     {
+      "skill": "finance",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  },
+  {
+   "unit": {
+    "id": "SCM516",
+    "tier": 3,
+    "kind": "course",
+    "title": "Descriptive and Predictive Supply Chain Analytics",
+    "old": null,
+    "files": [
+     "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+     "Tier 3 Courses/Tier 3 Course Plans/SCM516 Descriptive and Predictive Supply Chain Analytics (Course content+Missing content on OpenEDX).docx.txt"
+    ],
+    "members": null,
+    "note": "Extracted and checked in one pass by the main session on 30 Nov 2026, from the course folders; no independent verifier agent. Every claim passed the vocabulary and verbatim-quote checks."
+   },
+   "extract": {
+    "title": "Descriptive and Predictive Supply Chain Analytics",
+    "code": "SCM 516",
+    "summary": "Business analytics for supply-chain decisions: descriptive statistics, relationships between variables, probability, confidence intervals and hypothesis tests, linear and logistic regression, and time-series forecasting, in Excel and Python.",
+    "effort": "5 weeks",
+    "modules": [
+     {
+      "title": "Introduction",
+      "topics": []
+     },
+     {
+      "title": "Describing Distribution of Variables",
+      "topics": []
+     },
+     {
+      "title": "Finding Relationship Among Variables",
+      "topics": []
+     },
+     {
+      "title": "Probability and its Distribution",
+      "topics": []
+     },
+     {
+      "title": "Sampling and Sampling Distributions",
+      "topics": []
+     },
+     {
+      "title": "Interpreting and Constructing Confidence Intervals",
+      "topics": []
+     },
+     {
+      "title": "Conduct Hypothesis Testing",
+      "topics": []
+     },
+     {
+      "title": "Regression Analysis - Models",
+      "topics": []
+     },
+     {
+      "title": "Regression Analysis - Correlation & ANOVA",
+      "topics": []
+     },
+     {
+      "title": "Time Series Analysis and Forecasting",
+      "topics": []
+     }
+    ],
+    "skills": [
+     {
+      "skill": "python",
+      "evidence": "Build and interpret multiple linear regression models using Python.",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "statistics",
+      "evidence": "Calculate key descriptive statistics (e.g., mean, median, mode, standard deviation) for numerical datasets using both Excel and Python.",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "data analysis",
+      "evidence": "Manipulate data in a Python DataFrame using basic operations such as filtering, sorting, and grouping.",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "data analytics",
+      "evidence": "Define business analytics and explain its role in data-driven decision-making within various industries.",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "microsoft excel",
+      "evidence": "Use Excel to visualize data through charts and pivot tables to draw insights from business data.",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     },
+     {
+      "skill": "predictive modeling",
+      "evidence": "Apply linear regression and logistic regression models to analyze relationships among variables and make statistical inferences that support business decisions",
+      "file": "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt",
+      "level": "core"
+     }
+    ],
+    "onet_skills": [],
+    "tools": [],
+    "other_skills": [],
+    "notes": "Moved out of the Business Intelligence Certificate: the certificate's ABOUT page lists only Enterprise Data Analytics and Business Data Visualization. These six claims were verified in the original run as part of that certificate."
+   },
+   "verify": {
+    "unit_id": "SCM516",
+    "skill_verdicts": [
+     {
+      "skill": "python",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "statistics",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data analysis",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "data analytics",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "microsoft excel",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     },
+     {
+      "skill": "predictive modeling",
+      "keep": true,
+      "reason": "The quoted line states it is taught.",
+      "corrected_level": "unchanged"
+     }
+    ],
+    "additions": [],
+    "onet_verdicts": [],
+    "tool_verdicts": [],
+    "module_issues": ""
+   }
+  }
+ ],
+ "amend": {
+  "T3-BA": {
+   "title": "Business Intelligence Certificate",
+   "drop_files": [
+    "Tier 3 Courses/Business Analytics Certificate/SCM516_Course_Plan.docx.txt"
+   ],
+   "drop_members": [
+    "SCM 516"
+   ],
+   "drop_modules": [
+    "Descriptive and Predictive Supply Chain Analytics (SCM 516)"
+   ],
+   "drop_skills": [
+    "python",
+    "statistics",
+    "data analysis",
+    "data analytics",
+    "microsoft excel",
+    "predictive modeling"
+   ],
+   "add_skills": [
+    {
+     "skill": "data analytics",
+     "evidence": "Identify the strategies used for data analytics",
+     "file": "Tier 3 Courses/Business Analytics Certificate/CIS505/CIS505_Course_Plan.docx.txt",
+     "level": "core"
+    },
+    {
+     "skill": "data analysis",
+     "evidence": "Data analysis is usually performed by accessing data from:",
+     "file": "Tier 3 Courses/Business Analytics Certificate/CIS505/CIS505_Course_Plan.docx.txt",
+     "level": "supporting"
+    }
+   ],
+   "why": "The ABOUT page lists two courses (Enterprise Data Analytics, Business Data Visualization); SCM 516 is its own Tier 3 course."
+  },
+  "T3-SN": {
+   "title": "ServiceNow: Certified System Administrator"
+  },
+  "T3-PY": {
+   "title": "Python Packages for Business Analytics"
+  },
+  "T3-IIBA": {
+   "title": "IIBA Entry Certificate in Business Analysis (ECBA)"
+  },
+  "T3-FSD": {
+   "title": "Full Stack Developer (AZNextFSD)"
+  },
+  "T3-WD": {
+   "title": "Workday Pro Platform Administrator"
+  }
+ }
+}

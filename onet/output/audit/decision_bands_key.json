@@ -1,0 +1,627 @@
+[
+ {
+  "item": "D001",
+  "band": "0.80-0.95",
+  "confidence": 0.94
+ },
+ {
+  "item": "D002",
+  "band": "0.80-0.95",
+  "confidence": 0.91
+ },
+ {
+  "item": "D003",
+  "band": "<0.40",
+  "confidence": 0.22
+ },
+ {
+  "item": "D004",
+  "band": "0.60-0.80",
+  "confidence": 0.64
+ },
+ {
+  "item": "D005",
+  "band": "<0.40",
+  "confidence": 0.31
+ },
+ {
+  "item": "D006",
+  "band": "0.40-0.60",
+  "confidence": 0.57
+ },
+ {
+  "item": "D007",
+  "band": "0.60-0.80",
+  "confidence": 0.72
+ },
+ {
+  "item": "D008",
+  "band": "0.95+",
+  "confidence": 0.97
+ },
+ {
+  "item": "D009",
+  "band": "<0.40",
+  "confidence": 0.33
+ },
+ {
+  "item": "D010",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D011",
+  "band": "0.40-0.60",
+  "confidence": 0.53
+ },
+ {
+  "item": "D012",
+  "band": "0.40-0.60",
+  "confidence": 0.51
+ },
+ {
+  "item": "D013",
+  "band": "0.40-0.60",
+  "confidence": 0.5
+ },
+ {
+  "item": "D014",
+  "band": "<0.40",
+  "confidence": 0.27
+ },
+ {
+  "item": "D015",
+  "band": "<0.40",
+  "confidence": 0.33
+ },
+ {
+  "item": "D016",
+  "band": "0.40-0.60",
+  "confidence": 0.54
+ },
+ {
+  "item": "D017",
+  "band": "0.60-0.80",
+  "confidence": 0.63
+ },
+ {
+  "item": "D018",
+  "band": "0.80-0.95",
+  "confidence": 0.8
+ },
+ {
+  "item": "D019",
+  "band": "0.40-0.60",
+  "confidence": 0.44
+ },
+ {
+  "item": "D020",
+  "band": "0.95+",
+  "confidence": 0.97
+ },
+ {
+  "item": "D021",
+  "band": "0.95+",
+  "confidence": 0.96
+ },
+ {
+  "item": "D022",
+  "band": "0.95+",
+  "confidence": 0.98
+ },
+ {
+  "item": "D023",
+  "band": "0.80-0.95",
+  "confidence": 0.84
+ },
+ {
+  "item": "D024",
+  "band": "0.40-0.60",
+  "confidence": 0.42
+ },
+ {
+  "item": "D025",
+  "band": "0.60-0.80",
+  "confidence": 0.65
+ },
+ {
+  "item": "D026",
+  "band": "<0.40",
+  "confidence": 0.29
+ },
+ {
+  "item": "D027",
+  "band": "0.80-0.95",
+  "confidence": 0.92
+ },
+ {
+  "item": "D028",
+  "band": "<0.40",
+  "confidence": 0.24
+ },
+ {
+  "item": "D029",
+  "band": "<0.40",
+  "confidence": 0.33
+ },
+ {
+  "item": "D030",
+  "band": "0.80-0.95",
+  "confidence": 0.91
+ },
+ {
+  "item": "D031",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D032",
+  "band": "<0.40",
+  "confidence": 0.38
+ },
+ {
+  "item": "D033",
+  "band": "0.40-0.60",
+  "confidence": 0.52
+ },
+ {
+  "item": "D034",
+  "band": "0.80-0.95",
+  "confidence": 0.84
+ },
+ {
+  "item": "D035",
+  "band": "0.40-0.60",
+  "confidence": 0.5
+ },
+ {
+  "item": "D036",
+  "band": "0.80-0.95",
+  "confidence": 0.8
+ },
+ {
+  "item": "D037",
+  "band": "0.40-0.60",
+  "confidence": 0.53
+ },
+ {
+  "item": "D038",
+  "band": "0.60-0.80",
+  "confidence": 0.64
+ },
+ {
+  "item": "D039",
+  "band": "0.40-0.60",
+  "confidence": 0.58
+ },
+ {
+  "item": "D040",
+  "band": "0.80-0.95",
+  "confidence": 0.88
+ },
+ {
+  "item": "D041",
+  "band": "0.95+",
+  "confidence": 0.97
+ },
+ {
+  "item": "D042",
+  "band": "0.95+",
+  "confidence": 0.99
+ },
+ {
+  "item": "D043",
+  "band": "0.60-0.80",
+  "confidence": 0.7
+ },
+ {
+  "item": "D044",
+  "band": "0.80-0.95",
+  "confidence": 0.91
+ },
+ {
+  "item": "D045",
+  "band": "<0.40",
+  "confidence": 0.36
+ },
+ {
+  "item": "D046",
+  "band": "0.95+",
+  "confidence": 0.97
+ },
+ {
+  "item": "D047",
+  "band": "0.60-0.80",
+  "confidence": 0.75
+ },
+ {
+  "item": "D048",
+  "band": "0.40-0.60",
+  "confidence": 0.45
+ },
+ {
+  "item": "D049",
+  "band": "0.80-0.95",
+  "confidence": 0.87
+ },
+ {
+  "item": "D050",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D051",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D052",
+  "band": "0.40-0.60",
+  "confidence": 0.57
+ },
+ {
+  "item": "D053",
+  "band": "0.95+",
+  "confidence": 0.99
+ },
+ {
+  "item": "D054",
+  "band": "<0.40",
+  "confidence": 0.25
+ },
+ {
+  "item": "D055",
+  "band": "<0.40",
+  "confidence": 0.31
+ },
+ {
+  "item": "D056",
+  "band": "<0.40",
+  "confidence": 0.36
+ },
+ {
+  "item": "D057",
+  "band": "0.60-0.80",
+  "confidence": 0.78
+ },
+ {
+  "item": "D058",
+  "band": "<0.40",
+  "confidence": 0.32
+ },
+ {
+  "item": "D059",
+  "band": "0.95+",
+  "confidence": 0.95
+ },
+ {
+  "item": "D060",
+  "band": "0.40-0.60",
+  "confidence": 0.52
+ },
+ {
+  "item": "D061",
+  "band": "0.60-0.80",
+  "confidence": 0.64
+ },
+ {
+  "item": "D062",
+  "band": "0.60-0.80",
+  "confidence": 0.64
+ },
+ {
+  "item": "D063",
+  "band": "<0.40",
+  "confidence": 0.38
+ },
+ {
+  "item": "D064",
+  "band": "0.40-0.60",
+  "confidence": 0.41
+ },
+ {
+  "item": "D065",
+  "band": "0.80-0.95",
+  "confidence": 0.8
+ },
+ {
+  "item": "D066",
+  "band": "0.80-0.95",
+  "confidence": 0.9
+ },
+ {
+  "item": "D067",
+  "band": "0.80-0.95",
+  "confidence": 0.9
+ },
+ {
+  "item": "D068",
+  "band": "0.80-0.95",
+  "confidence": 0.85
+ },
+ {
+  "item": "D069",
+  "band": "0.60-0.80",
+  "confidence": 0.64
+ },
+ {
+  "item": "D070",
+  "band": "0.95+",
+  "confidence": 0.96
+ },
+ {
+  "item": "D071",
+  "band": "0.95+",
+  "confidence": 0.99
+ },
+ {
+  "item": "D072",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D073",
+  "band": "0.95+",
+  "confidence": 0.98
+ },
+ {
+  "item": "D074",
+  "band": "<0.40",
+  "confidence": 0.26
+ },
+ {
+  "item": "D075",
+  "band": "0.60-0.80",
+  "confidence": 0.62
+ },
+ {
+  "item": "D076",
+  "band": "0.60-0.80",
+  "confidence": 0.67
+ },
+ {
+  "item": "D077",
+  "band": "0.80-0.95",
+  "confidence": 0.87
+ },
+ {
+  "item": "D078",
+  "band": "0.60-0.80",
+  "confidence": 0.67
+ },
+ {
+  "item": "D079",
+  "band": "0.95+",
+  "confidence": 0.99
+ },
+ {
+  "item": "D080",
+  "band": "<0.40",
+  "confidence": 0.39
+ },
+ {
+  "item": "D081",
+  "band": "0.60-0.80",
+  "confidence": 0.76
+ },
+ {
+  "item": "D082",
+  "band": "0.95+",
+  "confidence": 0.96
+ },
+ {
+  "item": "D083",
+  "band": "0.40-0.60",
+  "confidence": 0.55
+ },
+ {
+  "item": "D084",
+  "band": "<0.40",
+  "confidence": 0.35
+ },
+ {
+  "item": "D085",
+  "band": "0.40-0.60",
+  "confidence": 0.54
+ },
+ {
+  "item": "D086",
+  "band": "0.60-0.80",
+  "confidence": 0.68
+ },
+ {
+  "item": "D087",
+  "band": "0.80-0.95",
+  "confidence": 0.82
+ },
+ {
+  "item": "D088",
+  "band": "0.60-0.80",
+  "confidence": 0.7
+ },
+ {
+  "item": "D089",
+  "band": "0.95+",
+  "confidence": 0.95
+ },
+ {
+  "item": "D090",
+  "band": "0.40-0.60",
+  "confidence": 0.46
+ },
+ {
+  "item": "D091",
+  "band": "0.95+",
+  "confidence": 0.96
+ },
+ {
+  "item": "D092",
+  "band": "<0.40",
+  "confidence": 0.16
+ },
+ {
+  "item": "D093",
+  "band": "<0.40",
+  "confidence": 0.32
+ },
+ {
+  "item": "D094",
+  "band": "0.95+",
+  "confidence": 0.95
+ },
+ {
+  "item": "D095",
+  "band": "0.80-0.95",
+  "confidence": 0.87
+ },
+ {
+  "item": "D096",
+  "band": "0.60-0.80",
+  "confidence": 0.73
+ },
+ {
+  "item": "D097",
+  "band": "0.40-0.60",
+  "confidence": 0.57
+ },
+ {
+  "item": "D098",
+  "band": "0.40-0.60",
+  "confidence": 0.42
+ },
+ {
+  "item": "D099",
+  "band": "0.60-0.80",
+  "confidence": 0.78
+ },
+ {
+  "item": "D100",
+  "band": "<0.40",
+  "confidence": 0.39
+ },
+ {
+  "item": "D101",
+  "band": "0.95+",
+  "confidence": 1.0
+ },
+ {
+  "item": "D102",
+  "band": "<0.40",
+  "confidence": 0.3
+ },
+ {
+  "item": "D103",
+  "band": "0.95+",
+  "confidence": 0.98
+ },
+ {
+  "item": "D104",
+  "band": "0.60-0.80",
+  "confidence": 0.73
+ },
+ {
+  "item": "D105",
+  "band": "0.60-0.80",
+  "confidence": 0.66
+ },
+ {
+  "item": "D106",
+  "band": "0.40-0.60",
+  "confidence": 0.49
+ },
+ {
+  "item": "D107",
+  "band": "0.80-0.95",
+  "confidence": 0.87
+ },
+ {
+  "item": "D108",
+  "band": "0.95+",
+  "confidence": 0.97
+ },
+ {
+  "item": "D109",
+  "band": "0.40-0.60",
+  "confidence": 0.54
+ },
+ {
+  "item": "D110",
+  "band": "<0.40",
+  "confidence": 0.16
+ },
+ {
+  "item": "D111",
+  "band": "<0.40",
+  "confidence": 0.39
+ },
+ {
+  "item": "D112",
+  "band": "0.80-0.95",
+  "confidence": 0.86
+ },
+ {
+  "item": "D113",
+  "band": "0.60-0.80",
+  "confidence": 0.63
+ },
+ {
+  "item": "D114",
+  "band": "0.80-0.95",
+  "confidence": 0.92
+ },
+ {
+  "item": "D115",
+  "band": "0.80-0.95",
+  "confidence": 0.86
+ },
+ {
+  "item": "D116",
+  "band": "0.40-0.60",
+  "confidence": 0.56
+ },
+ {
+  "item": "D117",
+  "band": "0.60-0.80",
+  "confidence": 0.74
+ },
+ {
+  "item": "D118",
+  "band": "0.60-0.80",
+  "confidence": 0.68
+ },
+ {
+  "item": "D119",
+  "band": "<0.40",
+  "confidence": 0.21
+ },
+ {
+  "item": "D120",
+  "band": "0.60-0.80",
+  "confidence": 0.66
+ },
+ {
+  "item": "D121",
+  "band": "0.40-0.60",
+  "confidence": 0.55
+ },
+ {
+  "item": "D122",
+  "band": "0.80-0.95",
+  "confidence": 0.87
+ },
+ {
+  "item": "D123",
+  "band": "0.80-0.95",
+  "confidence": 0.94
+ },
+ {
+  "item": "D124",
+  "band": "0.80-0.95",
+  "confidence": 0.92
+ },
+ {
+  "item": "D125",
+  "band": "0.40-0.60",
+  "confidence": 0.4
+ }
+]

@@ -1,0 +1,1108 @@
+{
+ "postings": 10512,
+ "items": 10134,
+ "coverage": {
+  "ESCO": {
+   "covered": 8985,
+   "share": 0.8547,
+   "ci": [
+    0.8479,
+    0.8613
+   ]
+  },
+  "O*NET": {
+   "covered": 10257,
+   "share": 0.9757,
+   "ci": [
+    0.9726,
+    0.9785
+   ]
+  },
+  "SFIA": {
+   "covered": 9721,
+   "share": 0.9248,
+   "ci": [
+    0.9196,
+    0.9296
+   ]
+  },
+  "all_three": 8383,
+  "none_of_three": 35,
+  "cochran_q": {
+   "Q": 1168.6,
+   "df": 2,
+   "p": 1.775178725975317e-254
+  },
+  "pairwise_mcnemar": [
+   {
+    "pair": "ESCO vs O*NET",
+    "only_first": 166,
+    "only_second": 1438,
+    "p_holm": 1.7626183220942754e-252
+   },
+   {
+    "pair": "ESCO vs SFIA",
+    "only_first": 467,
+    "only_second": 1203,
+    "p_holm": 1.7297265740979935e-74
+   },
+   {
+    "pair": "O*NET vs SFIA",
+    "only_first": 725,
+    "only_second": 189,
+    "p_holm": 1.7297265740979935e-74
+   }
+  ],
+  "by_area": {
+   "software": {
+    "postings": 2125,
+    "ESCO": {
+     "covered": 2098,
+     "share": 0.9873,
+     "ci": [
+      0.9816,
+      0.9913
+     ]
+    },
+    "O*NET": {
+     "covered": 2125,
+     "share": 1.0,
+     "ci": [
+      0.9982,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 2125,
+     "share": 1.0,
+     "ci": [
+      0.9982,
+      1.0
+     ]
+    }
+   },
+   "cloud_it": {
+    "postings": 1005,
+    "ESCO": {
+     "covered": 990,
+     "share": 0.9851,
+     "ci": [
+      0.9755,
+      0.9909
+     ]
+    },
+    "O*NET": {
+     "covered": 1005,
+     "share": 1.0,
+     "ci": [
+      0.9962,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 998,
+     "share": 0.993,
+     "ci": [
+      0.9857,
+      0.9966
+     ]
+    }
+   },
+   "data": {
+    "postings": 1168,
+    "ESCO": {
+     "covered": 1158,
+     "share": 0.9914,
+     "ci": [
+      0.9843,
+      0.9953
+     ]
+    },
+    "O*NET": {
+     "covered": 1168,
+     "share": 1.0,
+     "ci": [
+      0.9967,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 1168,
+     "share": 1.0,
+     "ci": [
+      0.9967,
+      1.0
+     ]
+    }
+   },
+   "sales": {
+    "postings": 2291,
+    "ESCO": {
+     "covered": 1795,
+     "share": 0.7835,
+     "ci": [
+      0.7662,
+      0.7999
+     ]
+    },
+    "O*NET": {
+     "covered": 2291,
+     "share": 1.0,
+     "ci": [
+      0.9983,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 2273,
+     "share": 0.9921,
+     "ci": [
+      0.9876,
+      0.995
+     ]
+    }
+   },
+   "business": {
+    "postings": 1940,
+    "ESCO": {
+     "covered": 1564,
+     "share": 0.8062,
+     "ci": [
+      0.788,
+      0.8232
+     ]
+    },
+    "O*NET": {
+     "covered": 1940,
+     "share": 1.0,
+     "ci": [
+      0.998,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 1718,
+     "share": 0.8856,
+     "ci": [
+      0.8706,
+      0.899
+     ]
+    }
+   },
+   "hr_admin": {
+    "postings": 645,
+    "ESCO": {
+     "covered": 485,
+     "share": 0.7519,
+     "ci": [
+      0.7172,
+      0.7837
+     ]
+    },
+    "O*NET": {
+     "covered": 645,
+     "share": 1.0,
+     "ci": [
+      0.9941,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 617,
+     "share": 0.9566,
+     "ci": [
+      0.938,
+      0.9698
+     ]
+    }
+   },
+   "creative": {
+    "postings": 244,
+    "ESCO": {
+     "covered": 220,
+     "share": 0.9016,
+     "ci": [
+      0.8578,
+      0.933
+     ]
+    },
+    "O*NET": {
+     "covered": 244,
+     "share": 1.0,
+     "ci": [
+      0.9845,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 229,
+     "share": 0.9385,
+     "ci": [
+      0.9011,
+      0.9624
+     ]
+    }
+   },
+   "engineering": {
+    "postings": 558,
+    "ESCO": {
+     "covered": 335,
+     "share": 0.6004,
+     "ci": [
+      0.5592,
+      0.6402
+     ]
+    },
+    "O*NET": {
+     "covered": 558,
+     "share": 1.0,
+     "ci": [
+      0.9932,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 253,
+     "share": 0.4534,
+     "ci": [
+      0.4126,
+      0.4949
+     ]
+    }
+   },
+   "public": {
+    "postings": 281,
+    "ESCO": {
+     "covered": 174,
+     "share": 0.6192,
+     "ci": [
+      0.5612,
+      0.674
+     ]
+    },
+    "O*NET": {
+     "covered": 281,
+     "share": 1.0,
+     "ci": [
+      0.9865,
+      1.0
+     ]
+    },
+    "SFIA": {
+     "covered": 151,
+     "share": 0.5374,
+     "ci": [
+      0.479,
+      0.5948
+     ]
+    }
+   },
+   "unclassified": {
+    "postings": 255,
+    "ESCO": {
+     "covered": 166,
+     "share": 0.651,
+     "ci": [
+      0.5906,
+      0.7069
+     ]
+    },
+    "O*NET": {
+     "covered": 0,
+     "share": 0.0,
+     "ci": [
+      0.0,
+      0.0148
+     ]
+    },
+    "SFIA": {
+     "covered": 189,
+     "share": 0.7412,
+     "ci": [
+      0.6841,
+      0.7911
+     ]
+    }
+   }
+  }
+ },
+ "sfia_scope": {
+  "soc15": {
+   "postings": 4351,
+   "sfia_share": 0.9991,
+   "ci": [
+    0.9976,
+    0.9996
+   ]
+  },
+  "other": {
+   "postings": 5906,
+   "sfia_share": 0.8779,
+   "ci": [
+    0.8693,
+    0.886
+   ]
+  },
+  "odds_ratio": 134.42,
+  "or_ci": [
+   53.16,
+   339.91
+  ],
+  "none_by_area": {
+   "software": 0.0,
+   "cloud_it": 0.006,
+   "data": 0.0,
+   "sales": 0.0079,
+   "business": 0.1134,
+   "hr_admin": 0.0434,
+   "creative": 0.0615,
+   "engineering": 0.5466,
+   "public": 0.4626,
+   "unclassified": 0.1922
+  }
+ },
+ "granularity": {
+  "ESCO": {
+   "categories_in_framework": 1160,
+   "categories_used": 272,
+   "entropy_bits": 6.102,
+   "effective_categories": 68.7,
+   "top10_share": 0.356,
+   "assignments": 41039,
+   "skills_per_posting_median": 3.0
+  },
+  "O*NET": {
+   "categories_in_framework": 1016,
+   "categories_used": 326,
+   "entropy_bits": 5.933,
+   "effective_categories": 61.1,
+   "top10_share": 0.4713,
+   "assignments": 10257,
+   "entropy_jackknife": {
+    "plug_in": 5.933,
+    "estimate": 5.947,
+    "ci": [
+     5.897,
+     5.996
+    ]
+   }
+  },
+  "SFIA": {
+   "categories_in_framework": 147,
+   "categories_used": 127,
+   "entropy_bits": 5.159,
+   "effective_categories": 35.7,
+   "top10_share": 0.5692,
+   "assignments": 9721,
+   "entropy_jackknife": {
+    "plug_in": 5.159,
+    "estimate": 5.161,
+    "ci": [
+     5.125,
+     5.198
+    ]
+   }
+  }
+ },
+ "complementarity": {
+  "postings_with_both": 9532,
+  "nmi": {
+   "plug_in": 0.663,
+   "estimate": 0.645,
+   "ci": [
+    0.64,
+    0.65
+   ]
+  },
+  "H_sfia": 5.122,
+  "H_onet": 5.655,
+  "H_sfia_given_onet": {
+   "plug_in": 1.548,
+   "estimate": 1.644,
+   "ci": [
+    1.602,
+    1.687
+   ]
+  },
+  "H_onet_given_sfia": {
+   "plug_in": 2.071,
+   "estimate": 2.182,
+   "ci": [
+    2.141,
+    2.223
+   ]
+  },
+  "sfia_skills_per_occupation_80pct": {
+   "median": 2.0,
+   "occupations": 61
+  },
+  "occupations_per_sfia_skill_80pct": {
+   "median": 3.0,
+   "skills": 49
+  },
+  "top_occupations": [
+   {
+    "code": "15-1252.00",
+    "title": "Software Developers",
+    "postings": 1743,
+    "sfia": [
+     [
+      "PROG",
+      "Programming/software development",
+      1372
+     ],
+     [
+      "MLNG",
+      "Machine learning",
+      118
+     ],
+     [
+      "SLEN",
+      "Systems and software lifecycle engineering",
+      80
+     ]
+    ]
+   },
+   {
+    "code": "41-3091.00",
+    "title": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+    "postings": 492,
+    "sfia": [
+     [
+      "SALE",
+      "Selling",
+      464
+     ],
+     [
+      "CNSL",
+      "Consultancy",
+      9
+     ],
+     [
+      "RLMT",
+      "Stakeholder relationship management",
+      8
+     ]
+    ]
+   },
+   {
+    "code": "15-2051.00",
+    "title": "Data Scientists",
+    "postings": 422,
+    "sfia": [
+     [
+      "DATS",
+      "Data science",
+      206
+     ],
+     [
+      "DAAN",
+      "Data analytics",
+      89
+     ],
+     [
+      "DENG",
+      "Data engineering",
+      63
+     ]
+    ]
+   },
+   {
+    "code": "15-1299.08",
+    "title": "Computer Systems Engineers/Architects",
+    "postings": 416,
+    "sfia": [
+     [
+      "SLEN",
+      "Systems and software lifecycle engineering",
+      136
+     ],
+     [
+      "ITOP",
+      "Infrastructure operations",
+      109
+     ],
+     [
+      "ARCH",
+      "Solution architecture",
+      95
+     ]
+    ]
+   },
+   {
+    "code": "11-2022.00",
+    "title": "Sales Managers",
+    "postings": 409,
+    "sfia": [
+     [
+      "SALE",
+      "Selling",
+      360
+     ],
+     [
+      "MKTG",
+      "Marketing management",
+      14
+     ],
+     [
+      "SSUP",
+      "Sales support",
+      5
+     ]
+    ]
+   },
+   {
+    "code": "11-2021.00",
+    "title": "Marketing Managers",
+    "postings": 322,
+    "sfia": [
+     [
+      "MKTG",
+      "Marketing management",
+      132
+     ],
+     [
+      "DIGM",
+      "Digital marketing",
+      69
+     ],
+     [
+      "PROD",
+      "Product management",
+      53
+     ]
+    ]
+   },
+   {
+    "code": "15-1243.01",
+    "title": "Data Warehousing Specialists",
+    "postings": 284,
+    "sfia": [
+     [
+      "DENG",
+      "Data engineering",
+      274
+     ],
+     [
+      "DAAN",
+      "Data analytics",
+      4
+     ],
+     [
+      "DTAN",
+      "Data modelling and design",
+      3
+     ]
+    ]
+   },
+   {
+    "code": "43-4051.00",
+    "title": "Customer Service Representatives",
+    "postings": 255,
+    "sfia": [
+     [
+      "CSMG",
+      "Customer service support",
+      199
+     ],
+     [
+      "CEXP",
+      "Customer experience",
+      33
+     ],
+     [
+      "CELO",
+      "Customer engagement and loyalty",
+      7
+     ]
+    ]
+   },
+   {
+    "code": "11-1021.00",
+    "title": "General and Operations Managers",
+    "postings": 252,
+    "sfia": [
+     [
+      "PEMT",
+      "Performance management",
+      26
+     ],
+     [
+      "ADMN",
+      "Business administration",
+      24
+     ],
+     [
+      "FMIT",
+      "Financial management",
+      20
+     ]
+    ]
+   },
+   {
+    "code": "13-1082.00",
+    "title": "Project Management Specialists",
+    "postings": 239,
+    "sfia": [
+     [
+      "PRMG",
+      "Project management",
+      176
+     ],
+     [
+      "PGMG",
+      "Program management",
+      26
+     ],
+     [
+      "PROD",
+      "Product management",
+      11
+     ]
+    ]
+   },
+   {
+    "code": "11-3031.00",
+    "title": "Financial Managers",
+    "postings": 230,
+    "sfia": [
+     [
+      "FMIT",
+      "Financial management",
+      169
+     ],
+     [
+      "FIAN",
+      "Financial analysis",
+      18
+     ],
+     [
+      "SALE",
+      "Selling",
+      8
+     ]
+    ]
+   },
+   {
+    "code": "15-1243.00",
+    "title": "Database Architects",
+    "postings": 222,
+    "sfia": [
+     [
+      "DENG",
+      "Data engineering",
+      173
+     ],
+     [
+      "DTAN",
+      "Data modelling and design",
+      17
+     ],
+     [
+      "DBDS",
+      "Database design",
+      16
+     ]
+    ]
+   }
+  ],
+  "top_sfia": [
+   {
+    "code": "PROG",
+    "name": "Programming/software development",
+    "postings": 1560,
+    "onet": [
+     [
+      "15-1252.00",
+      "Software Developers",
+      1372
+     ],
+     [
+      "15-1254.00",
+      "Web Developers",
+      173
+     ],
+     [
+      "15-1251.00",
+      "Computer Programmers",
+      7
+     ]
+    ]
+   },
+   {
+    "code": "SALE",
+    "name": "Selling",
+    "postings": 1337,
+    "onet": [
+     [
+      "41-3091.00",
+      "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+      464
+     ],
+     [
+      "11-2022.00",
+      "Sales Managers",
+      360
+     ],
+     [
+      "41-4012.00",
+      "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      90
+     ]
+    ]
+   },
+   {
+    "code": "DENG",
+    "name": "Data engineering",
+    "postings": 626,
+    "onet": [
+     [
+      "15-1243.01",
+      "Data Warehousing Specialists",
+      274
+     ],
+     [
+      "15-1243.00",
+      "Database Architects",
+      173
+     ],
+     [
+      "15-2051.00",
+      "Data Scientists",
+      63
+     ]
+    ]
+   },
+   {
+    "code": "ADMN",
+    "name": "Business administration",
+    "postings": 348,
+    "onet": [
+     [
+      "43-6011.00",
+      "Executive Secretaries and Executive Administrative Assistants",
+      112
+     ],
+     [
+      "43-6014.00",
+      "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+      37
+     ],
+     [
+      "11-3121.00",
+      "Human Resources Managers",
+      25
+     ]
+    ]
+   },
+   {
+    "code": "FMIT",
+    "name": "Financial management",
+    "postings": 329,
+    "onet": [
+     [
+      "11-3031.00",
+      "Financial Managers",
+      169
+     ],
+     [
+      "13-2011.00",
+      "Accountants and Auditors",
+      50
+     ],
+     [
+      "11-3031.01",
+      "Treasurers and Controllers",
+      38
+     ]
+    ]
+   },
+   {
+    "code": "CSMG",
+    "name": "Customer service support",
+    "postings": 324,
+    "onet": [
+     [
+      "43-4051.00",
+      "Customer Service Representatives",
+      199
+     ],
+     [
+      "15-1232.00",
+      "Computer User Support Specialists",
+      26
+     ],
+     [
+      "43-1011.00",
+      "First-Line Supervisors of Office and Administrative Support Workers",
+      16
+     ]
+    ]
+   },
+   {
+    "code": "DAAN",
+    "name": "Data analytics",
+    "postings": 288,
+    "onet": [
+     [
+      "15-2051.01",
+      "Business Intelligence Analysts",
+      104
+     ],
+     [
+      "15-2051.00",
+      "Data Scientists",
+      89
+     ],
+     [
+      "13-1111.00",
+      "Management Analysts",
+      10
+     ]
+    ]
+   },
+   {
+    "code": "SLEN",
+    "name": "Systems and software lifecycle engineering",
+    "postings": 267,
+    "onet": [
+     [
+      "15-1299.08",
+      "Computer Systems Engineers/Architects",
+      136
+     ],
+     [
+      "15-1252.00",
+      "Software Developers",
+      80
+     ],
+     [
+      "15-1244.00",
+      "Network and Computer Systems Administrators",
+      33
+     ]
+    ]
+   },
+   {
+    "code": "PRMG",
+    "name": "Project management",
+    "postings": 227,
+    "onet": [
+     [
+      "13-1082.00",
+      "Project Management Specialists",
+      176
+     ],
+     [
+      "15-1299.09",
+      "Information Technology Project Managers",
+      23
+     ],
+     [
+      "11-9021.00",
+      "Construction Managers",
+      7
+     ]
+    ]
+   },
+   {
+    "code": "DIGM",
+    "name": "Digital marketing",
+    "postings": 227,
+    "onet": [
+     [
+      "13-1161.00",
+      "Market Research Analysts and Marketing Specialists",
+      73
+     ],
+     [
+      "11-2021.00",
+      "Marketing Managers",
+      69
+     ],
+     [
+      "13-1161.01",
+      "Search Marketing Strategists",
+      40
+     ]
+    ]
+   },
+   {
+    "code": "DATS",
+    "name": "Data science",
+    "postings": 219,
+    "onet": [
+     [
+      "15-2051.00",
+      "Data Scientists",
+      206
+     ],
+     [
+      "13-2099.01",
+      "Financial Quantitative Analysts",
+      3
+     ],
+     [
+      "15-2011.00",
+      "Actuaries",
+      2
+     ]
+    ]
+   },
+   {
+    "code": "MKTG",
+    "name": "Marketing management",
+    "postings": 212,
+    "onet": [
+     [
+      "11-2021.00",
+      "Marketing Managers",
+      132
+     ],
+     [
+      "13-1161.00",
+      "Market Research Analysts and Marketing Specialists",
+      47
+     ],
+     [
+      "11-2022.00",
+      "Sales Managers",
+      14
+     ]
+    ]
+   }
+  ],
+  "catch_all": {
+   "postings": 435,
+   "sfia_distinct": 62,
+   "top": [
+    [
+     "SALE",
+     "Selling",
+     72
+    ],
+    [
+     "ADMN",
+     "Business administration",
+     32
+    ],
+    [
+     "RLMT",
+     "Stakeholder relationship management",
+     25
+    ],
+    [
+     "SSUP",
+     "Sales support",
+     22
+    ],
+    [
+     "DENG",
+     "Data engineering",
+     22
+    ],
+    [
+     "CSMG",
+     "Customer service support",
+     16
+    ]
+   ]
+  }
+ },
+ "levels": {
+  "distribution": {
+   "1": 69,
+   "2": 719,
+   "3": 4107,
+   "4": 1787,
+   "5": 3431,
+   "6": 360,
+   "7": 39
+  },
+  "by_seniority": {
+   "Entry (intern, graduate, junior)": {
+    "n": 305,
+    "median": 2.0,
+    "mean": 2.04
+   },
+   "No seniority word": {
+    "n": 5439,
+    "median": 3.0,
+    "mean": 3.14
+   },
+   "Senior or lead": {
+    "n": 2172,
+    "median": 5.0,
+    "mean": 4.69
+   },
+   "Manager, head, director": {
+    "n": 2596,
+    "median": 5.0,
+    "mean": 4.89
+   }
+  },
+  "spearman_level_seniority": {
+   "rho": 0.793,
+   "p": 0.0,
+   "ci": [
+    0.785,
+    0.801
+   ]
+  },
+  "kruskal": {
+   "H": 6997.8,
+   "p": 0.0,
+   "epsilon2": 0.666
+  },
+  "spearman_jobzone_seniority": {
+   "rho": 0.223,
+   "p": 2.136239185349087e-111,
+   "n": 9821
+  },
+  "spearman_level_jobzone": {
+   "rho": 0.302,
+   "p": 2.998040850200695e-206
+  },
+  "within_occupation_share_of_level_variance": 0.558,
+  "software_developers": {
+   "n": 1743,
+   "senior_vs_entry_mannwhitney_p": 2.322394589541792e-69,
+   "rank_biserial": 1.0,
+   "n_senior": 749,
+   "n_entry": 66,
+   "median_senior": 5.0,
+   "median_entry": 2.0
+  }
+ },
+ "sfia_reliability": {
+  "retest": {
+   "n": 300,
+   "same_skill": 300,
+   "same_level": 300,
+   "ci": [
+    0.9874,
+    1.0
+   ]
+  },
+  "full_list": {
+   "n": 200,
+   "same_as_shortlist": 166,
+   "ci": [
+    0.7718,
+    0.8757
+   ],
+   "unconstrained_choice_in_shortlist": 190,
+   "ci_inside": [
+    0.9104,
+    0.9726
+   ]
+  },
+  "items": 10134,
+  "input_tokens": 13261755
+ },
+ "sfia_outcomes": {
+  "skill": 9721,
+  "none": 771,
+  "not_identifiable": 20
+ }
+}

@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       {
         ok: false,
         message:
-          `No API key is set, so ${modelName()} cannot be reached. Add AI_API_KEY (or TINKER_API_KEY) to .env and restart.`,
+          `No API key is set, so ${modelName()} cannot be reached. Add LP_ASSISTANT_BASE_URL and LP_ASSISTANT_API_KEY (or AI_API_KEY) to .env and restart.`,
       },
       { status: 503 },
     );

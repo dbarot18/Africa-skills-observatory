@@ -1,0 +1,40 @@
+onet_occupation,postings,in_demand_technologies,never_mentioned,mentioned_in_25pct_plus,never_mentioned_examples,most_mentioned
+Software Developers,463,30,2,11,Spring Boot; Spring Framework,Jenkins CI 54%; Amazon Web Services AWS software 43%; Structured query language SQL 43%; Git 41%
+Database Architects,346,13,2,5,Microsoft Office software; Microsoft PowerPoint,Structured query language SQL 73%; Python 55%; Microsoft Azure software 48%; Amazon Web Services AWS software 45%
+Data Scientists,162,21,3,6,C++; Microsoft Excel; Microsoft PowerPoint,Python 80%; Structured query language SQL 59%; Microsoft Azure software 35%; Amazon Web Services AWS software 29%
+Marketing Managers,149,6,2,0,Microsoft Office software; Microsoft PowerPoint,Salesforce software 15%; Structured query language SQL 9%; Atlassian JIRA 7%; Microsoft Excel 1%
+Statisticians,111,11,3,3,R; StataCorp Stata; Statistical software,Structured query language SQL 68%; Python 50%; Tableau 39%; Microsoft Excel 15%
+Sales Managers,106,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Salesforce software 19%; Microsoft Excel 1%
+Financial Managers,98,5,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Microsoft Excel 3%; SAP software 1%
+Architectural and Engineering Managers,97,4,2,0,Microsoft Office software; Microsoft PowerPoint,Autodesk AutoCAD 3%; Microsoft Excel 2%
+Human Resources Specialists,81,7,7,0,Applicant tracking software; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Oracle HRIS; Workday software,
+Computer and Information Research Scientists,74,34,9,7,Ansible software; Bash; C; C++; Grafana Labs Grafana Cloud; Hugging Face; R; Scala,Python 65%; Microsoft Azure software 46%; Amazon Web Services AWS SageMaker 41%; Amazon Web Services AWS software 41%
+General and Operations Managers,73,3,2,0,Microsoft Office software; Microsoft PowerPoint,Microsoft Excel 3%
+Market Research Analysts and Marketing Specialists,72,9,5,2,Adobe Creative Cloud software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; TikTok,Salesforce software 42%; Google Analytics 25%; Canva 6%; Microsoft Excel 1%
+Executive Secretaries and Executive Administrative Assistants,65,9,6,0,Google Workspace software; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word; Zoom,Microsoft Excel 11%; Microsoft SharePoint 2%; SAP Concur 2%
+Customer Service Representatives,62,3,2,0,Microsoft Office software; Microsoft Outlook,Microsoft Excel 2%
+Chief Executives,58,4,3,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Microsoft Excel 2%
+Web Developers,55,37,4,12,JavaScript framework software; Node.js; Spring Boot; Spring Framework,RESTful API 64%; JavaScript 47%; Structured query language SQL 47%; Jenkins CI 42%
+Software Quality Assurance Analysts and Testers,50,24,2,9,Microsoft Excel; Microsoft Office software,RESTful API 58%; Microsoft Playwright 42%; Jenkins CI 40%; Structured query language SQL 40%
+Computer Systems Analysts,47,10,6,1,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Microsoft SharePoint; Python; ServiceNow,Structured query language SQL 55%; Microsoft Power BI 11%; Atlassian JIRA 9%; SAP software 6%
+Public Relations Managers,43,4,3,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Salesforce software 2%
+Graphic Designers,43,13,3,5,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,Adobe Illustrator 70%; Adobe Photoshop 70%; Adobe InDesign 56%; Canva 35%
+Advertising and Promotions Managers,43,3,3,0,Microsoft Excel; Microsoft Office software; Microsoft PowerPoint,
+"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",42,3,2,0,Microsoft Excel; Microsoft Office software,Salesforce software 10%
+First-Line Supervisors of Office and Administrative Support Workers,41,4,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,
+Human Resources Managers,40,7,7,0,Applicant tracking software; Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Oracle HRIS; Workday software,
+Network and Computer Systems Administrators,38,18,7,3,Ansible software; Microsoft Office software; Microsoft Outlook; Microsoft PowerShell; Red Hat Enterprise Linux; ServiceNow; UNIX,Firewall software 50%; Microsoft Active Directory 26%; Microsoft Azure software 26%; Linux 18%
+Accountants and Auditors,38,6,4,0,Intuit QuickBooks; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Microsoft Excel 21%; SAP software 11%
+"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",37,5,4,1,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,Salesforce software 27%
+Computer User Support Specialists,35,12,4,0,Apple iOS; Microsoft Excel; Microsoft Office software; Microsoft Outlook,Linux 14%; Microsoft Active Directory 14%; Microsoft Azure software 11%; Firewall software 6%
+Computer Programmers,33,19,8,4,C#; C++; Microsoft Office software; Microsoft PowerPoint; Microsoft Visual Studio; Python; R; SAS,Oracle Java 100%; Microsoft SQL Server 64%; Structured query language SQL 64%; Git 39%
+Management Analysts,30,11,4,1,Microsoft Office software; Microsoft PowerPoint; Microsoft SharePoint; Salesforce software,Structured query language SQL 30%; Atlassian JIRA 10%; Microsoft Power BI 7%; Microsoft Visio 7%
+Financial and Investment Analysts,28,8,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Tableau,Structured query language SQL 14%; SAP software 11%; Microsoft Excel 4%; Microsoft Power BI 4%
+Business Intelligence Analysts,27,14,4,4,Microsoft Office software; Microsoft PowerPoint; R; SAS,Structured query language SQL 74%; Microsoft Power BI 67%; Tableau 33%; Salesforce software 26%
+Computer Network Support Specialists,24,10,4,1,Apple macOS; Microsoft Excel; Microsoft Office software; Microsoft Outlook,Linux 29%; Firewall software 17%; Microsoft Active Directory 12%; ServiceNow 8%
+Lawyers,24,1,1,0,Microsoft Office software,
+Industrial Production Managers,24,5,4,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint,SAP software 4%
+"Transportation, Storage, and Distribution Managers",24,5,5,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Warehouse management system WMS,
+Writers and Authors,23,9,9,0,Adobe Creative Cloud software; Adobe Photoshop; Adobe Premiere Pro; Canva; Microsoft Excel; Microsoft Office software; Microsoft PowerPoint; Microsoft Word,
+Procurement Clerks,22,6,4,0,Microsoft Office software; Microsoft Outlook; Microsoft PowerPoint; Microsoft Word,SAP software 9%; Microsoft Excel 5%
+"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",20,4,3,0,Microsoft Excel; Microsoft Office software; Microsoft Outlook,Salesforce software 5%

@@ -1,0 +1,2340 @@
+[
+ {
+  "skill": "cloud",
+  "postings": 2137,
+  "note": "Cloud computing concepts or services.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Sales & Business Development",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "sql",
+  "postings": 2039,
+  "note": "Writing SQL queries.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Business Analyst",
+   "Finance & Operations",
+   "Banking & Financial Services",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "finance",
+  "postings": 1758,
+  "note": "Organisational finance: financial management, business budgeting, financial analysis, corporate finance. Personal or household finance (personal budgeting, saving, personal credit) does NOT earn it.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "data analysis",
+  "postings": 1613,
+  "note": "Analysing data to reach conclusions (spreadsheet analysis, pivot tables, pandas, statistical analysis). Data entry or simply storing data does NOT earn it.",
+  "paths": [
+   "Software Developer (General)",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Writing, Media & Communications",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "python",
+  "postings": 1458,
+  "note": "Programming in Python.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "agile",
+  "postings": 1356,
+  "note": "Agile delivery methods.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Engineer",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Legal & Compliance",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "microsoft azure",
+  "postings": 1292,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "aws",
+  "postings": 1289,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "devops",
+  "postings": 1282,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Engineer",
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "ci/cd",
+  "postings": 1170,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "leadership",
+  "postings": 1127,
+  "note": "Leading people or teams. Credit for courses that teach leadership as a subject.",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "git",
+  "postings": 1017,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "communication",
+  "postings": 1001,
+  "note": "In these postings this is the communications PROFESSION (PR, corporate or internal communications, 'Communication Officer' roles). Credit ONLY for teaching communications as a professional function (PR, media relations, corporate/internal comms, campaign messaging). Workplace or interpersonal communication, public speaking or presentation skills do NOT earn it.",
+  "paths": [
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "salesforce",
+  "postings": 910,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "data science",
+  "postings": 801,
+  "note": "",
+  "paths": [
+   "Software Developer (General)",
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Finance & Operations",
+   "HR & Talent",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "customer service",
+  "postings": 763,
+  "note": "Serving and supporting customers or clients.",
+  "paths": [
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "Customer Service & Success",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Writing, Media & Communications",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "machine learning",
+  "postings": 754,
+  "note": "Building or applying machine-learning models.",
+  "paths": [
+   "Software Developer (General)",
+   "IT Support & Service Management",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "docker",
+  "postings": 742,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "software testing",
+  "postings": 739,
+  "note": "Testing software (test cases, unit tests, QA).",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Project Manager",
+   "Business Analyst",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "rest apis",
+  "postings": 734,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "java",
+  "postings": 724,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "business development",
+  "postings": 711,
+  "note": "Growing a business through sales, partnerships or new markets.",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "crm",
+  "postings": 709,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "microservices",
+  "postings": 706,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "Data Engineer",
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "javascript",
+  "postings": 677,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)"
+  ]
+ },
+ {
+  "skill": "stakeholder management",
+  "postings": 665,
+  "note": "Identifying stakeholders and managing their interests and expectations.",
+  "paths": [
+   "Data Analyst / BI",
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "c#",
+  "postings": 654,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Software Developer (General)",
+   "Hospitality, Facilities & Security Operations",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "google cloud platform",
+  "postings": 625,
+  "note": "",
+  "paths": [
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "kubernetes",
+  "postings": 622,
+  "note": "",
+  "paths": [
+   "Backend & Cloud-Native Developer",
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "react",
+  "postings": 618,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Software Developer (General)"
+  ]
+ },
+ {
+  "skill": "network administration",
+  "postings": 604,
+  "note": "Configuring and administering computer networks.",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "HR & Talent",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "artificial intelligence",
+  "postings": 550,
+  "note": "AI concepts and applications.",
+  "paths": [
+   "Software Developer (General)",
+   "Data Scientist / ML",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Executive & Office Administration",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "data engineering",
+  "postings": 537,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "data pipelines",
+  "postings": 536,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "linux",
+  "postings": 491,
+  "note": "",
+  "paths": [
+   "Software Developer (General)",
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "power bi",
+  "postings": 471,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Business Analyst",
+   "Finance & Operations",
+   "Executive & Office Administration",
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "angular",
+  "postings": 456,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "version control",
+  "postings": 450,
+  "note": "Version control systems and practice (e.g. Git).",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Software Developer (General)",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "networking",
+  "postings": 449,
+  "note": "COMPUTER networking (TCP/IP, LAN/WAN, protocols). Professional or social networking does NOT earn it.",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "HR & Talent",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "typescript",
+  "postings": 444,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "QA & Test Automation",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": ".net",
+  "postings": 434,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Software Developer (General)"
+  ]
+ },
+ {
+  "skill": "data extraction, transformation and loading tools",
+  "postings": 428,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "microsoft sql server",
+  "postings": 420,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Data Analyst / BI",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "cybersecurity",
+  "postings": 417,
+  "note": "Protecting systems and information from cyber threats.",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management",
+   "Sales & Business Development",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "css",
+  "postings": 411,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "etl",
+  "postings": 411,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "performance management",
+  "postings": 395,
+  "note": "Managing employee performance (goals, appraisal, feedback) in an HR or management sense. Personal goal setting does NOT earn it.",
+  "paths": [
+   "Sales & Business Development",
+   "Customer Service & Success",
+   "Project Manager",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "terraform",
+  "postings": 379,
+  "note": "",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "html",
+  "postings": 376,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "digital marketing",
+  "postings": 376,
+  "note": "Marketing through digital channels.",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "ui/ux design",
+  "postings": 373,
+  "note": "User-interface and user-experience design.",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Software Developer (General)",
+   "Project Manager",
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "infrastructure as code",
+  "postings": 360,
+  "note": "",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "statistics",
+  "postings": 356,
+  "note": "Statistical concepts and methods.",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "spark",
+  "postings": 350,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML",
+   "Data Engineer",
+   "Sales & Business Development",
+   "Banking & Financial Services",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Hospitality, Facilities & Security Operations",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "observability",
+  "postings": 348,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "data modeling",
+  "postings": 345,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "postgresql",
+  "postings": 340,
+  "note": "",
+  "paths": [
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "kafka",
+  "postings": 335,
+  "note": "",
+  "paths": [
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "node.js",
+  "postings": 334,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer",
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "database",
+  "postings": 319,
+  "note": "Databases as a subject (relational databases, querying, design).",
+  "paths": [
+   "Data Engineer",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "data analytics",
+  "postings": 315,
+  "note": "Applied analytics programmes or techniques (descriptive/predictive analytics) as a named subject.",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML",
+   "Business Analyst",
+   "Finance & Operations",
+   "Banking & Financial Services",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "computer science",
+  "postings": 312,
+  "note": "Computer science as a discipline (algorithms, computing theory).",
+  "paths": [
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "containerization",
+  "postings": 312,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "scrum",
+  "postings": 304,
+  "note": "The Scrum framework.",
+  "paths": [
+   "QA & Test Automation",
+   "Project Manager",
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "mongodb",
+  "postings": 300,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer"
+  ]
+ },
+ {
+  "skill": "accounting",
+  "postings": 295,
+  "note": "Bookkeeping, accounting principles, ledgers, financial statements.",
+  "paths": [
+   "Finance & Operations",
+   "Executive & Office Administration",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "test automation",
+  "postings": 291,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "data governance",
+  "postings": 291,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "project management",
+  "postings": 287,
+  "note": "Planning, scheduling, executing and closing projects.",
+  "paths": [
+   "Project Manager",
+   "Executive & Office Administration",
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "lead generation",
+  "postings": 285,
+  "note": "Generating sales leads.",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success"
+  ]
+ },
+ {
+  "skill": "business intelligence",
+  "postings": 284,
+  "note": "BI practice: dashboards, reporting systems, BI tools.",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "process improvement",
+  "postings": 280,
+  "note": "Improving business processes (process mapping, lean, six sigma).",
+  "paths": [
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent",
+   "Executive & Office Administration",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "llm",
+  "postings": 279,
+  "note": "",
+  "paths": [
+   "Software Developer (General)",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "graphic design",
+  "postings": 274,
+  "note": "Visual/graphic design practice.",
+  "paths": [
+   "Digital Marketing",
+   "Executive & Office Administration",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "jira",
+  "postings": 271,
+  "note": "",
+  "paths": [
+   "QA & Test Automation",
+   "Customer Service & Success",
+   "Project Manager",
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "erp",
+  "postings": 270,
+  "note": "",
+  "paths": [
+   "Sales & Business Development",
+   "Business Analyst",
+   "Finance & Operations",
+   "Executive & Office Administration"
+  ]
+ },
+ {
+  "skill": "data warehousing",
+  "postings": 262,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "spring",
+  "postings": 252,
+  "note": "",
+  "paths": [
+   "Backend & Cloud-Native Developer"
+  ]
+ },
+ {
+  "skill": "solution design",
+  "postings": 250,
+  "note": "",
+  "paths": [
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "generative ai",
+  "postings": 241,
+  "note": "Generative AI tools and techniques (text/image generation, prompting).",
+  "paths": [
+   "Data Scientist / ML",
+   "Project Manager",
+   "Writing, Media & Communications",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "databricks",
+  "postings": 239,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML",
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "electronic communication",
+  "postings": 236,
+  "note": "Using email and digital messaging professionally. Credit for courses that teach professional email or messaging tools (e.g. Outlook email).",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Executive & Office Administration",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "vue.js",
+  "postings": 230,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer"
+  ]
+ },
+ {
+  "skill": "azure devops",
+  "postings": 228,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "data visualization",
+  "postings": 228,
+  "note": "Building charts or dashboards to communicate data.",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "bash",
+  "postings": 226,
+  "note": "",
+  "paths": [
+   "Cloud Engineer",
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "financial reporting",
+  "postings": 225,
+  "note": "Preparing or analysing financial statements and reports for an organisation.",
+  "paths": [
+   "Finance & Operations",
+   "Banking & Financial Services",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "vue",
+  "postings": 224,
+  "note": "",
+  "paths": [
+   "Full-Stack Web Developer"
+  ]
+ },
+ {
+  "skill": "agentic ai",
+  "postings": 221,
+  "note": "",
+  "paths": [
+   "Software Developer (General)",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "tableau",
+  "postings": 218,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI",
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "regulatory compliance",
+  "postings": 217,
+  "note": "Complying with laws and regulations in an organisation.",
+  "paths": [
+   "Finance & Operations",
+   "Banking & Financial Services",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations",
+   "Legal & Compliance",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "php",
+  "postings": 217,
+  "note": "",
+  "paths": [
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "systems administration",
+  "postings": 200,
+  "note": "Administering servers, operating systems, users and services.",
+  "paths": [
+   "IT Support & Service Management",
+   "Customer Service & Success",
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "hubspot",
+  "postings": 198,
+  "note": "",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing",
+   "Customer Service & Success",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "accessibility",
+  "postings": 198,
+  "note": "Digital accessibility (e.g. WCAG) for products or content.",
+  "paths": [
+   "Graphic & Digital Design",
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "seo",
+  "postings": 194,
+  "note": "Search engine optimisation.",
+  "paths": [
+   "Digital Marketing",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "sdlc",
+  "postings": 193,
+  "note": "",
+  "paths": [
+   "QA & Test Automation",
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "mlops",
+  "postings": 187,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "go to market",
+  "postings": 187,
+  "note": "",
+  "paths": [
+   "Sales & Business Development",
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "oracle",
+  "postings": 185,
+  "note": "",
+  "paths": [
+   "Finance & Operations"
+  ]
+ },
+ {
+  "skill": "sap data services",
+  "postings": 180,
+  "note": "",
+  "paths": [
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "elt",
+  "postings": 176,
+  "note": "",
+  "paths": [
+   "Data Engineer"
+  ]
+ },
+ {
+  "skill": "jenkins",
+  "postings": 173,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "grafana",
+  "postings": 171,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "event driven architecture",
+  "postings": 167,
+  "note": "",
+  "paths": [
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "strategic planning",
+  "postings": 163,
+  "note": "Organisational strategy formulation and planning.",
+  "paths": [
+   "Sales & Business Development",
+   "Finance & Operations",
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "sap",
+  "postings": 162,
+  "note": "",
+  "paths": [
+   "Business Analyst",
+   "Finance & Operations",
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "google analytics",
+  "postings": 161,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "microsoft excel",
+  "postings": 157,
+  "note": "Using Microsoft Excel.",
+  "paths": [
+   "Data Analyst / BI",
+   "Customer Service & Success",
+   "Finance & Operations",
+   "Executive & Office Administration"
+  ]
+ },
+ {
+  "skill": "figma",
+  "postings": 150,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "pipeline management",
+  "postings": 149,
+  "note": "Managing a sales pipeline.",
+  "paths": [
+   "Sales & Business Development",
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "gitlab",
+  "postings": 139,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "snowflake",
+  "postings": 138,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI"
+  ]
+ },
+ {
+  "skill": "firewall",
+  "postings": 132,
+  "note": "",
+  "paths": [
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "prometheus",
+  "postings": 130,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "content writing",
+  "postings": 130,
+  "note": "Writing web or marketing content.",
+  "paths": [
+   "Digital Marketing",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "talent management",
+  "postings": 130,
+  "note": "Attracting, developing and retaining employees (HR).",
+  "paths": [
+   "HR & Talent",
+   "Banking & Financial Services",
+   "Graphic & Digital Design",
+   "Hospitality, Facilities & Security Operations",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "ansible",
+  "postings": 123,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "confluence",
+  "postings": 123,
+  "note": "",
+  "paths": [
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "customer retention",
+  "postings": 122,
+  "note": "Keeping existing customers.",
+  "paths": [
+   "Sales & Business Development",
+   "Customer Service & Success",
+   "Banking & Financial Services",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "pre sales",
+  "postings": 119,
+  "note": "",
+  "paths": [
+   "Sales & Business Development"
+  ]
+ },
+ {
+  "skill": "email marketing",
+  "postings": 118,
+  "note": "",
+  "paths": [
+   "Digital Marketing",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "photoshop",
+  "postings": 118,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "canva",
+  "postings": 113,
+  "note": "",
+  "paths": [
+   "Digital Marketing",
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "itil",
+  "postings": 112,
+  "note": "",
+  "paths": [
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "iam",
+  "postings": 111,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "geographic information systems",
+  "postings": 111,
+  "note": "",
+  "paths": [
+   "Customer Service & Success",
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "looker",
+  "postings": 108,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI"
+  ]
+ },
+ {
+  "skill": "google ads",
+  "postings": 107,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "data ingestion",
+  "postings": 107,
+  "note": "",
+  "paths": [
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "user stories",
+  "postings": 104,
+  "note": "Writing user stories.",
+  "paths": [
+   "Project Manager",
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "rag",
+  "postings": 103,
+  "note": "",
+  "paths": [
+   "Software Developer (General)"
+  ]
+ },
+ {
+  "skill": "scikit learn",
+  "postings": 103,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "marketing automation",
+  "postings": 100,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "illustrator",
+  "postings": 100,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "cloud security",
+  "postings": 98,
+  "note": "",
+  "paths": [
+   "Cloud Engineer"
+  ]
+ },
+ {
+  "skill": "employee relations",
+  "postings": 97,
+  "note": "Managing the employer-employee relationship (HR).",
+  "paths": [
+   "HR & Talent",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "account executive",
+  "postings": 96,
+  "note": "",
+  "paths": [
+   "Sales & Business Development"
+  ]
+ },
+ {
+  "skill": "data models",
+  "postings": 94,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI"
+  ]
+ },
+ {
+  "skill": "ab testing",
+  "postings": 93,
+  "note": "",
+  "paths": [
+   "Digital Marketing",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "vendor management",
+  "postings": 93,
+  "note": "Managing suppliers or vendors.",
+  "paths": [
+   "Project Manager",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "dns",
+  "postings": 92,
+  "note": "",
+  "paths": [
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "candidate experience",
+  "postings": 92,
+  "note": "",
+  "paths": [
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "feature engineering",
+  "postings": 91,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "copywriting",
+  "postings": 90,
+  "note": "Persuasive marketing copy.",
+  "paths": [
+   "Digital Marketing",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "program management",
+  "postings": 86,
+  "note": "Managing a programme of related projects.",
+  "paths": [
+   "Project Manager",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "data processing",
+  "postings": 78,
+  "note": "",
+  "paths": [
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "succession planning",
+  "postings": 76,
+  "note": "",
+  "paths": [
+   "Finance & Operations",
+   "HR & Talent",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "chatgpt",
+  "postings": 76,
+  "note": "Using ChatGPT specifically.",
+  "paths": [
+   "Executive & Office Administration",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "wordpress",
+  "postings": 74,
+  "note": "",
+  "paths": [
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "requirements gathering",
+  "postings": 73,
+  "note": "Eliciting and documenting requirements.",
+  "paths": [
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "typography",
+  "postings": 72,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "acceptance criteria",
+  "postings": 71,
+  "note": "Writing acceptance criteria.",
+  "paths": [
+   "QA & Test Automation",
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "meta ads",
+  "postings": 71,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "sast",
+  "postings": 71,
+  "note": "",
+  "paths": [
+   "Customer Service & Success",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "blockchain",
+  "postings": 71,
+  "note": "",
+  "paths": [
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "sharepoint",
+  "postings": 69,
+  "note": "",
+  "paths": [
+   "Executive & Office Administration",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "predictive modeling",
+  "postings": 68,
+  "note": "",
+  "paths": [
+   "Data Scientist / ML"
+  ]
+ },
+ {
+  "skill": "cisco",
+  "postings": 64,
+  "note": "",
+  "paths": [
+   "IT Support & Service Management"
+  ]
+ },
+ {
+  "skill": "autocad",
+  "postings": 64,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "sas",
+  "postings": 64,
+  "note": "",
+  "paths": [
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "indesign",
+  "postings": 63,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "kanban",
+  "postings": 62,
+  "note": "The Kanban method.",
+  "paths": [
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "playwright",
+  "postings": 58,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "postman",
+  "postings": 58,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "demand generation",
+  "postings": 58,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "design thinking",
+  "postings": 58,
+  "note": "The design-thinking method (empathise, define, ideate, prototype, test).",
+  "paths": [
+   "Graphic & Digital Design",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "pmp",
+  "postings": 56,
+  "note": "",
+  "paths": [
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "content marketing",
+  "postings": 55,
+  "note": "",
+  "paths": [
+   "Digital Marketing",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "financial modeling",
+  "postings": 53,
+  "note": "",
+  "paths": [
+   "Finance & Operations",
+   "Banking & Financial Services",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "less",
+  "postings": 52,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production",
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "cad",
+  "postings": 51,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "revit",
+  "postings": 50,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "six sigma",
+  "postings": 50,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "sales enablement",
+  "postings": 49,
+  "note": "",
+  "paths": [
+   "Sales & Business Development"
+  ]
+ },
+ {
+  "skill": "motion graphics",
+  "postings": 48,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "general ledger",
+  "postings": 45,
+  "note": "",
+  "paths": [
+   "Finance & Operations"
+  ]
+ },
+ {
+  "skill": "customer onboarding",
+  "postings": 44,
+  "note": "",
+  "paths": [
+   "Customer Service & Success",
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "quickbooks",
+  "postings": 44,
+  "note": "",
+  "paths": [
+   "Finance & Operations",
+   "Executive & Office Administration"
+  ]
+ },
+ {
+  "skill": "selenium",
+  "postings": 43,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "community management",
+  "postings": 43,
+  "note": "",
+  "paths": [
+   "Digital Marketing",
+   "Social Impact, Education & Health Programs"
+  ]
+ },
+ {
+  "skill": "zendesk",
+  "postings": 43,
+  "note": "",
+  "paths": [
+   "Customer Service & Success"
+  ]
+ },
+ {
+  "skill": "contract negotiation",
+  "postings": 43,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "data protection",
+  "postings": 42,
+  "note": "Protecting personal or organisational data, privacy regulation, data security practice.",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "gis",
+  "postings": 42,
+  "note": "",
+  "paths": [
+   "Social Impact, Education & Health Programs",
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "accounts payable",
+  "postings": 41,
+  "note": "",
+  "paths": [
+   "Finance & Operations",
+   "Executive & Office Administration",
+   "Banking & Financial Services"
+  ]
+ },
+ {
+  "skill": "cypress",
+  "postings": 40,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "paid social",
+  "postings": 40,
+  "note": "",
+  "paths": [
+   "Digital Marketing"
+  ]
+ },
+ {
+  "skill": "transmission technology",
+  "postings": 40,
+  "note": "",
+  "paths": [
+   "Customer Service & Success"
+  ]
+ },
+ {
+  "skill": "premiere pro",
+  "postings": 40,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "video production",
+  "postings": 39,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Writing, Media & Communications"
+  ]
+ },
+ {
+  "skill": "assembly",
+  "postings": 39,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production",
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "uml",
+  "postings": 38,
+  "note": "",
+  "paths": [
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "unified modelling language",
+  "postings": 38,
+  "note": "",
+  "paths": [
+   "Business Analyst"
+  ]
+ },
+ {
+  "skill": "accounts receivable",
+  "postings": 35,
+  "note": "",
+  "paths": [
+   "Executive & Office Administration"
+  ]
+ },
+ {
+  "skill": "cold outreach",
+  "postings": 34,
+  "note": "",
+  "paths": [
+   "Sales & Business Development"
+  ]
+ },
+ {
+  "skill": "electronics",
+  "postings": 33,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "motion design",
+  "postings": 32,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "employer branding",
+  "postings": 31,
+  "note": "",
+  "paths": [
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "monday com",
+  "postings": 31,
+  "note": "",
+  "paths": [
+   "Executive & Office Administration"
+  ]
+ },
+ {
+  "skill": "learning management systems",
+  "postings": 30,
+  "note": "",
+  "paths": [
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "power query",
+  "postings": 29,
+  "note": "",
+  "paths": [
+   "Data Analyst / BI"
+  ]
+ },
+ {
+  "skill": "sketch",
+  "postings": 28,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "visio",
+  "postings": 27,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "scada",
+  "postings": 26,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "sketchup",
+  "postings": 23,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design",
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "linkedin recruiter",
+  "postings": 21,
+  "note": "",
+  "paths": [
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "smartsheet",
+  "postings": 20,
+  "note": "",
+  "paths": [
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "bamboohr",
+  "postings": 19,
+  "note": "",
+  "paths": [
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "influencer marketing",
+  "postings": 19,
+  "note": "",
+  "paths": [
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "legal research",
+  "postings": 18,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "ethernet",
+  "postings": 17,
+  "note": "",
+  "paths": [
+   "Customer Service & Success"
+  ]
+ },
+ {
+  "skill": "programmable logic controller",
+  "postings": 15,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "video surveillance",
+  "postings": 15,
+  "note": "",
+  "paths": [
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "help desk",
+  "postings": 14,
+  "note": "IT help desk / technical support practice.",
+  "paths": [
+   "Customer Service & Success"
+  ]
+ },
+ {
+  "skill": "after effects",
+  "postings": 14,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "appium",
+  "postings": 13,
+  "note": "",
+  "paths": [
+   "QA & Test Automation"
+  ]
+ },
+ {
+  "skill": "contract drafting",
+  "postings": 13,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "qgis",
+  "postings": 13,
+  "note": "",
+  "paths": [
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "certified scrummaster",
+  "postings": 12,
+  "note": "",
+  "paths": [
+   "Project Manager"
+  ]
+ },
+ {
+  "skill": "adobe creative suite",
+  "postings": 10,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "building information modelling",
+  "postings": 10,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "arcgis",
+  "postings": 10,
+  "note": "",
+  "paths": [
+   "Business & Professional Services"
+  ]
+ },
+ {
+  "skill": "solidworks",
+  "postings": 9,
+  "note": "",
+  "paths": [
+   "Engineering, Construction & Production"
+  ]
+ },
+ {
+  "skill": "contract lifecycle management",
+  "postings": 9,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "boolean search",
+  "postings": 7,
+  "note": "",
+  "paths": [
+   "HR & Talent"
+  ]
+ },
+ {
+  "skill": "blender",
+  "postings": 7,
+  "note": "",
+  "paths": [
+   "Graphic & Digital Design"
+  ]
+ },
+ {
+  "skill": "alarm systems",
+  "postings": 7,
+  "note": "",
+  "paths": [
+   "Hospitality, Facilities & Security Operations"
+  ]
+ },
+ {
+  "skill": "legal affairs",
+  "postings": 3,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ },
+ {
+  "skill": "legal",
+  "postings": 3,
+  "note": "",
+  "paths": [
+   "Legal & Compliance"
+  ]
+ }
+]

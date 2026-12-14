@@ -1,0 +1,557 @@
+{
+ "postings": 10512,
+ "path_postings": {
+  "data": 1137,
+  "unassigned": 1241,
+  "business": 1677,
+  "hr_admin": 649,
+  "sales": 2291,
+  "cloud_it": 1137,
+  "unmapped": 255,
+  "software": 2125
+ },
+ "paths": {
+  "software": {
+   "postings": 2125,
+   "top_occupations": [
+    [
+     "Software Developers",
+     1743
+    ],
+    [
+     "Web Developers",
+     183
+    ],
+    [
+     "Software Quality Assurance Analysts and Testers",
+     120
+    ],
+    [
+     "Web and Digital Interface Designers",
+     69
+    ],
+    [
+     "Computer Programmers",
+     10
+    ]
+   ],
+   "top_skills": [
+    [
+     "sql",
+     899,
+     0.423
+    ],
+    [
+     "cloud",
+     788,
+     0.371
+    ],
+    [
+     "agile",
+     719,
+     0.338
+    ],
+    [
+     "git",
+     683,
+     0.321
+    ],
+    [
+     "ci/cd",
+     659,
+     0.31
+    ],
+    [
+     "devops",
+     648,
+     0.305
+    ],
+    [
+     "rest apis",
+     632,
+     0.297
+    ],
+    [
+     "javascript",
+     606,
+     0.285
+    ],
+    [
+     "microsoft azure",
+     562,
+     0.264
+    ],
+    [
+     "react",
+     562,
+     0.264
+    ],
+    [
+     "aws",
+     555,
+     0.261
+    ],
+    [
+     "c#",
+     550,
+     0.259
+    ]
+   ]
+  },
+  "cloud_it": {
+   "postings": 1137,
+   "top_occupations": [
+    [
+     "Computer Systems Engineers/Architects",
+     416
+    ],
+    [
+     "Network and Computer Systems Administrators",
+     167
+    ],
+    [
+     "Computer User Support Specialists",
+     135
+    ],
+    [
+     "Computer and Information Systems Managers",
+     129
+    ],
+    [
+     "Computer Systems Analysts",
+     110
+    ],
+    [
+     "Information Technology Project Managers",
+     52
+    ]
+   ],
+   "top_skills": [
+    [
+     "cloud",
+     544,
+     0.478
+    ],
+    [
+     "devops",
+     452,
+     0.398
+    ],
+    [
+     "aws",
+     338,
+     0.297
+    ],
+    [
+     "network administration",
+     316,
+     0.278
+    ],
+    [
+     "microsoft azure",
+     312,
+     0.274
+    ],
+    [
+     "ci/cd",
+     304,
+     0.267
+    ],
+    [
+     "linux",
+     263,
+     0.231
+    ],
+    [
+     "agile",
+     247,
+     0.217
+    ],
+    [
+     "kubernetes",
+     245,
+     0.215
+    ],
+    [
+     "sql",
+     243,
+     0.214
+    ],
+    [
+     "networking",
+     236,
+     0.208
+    ],
+    [
+     "python",
+     226,
+     0.199
+    ]
+   ]
+  },
+  "data": {
+   "postings": 1137,
+   "top_occupations": [
+    [
+     "Data Scientists",
+     422
+    ],
+    [
+     "Data Warehousing Specialists",
+     284
+    ],
+    [
+     "Database Architects",
+     222
+    ],
+    [
+     "Business Intelligence Analysts",
+     189
+    ],
+    [
+     "Statisticians",
+     8
+    ],
+    [
+     "Operations Research Analysts",
+     7
+    ]
+   ],
+   "top_skills": [
+    [
+     "sql",
+     716,
+     0.63
+    ],
+    [
+     "data analysis",
+     712,
+     0.626
+    ],
+    [
+     "python",
+     607,
+     0.534
+    ],
+    [
+     "cloud",
+     556,
+     0.489
+    ],
+    [
+     "data science",
+     517,
+     0.455
+    ],
+    [
+     "data engineering",
+     389,
+     0.342
+    ],
+    [
+     "machine learning",
+     386,
+     0.339
+    ],
+    [
+     "data pipelines",
+     378,
+     0.332
+    ],
+    [
+     "microsoft azure",
+     374,
+     0.329
+    ],
+    [
+     "aws",
+     340,
+     0.299
+    ],
+    [
+     "data extraction, transformation and loading tools",
+     339,
+     0.298
+    ],
+    [
+     "etl",
+     323,
+     0.284
+    ]
+   ]
+  },
+  "sales": {
+   "postings": 2291,
+   "top_occupations": [
+    [
+     "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+     492
+    ],
+    [
+     "Sales Managers",
+     409
+    ],
+    [
+     "Marketing Managers",
+     322
+    ],
+    [
+     "Customer Service Representatives",
+     255
+    ],
+    [
+     "Market Research Analysts and Marketing Specialists",
+     174
+    ],
+    [
+     "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+     93
+    ]
+   ],
+   "top_skills": [
+    [
+     "salesforce",
+     552,
+     0.241
+    ],
+    [
+     "crm",
+     455,
+     0.199
+    ],
+    [
+     "business development",
+     425,
+     0.186
+    ],
+    [
+     "customer service",
+     392,
+     0.171
+    ],
+    [
+     "finance",
+     358,
+     0.156
+    ],
+    [
+     "communication",
+     323,
+     0.141
+    ],
+    [
+     "data analysis",
+     285,
+     0.124
+    ],
+    [
+     "digital marketing",
+     254,
+     0.111
+    ],
+    [
+     "lead generation",
+     248,
+     0.108
+    ],
+    [
+     "service oriented modelling",
+     234,
+     0.102
+    ],
+    [
+     "leadership",
+     186,
+     0.081
+    ],
+    [
+     "hubspot",
+     164,
+     0.072
+    ]
+   ]
+  },
+  "business": {
+   "postings": 1677,
+   "top_occupations": [
+    [
+     "General and Operations Managers",
+     252
+    ],
+    [
+     "Project Management Specialists",
+     239
+    ],
+    [
+     "Financial Managers",
+     230
+    ],
+    [
+     "Business Operations Specialists, All Other",
+     136
+    ],
+    [
+     "Accountants and Auditors",
+     104
+    ],
+    [
+     "Managers, All Other",
+     90
+    ]
+   ],
+   "top_skills": [
+    [
+     "finance",
+     510,
+     0.304
+    ],
+    [
+     "leadership",
+     293,
+     0.175
+    ],
+    [
+     "stakeholder management",
+     230,
+     0.137
+    ],
+    [
+     "accounting",
+     205,
+     0.122
+    ],
+    [
+     "financial reporting",
+     188,
+     0.112
+    ],
+    [
+     "data analysis",
+     173,
+     0.103
+    ],
+    [
+     "business development",
+     159,
+     0.095
+    ],
+    [
+     "project management",
+     140,
+     0.083
+    ],
+    [
+     "performance management",
+     135,
+     0.081
+    ],
+    [
+     "agile",
+     133,
+     0.079
+    ],
+    [
+     "process improvement",
+     133,
+     0.079
+    ],
+    [
+     "communication",
+     123,
+     0.073
+    ]
+   ]
+  },
+  "hr_admin": {
+   "postings": 649,
+   "top_occupations": [
+    [
+     "Human Resources Specialists",
+     149
+    ],
+    [
+     "Human Resources Managers",
+     120
+    ],
+    [
+     "Executive Secretaries and Executive Administrative Assistants",
+     116
+    ],
+    [
+     "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+     41
+    ],
+    [
+     "Training and Development Managers",
+     31
+    ],
+    [
+     "First-Line Supervisors of Office and Administrative Support Workers",
+     30
+    ]
+   ],
+   "top_skills": [
+    [
+     "communication",
+     153,
+     0.236
+    ],
+    [
+     "leadership",
+     112,
+     0.173
+    ],
+    [
+     "performance management",
+     100,
+     0.154
+    ],
+    [
+     "employee relations",
+     79,
+     0.122
+    ],
+    [
+     "finance",
+     74,
+     0.114
+    ],
+    [
+     "stakeholder management",
+     70,
+     0.108
+    ],
+    [
+     "data analysis",
+     68,
+     0.105
+    ],
+    [
+     "salesforce",
+     61,
+     0.094
+    ],
+    [
+     "candidate experience",
+     51,
+     0.079
+    ],
+    [
+     "crm",
+     50,
+     0.077
+    ],
+    [
+     "source (digital game creation systems)",
+     49,
+     0.076
+    ],
+    [
+     "customer service",
+     47,
+     0.072
+    ]
+   ]
+  }
+ }
+}

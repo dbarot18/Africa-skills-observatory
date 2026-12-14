@@ -1,0 +1,1530 @@
+{
+ "fullstack": {
+  "postings": 992,
+  "occupations": [
+   [
+    "Software Developers",
+    780
+   ],
+   [
+    "Web Developers",
+    178
+   ],
+   [
+    "Web and Digital Interface Designers",
+    32
+   ],
+   [
+    "Software Quality Assurance Analysts and Testers",
+    2
+   ]
+  ],
+  "skills": [
+   [
+    "react",
+    450,
+    0.4536290322580645
+   ],
+   [
+    "sql",
+    444,
+    0.4475806451612903
+   ],
+   [
+    "javascript",
+    425,
+    0.4284274193548387
+   ],
+   [
+    "agile",
+    373,
+    0.37600806451612906
+   ],
+   [
+    "git",
+    368,
+    0.3709677419354839
+   ],
+   [
+    "angular",
+    359,
+    0.36189516129032256
+   ],
+   [
+    "cloud",
+    357,
+    0.3598790322580645
+   ],
+   [
+    "ci/cd",
+    339,
+    0.34173387096774194
+   ]
+  ]
+ },
+ "backend": {
+  "postings": 930,
+  "occupations": [
+   [
+    "Software Developers",
+    890
+   ],
+   [
+    "Web Developers",
+    31
+   ],
+   [
+    "Software Quality Assurance Analysts and Testers",
+    5
+   ],
+   [
+    "Computer Programmers",
+    3
+   ]
+  ],
+  "skills": [
+   [
+    "sql",
+    403,
+    0.43333333333333335
+   ],
+   [
+    "cloud",
+    359,
+    0.3860215053763441
+   ],
+   [
+    "devops",
+    326,
+    0.35053763440860214
+   ],
+   [
+    "c#",
+    301,
+    0.32365591397849464
+   ],
+   [
+    "rest apis",
+    297,
+    0.3193548387096774
+   ],
+   [
+    "agile",
+    296,
+    0.31827956989247314
+   ],
+   [
+    "java",
+    280,
+    0.3010752688172043
+   ],
+   [
+    "ci/cd",
+    267,
+    0.2870967741935484
+   ]
+  ]
+ },
+ "qa": {
+  "postings": 124,
+  "occupations": [
+   [
+    "Software Quality Assurance Analysts and Testers",
+    118
+   ],
+   [
+    "Software Developers",
+    6
+   ]
+  ],
+  "skills": [
+   [
+    "software testing",
+    119,
+    0.9596774193548387
+   ],
+   [
+    "agile",
+    49,
+    0.3951612903225806
+   ],
+   [
+    "test automation",
+    47,
+    0.3790322580645161
+   ],
+   [
+    "devops",
+    44,
+    0.3548387096774194
+   ],
+   [
+    "ci/cd",
+    42,
+    0.3387096774193548
+   ],
+   [
+    "sql",
+    41,
+    0.33064516129032256
+   ],
+   [
+    "playwright",
+    39,
+    0.31451612903225806
+   ],
+   [
+    "selenium",
+    31,
+    0.25
+   ]
+  ]
+ },
+ "swgeneral": {
+  "postings": 442,
+  "occupations": [
+   [
+    "Software Developers",
+    392
+   ],
+   [
+    "Web and Digital Interface Designers",
+    37
+   ],
+   [
+    "Computer Programmers",
+    7
+   ],
+   [
+    "Web Developers",
+    4
+   ]
+  ],
+  "skills": [
+   [
+    "cloud",
+    173,
+    0.3914027149321267
+   ],
+   [
+    "python",
+    168,
+    0.38009049773755654
+   ],
+   [
+    "sql",
+    163,
+    0.36877828054298645
+   ],
+   [
+    "git",
+    147,
+    0.332579185520362
+   ],
+   [
+    "ci/cd",
+    132,
+    0.2986425339366516
+   ],
+   [
+    "agile",
+    121,
+    0.2737556561085973
+   ],
+   [
+    "microsoft azure",
+    120,
+    0.27149321266968324
+   ],
+   [
+    "machine learning",
+    110,
+    0.248868778280543
+   ]
+  ]
+ },
+ "cloud": {
+  "postings": 500,
+  "occupations": [
+   [
+    "Computer Systems Engineers/Architects",
+    416
+   ],
+   [
+    "Information Security Analysts",
+    42
+   ],
+   [
+    "Information Security Engineers",
+    36
+   ],
+   [
+    "Computer Network Architects",
+    5
+   ]
+  ],
+  "skills": [
+   [
+    "cloud",
+    345,
+    0.69
+   ],
+   [
+    "devops",
+    299,
+    0.598
+   ],
+   [
+    "aws",
+    222,
+    0.444
+   ],
+   [
+    "ci/cd",
+    217,
+    0.434
+   ],
+   [
+    "microsoft azure",
+    196,
+    0.392
+   ],
+   [
+    "kubernetes",
+    174,
+    0.348
+   ],
+   [
+    "infrastructure as code",
+    156,
+    0.312
+   ],
+   [
+    "terraform",
+    151,
+    0.302
+   ]
+  ]
+ },
+ "itsupport": {
+  "postings": 505,
+  "occupations": [
+   [
+    "Network and Computer Systems Administrators",
+    167
+   ],
+   [
+    "Computer User Support Specialists",
+    135
+   ],
+   [
+    "Computer and Information Systems Managers",
+    129
+   ],
+   [
+    "Computer Occupations, All Other",
+    53
+   ]
+  ],
+  "skills": [
+   [
+    "cloud",
+    194,
+    0.38415841584158417
+   ],
+   [
+    "network administration",
+    176,
+    0.3485148514851485
+   ],
+   [
+    "devops",
+    142,
+    0.2811881188118812
+   ],
+   [
+    "networking",
+    128,
+    0.25346534653465347
+   ],
+   [
+    "aws",
+    128,
+    0.25346534653465347
+   ],
+   [
+    "linux",
+    122,
+    0.24158415841584158
+   ],
+   [
+    "microsoft azure",
+    119,
+    0.23564356435643563
+   ],
+   [
+    "systems administration",
+    116,
+    0.2297029702970297
+   ]
+  ]
+ },
+ "analyst": {
+  "postings": 196,
+  "occupations": [
+   [
+    "Business Intelligence Analysts",
+    189
+   ],
+   [
+    "Operations Research Analysts",
+    7
+   ]
+  ],
+  "skills": [
+   [
+    "data analysis",
+    136,
+    0.6938775510204082
+   ],
+   [
+    "sql",
+    126,
+    0.6428571428571429
+   ],
+   [
+    "power bi",
+    115,
+    0.5867346938775511
+   ],
+   [
+    "business intelligence",
+    114,
+    0.5816326530612245
+   ],
+   [
+    "data science",
+    62,
+    0.3163265306122449
+   ],
+   [
+    "tableau",
+    62,
+    0.3163265306122449
+   ],
+   [
+    "python",
+    55,
+    0.28061224489795916
+   ],
+   [
+    "data analytics",
+    51,
+    0.2602040816326531
+   ]
+  ]
+ },
+ "scientist": {
+  "postings": 432,
+  "occupations": [
+   [
+    "Data Scientists",
+    422
+   ],
+   [
+    "Statisticians",
+    8
+   ],
+   [
+    "Computer and Information Research Scientists",
+    2
+   ]
+  ],
+  "skills": [
+   [
+    "data science",
+    343,
+    0.7939814814814815
+   ],
+   [
+    "python",
+    292,
+    0.6759259259259259
+   ],
+   [
+    "data analysis",
+    281,
+    0.6504629629629629
+   ],
+   [
+    "machine learning",
+    278,
+    0.6435185185185185
+   ],
+   [
+    "sql",
+    235,
+    0.5439814814814815
+   ],
+   [
+    "cloud",
+    193,
+    0.44675925925925924
+   ],
+   [
+    "statistics",
+    190,
+    0.4398148148148148
+   ],
+   [
+    "microsoft azure",
+    115,
+    0.2662037037037037
+   ]
+  ]
+ },
+ "engineer": {
+  "postings": 540,
+  "occupations": [
+   [
+    "Data Warehousing Specialists",
+    284
+   ],
+   [
+    "Database Architects",
+    222
+   ],
+   [
+    "Database Administrators",
+    34
+   ]
+  ],
+  "skills": [
+   [
+    "sql",
+    382,
+    0.7074074074074074
+   ],
+   [
+    "cloud",
+    340,
+    0.6296296296296297
+   ],
+   [
+    "data analysis",
+    296,
+    0.5481481481481482
+   ],
+   [
+    "python",
+    266,
+    0.4925925925925926
+   ],
+   [
+    "data extraction, transformation and loading tools",
+    260,
+    0.48148148148148145
+   ],
+   [
+    "data engineering",
+    259,
+    0.47962962962962963
+   ],
+   [
+    "data pipelines",
+    257,
+    0.4759259259259259
+   ],
+   [
+    "microsoft azure",
+    245,
+    0.4537037037037037
+   ]
+  ]
+ },
+ "salesbd": {
+  "postings": 1388,
+  "occupations": [
+   [
+    "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+    492
+   ],
+   [
+    "Sales Managers",
+    409
+   ],
+   [
+    "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+    93
+   ],
+   [
+    "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+    68
+   ]
+  ],
+  "skills": [
+   [
+    "business development",
+    387,
+    0.2788184438040346
+   ],
+   [
+    "salesforce",
+    369,
+    0.265850144092219
+   ],
+   [
+    "crm",
+    295,
+    0.21253602305475505
+   ],
+   [
+    "finance",
+    209,
+    0.1505763688760807
+   ],
+   [
+    "communication",
+    174,
+    0.12536023054755044
+   ],
+   [
+    "lead generation",
+    153,
+    0.11023054755043228
+   ],
+   [
+    "service oriented modelling",
+    152,
+    0.10951008645533142
+   ],
+   [
+    "customer service",
+    148,
+    0.10662824207492795
+   ]
+  ]
+ },
+ "marketing": {
+  "postings": 648,
+  "occupations": [
+   [
+    "Marketing Managers",
+    322
+   ],
+   [
+    "Market Research Analysts and Marketing Specialists",
+    174
+   ],
+   [
+    "Public Relations Specialists",
+    54
+   ],
+   [
+    "Search Marketing Strategists",
+    48
+   ]
+  ],
+  "skills": [
+   [
+    "digital marketing",
+    231,
+    0.35648148148148145
+   ],
+   [
+    "data analysis",
+    210,
+    0.32407407407407407
+   ],
+   [
+    "salesforce",
+    134,
+    0.20679012345679013
+   ],
+   [
+    "seo",
+    124,
+    0.19135802469135801
+   ],
+   [
+    "crm",
+    121,
+    0.1867283950617284
+   ],
+   [
+    "finance",
+    118,
+    0.18209876543209877
+   ],
+   [
+    "google analytics",
+    109,
+    0.16820987654320987
+   ],
+   [
+    "communication",
+    98,
+    0.15123456790123457
+   ]
+  ]
+ },
+ "customer": {
+  "postings": 255,
+  "occupations": [
+   [
+    "Customer Service Representatives",
+    255
+   ]
+  ],
+  "skills": [
+   [
+    "customer service",
+    220,
+    0.8627450980392157
+   ],
+   [
+    "computer assisted language learning",
+    62,
+    0.24313725490196078
+   ],
+   [
+    "communication",
+    51,
+    0.2
+   ],
+   [
+    "salesforce",
+    49,
+    0.19215686274509805
+   ],
+   [
+    "crm",
+    39,
+    0.15294117647058825
+   ],
+   [
+    "electronic communication",
+    33,
+    0.12941176470588237
+   ],
+   [
+    "finance",
+    31,
+    0.12156862745098039
+   ],
+   [
+    "cloud",
+    26,
+    0.10196078431372549
+   ]
+  ]
+ },
+ "pm": {
+  "postings": 291,
+  "occupations": [
+   [
+    "Project Management Specialists",
+    239
+   ],
+   [
+    "Information Technology Project Managers",
+    52
+   ]
+  ],
+  "skills": [
+   [
+    "project management",
+    116,
+    0.39862542955326463
+   ],
+   [
+    "agile",
+    90,
+    0.30927835051546393
+   ],
+   [
+    "stakeholder management",
+    67,
+    0.23024054982817868
+   ],
+   [
+    "leadership",
+    50,
+    0.1718213058419244
+   ],
+   [
+    "pmp",
+    47,
+    0.16151202749140894
+   ],
+   [
+    "scrum",
+    41,
+    0.140893470790378
+   ],
+   [
+    "jira",
+    41,
+    0.140893470790378
+   ],
+   [
+    "communication",
+    32,
+    0.10996563573883161
+   ]
+  ]
+ },
+ "ba": {
+  "postings": 360,
+  "occupations": [
+   [
+    "Business Operations Specialists, All Other",
+    136
+   ],
+   [
+    "Computer Systems Analysts",
+    110
+   ],
+   [
+    "Management Analysts",
+    86
+   ],
+   [
+    "Security Management Specialists",
+    15
+   ]
+  ],
+  "skills": [
+   [
+    "sql",
+    73,
+    0.20277777777777778
+   ],
+   [
+    "agile",
+    69,
+    0.19166666666666668
+   ],
+   [
+    "finance",
+    66,
+    0.18333333333333332
+   ],
+   [
+    "data analysis",
+    61,
+    0.16944444444444445
+   ],
+   [
+    "business development",
+    49,
+    0.1361111111111111
+   ],
+   [
+    "process improvement",
+    40,
+    0.1111111111111111
+   ],
+   [
+    "communication",
+    40,
+    0.1111111111111111
+   ],
+   [
+    "salesforce",
+    37,
+    0.10277777777777777
+   ]
+  ]
+ },
+ "finops": {
+  "postings": 1142,
+  "occupations": [
+   [
+    "General and Operations Managers",
+    252
+   ],
+   [
+    "Financial Managers",
+    230
+   ],
+   [
+    "Accountants and Auditors",
+    104
+   ],
+   [
+    "Managers, All Other",
+    90
+   ]
+  ],
+  "skills": [
+   [
+    "finance",
+    440,
+    0.38528896672504376
+   ],
+   [
+    "leadership",
+    226,
+    0.1978984238178634
+   ],
+   [
+    "accounting",
+    196,
+    0.17162872154115585
+   ],
+   [
+    "financial reporting",
+    176,
+    0.15411558669001751
+   ],
+   [
+    "stakeholder management",
+    147,
+    0.1287215411558669
+   ],
+   [
+    "data analysis",
+    112,
+    0.09807355516637478
+   ],
+   [
+    "performance management",
+    111,
+    0.09719789842381786
+   ],
+   [
+    "erp",
+    108,
+    0.09457092819614711
+   ]
+  ]
+ },
+ "hr": {
+  "postings": 348,
+  "occupations": [
+   [
+    "Human Resources Specialists",
+    149
+   ],
+   [
+    "Human Resources Managers",
+    120
+   ],
+   [
+    "Training and Development Managers",
+    31
+   ],
+   [
+    "Training and Development Specialists",
+    20
+   ]
+  ],
+  "skills": [
+   [
+    "performance management",
+    90,
+    0.25862068965517243
+   ],
+   [
+    "employee relations",
+    79,
+    0.22701149425287356
+   ],
+   [
+    "leadership",
+    73,
+    0.20977011494252873
+   ],
+   [
+    "communication",
+    71,
+    0.20402298850574713
+   ],
+   [
+    "stakeholder management",
+    56,
+    0.16091954022988506
+   ],
+   [
+    "data analysis",
+    51,
+    0.14655172413793102
+   ],
+   [
+    "source (digital game creation systems)",
+    47,
+    0.13505747126436782
+   ],
+   [
+    "candidate experience",
+    46,
+    0.13218390804597702
+   ]
+  ]
+ },
+ "office": {
+  "postings": 301,
+  "occupations": [
+   [
+    "Executive Secretaries and Executive Administrative Assistants",
+    116
+   ],
+   [
+    "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+    41
+   ],
+   [
+    "First-Line Supervisors of Office and Administrative Support Workers",
+    30
+   ],
+   [
+    "Administrative Services Managers",
+    22
+   ]
+  ],
+  "skills": [
+   [
+    "communication",
+    82,
+    0.2724252491694352
+   ],
+   [
+    "salesforce",
+    42,
+    0.13953488372093023
+   ],
+   [
+    "finance",
+    41,
+    0.1362126245847176
+   ],
+   [
+    "leadership",
+    39,
+    0.12956810631229235
+   ],
+   [
+    "customer service",
+    39,
+    0.12956810631229235
+   ],
+   [
+    "crm",
+    33,
+    0.10963455149501661
+   ],
+   [
+    "accounting",
+    23,
+    0.07641196013289037
+   ],
+   [
+    "artificial intelligence",
+    17,
+    0.05647840531561462
+   ]
+  ]
+ },
+ "banking": {
+  "postings": 97,
+  "occupations": [
+   [
+    "Loan Officers",
+    29
+   ],
+   [
+    "Personal Financial Advisors",
+    19
+   ],
+   [
+    "Financial Specialists, All Other",
+    18
+   ],
+   [
+    "Fraud Examiners, Investigators and Analysts",
+    12
+   ]
+  ],
+  "skills": [
+   [
+    "finance",
+    59,
+    0.6082474226804123
+   ],
+   [
+    "communication",
+    22,
+    0.2268041237113402
+   ],
+   [
+    "leadership",
+    21,
+    0.21649484536082475
+   ],
+   [
+    "business development",
+    21,
+    0.21649484536082475
+   ],
+   [
+    "customer service",
+    14,
+    0.14432989690721648
+   ],
+   [
+    "python",
+    8,
+    0.08247422680412371
+   ],
+   [
+    "sql",
+    8,
+    0.08247422680412371
+   ],
+   [
+    "data science",
+    7,
+    0.07216494845360824
+   ]
+  ]
+ },
+ "design": {
+  "postings": 146,
+  "occupations": [
+   [
+    "Graphic Designers",
+    111
+   ],
+   [
+    "Interior Designers",
+    12
+   ],
+   [
+    "Designers, All Other",
+    7
+   ],
+   [
+    "Special Effects Artists and Animators",
+    6
+   ]
+  ],
+  "skills": [
+   [
+    "graphic design",
+    97,
+    0.6643835616438356
+   ],
+   [
+    "photoshop",
+    79,
+    0.541095890410959
+   ],
+   [
+    "illustrator",
+    77,
+    0.5273972602739726
+   ],
+   [
+    "indesign",
+    54,
+    0.3698630136986301
+   ],
+   [
+    "ui/ux design",
+    48,
+    0.3287671232876712
+   ],
+   [
+    "typography",
+    47,
+    0.3219178082191781
+   ],
+   [
+    "figma",
+    42,
+    0.2876712328767123
+   ],
+   [
+    "motion graphics",
+    33,
+    0.22602739726027396
+   ]
+  ]
+ },
+ "media": {
+  "postings": 98,
+  "occupations": [
+   [
+    "Writers and Authors",
+    52
+   ],
+   [
+    "Film and Video Editors",
+    15
+   ],
+   [
+    "Media and Communication Workers, All Other",
+    12
+   ],
+   [
+    "Producers and Directors",
+    6
+   ]
+  ],
+  "skills": [
+   [
+    "content writing",
+    29,
+    0.29591836734693877
+   ],
+   [
+    "digital marketing",
+    28,
+    0.2857142857142857
+   ],
+   [
+    "copywriting",
+    21,
+    0.21428571428571427
+   ],
+   [
+    "graphic design",
+    17,
+    0.17346938775510204
+   ],
+   [
+    "communication",
+    16,
+    0.16326530612244897
+   ],
+   [
+    "seo",
+    16,
+    0.16326530612244897
+   ],
+   [
+    "premiere pro",
+    15,
+    0.15306122448979592
+   ],
+   [
+    "artificial intelligence",
+    13,
+    0.1326530612244898
+   ]
+  ]
+ },
+ "engconst": {
+  "postings": 339,
+  "occupations": [
+   [
+    "Architectural and Engineering Managers",
+    33
+   ],
+   [
+    "Architects, Except Landscape and Naval",
+    33
+   ],
+   [
+    "Industrial Production Managers",
+    31
+   ],
+   [
+    "Construction Managers",
+    30
+   ]
+  ],
+  "skills": [
+   [
+    "software testing",
+    52,
+    0.15339233038348082
+   ],
+   [
+    "leadership",
+    41,
+    0.12094395280235988
+   ],
+   [
+    "autocad",
+    40,
+    0.11799410029498525
+   ],
+   [
+    "revit",
+    35,
+    0.10324483775811209
+   ],
+   [
+    "cad",
+    30,
+    0.08849557522123894
+   ],
+   [
+    "communication",
+    29,
+    0.0855457227138643
+   ],
+   [
+    "project management",
+    19,
+    0.05604719764011799
+   ],
+   [
+    "finance",
+    18,
+    0.05309734513274336
+   ]
+  ]
+ },
+ "hospitality": {
+  "postings": 219,
+  "occupations": [
+   [
+    "Food Service Managers",
+    31
+   ],
+   [
+    "Facilities Managers",
+    25
+   ],
+   [
+    "Security Guards",
+    19
+   ],
+   [
+    "Property, Real Estate, and Community Association Managers",
+    18
+   ]
+  ],
+  "skills": [
+   [
+    "communication",
+    29,
+    0.1324200913242009
+   ],
+   [
+    "leadership",
+    25,
+    0.1141552511415525
+   ],
+   [
+    "customer service",
+    22,
+    0.1004566210045662
+   ],
+   [
+    "finance",
+    11,
+    0.0502283105022831
+   ],
+   [
+    "vendor management",
+    10,
+    0.045662100456621
+   ],
+   [
+    "stakeholder management",
+    9,
+    0.0410958904109589
+   ],
+   [
+    "performance management",
+    9,
+    0.0410958904109589
+   ],
+   [
+    "blockchain consensus mechanisms",
+    6,
+    0.0273972602739726
+   ]
+  ]
+ },
+ "legal": {
+  "postings": 61,
+  "occupations": [
+   [
+    "Lawyers",
+    51
+   ],
+   [
+    "Paralegals and Legal Assistants",
+    6
+   ],
+   [
+    "Legal Support Workers, All Other",
+    4
+   ]
+  ],
+  "skills": [
+   [
+    "finance",
+    14,
+    0.22950819672131148
+   ],
+   [
+    "legal research",
+    10,
+    0.16393442622950818
+   ],
+   [
+    "regulatory compliance",
+    8,
+    0.13114754098360656
+   ],
+   [
+    "business development",
+    7,
+    0.11475409836065574
+   ],
+   [
+    "artificial intelligence",
+    7,
+    0.11475409836065574
+   ],
+   [
+    "contract drafting",
+    6,
+    0.09836065573770492
+   ],
+   [
+    "communication",
+    5,
+    0.08196721311475409
+   ],
+   [
+    "data analysis",
+    4,
+    0.06557377049180328
+   ]
+  ]
+ },
+ "social": {
+  "postings": 220,
+  "occupations": [
+   [
+    "Social and Community Service Managers",
+    46
+   ],
+   [
+    "Medical and Health Services Managers",
+    20
+   ],
+   [
+    "Natural Sciences Managers",
+    11
+   ],
+   [
+    "Education Administrators, Kindergarten through Secondary",
+    10
+   ]
+  ],
+  "skills": [
+   [
+    "leadership",
+    37,
+    0.16818181818181818
+   ],
+   [
+    "communication",
+    23,
+    0.10454545454545454
+   ],
+   [
+    "data analysis",
+    20,
+    0.09090909090909091
+   ],
+   [
+    "business development",
+    19,
+    0.08636363636363636
+   ],
+   [
+    "program management",
+    18,
+    0.08181818181818182
+   ],
+   [
+    "project management",
+    11,
+    0.05
+   ],
+   [
+    "data science",
+    11,
+    0.05
+   ],
+   [
+    "strategic planning",
+    10,
+    0.045454545454545456
+   ]
+  ]
+ },
+ "biz_other": {
+  "postings": 50,
+  "occupations": [
+   [
+    "Personal Service Managers, All Other",
+    6
+   ],
+   [
+    "Labor Relations Specialists",
+    5
+   ],
+   [
+    "Entertainment and Recreation Managers, Except Gambling",
+    5
+   ],
+   [
+    "Clinical Data Managers",
+    5
+   ]
+  ],
+  "skills": [
+   [
+    "business development",
+    7,
+    0.14
+   ],
+   [
+    "data analysis",
+    7,
+    0.14
+   ],
+   [
+    "leadership",
+    7,
+    0.14
+   ],
+   [
+    "customer service",
+    6,
+    0.12
+   ],
+   [
+    "sql",
+    5,
+    0.1
+   ],
+   [
+    "project management",
+    4,
+    0.08
+   ],
+   [
+    "stakeholder management",
+    4,
+    0.08
+   ],
+   [
+    "regulatory compliance",
+    4,
+    0.08
+   ]
+  ]
+ },
+ "_software_general": 442
+}

@@ -1,0 +1,460 @@
+leaf,group,element,group_confidence,element_confidence
+data science,2.C.4,2.C.4.a,0.99,1.0
+computer science,2.C.3,2.C.3.a,0.64,0.95
+finance,2.C.1,2.C.1.c,1.0,1.0
+data quality,2.C.4,2.C.4.a,0.33,1.0
+"data extraction, transformation and loading tools",2.C.3,2.C.3.a,0.78,0.92
+data models,2.C.3,2.C.3.b,0.87,0.58
+ai,2.C.3,2.C.3.a,0.81,0.76
+data pipelines,2.C.3,2.C.3.a,0.69,0.46
+machine learning,2.C.4,2.C.4.a,0.5,1.0
+power query,2.E.6,2.E.6.f,0.97,0.76
+process improvement,2.C.1,2.C.1.a,0.99,1.0
+data governance,2.C.3,2.C.3.b,0.45,0.99
+strategic planning,2.C.1,2.C.1.a,1.0,1.0
+ecommerce,not_a_skill,,0.78,
+generative ai,2.C.3,2.C.3.a,0.8,0.94
+go to market,2.C.1,2.C.1.d,1.0,0.77
+typography,2.C.7,2.C.7.c,0.99,0.99
+e commerce systems,not_a_skill,,0.4,
+leadership,2.C.1,2.C.1.a,0.89,1.0
+project management,2.C.1,2.C.1.a,1.0,1.0
+digital marketing,2.C.1,2.C.1.d,1.0,1.0
+lead generation,2.C.1,2.C.1.d,1.0,1.0
+business development,2.C.1,2.C.1.d,1.0,0.95
+customer retention,2.C.1,2.C.1.e,1.0,0.94
+data analytics,2.C.4,2.C.4.a,0.92,1.0
+data engineering,2.C.3,2.C.3.a,0.91,0.45
+amazon web services,2.E.7,2.E.7.b,0.31,0.69
+aks,2.E.7,2.E.7.a,0.24,0.49
+azure devops,2.E.7,2.E.7.a,0.73,0.81
+ci/cd,2.E.7,2.E.7.b,0.49,0.5
+devops,2.C.3,2.C.3.b,0.91,0.7
+github actions,2.E.7,2.E.7.a,0.99,0.88
+infrastructure as code,2.C.3,2.C.3.b,0.99,0.99
+computer programming,2.C.3,2.C.3.a,0.6,1.0
+network administration,2.C.3,2.C.3.b,0.97,0.66
+agile,2.C.3,2.C.3.b,0.65,0.93
+anomaly detection,2.C.4,2.C.4.a,0.82,1.0
+requirements gathering,2.C.3,2.C.3.b,0.46,0.96
+computer technology,2.C.3,2.C.3.a,0.99,0.98
+data protection,2.C.8,2.C.8.b,0.8,0.85
+copywriting,2.C.9,2.C.9.b,0.42,1.0
+email marketing,2.C.1,2.C.1.d,1.0,1.0
+content writing,2.C.9,2.C.9.b,0.65,1.0
+electronic communication,2.C.9,2.C.9.b,0.99,0.63
+datadog,2.E.17,2.E.17.a,0.72,1.0
+developer experience,2.C.3,2.C.3.b,0.99,0.96
+observability,2.C.3,2.C.3.b,0.96,0.53
+rails,2.E.7,2.E.7.h,0.99,0.74
+sentry,2.E.14,not_a_skill,0.29,0.09
+spring,2.E.7,2.E.7.b,0.91,0.84
+economic affairs,2.C.1,2.C.1.c,0.96,0.99
+i 1,not_a_skill,,0.23,
+administration,2.C.1,2.C.1.b,0.97,0.95
+management and administration,2.C.1,2.C.1.a,0.93,0.98
+con,not_a_skill,,0.36,
+programme management,2.C.1,2.C.1.a,1.0,1.0
+d 1,2.C.1,2.C.1.a,0.37,0.41
+public information,2.C.9,2.C.9.b,0.98,1.0
+g 6,2.C.1,2.C.1.b,0.21,0.84
+demand generation,2.C.1,2.C.1.d,1.0,1.0
+saas,not_a_skill,,1.0,
+service oriented modelling,2.C.3,2.C.3.b,0.65,0.78
+sustainable development,2.C.4,2.C.4.g,0.76,0.5
+economic,2.C.1,2.C.1.c,0.61,0.93
+social and development,2.C.4,2.C.4.f,0.49,0.81
+d 2,2.C.1,2.C.1.a,0.21,0.26
+communication,2.C.9,2.C.9.b,0.97,1.0
+environmental affairs,2.C.4,2.C.4.g,0.93,0.83
+systems administration,2.C.3,2.C.3.b,0.88,0.58
+google cloud platform,2.E.7,2.E.7.b,0.44,0.8
+no c,not_a_skill,,0.31,
+p 3,2.C.1,2.C.1.a,0.67,0.86
+agentic ai,2.C.3,2.C.3.a,0.89,0.54
+anthropic,2.C.3,2.C.3.a,0.55,0.53
+authentication,2.C.3,2.C.3.a,0.64,0.89
+claude code,2.E.7,2.E.7.b,0.96,1.0
+llm,2.C.3,2.C.3.a,0.93,0.89
+mcp,2.C.3,2.C.3.a,0.45,0.81
+rag,2.C.3,2.C.3.a,0.53,0.69
+vector databases,2.E.6,2.E.6.d,0.55,0.94
+weaviate,2.E.6,2.E.6.d,0.96,0.58
+geographic information systems,2.C.4,2.C.4.g,0.65,1.0
+design patterns,2.C.3,2.C.3.a,0.94,0.58
+firebase,2.E.7,2.E.7.b,0.84,0.89
+kanban,2.C.1,2.C.1.a,0.9,0.98
+microservices,2.C.3,2.C.3.b,0.81,0.68
+scrum,2.C.3,2.C.3.b,0.54,0.96
+sdlc,2.C.3,2.C.3.b,0.89,0.46
+embeddings,2.C.3,2.C.3.a,0.78,0.89
+express,2.C.3,2.C.3.a,0.45,0.52
+tdd,2.C.3,2.C.3.b,0.72,0.5
+stakeholder management,2.C.1,2.C.1.a,1.0,1.0
+network engineering,2.C.3,2.C.3.b,0.98,0.95
+blockchain,2.C.3,2.C.3.a,0.89,0.96
+cryptography,2.C.3,2.C.3.b,0.96,0.66
+customer onboarding,2.C.1,2.C.1.e,0.76,1.0
+web3,2.C.3,2.C.3.a,0.63,0.66
+grafana,2.E.17,2.E.17.a,0.84,1.0
+ldap,2.E.12,2.E.12.a,0.26,0.49
+cloud technologies,2.C.3,2.C.3.b,1.0,0.86
+data storage,2.C.3,2.C.3.a,0.84,0.94
+rest apis,2.E.7,2.E.7.h,0.67,0.96
+cloud native,2.C.3,2.C.3.b,0.88,0.89
+databricks,2.E.6,2.E.6.d,0.9,0.75
+delta lake,2.E.6,2.E.6.d,0.95,0.98
+elt,2.C.3,2.C.3.a,0.5,0.36
+lakehouse,2.E.6,2.E.6.d,0.48,0.98
+master data management,2.C.3,2.C.3.b,0.87,0.8
+metadata management,2.C.3,2.C.3.b,0.8,0.84
+mlops,2.C.3,2.C.3.b,0.94,0.4
+model deployment,2.C.3,2.C.3.a,0.91,0.78
+solution design,2.C.3,2.C.3.b,0.96,0.47
+microsoft fabric,2.E.6,2.E.6.d,0.97,0.8
+cloud security,2.C.3,2.C.3.a,1.0,0.56
+containerization,2.C.3,2.C.3.a,0.87,0.75
+eks,2.C.3,2.C.3.a,0.65,0.59
+gke,2.C.3,2.C.3.a,0.35,0.54
+lambda,2.E.7,2.E.7.b,0.28,0.78
+serverless,2.C.3,2.C.3.b,0.94,0.87
+splunk,2.E.14,2.E.14.d,0.43,0.33
+vertex ai,2.E.7,2.E.7.b,0.39,0.94
+information architecture,2.C.3,2.C.3.b,0.9,0.84
+web services,2.E.10,2.E.10.a,0.42,1.0
+ahrefs,2.E.6,2.E.6.h,0.23,0.86
+google search console,2.E.10,2.E.10.e,0.64,0.92
+ab testing,2.C.4,2.C.4.a,0.56,0.99
+feature engineering,2.C.3,2.C.3.b,0.51,0.69
+matplotlib,2.E.7,2.E.7.b,0.28,0.86
+predictive analytics,2.C.4,2.C.4.a,0.66,1.0
+flutter,2.E.7,2.E.7.b,0.99,1.0
+rds,2.E.6,2.E.6.d,0.31,0.75
+system design,2.C.3,2.C.3.b,0.99,0.93
+repair database,2.E.6,2.E.6.d,0.34,0.85
+xamarin,2.E.7,2.E.7.b,0.94,0.99
+cdk,2.E.7,2.E.7.a,0.65,0.57
+dast,2.E.7,2.E.7.f,0.37,0.38
+helm,2.E.7,2.E.7.a,0.74,0.89
+mainframe,2.C.3,2.C.3.a,0.4,0.83
+pulumi,2.E.7,2.E.7.a,0.84,0.99
+rbac,2.C.3,2.C.3.b,0.41,0.6
+sast,2.E.14,2.E.14.d,0.44,0.32
+secrets management,2.C.3,2.C.3.b,0.95,0.56
+semantic search,2.C.3,2.C.3.a,0.76,0.8
+technical discovery,2.C.3,2.C.3.b,0.93,0.99
+triton,2.E.7,2.E.7.b,0.91,0.92
+vault,2.C.3,2.C.3.b,0.26,0.72
+model evaluation,2.C.3,2.C.3.a,0.44,0.68
+time series,2.C.4,2.C.4.a,0.99,1.0
+data lake,2.E.6,2.E.6.d,0.45,0.99
+data lineage,2.C.3,2.C.3.b,0.7,0.65
+iso 27001,2.C.3,2.C.3.b,0.98,0.96
+program management,2.C.1,2.C.1.a,1.0,1.0
+distributed systems,2.C.3,2.C.3.a,0.99,0.54
+elk,2.E.7,2.E.7.a,0.34,0.69
+jenkins,2.E.7,2.E.7.a,0.98,0.88
+internet of things,2.C.3,2.C.3.a,0.93,0.64
+computer assisted language learning,2.C.6,2.C.6,0.74,1.0
+computer vision,2.C.3,2.C.3.a,0.97,0.75
+nlp,2.C.3,2.C.3.a,0.63,0.46
+predictive modeling,2.C.4,2.C.4.a,0.95,1.0
+proof of concept,2.C.3,2.C.3.b,0.87,1.0
+recommendation systems,2.C.3,2.C.3.a,0.83,0.83
+customer service,2.C.1,2.C.1.e,0.95,1.0
+deep learning,2.C.3,2.C.3.a,0.77,0.64
+distributed computing,2.C.3,2.C.3.b,0.99,0.68
+iam,2.C.3,2.C.3.a,0.19,0.77
+api design,2.C.3,2.C.3.a,0.99,0.52
+laravel,2.E.7,2.E.7.h,0.95,0.97
+powerapps,2.E.7,2.E.7.b,0.69,0.84
+accessibility,2.C.3,2.C.3.b,0.94,0.46
+cypress,2.E.7,2.E.7.f,0.99,0.81
+tailwind,2.E.7,2.E.7.h,0.92,0.92
+system logging,2.C.3,2.C.3.a,0.5,0.81
+ui/ux design,2.C.3,2.C.3.c,0.71,1.0
+aws bedrock,2.E.7,2.E.7.b,0.67,1.0
+prompt engineering,2.C.3,2.C.3.a,0.95,0.74
+rdbms,2.E.6,2.E.6.d,0.92,0.96
+algorithms,2.C.4,2.C.4.a,0.5,1.0
+sql server integration services,2.E.6,2.E.6.d,0.82,0.61
+source (digital game creation systems),2.E.7,2.E.7.b,0.28,0.76
+integrated development environment software,2.E.7,2.E.7.b,0.77,1.0
+safe agile,2.C.3,2.C.3.b,0.51,0.99
+sns,2.E.11,2.E.11.a,0.12,0.56
+sqs,2.E.7,2.E.7.f,0.82,0.79
+administer data,2.C.3,2.C.3.a,0.46,0.86
+data processing,2.C.3,2.C.3.a,0.55,0.89
+data ingestion,2.C.3,2.C.3.a,0.93,0.52
+api security,2.C.3,2.C.3.a,0.98,0.64
+oauth,2.E.14,2.E.14.a,0.88,0.96
+pre sales,2.C.1,2.C.1.d,0.83,1.0
+procurement of ict network equipment,2.C.3,2.C.3.a,0.55,0.6
+flink,2.E.6,2.E.6.d,0.82,0.74
+iceberg,2.E.6,2.E.6.d,0.92,0.81
+fintech,not_a_skill,,0.99,
+rust,2.E.7,2.E.7.b,0.92,0.87
+performance management,2.C.1,2.C.1.a,1.0,0.98
+paid social,2.C.1,2.C.1.d,0.95,1.0
+link building,2.C.1,2.C.1.d,0.92,0.97
+looker,2.E.6,2.E.6.m,0.94,0.89
+looker studio,2.E.6,2.E.6.m,0.53,0.96
+technical seo,2.C.1,2.C.1.d,0.93,0.99
+finops,2.C.1,2.C.1.c,0.42,0.78
+itil,2.C.3,2.C.3.b,0.85,0.98
+logstash,2.E.17,2.E.17.a,0.65,1.0
+quarkus,2.E.7,2.E.7.b,0.99,0.87
+swagger,2.E.7,2.E.7.h,0.87,0.29
+cloudformation,2.E.7,2.E.7.a,0.87,0.99
+cloudwatch,2.E.17,2.E.17.a,0.91,1.0
+network security,2.C.3,2.C.3.b,0.97,0.45
+circleci,2.E.7,2.E.7.a,1.0,0.82
+tls,2.E.12,2.E.12.g,0.53,0.23
+ict encryption,2.C.3,2.C.3.a,0.76,0.93
+activemq,2.E.16,2.E.16.c,0.77,1.0
+keycloak,2.E.14,2.E.14.a,0.97,1.0
+nginx,2.E.11,2.E.11.b,0.27,0.36
+.net,2.E.7,2.E.7.b,0.97,0.92
+llmops,2.C.3,2.C.3.b,0.9,0.83
+gap analysis,2.C.1,2.C.1.a,0.9,0.99
+openshift,2.E.17,2.E.17.a,0.47,1.0
+pipeline management,2.C.1,2.C.1.a,0.88,0.94
+rhel,2.E.13,2.E.13.c,0.99,0.96
+virtualization,2.C.3,2.C.3.a,0.72,0.94
+vulnerability scanning,2.C.3,2.C.3.a,0.95,0.42
+cpp,2.E.7,2.E.7.b,0.88,0.56
+devsecops,2.C.3,2.C.3.a,0.96,0.69
+cloud security and compliance,2.C.3,2.C.3.b,0.98,0.77
+event driven architecture,2.C.3,2.C.3.a,0.94,0.42
+nifi,2.E.7,2.E.7.b,0.46,0.68
+duties and responsibilities,2.C.1,2.C.1.b,0.26,0.71
+hyper v,2.E.13,2.E.13.c,0.69,0.95
+yaml,2.E.7,2.E.7.a,0.47,0.97
+jwt,2.E.14,2.E.14.a,0.74,0.64
+nestjs,2.E.7,2.E.7.h,0.92,0.68
+secure coding,2.C.3,2.C.3.a,0.84,0.83
+user stories,2.C.3,2.C.3.b,0.92,0.54
+azure ad,2.E.14,2.E.14.a,0.33,0.68
+nextjs,2.E.7,2.E.7.h,0.99,1.0
+hybrid model,not_a_skill,,0.95,
+oop,2.C.3,2.C.3.a,0.74,0.89
+technical writing,2.C.9,2.C.9.b,0.9,0.99
+autogen,2.E.7,2.E.7.b,0.65,0.96
+design thinking,2.C.3,2.C.3.c,0.94,0.68
+langgraph,2.E.7,2.E.7.b,0.94,0.96
+openid,2.E.7,2.E.7.b,0.28,0.61
+opentelemetry,2.E.7,2.E.7.b,0.48,0.36
+sagemaker,2.E.7,2.E.7.b,0.59,0.99
+zero trust,2.C.3,2.C.3.a,0.78,0.62
+backbone,2.C.3,2.C.3.b,0.66,0.9
+openai,2.E.7,2.E.7.b,0.52,0.97
+istio,2.E.11,2.E.11.b,0.29,0.66
+storybook,2.E.7,2.E.7.h,0.61,0.62
+vite,2.E.7,2.E.7.h,0.8,0.47
+vitest,2.E.7,2.E.7.f,1.0,0.99
+chatgpt,2.E.10,not_a_skill,0.2,0.4
+content marketing,2.C.1,2.C.1.d,0.94,1.0
+learning technologies,2.C.6,2.C.6,0.82,1.0
+semantic kernel,2.E.7,2.E.7.b,0.9,1.0
+vector search,2.C.3,2.C.3.a,0.57,0.81
+have computer literacy,2.C.3,2.C.3.a,0.8,0.98
+bpmn,2.C.3,2.C.3.b,0.7,0.95
+ict system integration,2.C.3,2.C.3.a,0.99,0.53
+unified modelling language,2.C.3,2.C.3.b,0.73,0.57
+process modeling,2.C.3,2.C.3.b,0.96,0.87
+requirements elicitation,2.C.3,2.C.3.b,0.89,0.95
+android (mobile operating systems),2.E.13,2.E.13.c,0.84,0.96
+distributed directory information services,2.C.3,2.C.3.a,0.67,0.92
+agile development,2.C.3,2.C.3.b,0.76,0.6
+sap data services,2.E.6,2.E.6.m,0.96,0.52
+knowledge base,2.C.3,2.C.3.b,0.15,0.83
+ember,2.E.7,2.E.7.b,0.4,0.74
+vpc,2.C.3,2.C.3.b,0.21,0.58
+llamaindex,2.E.7,2.E.7.b,0.93,0.98
+reinforcement learning,2.C.3,2.C.3.a,0.68,0.74
+transformers,2.C.3,2.C.3.a,0.68,0.82
+metabase,2.E.6,2.E.6.m,1.0,0.87
+conversational ai,2.C.3,2.C.3.a,0.83,0.81
+webhooks,2.E.16,2.E.16.c,0.36,0.98
+azure functions,2.E.7,2.E.7.b,0.98,0.99
+quality control systems,2.C.2,2.C.2.a,0.51,0.99
+dagster,2.E.7,2.E.7.b,0.9,0.97
+regulatory compliance,2.C.8,2.C.8.b,0.76,0.97
+mqtt,2.E.12,2.E.12.i,0.82,0.74
+dbt,2.E.7,2.E.7.b,0.67,0.87
+augmented reality,2.C.3,2.C.3.a,0.98,0.75
+n8n,2.E.7,2.E.7.c,0.62,0.93
+pytest,2.E.7,2.E.7.f,0.99,1.0
+meta ads,2.C.1,2.C.1.d,0.72,1.0
+ionic,2.E.7,2.E.7.h,0.98,0.84
+clickhouse,2.E.6,2.E.6.d,1.0,0.92
+tcp ip,2.C.3,2.C.3.b,0.77,0.41
+gather data,2.C.4,2.C.4.a,0.85,1.0
+ssl,2.C.3,2.C.3.a,0.2,0.57
+sap s4hana,2.E.2,2.E.2.b,0.94,1.0
+scratch,2.E.7,2.E.7.b,0.37,0.46
+workflow orchestration,2.C.3,2.C.3.b,0.84,0.83
+plotly,2.E.7,2.E.7.b,0.69,0.63
+coupa,2.E.2,2.E.2.b,0.72,0.99
+sd wan,2.E.12,2.E.12.n,0.41,0.72
+service desk,2.C.3,2.C.3.a,0.95,0.95
+vendor management,2.C.1,2.C.1.a,0.92,1.0
+computer engineering,2.C.3,2.C.3.a,0.95,0.99
+fastapi,2.E.7,2.E.7.h,0.93,0.63
+sales enablement,2.C.1,2.C.1.d,1.0,1.0
+owasp,2.C.3,2.C.3.a,0.4,0.62
+rxjs,2.E.7,2.E.7.h,0.96,0.48
+opensearch,2.E.6,2.E.6.h,0.99,0.98
+zapier,2.E.16,2.E.16.c,0.28,0.4
+mvvm,2.C.3,2.C.3.a,0.6,0.9
+blockchain consensus mechanisms,2.C.3,2.C.3.b,0.99,0.57
+acceptance criteria,2.C.1,2.C.1.a,0.48,0.77
+talent management,2.C.1,2.C.1.f,1.0,0.88
+entra id,2.E.14,2.E.14.a,0.6,0.57
+wifi,2.C.3,2.C.3.a,0.46,0.88
+sketch,2.C.7,2.C.7.c,0.54,0.87
+wireframing,2.C.3,2.C.3.c,0.7,0.82
+waf,2.C.3,2.C.3.b,0.12,0.5
+gitops,2.C.3,2.C.3.b,0.88,0.9
+pagerduty,2.E.17,2.E.17.a,0.65,1.0
+six sigma,2.C.1,2.C.1.a,0.66,1.0
+argocd,2.E.7,2.E.7.a,0.47,0.99
+assembly,2.C.3,2.C.3.e,0.55,0.26
+crewai,2.E.7,2.E.7.b,0.99,0.99
+user research,2.C.4,2.C.4.e,0.44,0.99
+information structure,2.C.3,2.C.3.b,0.34,0.6
+linkedin recruiter,2.C.1,2.C.1.f,0.71,1.0
+embedded software,2.C.3,2.C.3.a,0.97,0.99
+electronics,2.C.3,2.C.3.a,1.0,0.99
+embedded systems,2.C.3,2.C.3.a,0.97,0.9
+unstructured data,2.C.3,2.C.3.a,0.46,0.83
+digital media,2.C.9,2.C.9.b,0.94,1.0
+dart,2.E.7,2.E.7.b,0.63,0.99
+user flows,2.C.3,2.C.3.b,0.96,0.23
+zustand,2.E.7,2.E.7.b,1.0,0.4
+learning management systems,2.E.8,2.E.8.b,0.66,0.99
+nuxt,2.E.7,2.E.7.h,1.0,1.0
+symfony,2.E.7,2.E.7.h,0.92,0.72
+bdd,2.C.3,2.C.3.b,0.38,0.83
+mocha,2.E.7,2.E.7.f,0.85,0.86
+soql,2.E.6,2.E.6.f,0.96,1.0
+cucumber,2.E.7,2.E.7.f,0.98,0.99
+certified scrummaster,2.C.1,2.C.1.a,0.93,1.0
+neural networks,2.C.3,2.C.3.a,0.83,0.83
+xero,2.E.2,2.E.2.a,1.0,0.98
+soc 2,2.C.8,2.C.8.a,0.6,0.31
+kibana,2.E.17,2.E.17.a,0.59,1.0
+rancher,2.E.17,2.E.17.a,0.36,1.0
+people analytics,2.C.1,2.C.1.f,0.78,0.94
+seaborn,2.E.6,2.E.6.m,0.57,0.98
+software anomalies,2.C.3,2.C.3.a,0.68,0.82
+dlp,2.E.14,2.E.14.d,0.64,0.9
+threat hunting,2.C.3,2.C.3.a,0.74,0.54
+xdr,2.C.3,2.C.3.a,0.51,0.77
+cyber security,2.C.3,2.C.3.a,0.88,0.72
+search engines,2.C.1,2.C.1.d,0.28,0.92
+causal inference,2.C.4,2.C.4.a,1.0,1.0
+rpa,2.C.3,2.C.3.a,0.72,0.54
+burp suite,2.E.14,2.E.14.d,0.9,0.8
+faiss,2.E.6,2.E.6.h,0.49,0.57
+milvus,2.E.6,2.E.6.d,0.98,0.64
+pinecone,2.E.6,2.E.6.d,0.39,0.36
+talent sourcing,2.C.1,2.C.1.f,1.0,1.0
+soa,2.C.3,2.C.3.a,0.59,0.46
+jpa,2.E.7,2.E.7.b,0.77,0.88
+marketing analytics,2.C.1,2.C.1.d,1.0,0.93
+fivetran,2.E.6,2.E.6.d,0.99,0.84
+influencer marketing,2.C.1,2.C.1.d,1.0,1.0
+design process,2.C.3,2.C.3.c,0.57,0.95
+grpc,2.E.7,2.E.7.b,0.62,0.84
+wcag,2.C.3,2.C.3.b,0.88,0.53
+fastify,2.E.7,2.E.7.h,0.98,0.76
+amplitude,2.E.6,2.E.6.m,0.97,0.88
+superset,2.E.6,not_a_skill,0.35,0.35
+programmable logic controller,2.C.3,2.C.3.b,0.91,0.54
+contract drafting,2.C.8,2.C.8.b,0.98,1.0
+candidate experience,2.C.1,2.C.1.f,0.98,0.98
+jax,2.E.7,2.E.7.b,0.71,0.63
+braze,2.E.1,2.E.1.l,0.19,1.0
+mixpanel,2.E.6,2.E.6.m,0.79,0.85
+sftp,2.E.16,2.E.16.c,0.71,0.94
+container security,2.C.3,2.C.3.a,0.99,0.42
+e learning,2.C.6,2.C.6,0.89,1.0
+openapi,2.E.7,2.E.7.h,0.84,0.82
+cli,2.E.7,2.E.7.b,0.59,0.83
+api documentation,2.C.3,2.C.3.a,0.76,0.62
+multithreading,2.C.3,2.C.3.a,0.74,0.95
+voip,2.C.3,2.C.3.a,0.46,0.84
+transmission technology,2.C.3,2.C.3.b,0.91,0.82
+diagnose technical problems,2.C.3,2.C.3.b,0.96,0.72
+plsql,2.E.7,2.E.7.b,0.79,0.96
+community management,2.C.1,2.C.1.d,0.7,0.3
+mockito,2.E.7,2.E.7.f,0.97,1.0
+wildfly,2.E.7,2.E.7.b,0.92,0.87
+remix,2.E.7,2.E.7.h,0.91,0.82
+intune,2.E.17,2.E.17.a,0.71,1.0
+less,not_a_skill,,0.63,
+jvm,2.E.7,2.E.7.b,0.8,0.82
+newrelic,2.E.17,2.E.17.a,0.85,1.0
+zendesk,2.E.10,2.E.10.a,0.63,0.9
+employer branding,2.C.1,2.C.1.f,1.0,0.94
+jetpack,2.E.7,2.E.7.b,0.93,0.97
+swiftui,2.E.7,2.E.7.b,0.96,0.79
+cold outreach,2.C.1,2.C.1.d,1.0,1.0
+defi,not_a_skill,,0.4,
+smart contracts,2.C.3,2.C.3.b,0.81,0.41
+interaction design,2.C.3,2.C.3.c,0.83,0.95
+software interaction design,2.C.3,2.C.3.c,0.93,0.88
+motion design,2.C.7,2.C.7.c,0.81,0.99
+robotics,2.C.3,2.C.3.b,1.0,0.98
+boolean search,2.C.1,2.C.1.f,0.96,0.95
+employee relations,2.C.1,2.C.1.f,0.98,1.0
+revenue recognition,2.C.1,2.C.1.c,1.0,1.0
+stata,2.E.6,2.E.6.m,0.95,0.64
+monday com,2.E.1,2.E.1.e,0.75,1.0
+account executive,2.C.1,2.C.1.d,0.98,1.0
+digital camera sensors,2.C.3,2.C.3.a,0.97,0.95
+klaviyo,2.E.10,2.E.10.b,0.48,0.53
+screaming frog,2.E.9,not_a_skill,0.65,0.95
+webflow,2.E.7,2.E.7.h,0.53,0.97
+sketchup,2.E.9,2.E.9.c,0.9,1.0
+succession planning,2.C.1,2.C.1.f,1.0,0.62
+memcached,2.E.6,2.E.6.d,0.96,0.96
+lottie,2.E.4,2.E.4.c,0.79,0.55
+hardware testing methods,2.C.3,2.C.3.a,0.98,0.56
+control engineering,2.C.3,2.C.3.b,1.0,0.95
+ethernet,2.C.3,2.C.3.a,0.93,0.63
+workstraight,not_a_skill,,0.66,
+pki,2.E.14,2.E.14.a,0.45,0.58
+social media management,2.C.1,2.C.1.d,0.88,1.0
+linkedin ads,2.C.1,2.C.1.d,0.66,1.0
+qos,2.C.3,2.C.3.a,0.64,0.5
+unmanned air systems,2.C.3,2.C.3.b,0.81,0.75
+sales engineering,2.C.1,2.C.1.d,0.94,0.99
+marketo,2.E.1,2.E.1.l,0.21,1.0
+contract lifecycle management,2.C.1,2.C.1.a,0.94,0.72
+lifecycle marketing,2.C.1,2.C.1.d,1.0,1.0
+contract negotiation,2.C.1,2.C.1.a,1.0,0.87
+bamboohr,2.E.1,2.E.1.c,0.44,1.0
+sprout social,2.E.10,not_a_skill,0.37,0.46
+cryptocurrency,2.C.4,not_a_skill,0.31,0.95
+k6,2.E.7,2.E.7.f,0.94,1.0
+outsourcing model,not_a_skill,,0.66,
+video surveillance,2.C.8,2.C.8.a,0.78,1.0
+solidworks,2.E.9,2.E.9.c,0.78,1.0
+nessus,2.E.14,2.E.14.d,0.96,0.88
+alarm systems,2.C.8,2.C.8.a,0.96,1.0
+tiktok ads,2.C.1,2.C.1.d,0.57,1.0
+adobe creative suite,2.E.4,2.E.4.b,1.0,1.0
+canvas (learning management systems),2.E.8,2.E.8.b,0.94,0.98
+sales cloud,2.E.1,2.E.1.l,0.56,1.0
+building information modelling,2.C.3,2.C.3.c,1.0,0.57
+figjam,2.E.4,2.E.4.e,0.38,0.45
+okta,2.E.14,2.E.14.a,0.96,1.0
+technical drawings,2.C.3,2.C.3.c,0.99,1.0
+miro,2.E.1,2.E.1.e,0.14,0.88
+web analytics,2.C.1,2.C.1.d,0.49,0.99
+unity (digital game creation systems),2.E.7,2.E.7.b,0.91,0.93
+concepts of telecommunications,2.C.3,2.C.3.b,1.0,0.99
+query languages,2.E.6,2.E.6.f,0.75,1.0
+information categorisation,2.C.3,2.C.3.a,0.33,0.57

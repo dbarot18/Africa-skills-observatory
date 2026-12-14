@@ -38,6 +38,10 @@ model Job {
   /** Derived: the copilot's semantic-search vector. Absent until embed-corpus runs. */
   embedding    JobEmbedding?
 
+  /** Derived: the job's O*NET occupation, for the learning paths' live counts. Absent until
+   *  onet/scripts/classify_live.py has classified the job (it runs after each sync). */
+  occupation   JobOccupation?
+
   // Normalised "title||company||country" (lowercased, punctuation stripped) used
   // by the cross-source duplicate check. The check used to compare the raw
   // columns, so "Sr. Software Engineer" and "Sr Software Engineer" at the same
@@ -171,4 +175,144 @@ model SyncRun {
   status   String
   message  String?
   ranAt    DateTime @default(now())
+}
+
+/// The O*NET occupation of a job posting, chosen by onet/scripts/classify_live.py with the
+/// same pipeline as the October 2026 O*NET layer: a qwen3-embedding-8b shortlist of the 12
+/// nearest occupations plus the title rules' candidates, one OpenAI Decisions API choice
+/// (gpt-6-luna), and the title rules where the model assigns nothing.
+///
+/// One row per classified job; a job with no row has not been classified yet. onetCode is
+/// NULL when the posting was classified and judged to name no identifiable occupation —
+/// "unknown" stays representable (CLAUDE.md rule 5). itemKey is the classifier's unit
+/// (title + board tags + ESCO skills): identical items share one decision, so a repeated
+/// posting never costs a second model call.
+model JobOccupation {
+  jobId      Int      @id
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  onetCode   String?
+  /// "decision", "title-<tier>" (exact, core, esco_resolved, contained) or "unidentified"
+  method     String
+  confidence Float?
+  model      String
+  itemKey    String
+  decidedAt  DateTime @default(now())
+
+  @@index([onetCode])
+  @@index([itemKey])
+}
+
+// ── Learning paths: faculty mode (/learning-paths/faculty) ──────────────────
+// Versioned like a git repository. A version is an immutable snapshot of what
+// faculty can change (path names and texts, statuses, tier picks, added paths
+// and uploaded courses); everything else is the generated baseline
+// (lib/learning-paths/model.json). Two refs name the faculty draft and the
+// version students see; students only ever see a version faculty approved.
+
+model LearningPathVersion {
+  /// 12 hex characters
+  id          String   @id
+  /// 1, 2, 3 ... in commit order: what people call the version
+  number      Int      @unique
+  parentId    String?
+  message     String
+  author      String
+  /// baseline | editor | assistant | upload | path | restore
+  source      String
+  content     Json
+  contentHash String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model LearningPathRef {
+  /// "draft" (the faculty head) or "published" (what students see)
+  name      String   @id
+  versionId String
+  updatedBy String
+  updatedAt DateTime @updatedAt
+}
+
+/// Each approval for students, with the live counts at that moment (later shown as drift)
+model LearningPathPublication {
+  id          Int      @id @default(autoincrement())
+  versionId   String
+  approvedBy  String
+  note        String
+  liveCounts  Json?
+  publishedAt DateTime @default(now())
+
+  @@index([versionId])
+}
+
+/// A change waiting for faculty approval: from the editor, the assistant, an upload or a new path.
+/// The server computes its effects; nothing reaches the draft until faculty approve it.
+model LearningPathProposal {
+  /// 12 hex characters
+  id          String    @id
+  /// the draft version the proposal was computed against; approving it on a newer draft is refused
+  baseId      String
+  /// editor | assistant | upload | path | restore
+  source      String
+  request     String
+  summary     String
+  ops         Json
+  effects     Json
+  evidenceIds String[]
+  warnings    Json
+  /// pending | approved | rejected | stale
+  status      String    @default("pending")
+  /// the commit it became
+  versionId   String?
+  author      String
+  decidedBy   String?
+  createdAt   DateTime  @default(now())
+  decidedAt   DateTime?
+
+  @@index([status, createdAt])
+}
+
+/// A course structure faculty uploaded to suggest better paths
+model CourseUpload {
+  /// 12 hex characters
+  id        String   @id
+  filename  String
+  mime      String
+  size      Int
+  sha256    String
+  data      Bytes
+  text      String
+  /// the structure read from the text, each claim with its verbatim quote
+  structure Json?
+  /// claims whose quote is not in the text: reported, never used
+  dropped   Json?
+  /// extracted | read | scoring | scored | failed
+  status    String
+  error     String?
+  jobId     String?
+  author    String
+  createdAt DateTime @default(now())
+
+  @@index([sha256])
+}
+
+/// A background scoring run (onet/scripts/learning_paths_score.py)
+model LearningPathJob {
+  /// 12 hex characters
+  id         String    @id
+  /// score-course | score-path
+  kind       String
+  /// queued | running | done | failed
+  status     String
+  stage      String?
+  done       Int       @default(0)
+  total      Int       @default(0)
+  request    Json
+  result     Json?
+  error      String?
+  author     String
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
 }
