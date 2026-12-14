@@ -78,6 +78,7 @@ Copy `.env.example` to `.env` and add keys to unlock the optional sources — al
 | _(all pages)_ | **AI Copilot** — the same conversation, docked right (⌘K, resizable) |
 | `/tech` | Emerging technology growth trends |
 | `/gaps` | Demand mix + curriculum-gap benchmark (Nigeria, Ethiopia, Rwanda) |
+| `/kpis` | TEC programme KPIs for the 8 launch countries: skill gap priorities, reach, inclusion, posting density, income adequacy, employer evidence |
 | `/sources` | Provenance for every data source, incl. curriculum unit + granularity |
 | `/reports` | CSV/PDF export + sync history |
 | `/alerts` | Data-driven alerts |

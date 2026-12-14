@@ -8,8 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsx scripts/check-copilot.ts && tsx scripts/check-copilot-vector.ts && tsx scripts/check-model-client.ts && tsx scripts/check-agent-tools.ts && tsx scripts/check-learning-paths-faculty.ts",
+    "check": "tsx scripts/check-copilot.ts && tsx scripts/check-copilot-vector.ts && tsx scripts/check-model-client.ts && tsx scripts/check-agent-tools.ts && tsx scripts/check-learning-paths-faculty.ts && tsx scripts/check-tec-mapping.ts",
     "check:faculty": "tsx scripts/check-learning-paths-faculty.ts",
+    "check:tec": "tsx scripts/check-tec-mapping.ts",
     "eval:faculty-assistant": "node --env-file=.env --import tsx scripts/eval-learning-paths-assistant.ts",
     "check:copilot": "tsx scripts/check-copilot.ts",
     "check:vector": "tsx scripts/check-copilot-vector.ts",
@@ -29,6 +30,8 @@
     "build:attainment": "node scripts/build-education-attainment.mjs",
     "db:generate": "prisma generate",
     "build:profiles": "node scripts/build-country-profiles.mjs",
+    "build:kpi-baseline": "node scripts/build-kpi-baseline.mjs",
+    "build:kpi-evidence": "node scripts/build-kpi-evidence.mjs",
     "audit": "tsx scripts/audit-db.ts"
   },
   "dependencies": {

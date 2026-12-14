@@ -11,6 +11,8 @@ import {
   LineChart,
   Sparkles,
   Bot,
+  Target,
+  ShieldCheck,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
@@ -18,11 +20,9 @@ export const NAV_ITEMS = [
   { href: "/salary", label: "Salary Insights", icon: DollarSign },
   { href: "/employers", label: "Employer Insights", icon: Building2 },
   { href: "/gaps", label: "Skill Gap", icon: BarChart3 },
-  // A static page (public/learning-paths, built by onet/scripts/learning_paths_page.py) behind a
-  // rewrite, not an app route: `external` makes the sidebar load it with a plain link.
-  { href: "/learning-paths", label: "Learning Paths", icon: GraduationCap, external: true },
   { href: "/atlas", label: "Spatial Atlas", icon: Layers },
   { href: "/insights", label: "Insights", icon: LineChart },
+  { href: "/kpis", label: "KPIs", icon: Target },
   { href: "/parser", label: "AI Job Parser", icon: Sparkles },
   // Bot, not Sparkles: the parser already owns Sparkles, and two identical icons
   // in one sidebar reads as one feature listed twice.
@@ -31,6 +31,34 @@ export const NAV_ITEMS = [
   { href: "/reports", label: "Reports", icon: Download },
   { href: "/alerts", label: "Alerts", icon: Bell },
 ] as const;
+
+/**
+ * The other two apps, listed under the dashboard's own pages and opened in a new
+ * tab. The country query string is not forwarded: neither app reads it.
+ *
+ * Both addresses are PLACEHOLDERS until each app has a permanent one. Set
+ * NEXT_PUBLIC_EMPLOYER_VERIFICATION_URL / NEXT_PUBLIC_LEARNING_PATHS_URL to replace
+ * them without a code change; they are read when the app is built, so restart
+ * `next dev` after changing either.
+ */
+export const EXTERNAL_NAV_ITEMS = [
+  {
+    // The company-research app in computer use/ (web/server.ts), on its default
+    // local port.
+    href: process.env.NEXT_PUBLIC_EMPLOYER_VERIFICATION_URL || "http://localhost:3001",
+    label: "Employer Verification",
+    icon: ShieldCheck,
+  },
+  {
+    // Learning paths and faculty mode run as their own local server: this same
+    // app on port 3002 with LEARNING_PATHS_STANDALONE set, which opens straight
+    // on /learning-paths (see next.config.ts). This app still serves the page at
+    // /learning-paths too, so a deployment can set the variable to that path.
+    href: process.env.NEXT_PUBLIC_LEARNING_PATHS_URL || "http://localhost:3002",
+    label: "Learning Paths",
+    icon: GraduationCap,
+  },
+];
 
 export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/": {
@@ -56,6 +84,10 @@ export const PAGE_META: Record<string, { title: string; subtitle: string }> = {
   "/insights": {
     title: "Insights",
     subtitle: "Countries compared across the Africa GeoPortal indicators",
+  },
+  "/kpis": {
+    title: "KPIs",
+    subtitle: "TEC programme KPIs: skill gaps, reach, inclusion and opportunity",
   },
   "/gaps": {
     title: "Skill Gap",

@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/learning-paths", destination: "/learning-paths/index.html" }];
   },
+  // Locally, learning paths and faculty mode run as their own server: this app on
+  // port 3002 with LEARNING_PATHS_STANDALONE=1, so its root opens learning paths
+  // instead of the dashboard. Unset (the dashboard, any deployment): no redirect.
+  async redirects() {
+    return process.env.LEARNING_PATHS_STANDALONE
+      ? [{ source: "/", destination: "/learning-paths", permanent: false }]
+      : [];
+  },
 };
 
 export default nextConfig;
