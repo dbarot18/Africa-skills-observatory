@@ -176,7 +176,17 @@ def vocabularies(data: dict) -> dict:
     tools = Counter(ex for code in path_codes if code in occ for ex, (_e, _h, d) in occ[code].software.items() if d)
     unstated = sorted({t for c in data["catalog"] for t in c.get("tools", [])} | {t for t, _n in sorted(tools.items(), key=lambda kv: (-kv[1], kv[0]))[:150]})
     return {"posting": [[s, cnt[s]] for s in top], "rating": rating, "unstated": unstated,
-            "not_skills": sorted(skip), "synonyms": dict(sorted(SYNONYMS.items())), "postings": len(posts)}
+            "not_skills": sorted(skip), "synonyms": dict(sorted(SYNONYMS.items())), "postings": len(posts),
+            "evidence": catalog_evidence()}
+
+
+def catalog_evidence() -> dict:
+    """What each generated catalogue course's relevance rests on, as learning_paths_mix.CATALOG states it: [[kind, keys]]
+    (posting skills, O*NET rating elements, unstated O*NET tools, or "outside" for career readiness). The page's catalogue
+    keeps only the posting keys ("teaches"), so faculty mode reads this to show a course's full evidence when its record
+    is edited, and to send it to learning_paths_score.py unchanged when an edit leaves it as it was."""
+    import learning_paths_mix as MX
+    return {c["name"]: [[kind, list(keys)] for kind, keys in c["evidence"]] for c in MX.CATALOG}
 
 
 def write_server_data(data: dict, occ: dict | None = None, extra: dict | None = None) -> None:

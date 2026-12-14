@@ -1,6 +1,6 @@
 /**
- * Background jobs for work that outlasts a request: the assistant (1-5 minutes on ASU's gateway),
- * reading an uploaded course, and the Python scorer. A job is a LearningPathJob row the faculty page
+ * Background jobs for work that outlasts a request: reading an uploaded course (1-5 minutes on ASU's
+ * gateway) and the Python scorer. A job is a LearningPathJob row the faculty page
  * polls (GET /api/learning-paths/faculty/jobs/[id]) for its stage and progress.
  *
  * Jobs run in this server process after the response is sent (next/server `after`). Jobs in a

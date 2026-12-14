@@ -1,6 +1,6 @@
 /**
- * Proposals: every change to the draft, from the editor, the assistant, an upload or a new path,
- * is first a proposal faculty approve. The server applies the change to a copy, checks it
+ * Proposals: every change to the draft, from the editor (the map or the path dialog), the course catalogue, an
+ * upload or a new path, is first a proposal faculty approve. The server applies the change to a copy, checks it
  * against the program's rules and computes its effects (coverage, relevance, count shifts);
  * the faculty page previews it on the map. Approving commits it to the draft; nothing reaches
  * students until a version is approved for them (versions.publish).
@@ -97,7 +97,7 @@ async function view(r: Row, withAfter = false): Promise<ProposalView> {
 }
 
 /** Apply `ops` to the draft head; refuse a change that cannot be made or breaks the program's rules. */
-export async function createProposal(args: { ops: Op[]; source: string; request: string; summary?: string; evidenceIds?: string[]; author: string; baseId?: string; dryRun?: boolean }): Promise<ProposalView> {
+export async function createProposal(args: { ops: Op[]; source: string; request: string; summary?: string; evidenceIds?: string[]; author: string; baseId?: string }): Promise<ProposalView> {
   if (!Array.isArray(args.ops) || !args.ops.length) throw new VersionError(400, "A proposal needs at least one change.");
   const base = await getVersion(args.baseId ?? "draft");
   let after: Content;
@@ -112,14 +112,6 @@ export async function createProposal(args: { ops: Op[]; source: string; request:
   const effects = await effectsOf(base.content, after);
   if (!effects.changes.length) throw new VersionError(422, "The change leaves the draft exactly as it is.");
   const summary = (args.summary?.trim() || effects.lines.slice(0, 3).join("; ") + (effects.lines.length > 3 ? `; and ${effects.lines.length - 3} more` : "")).slice(0, 500);
-  if (args.dryRun) {
-    // checked and measured exactly as a real proposal, but not stored (the assistant's evaluation)
-    return {
-      id: "dry-run", baseId: base.id, baseNumber: base.number, source: args.source, request: args.request, summary, ops: args.ops, effects,
-      evidenceIds: args.evidenceIds ?? [], warnings: issues, status: "dry-run", versionId: null, author: args.author, decidedBy: null,
-      createdAt: new Date().toISOString(), decidedAt: null, after,
-    };
-  }
   const row = await prisma.learningPathProposal.create({
     data: {
       id: newId(), baseId: base.id, source: args.source, request: args.request.slice(0, 4000), summary,

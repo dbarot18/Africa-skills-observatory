@@ -1,13 +1,18 @@
 /**
- * The faculty assistant's model: DeepSeek on ASU's OpenAI-compatible gateway, configured by
+ * The model that reads uploaded course structures (uploads.ts): DeepSeek on ASU's OpenAI-compatible gateway,
+ * configured by
  *   LP_ASSISTANT_BASE_URL  (https://openai.rc.asu.edu/v1)
  *   LP_ASSISTANT_API_KEY
  *   LP_ASSISTANT_MODEL     (deepseek-v4-1-flash)
+ * The same three variables now drive the dashboard and Employer Verification too (lib/asu-gateway.ts).
  * Constraints measured on this gateway (computer use/CLAUDE.md, and our own probes):
- * a forced tool_choice and response_format json_schema both return HTTP 500, so tool calls use
- * tool_choice "auto" and the caller tolerates a turn with no tool call; reasoning models need a
- * generous max_tokens or they stop mid-thought. One call takes 20-50 s.
+ * a forced tool_choice and response_format json_schema both returned HTTP 500 when first
+ * measured. On 2026-12-14 deepseek-v4-1-flash answered both with 200, but tool calls still use
+ * tool_choice "auto" and the caller tolerates a turn with no tool call, which works either way;
+ * reasoning models need a generous max_tokens or they stop mid-thought. One call takes 20-50 s.
  */
+import { ASU_GATEWAY_DEFAULT_MODEL, asuGateway } from "@/lib/asu-gateway";
+
 export type ToolCall = { id: string; type: "function"; function: { name: string; arguments: string } };
 export type ChatMessage =
   | { role: "system" | "user"; content: string }
@@ -15,17 +20,18 @@ export type ChatMessage =
   | { role: "tool"; tool_call_id: string; content: string };
 export type Tool = { type: "function"; function: { name: string; description: string; parameters: Record<string, unknown> } };
 
-export const assistantConfigured = () => Boolean(process.env.LP_ASSISTANT_BASE_URL && process.env.LP_ASSISTANT_API_KEY);
-export const assistantModel = () => process.env.LP_ASSISTANT_MODEL || "deepseek-v4-1-flash";
+export const llmConfigured = () => asuGateway() !== null;
+export const llmModel = () => asuGateway()?.model ?? ASU_GATEWAY_DEFAULT_MODEL;
 
 export class ModelError extends Error {}
 
 export async function chat(messages: ChatMessage[], tools?: Tool[], opts: { maxTokens?: number; temperature?: number; timeoutMs?: number } = {}) {
   // one call takes 20-50 s at best on this gateway (measured 15-35 s for a one-word reply)
-  if (!assistantConfigured()) throw new ModelError("The assistant is not configured on this server (LP_ASSISTANT_BASE_URL, LP_ASSISTANT_API_KEY).");
-  const url = process.env.LP_ASSISTANT_BASE_URL!.replace(/\/+$/, "") + "/chat/completions";
+  const gateway = asuGateway();
+  if (!gateway) throw new ModelError("No language model is configured on this server (LP_ASSISTANT_BASE_URL, LP_ASSISTANT_API_KEY).");
+  const url = gateway.baseUrl + "/chat/completions";
   const body = JSON.stringify({
-    model: assistantModel(), messages, temperature: opts.temperature ?? 0.2, max_tokens: Math.max(2000, opts.maxTokens ?? 4000),
+    model: llmModel(), messages, temperature: opts.temperature ?? 0.2, max_tokens: Math.max(2000, opts.maxTokens ?? 4000),
     ...(tools?.length ? { tools, tool_choice: "auto" } : {}),
   });
   const t0 = Date.now();
@@ -37,26 +43,26 @@ export async function chat(messages: ChatMessage[], tools?: Tool[], opts: { maxT
     try {
       res = await fetch(url, {
         method: "POST", body, signal: AbortSignal.timeout(opts.timeoutMs ?? 360_000),
-        headers: { "content-type": "application/json", authorization: `Bearer ${process.env.LP_ASSISTANT_API_KEY}` },
+        headers: { "content-type": "application/json", authorization: `Bearer ${gateway.apiKey}` },
       });
     } catch (e) {
       const err = e as Error;
       if (err.name === "TimeoutError" || err.name === "AbortError")
-        throw new ModelError(`The assistant's model did not answer within ${Math.round((opts.timeoutMs ?? 360_000) / 60_000)} minutes (ASU's gateway is busy). Try again.`);
+        throw new ModelError(`The model did not answer within ${Math.round((opts.timeoutMs ?? 360_000) / 60_000)} minutes (ASU's gateway is busy). Try again.`);
       if (attempt < 2) { await new Promise((r) => setTimeout(r, 2000 * 3 ** attempt)); continue; }
-      throw new ModelError(`The assistant's model could not be reached: ${err.message}`);
+      throw new ModelError(`The model could not be reached: ${err.message}`);
     }
     if ((res.status === 429 || res.status >= 500) && attempt < 2) { await new Promise((r) => setTimeout(r, 2000 * 3 ** attempt)); continue; }
-    if (!res.ok) throw new ModelError(`The assistant's model answered HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) throw new ModelError(`The model answered HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const j = (await res.json()) as {
       choices?: { message?: { content?: string | null; tool_calls?: ToolCall[] }; finish_reason?: string }[];
       usage?: { prompt_tokens?: number; completion_tokens?: number };
     };
     const c = j.choices?.[0];
-    if (!c?.message) throw new ModelError("The assistant's model returned no message.");
+    if (!c?.message) throw new ModelError("The model returned no message.");
     return {
       content: c.message.content ?? "", toolCalls: c.message.tool_calls ?? [], finish: c.finish_reason ?? "",
-      usage: { input: j.usage?.prompt_tokens ?? 0, output: j.usage?.completion_tokens ?? 0 }, ms: Date.now() - t0, model: assistantModel(),
+      usage: { input: j.usage?.prompt_tokens ?? 0, output: j.usage?.completion_tokens ?? 0 }, ms: Date.now() - t0, model: llmModel(),
     };
   }
 }

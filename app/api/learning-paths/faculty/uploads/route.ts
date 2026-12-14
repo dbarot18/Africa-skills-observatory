@@ -1,6 +1,6 @@
 import { faculty, json } from "@/lib/learning-paths/api";
 import { startJob } from "@/lib/learning-paths/jobs";
-import { assistantConfigured } from "@/lib/learning-paths/llm";
+import { llmConfigured } from "@/lib/learning-paths/llm";
 import { createUpload, listUploads, readUpload, uploadView } from "@/lib/learning-paths/uploads";
 import { VersionError } from "@/lib/learning-paths/versions";
 
@@ -11,7 +11,7 @@ export const GET = faculty(async () => json(200, { uploads: await listUploads() 
 
 /** Upload a course structure (multipart field "file": PDF, Word, text or Markdown, up to 10 MB); reading it starts at once. */
 export const POST = faculty(async (req, s) => {
-  if (!assistantConfigured()) throw new VersionError(503, "Reading course structures needs the assistant, which is not configured on this server.");
+  if (!llmConfigured()) throw new VersionError(503, "Reading course structures needs the language model (LP_ASSISTANT_BASE_URL, LP_ASSISTANT_API_KEY), which is not configured on this server.");
   let form: FormData;
   try {
     form = await req.formData();

@@ -6,8 +6,9 @@
  *
  * A version holds only what faculty can change: each path's name, short label, texts,
  * status and tier picks; the paths faculty added, and the jobs faculty changed on a generated
- * path (each with its scores, from onet/scripts/learning_paths_score.py); and the courses
- * faculty uploaded, with their scores on every path. Everything else (the generated catalogue and its relevance
+ * path (each with its scores, from onet/scripts/learning_paths_score.py); and the course
+ * records faculty added or edited (from an uploaded document or in the course catalogue), with
+ * their scores on every path. Everything else (the generated catalogue and its relevance
  * scores, skill-coverage inputs, occupations) is the generated baseline, model.json,
  * written by onet/scripts/learning_paths_page.py from the same data as the page.
  */
@@ -15,6 +16,7 @@ import { createHash } from "node:crypto";
 import modelJson from "./model.json";
 import onetJson from "./onet.json";
 import rulesJson from "./rules.json";
+import vocabJson from "./vocab.json";
 import type { PathRule, Rules } from "../learning-paths-match";
 
 export type Tier = "0" | "1" | "2" | "3";
@@ -51,9 +53,9 @@ export type CatalogCourse = {
   evidence: Record<string, [string, string]>;
   other: string[];
   source: string[];
-  /** uploaded courses only */
+  /** a faculty record: an uploaded document's, or one edited in the course catalogue */
   uploaded?: boolean;
-  /** an upload that replaces a catalogue course's record (a new syllabus for a course the folders already hold) */
+  /** a faculty record that takes a generated course's place (a new syllabus for a course the folders already hold) */
   revises?: boolean;
   uploadId?: string;
   /** what onet/scripts/learning_paths_score.py needs to score it again (on a path added later) */
@@ -99,6 +101,20 @@ export type Model = {
 
 export const MODEL = modelJson as unknown as Model;
 const BASE_RULES = rulesJson as Rules;
+
+/** Evidence as the scorer reads it: [kind, keys] with kind posting, rating, unstated (or outside, for career readiness). */
+export type Evidence = [string, string[]][];
+/** What each generated course's relevance rests on (learning_paths_mix.CATALOG, via vocab.json): the catalogue holds only its posting keys. */
+export const GENERATED_EVIDENCE = (vocabJson as unknown as { evidence: Record<string, Evidence> }).evidence;
+export type Relevance = { posting: string[]; rating: string[]; unstated: string[] };
+/** The evidence a course's relevance was scored from: its own (an upload or a faculty edit that was scored), else the generated course's. */
+export function relevanceOf(c: CatalogCourse): Relevance {
+  const ev = (c.spec as { evidence?: Evidence } | undefined)?.evidence ?? GENERATED_EVIDENCE[c.name];
+  if (!ev) return { posting: [...(c.teaches ?? [])], rating: [], unstated: [...(c.tools ?? [])] };
+  const r: Relevance = { posting: [], rating: [], unstated: [] };
+  for (const [kind, keys] of ev) if (kind === "posting" || kind === "rating" || kind === "unstated") r[kind].push(...keys);
+  return r;
+}
 /** each generated path's job-matching rule */
 export const BASE_RULE: Record<string, PathRule> = Object.fromEntries(BASE_RULES.paths.map((r) => [r.key, r]));
 const ONET_TITLE = (onetJson as unknown as { occupations: Record<string, { title: string }> }).occupations;
@@ -138,9 +154,9 @@ export type ContentPath = {
 export type Content = {
   schema: 1;
   paths: ContentPath[];
-  /** uploaded courses, catalogue-shaped */
+  /** the course records faculty added or edited, catalogue-shaped */
   courses: Record<string, CatalogCourse>;
-  /** uploaded course -> path key -> relevance */
+  /** a faculty record that was scored -> path key -> relevance; empty when an edit left the course's relevance as it was */
   courseScores: Record<string, Record<string, ScoreTuple>>;
 };
 
@@ -340,6 +356,9 @@ export function applyOps(content: Content, ops: Op[]): Content {
           rule: { occ: [...o.rule.occ], title: o.rule.title ?? null }, picks: s.picks, postings: s.postings, occupations: s.occupations,
           weak: s.weak, scores: s.scores, cov: s.cov, jz: s.jz, trend: s.trend, taskOccupations: s.taskOccupations,
         });
+        // The scorer scored every course for the new jobs, faculty courses included; their own per-path scores (resolve
+        // lays them over the path's) were for the old jobs, so the new figures replace them on this path.
+        for (const [n, byPath] of Object.entries(c.courseScores)) if (byPath[p.key] && s.scores[n]) byPath[p.key] = s.scores[n];
         break;
       }
       case "addCourse": {
@@ -454,7 +473,8 @@ export type Change =
   | { kind: "course-moved"; path: string; name: string; tier: Tier; course: string; from: number; to: number }
   | { kind: "role-changed"; path: string; name: string; tier: Tier; course: string; before: string; after: string }
   | { kind: "catalog-added"; course: string; tier: number; courseKind: string }
-  | { kind: "catalog-updated"; course: string; tier: number; courseKind: string }
+  /** fields: what differs in the course's record; rescored: its relevance changed (it was scored again) */
+  | { kind: "catalog-updated"; course: string; tier: number; courseKind: string; fields?: string[]; rescored?: boolean }
   | { kind: "catalog-removed"; course: string; tier: number; courseKind: string; restored: boolean };
 
 /** Longest common subsequence: the courses that kept their relative order. */
@@ -468,13 +488,34 @@ function lcs(a: string[], b: string[]): Set<string> {
   return out;
 }
 
+/** What differs between two records of one course, in words, for the history, the proposal and the CSV. */
+export function recordFields(was: CatalogCourse, now: CatalogCourse): string[] {
+  const sorted = (xs: string[] | undefined) => [...(xs ?? [])].sort();
+  const F: [string, (c: CatalogCourse, r: Relevance) => unknown][] = [
+    ["description", (c) => c.desc],
+    ["content summary", (c) => c.summary ?? ""],
+    ["modules", (c) => (c.modules ?? []).map((m) => m.title)],
+    ["topics", (c) => (c.modules ?? []).map((m) => m.topics ?? [])],
+    ["skills taught", (c) => [c.skills ?? {}, c.evidence ?? {}]],
+    ["course code", (c) => (c.codes ?? []).filter((x) => x && !/^T3-/.test(x))],
+    ["level", (c) => c.level ?? null],
+    ["duration", (c) => c.duration ?? null],
+    ["tools", (c) => sorted(c.tools)],
+    ["relevance evidence", (_c, r) => [sorted(r.posting), sorted(r.rating), sorted(r.unstated)]],
+  ];
+  const rw = relevanceOf(was), rn = relevanceOf(now);
+  return F.filter(([, f]) => canonical(f(was, rw)) !== canonical(f(now, rn))).map(([n]) => n);
+}
+
 export function diff(a: Content, b: Content): Change[] {
   const out: Change[] = [];
   const A = Object.fromEntries(a.paths.map((p) => [p.key, p]));
   for (const [n, c] of Object.entries(b.courses)) {
     const info = { course: n, tier: c.tier, courseKind: c.kind };
-    if (!a.courses[n]) out.push({ kind: BASE_CATALOG[n] ? "catalog-updated" : "catalog-added", ...info });
-    else if (canonical(a.courses[n]) !== canonical(c) || canonical(a.courseScores[n] ?? {}) !== canonical(b.courseScores[n] ?? {})) out.push({ kind: "catalog-updated", ...info });
+    const was = a.courses[n] ?? BASE_CATALOG[n];
+    const rescored = canonical(a.courseScores[n] ?? {}) !== canonical(b.courseScores[n] ?? {});
+    if (!was) out.push({ kind: "catalog-added", ...info });
+    else if (!a.courses[n] || canonical(a.courses[n]) !== canonical(c) || rescored) out.push({ kind: "catalog-updated", ...info, fields: recordFields(was, c), rescored });
   }
   // only a restore takes an upload away: a revised course goes back to its catalogue record
   for (const [n, c] of Object.entries(a.courses)) if (!b.courses[n]) out.push({ kind: "catalog-removed", course: n, tier: c.tier, courseKind: c.kind, restored: Boolean(BASE_CATALOG[n]) });
@@ -547,7 +588,7 @@ export function describe(ch: Change): string {
     case "course-moved": return `${ch.name}, ${TIER_NAME[ch.tier]}: moved ${ch.course} from position ${ch.from + 1} to ${ch.to + 1}`;
     case "role-changed": return `${ch.name}, ${TIER_NAME[ch.tier]}: ${ch.course} is now ${ch.after} (was ${ch.before})`;
     case "catalog-added": return `Added ${ch.course} to the catalogue (Tier ${ch.tier} ${ch.courseKind === "certificate" ? "certificate" : "course"})`;
-    case "catalog-updated": return `Updated ${ch.course} from a new course structure (relevance re-scored on every path)`;
+    case "catalog-updated": return `${ch.course}: ${ch.fields?.length ? `course record edited (${listOf(ch.fields)})` : "new course record"}; ${ch.rescored === false ? "relevance unchanged" : "relevance re-scored on every path"}`;
     case "catalog-removed": return ch.restored ? `${ch.course}: back to the catalogue's own course record` : `Removed ${ch.course} (an uploaded course) from the catalogue`;
   }
 }

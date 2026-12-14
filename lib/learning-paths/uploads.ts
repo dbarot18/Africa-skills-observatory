@@ -299,7 +299,8 @@ export function courseRecord(u: { id: string; sha256: string; filename: string }
   };
 }
 
-function placements(r: CourseScore, name: string, content: Content): Op[][] {
+/** Where the pick rules would put a newly scored course (up to three active paths): each a change to try, best first. */
+export function placements(r: CourseScore, name: string, content: Content): Op[][] {
   const out: Op[][] = [];
   const active = new Set(content.paths.filter((p) => p.status === "active").map((p) => p.key));
   for (const s of r.suggest.filter((x) => active.has(x.path)).slice(0, 3)) {

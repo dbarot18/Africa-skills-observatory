@@ -18,6 +18,5 @@ export const GET = faculty(async (_req, s) => {
     validation: validate(draft.content),
     pending: pending.map((p) => ({ id: p.id, summary: p.summary, source: p.source, author: p.author, createdAt: p.createdAt, baseId: p.baseId, baseNumber: p.baseNumber })),
     program: { areas: MODEL.areas.map((a) => ({ key: a.key, name: a.name })), rules: MODEL.rules, roles: ROLES, tiers: TIER_NAME },
-    assistant: { configured: Boolean(process.env.LP_ASSISTANT_API_KEY && process.env.LP_ASSISTANT_BASE_URL), model: process.env.LP_ASSISTANT_MODEL ?? null },
   });
 });
